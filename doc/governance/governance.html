@@ -1,0 +1,458 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ပရောဂျက် အုပ်ချုပ်မှု (Project Governance) &mdash; control.ros.org Dec 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/reviewer_stats.css?v=068b34ac" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon_ros-controls.ico"/>
+    <link rel="canonical" href="https://control.ros.org/lyrical/doc/governance/governance.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script data-domain="control.ros.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ကျေးဇူးတင်လွှာ (Acknowledgements)" href="../acknowledgements/acknowledgements.html" />
+    <link rel="prev" title="ပံ့ပိုးကူညီခြင်း (Contributing)" href="../contributing/contributing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo_ros-controls.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_control/doc/index.html">ros2_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_control_demos/doc/index.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ros-controls-pmc">လက်ရှိ ros-controls PMC အဖွဲ့ဝင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ros-controls-committer">လက်ရှိ ros-controls Committer များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">ယခင် ros-controls PMC အဖွဲ့ဝင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ros-controls-pmc-repository">ros-controls PMC မှ စီမံသော repository များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#versioning-api">ထုတ်ဝေမှုများ၊ versioning နှင့် အများဆိုင် API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#versioning">Versioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#api">အများဆိုင် API ကြေညာချက်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deprecation">Deprecation မဟာဗျူဟာ</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistics.html">Documentation အသုံးပြုမှု</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">control.ros.org</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/governance/governance.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="project-governance">
+<span id="governance"></span><h1>ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)<a class="headerlink" href="#project-governance" title="Link to this heading"></a></h1>
+<nav class="contents local" id="id1">
+<p class="topic-title">မာတိကာ</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#ros-controls-pmc" id="id7">လက်ရှိ ros-controls PMC အဖွဲ့ဝင်များ</a></p></li>
+<li><p><a class="reference internal" href="#ros-controls-committer" id="id8">လက်ရှိ ros-controls Committer များ</a></p></li>
+<li><p><a class="reference internal" href="#id6" id="id9">ယခင် ros-controls PMC အဖွဲ့ဝင်များ</a></p></li>
+<li><p><a class="reference internal" href="#ros-controls-pmc-repository" id="id10">ros-controls PMC မှ စီမံသော repository များ</a></p></li>
+<li><p><a class="reference internal" href="#versioning-api" id="id11">ထုတ်ဝေမှုများ၊ versioning နှင့် အများဆိုင် API</a></p>
+<ul>
+<li><p><a class="reference internal" href="#versioning" id="id12">Versioning</a></p></li>
+<li><p><a class="reference internal" href="#api" id="id13">အများဆိုင် API ကြေညာချက်</a></p></li>
+<li><p><a class="reference internal" href="#deprecation" id="id14">Deprecation မဟာဗျူဟာ</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<p>2025 ခုနှစ်မှစ၍ ros-controls ပရောဂျက်ကို <a class="reference external" href="https://osralliance.org/">Open Source Robotics Alliance (OSRA)</a> က အုပ်ချုပ်ပါသည်။
+အောက်ပါအချက်အလက်များသည် ပရောဂျက်အုပ်ချုပ်မှုအကြောင်း အမြန်ခြုံငုံသုံးသပ်ချက်ကို ပေးရန်ဖြစ်ပြီး အပြည့်အစုံသိရှိလိုပါက <a class="reference external" href="https://osralliance.org/how-it-works/">OSRA ၏ ဝက်ဘ်ဆိုက်</a> ကို ကြည့်ပါ။</p>
+<p>ros-controls Project Management Committee (PMC) သည် ros-controls ပရောဂျက်၏ နေ့စဉ်လုပ်ငန်းဆောင်တာများအတွက် တာဝန်ရှိပါသည်။
+ros-controls PMC တွင် Project Leader, ros-controls PMC အဖွဲ့ဝင်များ (အပြည့်အဝ မဲပေးခွင့်ရှိသူများ), Supporting Individual Representative နှင့် TGC ၏ Chair တို့ ပါဝင်ပါသည်။
+ပရောဂျက်တွင် repository တစ်ခု သို့မဟုတ် တစ်ခုထက်ပို၍ စီမံခန့်ခွဲရန် ကူညီပေးသော Committer များလည်း ရှိပြီး ၎င်းတို့သည် PMC ၏ အစိတ်အပိုင်း မဟုတ်ပါ။
+Project Leader, PMC အဖွဲ့ဝင်အားလုံးနှင့် Committer အားလုံးကို ထူးချွန်မှုအပေါ် အခြေခံ၍ (meritocratic) ရွေးချယ်ပါသည်။</p>
+<p>ros-controls PMC ၏ နေ့စဉ်လုပ်ငန်းဆောင်တာများတွင် အဖွဲ့ဝင်များနှင့် committer များကို စီမံခြင်း၊ ros-controls ကို ဖွဲ့စည်းသော repository များကို စီမံခြင်း၊ ros-controls အသိုင်းအဝိုင်းမှ ကုဒ်များကို ပြန်လည်သုံးသပ်ပြီး merge လုပ်ခြင်း၊ repository များကို ထိန်းသိမ်းခြင်းနှင့် ပရောဂျက်၏ ဦးတည်ချက်ကို ဆုံးဖြတ်သော နည်းပညာဆိုင်ရာ ဆုံးဖြတ်ချက်များ ချမှတ်ခြင်းတို့ ပါဝင်ပါသည်။</p>
+<p>ros-controls PMC အကြောင်း အသေးစိတ်အတွက် <a class="reference external" href="https://github.com/openrobotics/osra-policies-and-procedures/pull/7">Charter for the ros-controls Project</a> ကို ကြည့်ပါ။</p>
+<section id="ros-controls-pmc">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">လက်ရှိ ros-controls PMC အဖွဲ့ဝင်များ</a><a class="headerlink" href="#ros-controls-pmc" title="Link to this heading"></a></h2>
+<p>လက်ရှိတွင် ros-controls PMC တွင် အောက်ပါအဖွဲ့ဝင်များ ပါဝင်ပါသည်-</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>အမည်</p></th>
+<th class="head"><p>ဆက်နွယ်မှု (Affiliation)</p></th>
+<th class="head"><p>GitHub handle</p></th>
+<th class="head"><p>PMC အခန်းကဏ္ဍ</p></th>
+<th class="head"><p>အချိန်ဇုန် (ရွေးချယ်နိုင်)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bence Maygar</p></td>
+<td><p><a class="reference external" href="https://locusrobotics.com/">Locus Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/bmagyar">bmagyar</a></p></td>
+<td><p>Project Leader</p></td>
+<td><p>GMT (UTC+0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Denis Stogl</p></td>
+<td><p><a class="reference external" href="https://www.b-robotized.com/">b»robotized</a></p></td>
+<td><p><a class="reference external" href="https://github.com/destogl">destogl</a></p></td>
+<td><p>Project Co-Leader</p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Christoph Fröhlich</p></td>
+<td><p><a class="reference external" href="https://www.ait.ac.at/">AIT - Austrian Institute of Technology GmbH</a></p></td>
+<td><p><a class="reference external" href="https://github.com/christophfroehlich">christophfroehlich</a></p></td>
+<td><p>အဖွဲ့ဝင်</p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sai Kishor Kothakota</p></td>
+<td><p><a class="reference external" href="https://pal-robotics.com/">PAL Robotics S.L</a></p></td>
+<td><p><a class="reference external" href="https://github.com/saikishor">saikishor</a></p></td>
+<td><p>အဖွဲ့ဝင်</p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Marq Rasmussen</p></td>
+<td><p><a class="reference external" href="https://locusrobotics.com/">Locus Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/MarqRazz">MarqRazz</a></p></td>
+<td><p>အဖွဲ့ဝင်</p></td>
+<td><p>MST (UTC-7)/MDT (UTC-6)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ros-controls-committer">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">လက်ရှိ ros-controls Committer များ</a><a class="headerlink" href="#ros-controls-committer" title="Link to this heading"></a></h2>
+<p>ros-controls PMC ၏ အစိတ်အပိုင်းမဟုတ်သော ros-controls committer များတွင် အောက်ပါအဖွဲ့ဝင်များ ပါဝင်ပါသည်-</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>အမည်</p></th>
+<th class="head"><p>ဆက်နွယ်မှု (Affiliation)</p></th>
+<th class="head"><p>GitHub handle</p></th>
+<th class="head"><p>အချိန်ဇုန် (ရွေးချယ်နိုင်)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Alejandro Hernandez Cordero</p></td>
+<td><p><a class="reference external" href="https://www.honurobotics.com/">Honu Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/ahcorde">ahcorde</a></p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Julia Jia</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/Juliaj">Juliaj</a></p></td>
+<td><p>PST (UTC-8)/PDT (UTC-7)</p></td>
+</tr>
+<tr class="row-even"><td><p>Nathan Dunkelberger</p></td>
+<td><p><a class="reference external" href="https://www.nasa.gov/reference/jsc-robotics/">NASA JSC Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/ndunkelb-nasa">ndunkelb-nasa</a></p></td>
+<td><p>CST (UTC-6)/CDT (UTC-5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Emma Zemler</p></td>
+<td><p><a class="reference external" href="https://www.nasa.gov/reference/jsc-robotics/">NASA JSC Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/ezemler-nasa">ezemler-nasa</a></p></td>
+<td><p>CST (UTC-6)/CDT (UTC-5)</p></td>
+</tr>
+<tr class="row-even"><td><p>Michael Tobia</p></td>
+<td><p><a class="reference external" href="https://www.nasa.gov/reference/jsc-robotics/">NASA JSC Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/mtobia-nasa">mtobia-nasa</a></p></td>
+<td><p>CST (UTC-6)/CDT (UTC-5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Erik Holum</p></td>
+<td><p><a class="reference external" href="https://www.nasa.gov/reference/jsc-robotics/">NASA JSC Robotics</a></p></td>
+<td><p><a class="reference external" href="https://github.com/eholum-nasa">eholum-nasa</a></p></td>
+<td><p>EST (UTC-5)/EDT (UTC-4)</p></td>
+</tr>
+<tr class="row-even"><td><p>Eneji Peacemaker Ohieku</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/EnejiOhieku">EnejiOhieku</a></p></td>
+<td><p>WAT (UTC+1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Kamalkant Thangaraju</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/kamal2730">kamal2730</a></p></td>
+<td><p>IST (UTC+5:30)</p></td>
+</tr>
+<tr class="row-even"><td><p>Shahazad Abdulla</p></td>
+<td><p>Independent</p></td>
+<td><p><a class="reference external" href="https://github.com/ShahazadAbdulla">ShahazadAbdulla</a></p></td>
+<td><p>IST (UTC+5:30)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Krzysztof Pochwała</p></td>
+<td><p><a class="reference external" href="https://kabot.io">kabot</a></p></td>
+<td><p><a class="reference external" href="https://github.com/kpochwala">kpochwala</a></p></td>
+<td><p>CET (UTC+1)/CEST (UTC+2)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">ယခင် ros-controls PMC အဖွဲ့ဝင်များ</a><a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>ros-controls PMC သည် ၎င်းတို့၏ ဆောင်ရွက်မှုများအတွက် အောက်ပါ ယခင်အဖွဲ့ဝင်များကို ကျေးဇူးတင်ရှိပါသည်-</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>အမည်</p></th>
+<th class="head"><p>PMC အခန်းကဏ္ဍ</p></th>
+<th class="head"><p>GitHub handle (ရွေးချယ်နိုင်)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>မရှိသေးပါ</p></td>
+<td><p>မရှိသေးပါ</p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ros-controls-pmc-repository">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">ros-controls PMC မှ စီမံသော repository များ</a><a class="headerlink" href="#ros-controls-pmc-repository" title="Link to this heading"></a></h2>
+<p>အောက်ပါ repository များကို ros-controls PMC က စီမံပါသည်-</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Repository URL</p></th>
+<th class="head"><p>Committer များ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/ros2_control">https://github.com/ros-controls/ros2_control</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/ros2_controllers">https://github.com/ros-controls/ros2_controllers</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_cmake">https://github.com/ros-controls/ros2_control_cmake</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_ci">https://github.com/ros-controls/ros2_control_ci</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos">https://github.com/ros-controls/ros2_control_demos</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/control_msgs">https://github.com/ros-controls/control_msgs</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/control_toolbox">https://github.com/ros-controls/control_toolbox</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/control.ros.org">https://github.com/ros-controls/control.ros.org</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/gz_ros2_control">https://github.com/ros-controls/gz_ros2_control</a></p></td>
+<td><p>Alejandro Hernandez Cordero</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/kinematics_interface">https://github.com/ros-controls/kinematics_interface</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/realtime_tools">https://github.com/ros-controls/realtime_tools</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/topic_based_hardware_interfaces">https://github.com/ros-controls/topic_based_hardware_interfaces</a></p></td>
+<td><p>Marq Rasmussen</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/onnxruntime_vendor">https://github.com/ros-controls/onnxruntime_vendor</a></p></td>
+<td><p>Julia Jia</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/.github">https://github.com/ros-controls/.github</a></p></td>
+<td><p>မရှိသေးပါ</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control">https://github.com/ros-controls/mujoco_ros2_control</a></p></td>
+<td><p>Nathan Dunkelberger, Emma Zemler, Michael Tobia, Erik Holum</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ros-controls/zenbedded">https://github.com/ros-controls/zenbedded</a></p></td>
+<td><p>Eneji Peacemaker Ohieku, Kamalkant Thangaraju, Shahazad Abdulla, Krzysztof Pochwała</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="versioning-api">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">ထုတ်ဝေမှုများ၊ versioning နှင့် အများဆိုင် API</a><a class="headerlink" href="#versioning-api" title="Link to this heading"></a></h2>
+<p>ros-controls PMC သည် ROS PMC နှင့် မသက်ဆိုင်သောကြောင့် <a class="reference external" href="https://docs.ros.org/en/rolling/The-ROS2-Project/Contributing/Developer-Guide.html#quality-practices">၎င်း၏ မဟာဗျူဟာ</a> ကို လိုက်နာရန် ကြိုးပမ်းသော်လည်း ကျွန်ုပ်တို့၏ လိုအပ်ချက်အရ လိုက်လျောညီထွေ ပြောင်းလဲရပါသည်။ ၎င်းတွင် တရားဝင် ROS distribution ထုတ်ဝေပြီးနောက် <strong>အောက်တိုဘာလ 1 ရက်နေ့</strong> တွင် ros-controls repository များသည် ROS distro တစ်ခုအတွက် တည်ငြိမ်သော အခြေအနေသို့ ရောက်ရှိသည့် non-synchronous (အချိန်မတူညီသော) ထုတ်ဝေမှု လည်ပတ်မှု ပါဝင်ပါသည်။
+ros2_control ပက်ကေ့ချ်များသည် ဤရက်စွဲထက် စောပြီး ROS build farm မှတစ်ဆင့် ရရှိနိုင်ဖွဲ့ရန် အလားအလာများပါသည်။</p>
+<p>ROS distro တစ်ခုအတွက် ဤတည်ငြိမ်သော ထုတ်ဝေမှုကို ယခုမှစ၍ <strong>stable ros2_control release</strong> ဟု ခေါ်မည်ဖြစ်ပြီး အချိန်မီ <a class="reference external" href="https://discourse.openrobotics.org/c/ros-controls/ros-controls-announce-news/107">ROS discourse</a> တွင် ကြေညာမည် ဖြစ်ပါသည်။</p>
+<section id="versioning">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Versioning</a><a class="headerlink" href="#versioning" title="Link to this heading"></a></h3>
+<p>ကျွန်ုပ်တို့သည် <code class="docutils literal notranslate"><span class="pre">semver</span></code> ၏ အပေါ်တွင် ROS အတွက် သီးသန့်စည်းမျဉ်းများကို အသုံးပြုမည်ဖြစ်ပြီး ros-controls အတွက် သီးသန့်စည်းမျဉ်းအချို့ကိုလည်း လိုက်နာပါမည်-</p>
+<ul>
+<li><p>Major version တိုးခြင်း (ဆိုလိုသည်မှာ API ချိုးဖျက်သော ပြောင်းလဲမှုများ) ကို <strong>stable ros2_control release</strong> အတွင်း ပြုလုပ်မည် မဟုတ်ပါ။</p></li>
+<li><p>ros2_control သည် <a class="reference external" href="https://index.ros.org/p/pluginlib/">pluginlib</a> အသုံးပြုမှုအပေါ် အလွန်မှီခိုပါသည်။ ထို့ကြောင့် ကျွန်ုပ်တို့သည် compile လုပ်ထားသော ကုဒ်ကို အမျိုးအစားနှစ်မျိုး ခွဲခြားပါသည်- plugin မဟုတ်သော ကုဒ် (plugin base class များနှင့်အတူ) နှင့် plugin များကိုယ်တိုင်။</p>
+<ul class="simple">
+<li><p>Plugin များ၏ ABI သည် ထုတ်ဝေမှုတိုင်းတွင် ပြောင်းလဲနိုင်ပါသည်၊ ဆိုလိုသည်မှာ <strong>stable ros2_control release</strong> အတွင်းတွင်လည်း ပြောင်းလဲနိုင်ပါသည်။ Build farm မှ build လုပ်ထားသော plugin များကို pluginlib ၏ class loader က load လုပ်နိုင်ဆဲဖြစ်သော်လည်း export လုပ်ထားသော library များနှင့် link လုပ်ထားသော ကုဒ်များ ချိုးပျက်သွားမည်ဖြစ်ပါသည်။</p></li>
+<li><p>Plugin မဟုတ်သော ကုဒ်အတွက် <strong>stable ros2_control release</strong> အတွင်း ABI ချိုးပျက်မှုများသည် ဖြစ်နိုင်ခြေနည်းသော်လည်း ရိုဘော့ထိန်းချုပ်မှု၏ ဘေးကင်းရေးအချက်များနှင့် သက်ဆိုင်သော ကုဒ်များကို ပြုပြင်ရန် ရှောင်လွှဲမရနိုင်သေးပါ။</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ul class="simple">
+<li><p>ပက်ကေ့ချ်တစ်ခုတည်းကိုသာ မဟုတ်ဘဲ သင်၏ ROS installation တစ်ခုလုံးကို အမြဲ update လုပ်ပါ။ ဥပမာ Ubuntu တွင် ပက်ကေ့ချ်အသစ်တစ်ခု install ပြီးနောက် <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span> <span class="pre">&amp;&amp;</span> <span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">upgrade</span></code> ကို run ပါ။</p></li>
+<li><p>Upstream ROS ပက်ကေ့ချ်များကို update လုပ်ပြီးတိုင်း သင်၏ စိတ်ကြိုက်ကုဒ်ကို ပြန်လည် compile လုပ်ပါ။</p></li>
+</ul>
+</div>
+</li>
+<li><p>အလားတူပင် run-time အပြုအမူ ပြောင်းလဲမှုများအတွက်လည်း သက်ရောက်ပါသည်- <strong>stable ros2_control release</strong> အတွင်း ပြောင်းလဲမှုများသည် ဖြစ်နိုင်ခြေနည်းသော်လည်း ဘေးကင်းရေးအရ အရေးပါသော အပြုအမူများကို ပြုပြင်ရန် ရှောင်လွှဲမရနိုင်သေးပါ။ ဖြစ်နိုင်သည့်နေရာတွင် ယခင်အပြုအမူကို deprecation သတိပေးချက်နှင့်အတူ configure လုပ်နိုင်စေရန် ကြိုးစားပါသည်၊ အောက်ပါအပိုင်းကို ကြည့်ပါ။</p></li>
+</ul>
+<p>ros2_control maintainer အဖွဲ့သည် ဘေးကင်းရေးကို ထိပ်တန်းဦးစားပေးအဖြစ် သတ်မှတ်ပြီး ဖရိမ်းဝက်တွင် တွေ့ရှိသော bug သို့မဟုတ် ပြဿနာများကို API တည်ငြိမ်မှုမခွဲခြားဘဲ distro များသို့ backport လုပ်နိုင်ပါသည်။
+ဤပြဿနာများကို နှစ်ပတ်တစ်ကြိမ် PMC အစည်းအဝေးတွင် ဆွေးနွေးမည်ဖြစ်ပြီး အသိုင်းအဝိုင်းက အကောင်းဆုံး ရှေ့လမ်းကြောင်းကို ဆုံးဖြတ်နိုင်ပါသည်။</p>
+</section>
+<section id="api">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">အများဆိုင် API ကြေညာချက်</a><a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">semver</span></code> အရ ပက်ကေ့ချ်တိုင်းသည် အများဆိုင် API ကို ရှင်းလင်းစွာ ကြေညာရပါမည်။</p>
+<ul class="simple">
+<li><p>C++ ပက်ကေ့ချ်အများစုအတွက် ကြေညာချက်မှာ ၎င်းတို့ install လုပ်သော header များအားလုံးဖြစ်ပါသည်။ Private class member များနှင့် method များသည် အများဆိုင် API ၏ အစိတ်အပိုင်း မဟုတ်ပါ။</p></li>
+<li><p>Python ကဲ့သို့သော အခြားဘာသာစကားများအတွက် အများဆိုင် API ကို တိကျစွာ သတ်မှတ်ရပါမည်၊ သို့မှသာ versioning လမ်းညွှန်ချက်များနှင့် စပ်လျဉ်း၍ မည်သည့် symbol များကို အားထားနိုင်သည်ကို ရှင်းလင်းစေပါသည်။</p></li>
+</ul>
+<p>သင်အသုံးပြုနေသောအရာသည် ပက်ကေ့ချ်၏ documentation တွင် အများဆိုင် API ၏ အစိတ်အပိုင်းအဖြစ် တိကျစွာ ဖော်ပြမထားပါက minor သို့မဟုတ် patch version များအကြား မပြောင်းလဲမည်ဟု သင်အားထားနိုင်မည် မဟုတ်ပါ။</p>
+</section>
+<section id="deprecation">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Deprecation မဟာဗျူဟာ</a><a class="headerlink" href="#deprecation" title="Link to this heading"></a></h3>
+<p>ဖြစ်နိုင်သည့်နေရာတွင် ချိုးဖျက်သော ပြောင်းလဲမှုများ (API သို့မဟုတ် အပြုအမူ ချိုးဖျက်သော ပြောင်းလဲမှုများ) အတွက် tick-tock deprecation နှင့် migration မဟာဗျူဟာကို အသုံးပြုပါမည်။</p>
+<ul class="simple">
+<li><p>deprecation အသစ်များသည် run-time message များ သို့မဟုတ် compiler warning များဖြစ်နိုင်ပြီး လုပ်ဆောင်ချက်ကို deprecate လုပ်နေကြောင်း ဖော်ပြပါသည်။ လုပ်ဆောင်ချက်ကို အနာဂတ် ထုတ်ဝေမှုတစ်ခုတွင် လုံးဝ ဖျက်ပစ်မည်ဖြစ်ပြီး နောက်ဆုံးအနေဖြင့် နောက်ထပ် <strong>stable ros2_control release</strong> တွင် ဖျက်မည်ဖြစ်ပါသည် (အသေးစိတ်အချက်များကို deprecation မှတ်ချက်တွင် ပါဝင်နိုင်ပါသည်)။</p></li>
+<li><p>deprecation အသစ်များသည် <strong>stable ros2_control release</strong> ၏ ထုတ်ဝေမှုတိုင်းတွင်လည်း rolling version မှ ပြောင်းလဲမှုများကို backport လုပ်ခြင်းဖြင့် ရောက်ရှိနိုင်ပါသည်။ ၎င်းတို့သည် အသုံးပြုသူများကို စောစီးစွာ ပြောင်းရွှေ့ရန် ကူညီရန်ဖြစ်သော်လည်း လုပ်ဆောင်ချက်သည် ထို ROS distribution တွင် ဆက်လက်ရရှိနိုင်မည် ဖြစ်ပါသည်။</p></li>
+</ul>
+<p><a class="reference internal" href="../release_notes/release_notes.html#release-notes"><span class="std std-ref">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</span></a> နှင့် <a class="reference internal" href="../migration/migration.html#migration"><span class="std std-ref">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</span></a> ကို ကြည့်ပါ၊ ၎င်းတို့တွင် ROS distro တစ်ခု၏ ros2_control version တစ်ခုစီအတွင်း လိုအပ်သော ပြောင်းလဲမှုများကို မီးမောင်းထိုးပြမည် ဖြစ်ပါသည်။</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>သင့် development ပတ်ဝန်းကျင်တွင် <code class="docutils literal notranslate"><span class="pre">-Wall</span> <span class="pre">-Werror</span></code> ကဲ့သို့သော compiler flag များကို မသုံးပါနှင့်၊ အကြောင်းမှာ deprecation မှတ်ချက်များ ထည့်သောအခါ မလိုအပ်သော build failure များ ဖြစ်နိုင်ပါသည်။</p>
+</div>
+<p>Function <code class="docutils literal notranslate"><span class="pre">foo</span></code> ကို deprecate လုပ်ပြီး function <code class="docutils literal notranslate"><span class="pre">bar</span></code> ဖြင့် အစားထိုးသည့် ဥပမာ-</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ပက်ကေ့ချ် version</p></th>
+<th class="head"><p>ဖော်ပြချက်</p></th>
+<th class="head"><p>API</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>x.y.z, &lt;x-1&gt;.y.z</p></td>
+<td><p>မူလ version</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">foo();</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>x.&lt;y+1&gt;.z</p></td>
+<td><p>deprecation ပါဝင်သော feature အသစ်</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">[[deprecated(&quot;use</span> <span class="pre">bar()&quot;)]]</span> <span class="pre">void</span> <span class="pre">foo();</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">bar();</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>&lt;x-1&gt;.&lt;y+1&gt;.z</p></td>
+<td><p><strong>stable ros2_control release</strong> သို့ backport</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">[[deprecated(&quot;use</span> <span class="pre">bar()&quot;)]]</span> <span class="pre">void</span> <span class="pre">foo();</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">bar();</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>x.&lt;y+2&gt;.z</p></td>
+<td><p>development version ၏ ထုတ်ဝေမှုအသစ်</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">bar();</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>&lt;x-1&gt;.&lt;y+2&gt;.z</p></td>
+<td><p><strong>stable ros2_control release</strong> ၏ ထုတ်ဝေမှုအသစ်</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">[[deprecated(&quot;use</span> <span class="pre">bar()&quot;)]]</span> <span class="pre">void</span> <span class="pre">foo();</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">bar();</span></code></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../contributing/contributing.html" class="btn btn-neutral float-left" title="ပံ့ပိုးကူညီခြင်း (Contributing)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../acknowledgements/acknowledgements.html" class="btn btn-neutral float-right" title="ကျေးဇူးတင်လွှာ (Acknowledgements)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

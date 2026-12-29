@@ -1,0 +1,349 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စတင်အသုံးပြုခြင်း &mdash; control.ros.org Dec 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/reviewer_stats.css?v=068b34ac" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d85a351e" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon_ros-controls.ico"/>
+    <link rel="canonical" href="https://control.ros.org/lyrical/doc/getting_started/getting_started.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script data-domain="control.ros.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ros2_control" href="../ros2_control/doc/index.html" />
+    <link rel="prev" title="ROSCon 2026 Workshop" href="../resources/roscon2026_workshop.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/logo_ros-controls.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">စတင်အသုံးပြုခြင်း</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installation">Installation (တပ်ဆင်ခြင်း)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#binary-package">Binary package များ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#source-build">Source မှ build လုပ်ခြင်း</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#architecture">ဗိသုကာဖွဲ့စည်းပုံ (Architecture)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#controller-manager">Controller Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-manager">Resource Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#controller">Controller များ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interface">အသုံးပြုသူ interface များ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#component">ဟာ့ဒ်ဝဲ component များ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#urdf">URDF အတွင်း ဟာ့ဒ်ဝဲ ဖော်ပြချက်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">သင့်ရိုဘော့အတွက် ဖရိမ်းဝက်ကို လည်ပတ်စေခြင်း</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_control/doc/index.html">ros2_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_control_demos/doc/index.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistics.html">Documentation အသုံးပြုမှု</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">control.ros.org</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">စတင်အသုံးပြုခြင်း</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/getting_started/getting_started.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="getting-started">
+<span id="id1"></span><h1>စတင်အသုံးပြုခြင်း<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
+<section id="installation">
+<h2>Installation (တပ်ဆင်ခြင်း)<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<section id="binary-package">
+<h3>Binary package များ<a class="headerlink" href="#binary-package" title="Link to this heading"></a></h3>
+<p>ros2_control ဖရိမ်းဝက်ကို <a class="reference external" href="https://www.ros.org/reps/rep-2000.html">REP-2000</a> အရ Ubuntu နှင့် RHEL အတွက် ROS 2 lyrical အတွက် ထုတ်ဝေထားပါသည်။
+အသုံးပြုရန် <code class="docutils literal notranslate"><span class="pre">ros-lyrical-ros2-control</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">ros-lyrical-ros2-controllers</span></code> ပက်ကေ့ချ်များကို install လုပ်ရပါမည်၊ ဥပမာ အောက်ပါ command များဖြင့်-</p>
+<p>Ubuntu deb package များအတွက်</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-lyrical-ros2-control<span class="w"> </span>ros-lyrical-ros2-controllers
+</pre></div>
+</div>
+</div></blockquote>
+<p>RHEL (RPM) package များအတွက်</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>ros-lyrical-ros2-control<span class="w"> </span>ros-lyrical-ros2-controllers
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="source-build">
+<h3>Source မှ build လုပ်ခြင်း<a class="headerlink" href="#source-build" title="Link to this heading"></a></h3>
+<p>rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ်ခုလုံးနှင့် လိုက်ဖက်ပါသည်။ ဤလိုက်ဖက်မှုအကြောင်း ပိုမိုသိရှိလိုပါက ဤစာမျက်နှာ၏ သက်ဆိုင်ရာ <a class="reference external" href="https://control.ros.org/humble/doc/getting_started/getting_started.html#building-from-source">Humble</a> နှင့် <a class="reference external" href="https://control.ros.org/jazzy/doc/getting_started/getting_started.html#building-from-source">Jazzy</a> version များတွင် ကြည့်ပါ။</p>
+<a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/lyrical-binary-build.yml">
+    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/lyrical-binary-build.yml/badge.svg" alt="lyrical Binary Build"/></a></br>
+<a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-jazzy-binary-build.yml">
+    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-jazzy-binary-build.yml/badge.svg" alt="Rolling Compatibility Jazzy"/></a>
+<a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml">
+    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml/badge.svg" alt="Rolling Compatibility Humble"/></a><p>ဖရိမ်းဝက်ကို source မှ install လုပ်လိုပါက (ဥပမာ ဖရိမ်းဝက်ကို ပံ့ပိုးရန်) အောက်ပါ command များကို အသုံးပြုပါ-</p>
+<ul>
+<li><p>Repository အားလုံးကို download လုပ်ပါ-</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros2_ws/src
+<span class="nb">cd</span><span class="w"> </span>~/ros2_ws/
+wget<span class="w"> </span>https://raw.githubusercontent.com/ros-controls/ros2_control_ci/master/ros_controls.<span class="nv">$ROS_DISTRO</span>.repos
+vcs<span class="w"> </span>import<span class="w"> </span>src<span class="w"> </span>&lt;<span class="w"> </span>ros_controls.<span class="nv">$ROS_DISTRO</span>.repos
+</pre></div>
+</div>
+</li>
+<li><p>Dependency များကို install လုပ်ပါ-</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rosdep<span class="w"> </span>update<span class="w"> </span>--rosdistro<span class="o">=</span><span class="nv">$ROS_DISTRO</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-r<span class="w"> </span>-y
+</pre></div>
+</div>
+</li>
+<li><p>အားလုံးကို build လုပ်ပါ၊ ဥပမာ-</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>.<span class="w"> </span>/opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/setup.sh
+colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">install</span></code> folder ထဲမှ <code class="docutils literal notranslate"><span class="pre">setup.bash</span></code> ကို source လုပ်ရန် မမေ့ပါနှင့်!</p></li>
+</ul>
+</section>
+</section>
+<section id="architecture">
+<h2>ဗိသုကာဖွဲ့စည်းပုံ (Architecture)<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<p>ros2_control ဖရိမ်းဝက်၏ source code ကို <a class="reference external" href="https://github.com/ros-controls/ros2_control">ros2_control</a> နှင့် <a class="reference external" href="https://github.com/ros-controls/ros2_controllers">ros2_controllers</a> GitHub repository များတွင် တွေ့နိုင်ပါသည်။ အောက်ပါပုံသည် ros2_control ဖရိမ်းဝက်၏ ဗိသုကာဖွဲ့စည်းပုံကို ပြသထားပါသည်။</p>
+<p><img alt="&quot;ros2_control Architecture&quot;" src="../../_images/components_architecture.png" /></p>
+<p>အောက်ပါ UML Class Diagram သည် ros2_control ဖရိမ်းဝက်၏ အတွင်းပိုင်း implementation ကို ဖော်ပြထားပါသည်။</p>
+<p><img alt="&quot;UML Class Diagram&quot;" src="../../_images/uml_class_diagram.png" /></p>
+<section id="controller-manager">
+<h3>Controller Manager<a class="headerlink" href="#controller-manager" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="#controller-manager">Controller Manager</a> (CM) သည် ros2_control ဖရိမ်းဝက်၏ controller များနှင့် ဟာ့ဒ်ဝဲ abstraction ဘက်များကို ချိတ်ဆက်ပေးပါသည်။
+၎င်းသည် ROS service များမှတစ်ဆင့် အသုံးပြုသူများအတွက် ဝင်ပေါက်အဖြစ်လည်း ဆောင်ရွက်ပါသည်။
+CM သည် executor မပါသော node တစ်ခုကို implement လုပ်ထားသဖြင့် စိတ်ကြိုက် setup တစ်ခုထဲသို့ ပေါင်းစပ်နိုင်ပါသည်။
+သို့သော် များသောအားဖြင့် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> ပက်ကေ့ချ်ရှိ <a class="reference external" href="https://github.com/ros-controls/ros2_control/blob/master/controller_manager/src/ros2_control_node.cpp">ros2_control_node</a> ဖိုင်တွင် implement လုပ်ထားသော မူလ node setup ကို အသုံးပြုရန် အကြံပြုထားပါသည်။
+ဤလက်စွဲစာအုပ်သည် သင်သည် ဤမူလ node setup ကို အသုံးပြုသည်ဟု ယူဆထားပါသည်။</p>
+<p>တစ်ဖက်တွင် CM သည် controller များနှင့် ၎င်းတို့လိုအပ်သော interface များကို စီမံပါသည် (ဥပမာ load လုပ်ခြင်း၊ activate လုပ်ခြင်း၊ deactivate လုပ်ခြင်း၊ unload လုပ်ခြင်း)။
+အခြားတစ်ဖက်တွင် Resource Manager မှတစ်ဆင့် ဟာ့ဒ်ဝဲ component များ၊ ဆိုလိုသည်မှာ ၎င်းတို့၏ interface များသို့ ဝင်ရောက်နိုင်ပါသည်။
+Controller Manager သည် <em>လိုအပ်သော</em> နှင့် <em>ပေးထားသော</em> interface များကို ကိုက်ညီစေပြီး controller များကို enable လုပ်ထားသောအခါ ဟာ့ဒ်ဝဲသို့ ဝင်ရောက်ခွင့်ပေးခြင်း သို့မဟုတ် ဝင်ရောက်ခွင့် ပဋိပက္ခရှိပါက error တင်ပြခြင်းတို့ ပြုလုပ်ပါသည်။</p>
+<p>Control loop ၏ လုပ်ဆောင်မှုကို CM ၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> method က စီမံပါသည်။
+၎င်းသည် ဟာ့ဒ်ဝဲ component များမှ data များကို ဖတ်ပြီး active controller အားလုံး၏ output များကို update လုပ်ကာ ရလဒ်ကို component များထံ ပြန်ရေးပါသည်။</p>
+</section>
+<section id="resource-manager">
+<h3>Resource Manager<a class="headerlink" href="#resource-manager" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="#resource-manager">Resource Manager</a> (RM) သည် ros2_control ဖရိမ်းဝက်အတွက် ရုပ်ပိုင်းဆိုင်ရာ ဟာ့ဒ်ဝဲနှင့် ၎င်း၏ driver များ (<em>ဟာ့ဒ်ဝဲ component</em> များဟု ခေါ်သည်) ကို abstraction ပြုလုပ်ပေးပါသည်။
+RM သည် <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> library ကို အသုံးပြု၍ component များကို load လုပ်ပြီး ၎င်းတို့၏ lifecycle နှင့် component များ၏ state နှင့် command interface များကို စီမံပါသည်။
+RM ပေးသော abstraction ကြောင့် implement လုပ်ပြီးသား ဟာ့ဒ်ဝဲ component များကို ထပ်မံ implement လုပ်ရန်မလိုဘဲ ပြန်လည်အသုံးပြုနိုင်ပြီး (ဥပမာ ရိုဘော့နှင့် gripper) state နှင့် command interface များအတွက် ဟာ့ဒ်ဝဲကို လိုက်လျောညီထွေ အသုံးချနိုင်ပါသည်၊ ဥပမာ motor control နှင့် encoder reading အတွက် သီးခြား ဟာ့ဒ်ဝဲ/ဆက်သွယ်ရေး library များ။</p>
+<p>Control loop လုပ်ဆောင်စဉ်အတွင်း RM ၏ <code class="docutils literal notranslate"><span class="pre">read()</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">write()</span></code> method များက ဟာ့ဒ်ဝဲ component များနှင့် ဆက်သွယ်မှုကို ကိုင်တွယ်ပါသည်။</p>
+</section>
+<section id="controller">
+<span id="overview-controllers"></span><h3>Controller များ<a class="headerlink" href="#controller" title="Link to this heading"></a></h3>
+<p>ros2_control ဖရိမ်းဝက်ရှိ controller များသည် control theory အပေါ် အခြေခံထားပါသည်။ ၎င်းတို့သည် reference တန်ဖိုးကို တိုင်းတာရရှိသော output နှင့် နှိုင်းယှဉ်ပြီး ဤ error အပေါ် အခြေခံ၍ စနစ်၏ input ကို တွက်ချက်ပါသည်။
+Controller များသည် <a class="reference external" href="https://github.com/ros-controls/ros2_control/blob/master/controller_interface/include/controller_interface/controller_interface.hpp">ControllerInterface</a> ( <a class="reference external" href="https://github.com/ros-controls/ros2_control">ros2_control</a> ရှိ <code class="docutils literal notranslate"><span class="pre">controller_interface</span></code> ပက်ကေ့ချ်) မှ ဆင်းသက်လာသော object များဖြစ်ပြီး <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> library ကို အသုံးပြု၍ plugin အဖြစ် export လုပ်ထားပါသည်။
+Controller နမူနာအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_controllers">ros2_controllers</a> repository ရှိ <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/forward_command_controller/src/forward_command_controller.cpp">ForwardCommandController implementation</a> ကို ကြည့်ပါ။
+Controller ၏ lifecycle သည် LifecycleNode class အပေါ် အခြေခံပြီး Node Lifecycle Design စာရွက်စာတမ်းတွင် ဖော်ပြထားသော state machine ကို implement လုပ်ထားပါသည်။</p>
+<p>Control-loop လုပ်ဆောင်စဉ် <code class="docutils literal notranslate"><span class="pre">update()</span></code> method ကို ခေါ်ပါသည်။
+ဤ method သည် နောက်ဆုံးရရှိသော ဟာ့ဒ်ဝဲ state ကို ဝင်ရောက်ကြည့်ရှုနိုင်ပြီး controller ကို ဟာ့ဒ်ဝဲ command interface များထံ ရေးနိုင်စေပါသည်။</p>
+</section>
+<section id="interface">
+<h3>အသုံးပြုသူ interface များ<a class="headerlink" href="#interface" title="Link to this heading"></a></h3>
+<p>အသုံးပြုသူများသည် <a class="reference internal" href="#controller-manager">Controller Manager</a> ၏ service များကို အသုံးပြု၍ ros2_control ဖရိမ်းဝက်နှင့် ဆက်သွယ်ပါသည်။
+Service များနှင့် ၎င်းတို့၏ သတ်မှတ်ချက်များစာရင်းအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_control/tree/master/controller_manager_msgs">controller_manager_msgs</a> ပက်ကေ့ချ်ရှိ <code class="docutils literal notranslate"><span class="pre">srv</span></code> folder ကို ကြည့်ပါ။</p>
+<p>Service call များကို command line မှ တိုက်ရိုက် သို့မဟုတ် node များမှတစ်ဆင့် အသုံးပြုနိုင်သော်လည်း <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">cli</span></code> နှင့် ပေါင်းစပ်ထားသော အသုံးပြုရလွယ်ကူသည့် <code class="docutils literal notranslate"><span class="pre">Command</span> <span class="pre">Line</span> <span class="pre">Interface</span></code> (CLI) လည်း ရှိပါသည်။ ၎င်းသည် auto-complete ကို ပံ့ပိုးပြီး အသုံးများသော command များစွာ ရရှိနိုင်ပါသည်။ အခြေခံ command မှာ <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span></code> ဖြစ်ပါသည်။
+ကျွန်ုပ်တို့၏ CLI စွမ်းဆောင်ရည်များ ဖော်ပြချက်အတွက် <a class="reference internal" href="../ros2_control/ros2controlcli/doc/userdoc.html#ros2controlcli-userdoc"><span class="std std-ref">Command Line Interface (CLI) documentation</span></a> ကို ကြည့်ပါ။</p>
+</section>
+</section>
+<section id="component">
+<span id="overview-hardware-components"></span><h2>ဟာ့ဒ်ဝဲ component များ<a class="headerlink" href="#component" title="Link to this heading"></a></h2>
+<p><em>ဟာ့ဒ်ဝဲ component</em> များသည် ရုပ်ပိုင်းဆိုင်ရာ ဟာ့ဒ်ဝဲနှင့် ဆက်သွယ်မှုကို အကောင်အထည်ဖော်ပြီး ros2_control ဖရိမ်းဝက်အတွင်း ၎င်း၏ abstraction ကို ကိုယ်စားပြုပါသည်။
+Component များကို <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> library ကို အသုံးပြု၍ plugin အဖြစ် export လုပ်ရပါမည်။
+<a class="reference internal" href="#resource-manager">Resource Manager</a> သည် ထို plugin များကို dynamic load လုပ်ပြီး ၎င်းတို့၏ lifecycle ကို စီမံပါသည်။</p>
+<p>အခြေခံ component အမျိုးအစား သုံးမျိုး ရှိပါသည်-</p>
+<dl class="simple">
+<dt>System</dt><dd><p>စက်မှုလုပ်ငန်းသုံး ရိုဘော့များကဲ့သို့ ရှုပ်ထွေးသော (multi-DOF) ရိုဘော့ဟာ့ဒ်ဝဲ။
+<em>Actuator</em> component နှင့် အဓိကကွာခြားချက်မှာ humanoid ရိုဘော့၏ လက်များအတွက် လိုအပ်သည့် ရှုပ်ထွေးသော transmission များကို အသုံးပြုနိုင်ခြင်း ဖြစ်ပါသည်။
+ဤ component တွင် ဖတ်ခြင်းနှင့် ရေးခြင်း စွမ်းရည်များ ရှိပါသည်။
+ဟာ့ဒ်ဝဲသို့ logical ဆက်သွယ်မှုလမ်းကြောင်း တစ်ခုတည်းသာ ရှိသောအခါ (ဥပမာ KUKA-RSI) ၎င်းကို အသုံးပြုပါသည်။</p>
+</dd>
+<dt>Sensor</dt><dd><p>ရိုဘော့ဟာ့ဒ်ဝဲကို ၎င်း၏ပတ်ဝန်းကျင်ကို အာရုံခံရန် အသုံးပြုပါသည်။
+Sensor component သည် joint တစ်ခု (ဥပမာ encoder) သို့မဟုတ် link တစ်ခု (ဥပမာ force-torque sensor) နှင့် သက်ဆိုင်ပါသည်။
+ဤ component အမျိုးအစားတွင် ဖတ်ခြင်း စွမ်းရည်သာ ရှိပါသည်။</p>
+</dd>
+<dt>Actuator</dt><dd><p>မော်တာများ၊ valve များနှင့် အလားတူ အရိုးရှင်းသော (1 DOF) ရိုဘော့ဟာ့ဒ်ဝဲ။
+Actuator implementation တစ်ခုသည် joint တစ်ခုတည်းနှင့်သာ သက်ဆိုင်ပါသည်။
+ဤ component အမျိုးအစားတွင် ဖတ်ခြင်းနှင့် ရေးခြင်း စွမ်းရည်များ ရှိပါသည်။ မဖြစ်နိုင်ပါက (ဥပမာ Arduino board ဖြင့် DC motor ထိန်းချုပ်ခြင်း) ဖတ်ခြင်းသည် မဖြစ်မနေလိုအပ်ချက် မဟုတ်ပါ။
+ဟာ့ဒ်ဝဲက modular ဒီဇိုင်းကို ခွင့်ပြုပါက (ဥပမာ မော်တာတစ်ခုချင်းစီနှင့် သီးခြား CAN ဆက်သွယ်မှု) actuator အမျိုးအစားကို multi-DOF ရိုဘော့တွင်လည်း အသုံးပြုနိုင်ပါသည်။</p>
+</dd>
+</dl>
+<p>ဟာ့ဒ်ဝဲ component များ၏ အသေးစိတ်ရှင်းလင်းချက်ကို <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/hardware_access.md">Hardware Access through Controllers design document</a> တွင် ပေးထားပါသည်။</p>
+<section id="urdf">
+<span id="hardware-description-in-urdf"></span><h3>URDF အတွင်း ဟာ့ဒ်ဝဲ ဖော်ပြချက်<a class="headerlink" href="#urdf" title="Link to this heading"></a></h3>
+<p>ros2_control ဖရိမ်းဝက်သည် ရိုဘော့၏ URDF ဖိုင်ရှိ <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> tag ကို အသုံးပြု၍ ၎င်း၏ component များ၊ ဆိုလိုသည်မှာ ဟာ့ဒ်ဝဲ setup ကို ဖော်ပြပါသည်။
+ရွေးချယ်ထားသော ဖွဲ့စည်းပုံသည် <code class="docutils literal notranslate"><span class="pre">xacro</span></code> macro များစွာကို မပြောင်းလဲဘဲ တစ်ခုတည်းအဖြစ် ပေါင်းစပ်ခြေရာခံနိုင်စေပါသည်။
+အောက်ပါနမူနာသည် 2-DOF (RRBot) position-controlled ရိုဘော့တစ်ခု၊ ပြင်ပ 1-DOF force-torque sensor တစ်ခုနှင့် end-effector အဖြစ် ပြင်ပမှ ထိန်းချုပ်သော 1-DOF parallel gripper တစ်ခုကို ပြသထားပါသည်။
+နမူနာများနှင့် အသေးစိတ်ရှင်းလင်းချက်များအတွက် <a class="reference internal" href="../ros2_control_demos/doc/index.html#ros2-control-demos"><span class="std std-ref">ros2_control_demos site</span></a> နှင့် <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/components_architecture_and_urdf_examples.md">ROS 2 Control Components URDF Examples design document</a> ကို ကြည့်ပါ။</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"RRBotSystemPositionOnly"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
+<span class="w"> </span><span class="nt">&lt;hardware&gt;</span>
+<span class="w">   </span><span class="nt">&lt;plugin&gt;</span>ros2_control_demo_hardware/RRBotSystemPositionOnlyHardware<span class="nt">&lt;/plugin&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"example_param_write_for_sec"</span><span class="nt">&gt;</span>2<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"example_param_read_for_sec"</span><span class="nt">&gt;</span>2<span class="nt">&lt;/param&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/hardware&gt;</span>
+<span class="w"> </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
+<span class="w">     </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"min"</span><span class="nt">&gt;</span>-1<span class="nt">&lt;/param&gt;</span>
+<span class="w">     </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/command_interface&gt;</span>
+<span class="w">   </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/joint&gt;</span>
+<span class="w"> </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint2"</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
+<span class="w">     </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"min"</span><span class="nt">&gt;</span>-1<span class="nt">&lt;/param&gt;</span>
+<span class="w">     </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/command_interface&gt;</span>
+<span class="w">   </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/joint&gt;</span>
+<span class="nt">&lt;/ros2_control&gt;</span>
+<span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"RRBotForceTorqueSensor1D"</span><span class="w"> </span><span class="na">type=</span><span class="s">"sensor"</span><span class="nt">&gt;</span>
+<span class="w"> </span><span class="nt">&lt;hardware&gt;</span>
+<span class="w">   </span><span class="nt">&lt;plugin&gt;</span>ros2_control_demo_hardware/ForceTorqueSensor1DHardware<span class="nt">&lt;/plugin&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"example_param_read_for_sec"</span><span class="nt">&gt;</span>0.43<span class="nt">&lt;/param&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/hardware&gt;</span>
+<span class="w"> </span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"tcp_fts_sensor"</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"force"</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"frame_id"</span><span class="nt">&gt;</span>rrbot_tcp<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"min_force"</span><span class="nt">&gt;</span>-100<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"max_force"</span><span class="nt">&gt;</span>100<span class="nt">&lt;/param&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/sensor&gt;</span>
+<span class="nt">&lt;/ros2_control&gt;</span>
+<span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"RRBotGripper"</span><span class="w"> </span><span class="na">type=</span><span class="s">"actuator"</span><span class="nt">&gt;</span>
+<span class="w"> </span><span class="nt">&lt;hardware&gt;</span>
+<span class="w">   </span><span class="nt">&lt;plugin&gt;</span>ros2_control_demo_hardware/PositionActuatorHardware<span class="nt">&lt;/plugin&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"example_param_write_for_sec"</span><span class="nt">&gt;</span>1.23<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"example_param_read_for_sec"</span><span class="nt">&gt;</span>3<span class="nt">&lt;/param&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/hardware&gt;</span>
+<span class="w"> </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"gripper_joint "</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
+<span class="w">     </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"min"</span><span class="nt">&gt;</span>0<span class="nt">&lt;/param&gt;</span>
+<span class="w">     </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"max"</span><span class="nt">&gt;</span>50<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/command_interface&gt;</span>
+<span class="w">   </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">   </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="nt">/&gt;</span>
+<span class="w"> </span><span class="nt">&lt;/joint&gt;</span>
+<span class="nt">&lt;/ros2_control&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>သင့်ရိုဘော့အတွက် ဖရိမ်းဝက်ကို လည်ပတ်စေခြင်း<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>ros2_control ဖရိမ်းဝက်ကို လည်ပတ်ရန် အောက်ပါအတိုင်း လုပ်ဆောင်ပါ။
+နမူနာဖိုင်များကို <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos">ros2_control_demos</a> repository တွင် တွေ့နိုင်ပါသည်။</p>
+<ol class="arabic simple">
+<li><p>Controller manager နှင့် controller နှစ်ခုအတွက် configuration ပါသော YAML ဖိုင်တစ်ခု ဖန်တီးပါ။ (<a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_1/bringup/config/rrbot_controllers.yaml">Example configuration for RRBot</a>)</p></li>
+<li><p>ရိုဘော့၏ URDF ဖော်ပြချက်ကို လိုအပ်သော <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> tag များဖြင့် တိုးချဲ့ပါ။
+သာမန် URDF အစား macro ဖိုင်များ (xacro) ကို အသုံးပြုရန် အကြံပြုထားပါသည်။ (<a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_1/description/ros2_control/rrbot.ros2_control.xacro">Example URDF for RRBot</a>)</p></li>
+<li><p><a class="reference internal" href="#controller-manager">Controller Manager</a> ပါသော node ကို စတင်ရန် launch ဖိုင်တစ်ခု ဖန်တီးပါ။
+မူလ <a class="reference external" href="https://github.com/ros-controls/ros2_control/blob/master/controller_manager/src/ros2_control_node.cpp">ros2_control node</a> ကို အသုံးပြုနိုင်သည် (အကြံပြုထားသည်) သို့မဟုတ် controller manager ကို သင့် software stack ထဲသို့ ပေါင်းစပ်နိုင်ပါသည်။
+(<a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_1/bringup/launch/rrbot.launch.py">Example launch file for RRBot</a>)</p></li>
+</ol>
+<p><em>မှတ်ချက်:</em> ကျွန်ုပ်တို့၏ maintainer တစ်ဦးမှ ပံ့ပိုးထားသော <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_bringup_package.html">scripts</a> များကို အသုံးပြု၍ <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_bringup_package.html">“robot bringup” package ၏ အရိုးစု (skeleton)</a> ကို ဖန်တီးရန် script တစ်ခုကို အစားထိုးအသုံးပြုနိုင်ပါသည်။ ros2_control ဖိုင်အတွက် xacro တိုးချဲ့မှုကို <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_description_package.html">templates for “robot description” package</a> တွင် တွေ့နိုင်ပါသည်။</p>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../resources/roscon2026_workshop.html" class="btn btn-neutral float-left" title="ROSCon 2026 Workshop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../ros2_control/doc/index.html" class="btn btn-neutral float-right" title="ros2_control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1059 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuJoCo ROS 2 Control Plugins &mdash; control.ros.org Dec 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reviewer_stats.css?v=068b34ac" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
+    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/mujoco_ros2_control_plugins/doc/plugins.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-domain="control.ros.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Custom MuJoCo Extensions" href="../../mujoco_extensions/doc/mujoco_extensions.html" />
+    <link rel="prev" title="Demos and Tutorials" href="../../mujoco_ros2_control_demos/doc/tutorials.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html">
+            
+              <img src="../../../../_static/logo_ros-controls.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../gz_ros2_control/doc/index.html">Gazebo</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html">MuJoCo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#quick-start">Quick Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html">Hardware Interface Configuration</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#simulation-topics-and-services">Simulation Topics and Services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#debugging">Debugging</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html">URDF to MJCF Conversion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_demos/doc/tutorials.html">Tutorials</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Plugins</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#available-plugins">Available Plugins</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#heartbeatpublisherplugin">HeartbeatPublisherPlugin</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#cameraplugin">CameraPlugin</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#headless-rendering">Headless Rendering</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#externalwrenchplugin">ExternalWrenchPlugin</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#service-request">Service Request</a></li>
+<li class="toctree-l8"><a class="reference internal" href="#service-response">Service Response</a></li>
+<li class="toctree-l8"><a class="reference internal" href="#externalwrench-visualization">ExternalWrench Visualization</a></li>
+<li class="toctree-l8"><a class="reference internal" href="#externalwrench-parameters">ExternalWrench Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#basevelocityplugin">BaseVelocityPlugin</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#velocity-override-behavior">Velocity Override Behavior</a></li>
+<li class="toctree-l8"><a class="reference internal" href="#basevelocity-parameters">BaseVelocity Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#freejointstatepublisherplugin">FreeJointStatePublisherPlugin</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#frame-semantics">Frame semantics</a></li>
+<li class="toctree-l8"><a class="reference internal" href="#freejointstatepublisher-parameters">FreeJointStatePublisher Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#ftsgravcompplugin">FtsGravCompPlugin</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#ftsgravcompplugin-parameters">FtsGravCompPlugin Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="#rangefinderlidarplugin">RangefinderLidarPlugin</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#mujoco-3d-lidar-plugin">MuJoCo 3D Lidar Plugin</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="#d-lidar-parameters">3D Lidar Parameters</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="#d-lidar-usage">3D Lidar Usage</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#creating-your-own-plugin">Creating Your Own Plugin</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#create-the-plugin-header">1. Create the Plugin Header</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#implement-the-plugin-methods">2. Implement the Plugin Methods</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#create-the-plugin-xml-descriptor">3. Create the Plugin XML Descriptor</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#update-cmakelists-txt">4. Update CMakeLists.txt</a></li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="#plugin-lifecycle">Plugin Lifecycle</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#building">Building</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extensions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">Developers Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">control.ros.org</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">mujoco_ros2_control</a></li>
+      <li class="breadcrumb-item active">MuJoCo ROS 2 Control Plugins</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/mujoco_ros2_control/mujoco_ros2_control_plugins/doc/plugins.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="mujoco-ros-2-control-plugins">
+<h1>MuJoCo ROS 2 Control Plugins<a class="headerlink" href="#mujoco-ros-2-control-plugins" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code> package provides a plugin interface for extending the
+functionality of <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code>.
+This separation allows for modular, optional features without adding complexity to the core package.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This interface provides flexibility for accessing information from the MuJoCo model and data.
+Users are responsible for handling that data correctly and avoiding changes to critical information.</p>
+</div>
+<section id="available-plugins">
+<h2>Available Plugins<a class="headerlink" href="#available-plugins" title="Link to this heading"></a></h2>
+<section id="heartbeatpublisherplugin">
+<h3>HeartbeatPublisherPlugin<a class="headerlink" href="#heartbeatpublisherplugin" title="Link to this heading"></a></h3>
+<p>A simple demonstration plugin that publishes a heartbeat message every second to the
+<code class="docutils literal notranslate"><span class="pre">/mujoco_heartbeat</span></code> topic.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Topic</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mujoco_heartbeat</span></code> (<code class="docutils literal notranslate"><span class="pre">std_msgs/String</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Rate</strong></p></td>
+<td><p>1 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Message format</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;MuJoCo</span> <span class="pre">ROS2</span> <span class="pre">Control</span> <span class="pre">Heartbeat</span> <span class="pre">#N</span> <span class="pre">|</span> <span class="pre">Simulation</span> <span class="pre">time:</span> <span class="pre">Xs&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example: monitoring the heartbeat</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Terminal 1: launch your mujoco_ros2_control simulation</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>01_basic_robot.launch.py
+
+<span class="c1"># Terminal 2: echo the heartbeat messages</span>
+ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/mujoco_heartbeat
+</pre></div>
+</div>
+</section>
+<section id="cameraplugin">
+<span id="camera-plugin"></span><h3>CameraPlugin<a class="headerlink" href="#cameraplugin" title="Link to this heading"></a></h3>
+<p>Using the camera plugin will ensure that any <code class="docutils literal notranslate"><span class="pre">camera</span></code> included in the MJCF will automatically have its RGB-D images and camera info published to ROS topics.</p>
+<p>The camera <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute sets the defaults for the frame and topic names:</p>
+<ul class="simple">
+<li><p>Frame: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_frame</span></code></p></li>
+<li><p>Topics: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/camera_info</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/color</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/depth</span></code></p></li>
+</ul>
+<p>For example, in an MJCF:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;camera</span><span class="w"> </span><span class="na">name=</span><span class="s">"camera"</span><span class="w"> </span><span class="na">fovy=</span><span class="s">"58"</span><span class="w"> </span><span class="na">mode=</span><span class="s">"fixed"</span><span class="w"> </span><span class="na">resolution=</span><span class="s">"640 480"</span><span class="w"> </span><span class="na">pos=</span><span class="s">"0 0 0"</span><span class="w"> </span><span class="na">quat=</span><span class="s">"0 0 0 1"</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>Then including the plugin will publish the following topics:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/camera/camera_info
+Type:<span class="w"> </span>sensor_msgs/msg/CameraInfo
+$<span class="w"> </span>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/camera/color
+Type:<span class="w"> </span>sensor_msgs/msg/Image
+$<span class="w"> </span>ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/camera/depth
+Type:<span class="w"> </span>sensor_msgs/msg/Image
+</pre></div>
+</div>
+<p>Frame and topic names can be overridden using the yaml configuration.
+Note that any number of cameras can be configured in the plugin configuration.</p>
+<p><strong>Example configuration</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">mujoco_camera_plugin</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/CameraPlugin"</span>
+<span class="w">  </span><span class="c1"># Note all cameras are published at the same rate</span>
+<span class="w">  </span><span class="nt">camera_publish_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
+<span class="w">  </span><span class="nt">camera</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">frame_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">camera_color_optical_frame</span>
+<span class="w">    </span><span class="nt">info_topic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/camera_topic/color/camera_info</span>
+<span class="w">    </span><span class="nt">image_topic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/camera_topic/color/image_raw</span>
+<span class="w">    </span><span class="nt">depth_topic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/camera_topic/aligned_depth_to_color/image_raw</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MuJoCo’s camera coordinate conventions differ from ROS.
+Refer to the MuJoCo documentation for details.</p>
+</div>
+<section id="headless-rendering">
+<h4>Headless Rendering<a class="headerlink" href="#headless-rendering" title="Link to this heading"></a></h4>
+<p>Camera rendering is supported in headless environments (without a display).
+The system automatically detects whether a display is available:</p>
+<ul class="simple">
+<li><p>With display: Uses GLFW for OpenGL context creation (default behavior)</p></li>
+<li><p>Without display: Falls back to EGL for GPU-accelerated headless rendering</p></li>
+</ul>
+<p>This allows camera topics to be published even when running in headless mode (e.g., on a server, in Docker containers, or in CI environments).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>EGL requires proper GPU drivers and EGL libraries to be installed (e.g., libegl1-mesa on Ubuntu).
+If both GLFW and EGL fail to initialize, camera publishing will be disabled with a warning.</p>
+</div>
+</section>
+</section>
+<section id="externalwrenchplugin">
+<h3>ExternalWrenchPlugin<a class="headerlink" href="#externalwrenchplugin" title="Link to this heading"></a></h3>
+<p>Applies one or more external wrenches (force + torque) to named MuJoCo bodies for configurable
+durations via a ROS 2 service.
+Multiple wrenches can be submitted in a single call and each expires independently.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Service</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/apply_wrench</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/ApplyExternalWrench</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Topic</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">~/wrench_markers</span></code> (<code class="docutils literal notranslate"><span class="pre">visualization_msgs/msg/MarkerArray</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="service-request">
+<h4>Service Request<a class="headerlink" href="#service-request" title="Link to this heading"></a></h4>
+<p>The request contains a single <code class="docutils literal notranslate"><span class="pre">wrenches</span></code> field of type
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/ExternalWrenchArray</span></code>, which holds an array of <code class="docutils literal notranslate"><span class="pre">ExternalWrench</span></code>
+messages.
+All wrenches in the array are validated atomically — if any body name is unknown the entire
+request is rejected and nothing is applied.</p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">ExternalWrench</span></code> in the array has:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wrench.header.frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>MuJoCo body name (must match the MJCF <code class="docutils literal notranslate"><span class="pre">&lt;body</span> <span class="pre">name=&quot;...&quot;&gt;</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wrench.wrench.force</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/Vector3</span></code></p></td>
+<td><p>Linear force [N] expressed in the <strong>body (link) frame</strong>. Rotates with the body every
+simulation step.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wrench.wrench.torque</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/Vector3</span></code></p></td>
+<td><p>Angular moment [N·m] expressed in the <strong>body (link) frame</strong>. Rotates with the body every
+simulation step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">application_point</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geometry_msgs/Point</span></code></p></td>
+<td><p>Force application point in the <strong>body (link) frame</strong> (relative to body frame origin,
+metres). Zero → apply at the body frame origin.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">duration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">builtin_interfaces/Duration</span></code></p></td>
+<td><p>How long the wrench remains active. Zero → single simulation step.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ramp_down_duration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">builtin_interfaces/Duration</span></code></p></td>
+<td><p>Duration over which the wrench linearly ramps from full magnitude to zero at the end of
+<code class="docutils literal notranslate"><span class="pre">duration</span></code>. Zero → no ramp-down.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="service-response">
+<h4>Service Response<a class="headerlink" href="#service-response" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">success</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> if any body name was not found in the model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">message</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>Human-readable status or error description</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The service call <strong>blocks</strong> until the longest <code class="docutils literal notranslate"><span class="pre">duration</span></code> in the array has elapsed, then
+returns the response.
+For long-duration wrenches, call the service from a separate terminal or use an async client.</p>
+</div>
+<p><strong>Example: apply a 10 N push along X for 2 seconds at a 10 cm offset, with a 0.5 s ramp-down</strong></p>
+<p>This applies a constant force of 10 N for 1.5 seconds and then decays linearly over the next
+0.5 seconds.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/external_wrench/apply_wrench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mujoco_ros2_control_msgs/srv/ApplyExternalWrench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{</span>
+<span class="s2">    wrenches: {</span>
+<span class="s2">      external_wrenches: [</span>
+<span class="s2">        {</span>
+<span class="s2">          wrench: {</span>
+<span class="s2">            header: {frame_id: 'base_link'},</span>
+<span class="s2">            wrench: {</span>
+<span class="s2">              force:  {x: 10.0, y: 0.0, z: 0.0},</span>
+<span class="s2">              torque: {x:  0.0, y: 0.0, z: 0.0}</span>
+<span class="s2">            }</span>
+<span class="s2">          },</span>
+<span class="s2">          application_point: {x: 0.1, y: 0.0, z: 0.0},</span>
+<span class="s2">          duration: {sec: 2, nanosec: 0},</span>
+<span class="s2">          ramp_down_duration: {sec: 0, nanosec: 500000000}</span>
+<span class="s2">        }</span>
+<span class="s2">      ]</span>
+<span class="s2">    }</span>
+<span class="s2">  }"</span>
+</pre></div>
+</div>
+<p><strong>Example: apply two simultaneous wrenches in a single call</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/mujoco_ros2_control/my_plugin/apply_wrench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mujoco_ros2_control_msgs/srv/ApplyExternalWrench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{</span>
+<span class="s2">    wrenches: {</span>
+<span class="s2">      external_wrenches: [</span>
+<span class="s2">        {</span>
+<span class="s2">          wrench: {header: {frame_id: 'link_a'}, wrench: {force: {x: 5.0, y: 0.0, z: 0.0}}},</span>
+<span class="s2">          duration: {sec: 1, nanosec: 0}</span>
+<span class="s2">        },</span>
+<span class="s2">        {</span>
+<span class="s2">          wrench: {header: {frame_id: 'link_b'}, wrench: {force: {x: 0.0, y: -3.0, z: 0.0}}},</span>
+<span class="s2">          duration: {sec: 1, nanosec: 0}</span>
+<span class="s2">        }</span>
+<span class="s2">      ]</span>
+<span class="s2">    }</span>
+<span class="s2">  }"</span>
+</pre></div>
+</div>
+</section>
+<section id="externalwrench-visualization">
+<h4>ExternalWrench Visualization<a class="headerlink" href="#externalwrench-visualization" title="Link to this heading"></a></h4>
+<p>While wrenches are active, arrow markers are published to <code class="docutils literal notranslate"><span class="pre">~/wrench_markers</span></code> for display in RViz:</p>
+<ul class="simple">
+<li><p><strong>Red arrow</strong> (<code class="docutils literal notranslate"><span class="pre">external_wrench/force</span></code> namespace) — force vector, originating at the
+application point (body frame)</p></li>
+<li><p><strong>Cyan arrow</strong> (<code class="docutils literal notranslate"><span class="pre">external_wrench/torque</span></code> namespace) — torque vector, originating at the
+application point (body frame)</p></li>
+</ul>
+<p>Each marker uses the body’s TF frame as <code class="docutils literal notranslate"><span class="pre">header.frame_id</span></code>, so RViz correctly follows the body
+as it moves.
+Add a <code class="docutils literal notranslate"><span class="pre">MarkerArray</span></code> display in RViz pointed at the topic and ensure the body’s TF frames are
+being broadcast.</p>
+</section>
+<section id="externalwrench-parameters">
+<h4>ExternalWrench Parameters<a class="headerlink" href="#externalwrench-parameters" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">force_arrow_scale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.01</span></code></p></td>
+<td><p>Arrow length per unit force [m/N]. A 100 N force → 1 m arrow.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">torque_arrow_scale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+<td><p>Arrow length per unit torque [m/(N·m)]. A 10 N·m torque → 1 m arrow.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example configuration</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mujoco_plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">external_wrench</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/ExternalWrenchPlugin"</span>
+<span class="w">        </span><span class="nt">force_arrow_scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span><span class="w">      </span><span class="c1"># 100 N  → 1 m arrow</span>
+<span class="w">        </span><span class="nt">torque_arrow_scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span><span class="w">      </span><span class="c1"># 10 N·m → 1 m arrow</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="basevelocityplugin">
+<h3>BaseVelocityPlugin<a class="headerlink" href="#basevelocityplugin" title="Link to this heading"></a></h3>
+<p>Drives a mobile or floating-base robot from a commanded planar body velocity (<code class="docutils literal notranslate"><span class="pre">vx</span></code>, <code class="docutils literal notranslate"><span class="pre">vy</span></code>,
+yaw-rate) received on a <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code>-style topic, without relying on wheel-ground contact.</p>
+<p>Wheel-terrain friction/slip is often unreliable enough to make it a poor foundation for testing
+navigation stacks. This plugin instead requests a hard <strong>kinematic override</strong> of the base body’s
+free-joint velocity every cycle: the (optionally clamped) commanded planar velocity is written
+directly into the joint’s <code class="docutils literal notranslate"><span class="pre">qvel</span></code>, bypassing force/mass dynamics entirely for the driven DOFs.
+There is no gain to tune and no convergence delay — the measured body velocity on the driven axes
+is exactly the commanded velocity on the very next simulation step.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Because the override is kinematic, it outranks MuJoCo’s contact solver. <strong>Colliding with a
+wall or obstacle will not slow the base down</strong> on the driven axes — the commanded velocity is
+reasserted every cycle regardless of what any contact computed in between. If you need
+physically realistic collision response while driving the base, this plugin is not the right
+tool; the trade-off it makes is exact, disturbance-immune velocity tracking in exchange for
+giving up momentum-conserving contacts on the driven DOFs.</p>
+</div>
+<p>Only the planar degrees of freedom are driven: body-frame linear x/y and yaw-rate (about body z).
+Vertical motion and roll/pitch are left entirely to gravity and contacts, so the base settles onto
+the ground normally.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Topic</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/Twist</span></code>, or <code class="docutils literal notranslate"><span class="pre">TwistStamped</span></code> if <code class="docutils literal notranslate"><span class="pre">use_stamped_twist</span></code> is
+set)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="velocity-override-behavior">
+<h4>Velocity Override Behavior<a class="headerlink" href="#velocity-override-behavior" title="Link to this heading"></a></h4>
+<p>Each cycle, the commanded body-frame <code class="docutils literal notranslate"><span class="pre">vx</span></code>/<code class="docutils literal notranslate"><span class="pre">vy</span></code> is clamped to <code class="docutils literal notranslate"><span class="pre">max_linear_velocity</span></code> (preserving
+direction) and rotated into the world frame using the body’s current orientation, since a free
+joint’s linear <code class="docutils literal notranslate"><span class="pre">qvel</span></code> is expressed in the world frame. The commanded yaw-rate is clamped to
+<code class="docutils literal notranslate"><span class="pre">max_yaw_rate</span></code> and used as-is, since a free joint’s rotational <code class="docutils literal notranslate"><span class="pre">qvel</span></code> is already expressed in
+the body-local frame. The result is written directly into <code class="docutils literal notranslate"><span class="pre">data-&gt;qvel</span></code> during <code class="docutils literal notranslate"><span class="pre">pre_step()</span></code>,
+which runs on the physics thread immediately before every <code class="docutils literal notranslate"><span class="pre">mj_step</span></code>, which will happen per physics
+step!</p>
+<p>A command that hasn’t been refreshed within <code class="docutils literal notranslate"><span class="pre">cmd_timeout</span></code> seconds is treated as zero (safety
+stop) rather than left to coast on the last commanded velocity.</p>
+</section>
+<section id="basevelocity-parameters">
+<h4>BaseVelocity Parameters<a class="headerlink" href="#basevelocity-parameters" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><em>(required)</em></p></td>
+<td><p>MJCF body name of the base. Must carry a <code class="docutils literal notranslate"><span class="pre">&lt;freejoint/&gt;</span></code> — <code class="docutils literal notranslate"><span class="pre">init()</span></code> fails otherwise,
+since there is no <code class="docutils literal notranslate"><span class="pre">qvel</span></code> to override without one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmd_vel_topic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code></p></td>
+<td><p>Command topic name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_stamped_twist</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Subscribe to <code class="docutils literal notranslate"><span class="pre">geometry_msgs/TwistStamped</span></code> instead of <code class="docutils literal notranslate"><span class="pre">geometry_msgs/Twist</span></code> (e.g. for
+Nav2, which publishes stamped twists by default in some configurations). Even when the param
+is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the header info is internally not used and only the time at which the
+message received internal to the plugin takes precedence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_linear_velocity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+inf</span></code></p></td>
+<td><p>Clamps the commanded planar speed <code class="docutils literal notranslate"><span class="pre">sqrt(vx^2+vy^2)</span></code> [m/s]; unset (the default) passes
+the command through unclamped.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_yaw_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+inf</span></code></p></td>
+<td><p>Clamps the commanded yaw-rate [rad/s]; unset (the default) passes the command through
+unclamped.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cmd_timeout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Seconds since the last received command after which it is treated as zero.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">rclcpp::Node::create_sub_node()</span></code> (used to give this plugin its own topic/service
+namespace) does not namespace <em>parameters</em> – they’re always node-level. So the plugin’s own
+parameters are declared under an explicitly-built <code class="docutils literal notranslate"><span class="pre">mujoco_plugins.&lt;instance_name&gt;.</span></code> prefix
+(matching the plugin’s actual instance key in your YAML), rather than relying on the
+sub-node’s namespace the way topics/services do. This mirrors the pattern used by
+<code class="docutils literal notranslate"><span class="pre">CameraPlugin</span></code>/<code class="docutils literal notranslate"><span class="pre">RangefinderLidarPlugin</span></code>/<code class="docutils literal notranslate"><span class="pre">Mujoco3dLidarPlugin</span></code>.</p>
+</div>
+<p><strong>Example configuration</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mujoco_plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">base_velocity_plugin</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/BaseVelocityPlugin"</span>
+<span class="w">        </span><span class="nt">body</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base_link</span>
+<span class="w">        </span><span class="nt">cmd_vel_topic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/cmd_vel</span>
+</pre></div>
+</div>
+<p><strong>Example: teleop from the command line</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{linear: {x: 0.5}, angular: {z: 0.2}}"</span><span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Odometry for the floating base is published independently by <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> itself
+(parameter <code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code>, default topic <code class="docutils literal notranslate"><span class="pre">/simulator/floating_base_state</span></code>) — this
+plugin only drives the base, it does not publish odometry.</p>
+</div>
+</section>
+</section>
+<section id="freejointstatepublisherplugin">
+<h3>FreeJointStatePublisherPlugin<a class="headerlink" href="#freejointstatepublisherplugin" title="Link to this heading"></a></h3>
+<p>Publishes the pose and velocity of every MuJoCo free-joint body (loose objects, unattached
+links, etc.) or a user-selected subset to a single topic, in a user-selectable reference
+frame.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Topic</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">free_joint_states</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/msg/FreeJointStateArray</span></code>), configurable
+via the <code class="docutils literal notranslate"><span class="pre">topic</span></code> parameter</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each published entry uses the same <code class="docutils literal notranslate"><span class="pre">FreeJointState</span></code> layout as the <code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code>
+service (see <a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#simulation-topics-and-services"><span class="std std-ref">Simulation Topics and Services</span></a>), so a received message’s <code class="docutils literal notranslate"><span class="pre">free_joints</span></code>
+field can be fed straight into a <code class="docutils literal notranslate"><span class="pre">SetFreeJointState</span></code> request to reproduce the snapshotted
+state.</p>
+<section id="frame-semantics">
+<h4>Frame semantics<a class="headerlink" href="#frame-semantics" title="Link to this heading"></a></h4>
+<p>When <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> is empty (the default), poses and twists are expressed in the <strong>world</strong> frame.
+When it names another MuJoCo body, poses are expressed relative to that body’s current world
+pose, and twists are rotated into that body’s current world orientation — the reference body’s
+own velocity is <strong>not</strong> subtracted, exactly mirroring how <code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> interprets a
+non-empty <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>. This means a message published in frame <code class="docutils literal notranslate"><span class="pre">X</span></code> can be sent straight back
+to <code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> with the same <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> to recover the identical world-frame
+state.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> names an unknown body, the plugin logs an error and falls back to the world frame
+(published entries then carry an empty <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>, reflecting the frame actually used).</p>
+</section>
+<section id="freejointstatepublisher-parameters">
+<h4>FreeJointStatePublisher Parameters<a class="headerlink" href="#freejointstatepublisher-parameters" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Name of the MuJoCo body every published pose/twist is expressed relative to. Empty means
+the world frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">body_names</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string[]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Names of the free-joint bodies to publish. Empty means every free-joint body in the model.
+An unknown or non-free-joint name here fails plugin initialization.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">topic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">free_joint_states</span></code></p></td>
+<td><p>Output topic name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_rate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50.0</span></code></p></td>
+<td><p>Publish frequency in Hz.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example configuration</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mujoco_plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">free_joint_state_publisher</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/FreeJointStatePublisherPlugin"</span>
+<span class="w">        </span><span class="nt">frame_id</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">              </span><span class="c1"># world frame; set to a body name to publish relative poses</span>
+<span class="w">        </span><span class="nt">body_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">            </span><span class="c1"># empty = all free-joint bodies</span>
+<span class="w">        </span><span class="nt">topic</span><span class="p">:</span><span class="w"> </span><span class="s">"free_joint_states"</span>
+<span class="w">        </span><span class="nt">publish_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50.0</span>
+</pre></div>
+</div>
+<p><strong>Example: monitoring free-joint bodies</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/mujoco_ros2_control_node/free_joint_state_publisher/free_joint_states
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ftsgravcompplugin">
+<h3>FtsGravCompPlugin<a class="headerlink" href="#ftsgravcompplugin" title="Link to this heading"></a></h3>
+<p>Performs gravity compensation for a force torque sensor based on provided parameters.</p>
+<p>This is intended to mock hardware configurations that have a way to perform gravity compensation on the force torque sensor data based on the weight and center of gravity of your end effector.
+The compensation runs in <code class="docutils literal notranslate"><span class="pre">update_read()</span></code>, so the compensated values are what the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> force torque sensor state interfaces report.
+One example of this is with the <a class="reference external" href="https://www.universal-robots.com/manuals/EN/HTML/SW5_22/Content/prod-usr-man/software/PolyScope/content/BasicProgNodes/commandtab_set_payload_en.htm">Universal Robots Set Payload</a> command.</p>
+<p>Each registered force torque sensor also exposes a <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/rolling/std_srvs/srv/Trigger.srv">Trigger</a> service, named by the <code class="docutils literal notranslate"><span class="pre">zero_service_name</span></code> parameter (<code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;/zero_ft_sensor</span></code> by default, e.g. <code class="docutils literal notranslate"><span class="pre">fts_sensor/zero_ft_sensor</span></code> for the example configuration below).
+Calling it tares that sensor: it records the currently-read (already gravity-compensated) wrench and subtracts it from all future readings.
+The tare offset is applied on the next <code class="docutils literal notranslate"><span class="pre">update_read()</span></code> call after the service responds.</p>
+<section id="ftsgravcompplugin-parameters">
+<h4>FtsGravCompPlugin Parameters<a class="headerlink" href="#ftsgravcompplugin-parameters" title="Link to this heading"></a></h4>
+<p>Note that each force torque sensor lives as a top level parameter underneath the base <cite>mujoco_ros2_control_plugins/FtsGravCompPlugin</cite> plugin.
+That top level parameter should be named the same as what you see in the <cite>mujoco_sensor_name</cite> parameter in the ros2_control tag of your urdf as you might see like <cite>&lt;param name=”mujoco_sensor_name”&gt;{sensor_name}&lt;/param&gt;</cite>.
+If the top level parameter does not correspond to two sensors in the mujoco config named <cite>&lt;sensor_name&gt;_force</cite> and <cite>&lt;sensor_name&gt;_torque</cite>, the plugin will fail to load.</p>
+<p>Each force torque sensor name is treated as a namespace for the remainder of the parameters in the table below.
+See the example configuration below for more details.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>Name of the mujoco site that the center of mass is represented in.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CoG.pos</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double[]</span></code></p></td>
+<td><p>Position in meters w.r.t. the <cite>frame_id</cite> site of the center of gravity.
+This vector should be size 3 representing x, y, and z.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CoG.mass</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p>Mass to use for gravity compensation in kg.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zero_service_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><em>(optional)</em> Name of the <code class="docutils literal notranslate"><span class="pre">Trigger</span></code> service used to tare (zero) this sensor.
+Defaults to <code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;/zero_ft_sensor</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example configuration</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mujoco_plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">fts_grav_comp_plugin</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/FtsGravCompPlugin"</span>
+<span class="w">        </span><span class="c1"># name of the sensor to modify. Note that mujoco sensors will look</span>
+<span class="w">        </span><span class="c1"># like 'fts_sensor_force' and 'fts_sensor_torque'</span>
+<span class="w">        </span><span class="nt">fts_sensor</span><span class="p">:</span>
+<span class="w">          </span><span class="c1"># mujoco site the CoG is represented in</span>
+<span class="w">          </span><span class="nt">frame_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ft_sensor_site</span>
+<span class="w">          </span><span class="c1"># specifies the center of gravity w.r.t the 'frame_id' parameter</span>
+<span class="w">          </span><span class="nt">CoG</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">pos</span><span class="p">:</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span><span class="w"> </span><span class="c1"># x in m</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w"> </span><span class="c1"># y in m</span>
+<span class="w">              </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span><span class="w"> </span><span class="c1"># z in m</span>
+<span class="w">            </span><span class="nt">mass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span><span class="w"> </span><span class="c1"># mass in kg</span>
+<span class="w">          </span><span class="c1"># name of the trigger service that zeroes the ft sensor</span>
+<span class="w">          </span><span class="nt">zero_service_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/my_sensor/zero_ft_sensor</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="rangefinderlidarplugin">
+<span id="rangefinder-lidar-plugin"></span><h3>RangefinderLidarPlugin<a class="headerlink" href="#rangefinderlidarplugin" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This plugin is included to support legacy implementations of rangefinder based lidar sensors.
+We do not recommend using this, and instead would direct users to the 3d lidar plugin for improved
+features and performance.</p>
+</div>
+</section>
+<section id="mujoco-3d-lidar-plugin">
+<h3>MuJoCo 3D Lidar Plugin<a class="headerlink" href="#mujoco-3d-lidar-plugin" title="Link to this heading"></a></h3>
+<p>MuJoCo does not include native lidar support.
+This package implements lidar through a custom MuJoCo sensor extension in <code class="docutils literal notranslate"><span class="pre">mujoco_extensions</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco.plugin.lidar</span></code>) that uses
+<a class="reference external" href="https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-multiray">mj_multiRay</a> to cast rays each simulation step.
+Refer to the extension package for more information about the computation.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Mujoco3dLidarPlugin</span></code> wraps the underlying sensor to convert the raw data to relevant messages and publish them to ROS topics.
+Specifically, the data for 2D (single-row) and 3D (multi-row) will be published as
+<a class="reference external" href="https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/LaserScan.msg">LaserScan</a> or
+<a class="reference external" href="https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/PointCloud2.msg">PointCloud2</a> messages respectively.</p>
+<p>When using the <code class="docutils literal notranslate"><span class="pre">Mujoco3dLidarPlugin</span></code>, every <code class="docutils literal notranslate"><span class="pre">mujoco.plugin.lidar</span></code> sensor will have its data published.</p>
+<section id="d-lidar-parameters">
+<h4>3D Lidar Parameters<a class="headerlink" href="#d-lidar-parameters" title="Link to this heading"></a></h4>
+<p>Each sensor is individually configurable by name in the plugin’s yaml.
+The available parameters are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;.frame_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;sensor_site_name&gt;</span></code></p></td>
+<td><p>The frame name of the sensor in the URDF. Defaults to the site name from the MJCF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;.topic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/scan</span></code> or <code class="docutils literal notranslate"><span class="pre">/points</span></code></p></td>
+<td><p>Topic name to publish messages. Defaults to <code class="docutils literal notranslate"><span class="pre">/scan</span></code> for 2D sensors and <code class="docutils literal notranslate"><span class="pre">/points</span></code> for 3D sensors.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">mujoco_3d_lidar_plugin</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/Mujoco3dLidarPlugin"</span>
+<span class="w">        </span><span class="nt">2d_lidar</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">frame_name</span><span class="p">:</span><span class="w"> </span><span class="s">"lidar_sensor_frame"</span>
+<span class="w">          </span><span class="nt">topic</span><span class="p">:</span><span class="w"> </span><span class="s">"/lidar_scan_2d"</span>
+<span class="w">        </span><span class="nt">3d_lidar</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">frame_name</span><span class="p">:</span><span class="w"> </span><span class="s">"3d_lidar_sensor_frame"</span>
+<span class="w">          </span><span class="nt">topic</span><span class="p">:</span><span class="w"> </span><span class="s">"/lidar_points_3d"</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="d-lidar-usage">
+<h2>3D Lidar Usage<a class="headerlink" href="#d-lidar-usage" title="Link to this heading"></a></h2>
+<p>Plugins are loaded from ROS 2 parameters under <code class="docutils literal notranslate"><span class="pre">mujoco_plugins</span></code>.
+Each plugin entry requires:</p>
+<ul class="simple">
+<li><p>A unique key (e.g. <code class="docutils literal notranslate"><span class="pre">heart_beat_plugin</span></code>)</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">type</span></code> field with the pluginlib class name</p></li>
+</ul>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mujoco_plugins</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">heart_beat_plugin</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">"mujoco_ros2_control_plugins/HeartbeatPublisherPlugin"</span>
+<span class="w">        </span><span class="nt">update_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+</pre></div>
+</div>
+<p>Pass this file to the <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> node via <code class="docutils literal notranslate"><span class="pre">ParameterFile(...)</span></code> in your launch file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In this repository, <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_demos/launch/01_basic_robot.launch.py</span></code> already loads
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_demos/config/mujoco_ros2_control_plugins.yaml</span></code>.</p>
+</div>
+</section>
+<section id="creating-your-own-plugin">
+<h2>Creating Your Own Plugin<a class="headerlink" href="#creating-your-own-plugin" title="Link to this heading"></a></h2>
+<section id="create-the-plugin-header">
+<h3>1. Create the Plugin Header<a class="headerlink" href="#create-the-plugin-header" title="Link to this heading"></a></h3>
+<p>Create a header that inherits from <code class="docutils literal notranslate"><span class="pre">MuJoCoROS2ControlPluginBase</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"mujoco_ros2_control_plugins/mujoco_ros2_control_plugins_base.hpp"</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">my_namespace</span>
+<span class="p">{</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCustomPlugin</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">mujoco_ros2_control_plugins</span><span class="o">::</span><span class="n">MuJoCoROS2ControlPluginBase</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">init</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">mjModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// Override whichever of these you need -- all have a no-op default, see</span>
+<span class="w">  </span><span class="c1">// "Plugin Lifecycle" below for how they differ.</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">update_write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">mjModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">pre_step</span><span class="p">(</span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">on_reset</span><span class="p">(</span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="cm">/*data*/</span><span class="p">)</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">cleanup</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="c1">// Your member variables</span>
+<span class="p">};</span>
+
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace my_namespace</span>
+</pre></div>
+</div>
+</section>
+<section id="implement-the-plugin-methods">
+<h3>2. Implement the Plugin Methods<a class="headerlink" href="#implement-the-plugin-methods" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"my_custom_plugin.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;pluginlib/class_list_macros.hpp&gt;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">my_namespace</span>
+<span class="p">{</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">MyCustomPlugin::init</span><span class="p">(</span>
+<span class="w">  </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">::</span><span class="n">SharedPtr</span><span class="w"> </span><span class="n">node</span><span class="p">,</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">mjModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span>
+<span class="w">  </span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Initialize your plugin</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyCustomPlugin::update_write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">mjModel</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Called once per ros2_control write() cycle, on the control thread.</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyCustomPlugin::pre_step</span><span class="p">(</span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Called on the physics thread, immediately before every mj_step.</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyCustomPlugin::on_reset</span><span class="p">(</span><span class="n">mjData</span><span class="o">*</span><span class="w"> </span><span class="cm">/*data*/</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Called after a world reset (ResetWorld service or UI reset).</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyCustomPlugin::cleanup</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Clean up resources</span>
+<span class="p">}</span>
+
+<span class="p">}</span><span class="w"> </span><span class="c1">// namespace my_namespace</span>
+
+<span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span>
+<span class="w">  </span><span class="n">my_namespace</span><span class="o">::</span><span class="n">MyCustomPlugin</span><span class="p">,</span>
+<span class="w">  </span><span class="n">mujoco_ros2_control_plugins</span><span class="o">::</span><span class="n">MuJoCoROS2ControlPluginBase</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="create-the-plugin-xml-descriptor">
+<h3>3. Create the Plugin XML Descriptor<a class="headerlink" href="#create-the-plugin-xml-descriptor" title="Link to this heading"></a></h3>
+<p>Create <code class="docutils literal notranslate"><span class="pre">my_plugins.xml</span></code>:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;library</span><span class="w"> </span><span class="na">path=</span><span class="s">"my_plugin_library"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;class</span><span class="w"> </span><span class="na">name=</span><span class="s">"my_namespace/MyCustomPlugin"</span>
+<span class="w">         </span><span class="na">type=</span><span class="s">"my_namespace::MyCustomPlugin"</span>
+<span class="w">         </span><span class="na">base_class_type=</span><span class="s">"mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;description&gt;</span>
+<span class="w">      </span>Description<span class="w"> </span>of<span class="w"> </span>what<span class="w"> </span>your<span class="w"> </span>plugin<span class="w"> </span>does.
+<span class="w">    </span><span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/class&gt;</span>
+<span class="nt">&lt;/library&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="update-cmakelists-txt">
+<h3>4. Update CMakeLists.txt<a class="headerlink" href="#update-cmakelists-txt" title="Link to this heading"></a></h3>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_package</span><span class="p">(</span><span class="s">mujoco_ros2_control_plugins</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+
+<span class="nb">add_library</span><span class="p">(</span><span class="s">my_plugin_library</span><span class="w"> </span><span class="s">SHARED</span>
+<span class="w">  </span><span class="s">src/my_custom_plugin.cpp</span>
+<span class="p">)</span>
+
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_plugin_library</span>
+<span class="w">  </span><span class="o">${</span><span class="nv">mujoco_ros2_control_plugins_TARGETS</span><span class="o">}</span>
+<span class="w">  </span><span class="s">pluginlib::pluginlib</span>
+<span class="w">  </span><span class="c"># ... other dependencies</span>
+<span class="p">)</span>
+
+<span class="nb">pluginlib_export_plugin_description_file</span><span class="p">(</span>
+<span class="w">  </span><span class="s">mujoco_ros2_control_plugins</span>
+<span class="w">  </span><span class="s">my_plugins.xml</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="plugin-lifecycle">
+<h2>Plugin Lifecycle<a class="headerlink" href="#plugin-lifecycle" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Initialization</strong> (<code class="docutils literal notranslate"><span class="pre">init</span></code>): Called once when the plugin is loaded. Use this to read
+parameters and set up publishers, subscribers, and services.</p></li>
+<li><p><strong>Update read</strong> (<code class="docutils literal notranslate"><span class="pre">update_read</span></code>, optional): Called once per <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">read()</span></code>
+cycle, on the control thread, before the state is handed to <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>. <code class="docutils literal notranslate"><span class="pre">data</span></code> holds
+only the latest control state (<code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">qpos</span></code>, <code class="docutils literal notranslate"><span class="pre">qvel</span></code>, <code class="docutils literal notranslate"><span class="pre">act</span></code>, <code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sensordata</span></code>, <code class="docutils literal notranslate"><span class="pre">ctrl</span></code>), all from the same physics step; derived quantities such as
+<code class="docutils literal notranslate"><span class="pre">site_xpos</span></code> are stale, so call <code class="docutils literal notranslate"><span class="pre">mj_kinematics()</span></code> on <code class="docutils literal notranslate"><span class="pre">data</span></code> if you need them. Plugins run
+in order, each sees the previous one’s changes, and the result is what the state interfaces
+report. <code class="docutils literal notranslate"><span class="pre">FtsGravCompPlugin</span></code> uses this hook.</p></li>
+<li><p><strong>Update write</strong> (<code class="docutils literal notranslate"><span class="pre">update_write</span></code>, optional): Called once per <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">write()</span></code>
+cycle, on the control thread, right before the commands are sent to the simulation, so it can
+read and rewrite <code class="docutils literal notranslate"><span class="pre">ctrl</span></code>/<code class="docutils literal notranslate"><span class="pre">qfrc_applied</span></code>. <code class="docutils literal notranslate"><span class="pre">data</span></code> is a recent snapshot, not the live
+simulation data. Use this for anything that doesn’t need to run on exactly one physics step:
+publishing sensor data, servicing a trigger, etc. Most plugins in this package (<code class="docutils literal notranslate"><span class="pre">CameraPlugin</span></code>, the lidar plugins,
+<code class="docutils literal notranslate"><span class="pre">HeartbeatPublisherPlugin</span></code>, <code class="docutils literal notranslate"><span class="pre">FreeJointStatePublisherPlugin</span></code>) use only this hook.
+<code class="docutils literal notranslate"><span class="pre">update</span></code> is deprecated: it is what <code class="docutils literal notranslate"><span class="pre">update_write</span></code> used to be called, and the default
+<code class="docutils literal notranslate"><span class="pre">update_write</span></code> still forwards to it, so existing plugins keep working. Rename the override
+to <code class="docutils literal notranslate"><span class="pre">update_write</span></code>.</p></li>
+<li><p><strong>Pre-step</strong> (<code class="docutils literal notranslate"><span class="pre">pre_step</span></code>, optional): Called on the physics thread, immediately before every
+<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> – including multiple times per outer iteration when the loop batches steps to
+catch up. <code class="docutils literal notranslate"><span class="pre">data</span></code> is the live simulation data: read and write it directly, with no separate
+command buffer, so an untouched entry keeps its last value. Use this for anything that must
+hold for exactly one physics step, such as <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code>’s kinematic velocity
+override. Runs with the simulation mutex held, so blocking here stalls the physics loop and
+native viewer too.</p></li>
+<li><p><strong>On Reset</strong> (<code class="docutils literal notranslate"><span class="pre">on_reset</span></code>, optional): Called when the simulation is “reset”, either from
+the ResetWorld service from the UI. This lets plugins know that the state of the world has
+been reset and they can take appropriate action.</p></li>
+<li><p><strong>Cleanup</strong> (<code class="docutils literal notranslate"><span class="pre">cleanup</span></code>): Called when shutting down. Release any resources acquired in
+<code class="docutils literal notranslate"><span class="pre">init</span></code>.</p></li>
+</ol>
+<p>All optional hooks default to doing nothing, so implement whichever fits (or both, or neither). See
+<code class="docutils literal notranslate"><span class="pre">MuJoCoROS2ControlPluginBase</span></code>’s class doc comment in <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins_base.hpp</span></code>
+for the authoritative reference.</p>
+</section>
+<section id="building">
+<h2>Building<a class="headerlink" href="#building" title="Link to this heading"></a></h2>
+<p>This package is part of the <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> workspace:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>mujoco_ros2_control_plugins
+</pre></div>
+</div>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../mujoco_ros2_control_demos/doc/tutorials.html" class="btn btn-neutral float-left" title="Demos and Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../mujoco_extensions/doc/mujoco_extensions.html" class="btn btn-neutral float-right" title="Custom MuJoCo Extensions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

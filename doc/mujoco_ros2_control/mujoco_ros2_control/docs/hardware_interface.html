@@ -1,0 +1,872 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Interface Configuration &mdash; control.ros.org Dec 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reviewer_stats.css?v=068b34ac" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d85a351e" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
+    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/mujoco_ros2_control/docs/hardware_interface.html" />
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-domain="control.ros.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="URDF to MJCF Conversion" href="tools.html" />
+    <link rel="prev" title="mujoco_ros2_control" href="../../doc/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html">
+            
+              <img src="../../../../_static/logo_ros-controls.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../gz_ros2_control/doc/index.html">Gazebo</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html">MuJoCo</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#quick-start">Quick Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">Hardware Interface Configuration</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#plugin">Plugin</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#overriding-parameters-with-ros-parameters">Overriding parameters with ROS parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="#joints">Joints</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#joint-state-noise">Joint State Noise</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#plugin-actuators">Plugin Actuators</a></li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="#grippers-and-mimic-joints">Grippers and Mimic Joints</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#sensors">Sensors</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#force-torque-sensors">Force-Torque Sensors</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#imu">IMU</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#magnetometer">Magnetometer</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#sensor-noise">Sensor Noise</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#sensor-update-rate">Sensor update rate</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="#simulation-topics-and-services">Simulation Topics and Services</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#topics">Topics</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#services">Services</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="#debugging">Debugging</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#pausing-the-simulation">Pausing the Simulation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#single-stepping-via-the-keyboard">Single-Stepping via the Keyboard</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#single-stepping-via-ros-2-service">Single-Stepping via ROS 2 Service</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="tools.html">URDF to MJCF Conversion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_demos/doc/tutorials.html">Tutorials</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html">Plugins</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extensions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">Developers Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">control.ros.org</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">mujoco_ros2_control</a></li>
+      <li class="breadcrumb-item active">Hardware Interface Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/mujoco_ros2_control/mujoco_ros2_control/docs/hardware_interface.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="hardware-interface-configuration">
+<h1>Hardware Interface Configuration<a class="headerlink" href="#hardware-interface-configuration" title="Link to this heading"></a></h1>
+<section id="plugin">
+<h2>Plugin<a class="headerlink" href="#plugin" title="Link to this heading"></a></h2>
+<p>The MuJoCo hardware interface is shipped as a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> plugin.
+Specify it in your URDF and point to a valid MJCF on launch:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"MujocoSystem"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
+<span class="w">    </span><span class="nt">&lt;plugin&gt;</span>mujoco_ros2_control/MujocoSystemInterface<span class="nt">&lt;/plugin&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Path to the MuJoCo scene XML --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_model"</span><span class="nt">&gt;</span>$(find<span class="w"> </span>my_description)/description/scene.xml<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: load PID gains from a ROS parameters YAML file.</span>
+<span class="cm">         Enables position/velocity PID control for velocity, motor, and custom actuators. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"pids_config_file"</span><span class="nt">&gt;</span>$(find<span class="w"> </span>my_description)/config/pids.yaml<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: override the Simulate App speed scaling.</span>
+<span class="cm">         Allows running faster than real time (e.g. 5.0 = 500%). Omit or set &lt;0</span>
+<span class="cm">         to use the rate requested from the App window. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"sim_speed_factor"</span><span class="nt">&gt;</span>5.0<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: apply a named keyframe from the MJCF as the initial state.</span>
+<span class="cm">         Has no effect if override_start_position_file is also set. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"initial_keyframe"</span><span class="nt">&gt;</span>optional_frame<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: load the full MuJoCo model state from a file saved via</span>
+<span class="cm">         'Copy state' in the Simulate window. Mutually exclusive with initial_value</span>
+<span class="cm">         on state interfaces. Ignored if the string is empty. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"override_start_position_file"</span><span class="nt">&gt;</span>$(find<span class="w"> </span>my_description)/config/start_positions.xml<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: topic from which the MJCF XML is read when mujoco_model is not set.</span>
+<span class="cm">         Defaults to /mujoco_robot_description. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_model_topic"</span><span class="nt">&gt;</span>/mujoco_robot_description<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: run the simulator without a GUI window. Defaults to false. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"headless"</span><span class="nt">&gt;</span>false<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: name of a body for the viewer camera to track on startup. When set, the</span>
+<span class="cm">         camera starts in tracking mode instead of the default free camera. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"camera_tracked_body"</span><span class="nt">&gt;</span>base_link<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: how position PID controllers (from pids_config_file) compute their derivative term.</span>
+<span class="cm">         "derivative_on_error" (default) lets the PID controller differentiate the position error itself</span>
+<span class="cm">         from successive samples; "derivative_on_measurement" instead feeds it the negated feedback velocity</span>
+<span class="cm">         directly. Velocity PID is unaffected either way. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"position_pid_type"</span><span class="nt">&gt;</span>derivative_on_error<span class="nt">&lt;/param&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Optional: name of a MuJoCo free joint whose odometry is published as a</span>
+<span class="cm">         nav_msgs/Odometry message. --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"odom_free_joint_name"</span><span class="nt">&gt;</span>floating_base_joint<span class="nt">&lt;/param&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"odom_topic"</span><span class="nt">&gt;</span>/simulator/floating_base_state<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/hardware&gt;</span>
+...
+</pre></div>
+</div>
+<section id="overriding-parameters-with-ros-parameters">
+<h3>Overriding parameters with ROS parameters<a class="headerlink" href="#overriding-parameters-with-ros-parameters" title="Link to this heading"></a></h3>
+<p>The following <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;&lt;param&gt;</span></code> entries can also be set as a ROS parameter of the same name on the simulator node,
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_node</span></code>.
+A ROS parameter takes precedence over the URDF value, so the URDF does not need to change per run.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 15%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default when unset</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco_model</span></code></p></td>
+<td><p>string</p></td>
+<td><p>none (<code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code> is used instead)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mujoco_robot_description</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">headless</span></code></p></td>
+<td><p>bool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">position_pid_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">derivative_on_error</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sim_speed_factor</span></code></p></td>
+<td><p>double</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (use the rate requested from the App window)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_keyframe</span></code></p></td>
+<td><p>string</p></td>
+<td><p>empty (no keyframe)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">override_start_position_file</span></code></p></td>
+<td><p>string</p></td>
+<td><p>empty (not used)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_tracked_body</span></code></p></td>
+<td><p>string</p></td>
+<td><p>empty (default free camera)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">floating_base_joint</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">odom_topic</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/simulator/floating_base_state</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Either put it in the parameters file passed to <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">mujoco_ros2_control_node</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">sim_speed_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+</pre></div>
+</div>
+<p>or pass it on the command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>ros2_control_node<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>headless:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-p<span class="w"> </span>sim_speed_factor:<span class="o">=</span><span class="m">2</span>.0
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only the parameters in the table above can be overridden. <code class="docutils literal notranslate"><span class="pre">pids_config_file</span></code> is read from the URDF only, because it
+is used to create the node that holds the ROS parameters. Per-joint, per-sensor and per-actuator <code class="docutils literal notranslate"><span class="pre">&lt;param&gt;</span></code> entries
+(for example <code class="docutils literal notranslate"><span class="pre">mujoco_type</span></code> or <code class="docutils literal notranslate"><span class="pre">mujoco_sensor_name</span></code>) are URDF-only.
+ROS parameters are read once while the hardware is initialised, so they cannot be changed at runtime.</p>
+</div>
+<p>Due to compatibility requirements, a slightly modified <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> node is required.
+It is the same executable and accepts the same parameters as the upstream node:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">control_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+    <span class="c1"># Use the node from this package</span>
+    <span class="n">package</span><span class="o">=</span><span class="s2">"mujoco_ros2_control"</span><span class="p">,</span>
+    <span class="n">executable</span><span class="o">=</span><span class="s2">"ros2_control_node"</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">"use_sim_time"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="n">controller_parameters</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The custom node can be removed after the next <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> upstream release, which will include
+the required changes.</p>
+</div>
+</section>
+</section>
+<section id="joints">
+<h2>Joints<a class="headerlink" href="#joints" title="Link to this heading"></a></h2>
+<p>Joints in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> interface are mapped to actuators defined in the MJCF, either directly or as transmission interfaces.
+If a joint is listed in a <code class="docutils literal notranslate"><span class="pre">&lt;transmission&gt;</span></code> and also has an MJCF actuator driving a joint of the same name, the transmission is applied to both commands and states.
+For example, a <code class="docutils literal notranslate"><span class="pre">SimpleTransmission</span></code> with <code class="docutils literal notranslate"><span class="pre">mechanical_reduction</span></code> 2.0 drives the actuator to twice the joint command and reports half the actuator position as the joint state.
+A transmission actuator marked <code class="docutils literal notranslate"><span class="pre">read_only=&quot;true&quot;</span></code> is one the transmission only reads, for instance a coupling input commanded through another transmission.
+Claiming the transmission’s joints does not change the control mode of a read-only actuator (requires a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> version with <code class="docutils literal notranslate"><span class="pre">ActuatorInfo::read_only</span></code>, not available on Humble).
+The system supports different joint control modes based on the actuator type and available command interfaces.</p>
+<p>MuJoCo’s PD-level <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input is used for direct position, velocity, or effort control.
+For velocity, motor, or custom actuators, a position or velocity PID is created if specified using ROS parameters.
+Incompatible actuator-interface combinations trigger an error at startup.</p>
+<p>Refer to MuJoCo’s <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#geactuation">actuation model</a> for more information.</p>
+<p>Only one type of MuJoCo actuator per-joint can be controllable at a time, and the type <strong>cannot</strong> be switched at runtime.
+However, the active command interface can be switched dynamically, allowing control to shift between position, velocity, or effort as supported by the actuator type.</p>
+<p>For example, a position-controlled joint in MJCF:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;actuator&gt;</span>
+<span class="w">  </span><span class="nt">&lt;position</span><span class="w"> </span><span class="na">joint=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">kp=</span><span class="s">"25000"</span><span class="w"> </span><span class="na">dampratio=</span><span class="s">"1.0"</span><span class="w"> </span><span class="na">ctrlrange=</span><span class="s">"0.0 2.0"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/actuator&gt;</span>
+</pre></div>
+</div>
+<p>Maps to the following <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> hardware interface:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- Initial values for state interfaces default to 0 if not specified --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"initial_value"</span><span class="nt">&gt;</span>0.0<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/state_interface&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p><strong>Supported modes between MuJoCo actuators and ros2_control command interfaces:</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head stub"><p>Command Interface</p></th>
+<th class="head"><p>MuJoCo <code class="docutils literal notranslate"><span class="pre">position</span></code></p></th>
+<th class="head"><p>MuJoCo <code class="docutils literal notranslate"><span class="pre">velocity</span></code></p></th>
+<th class="head"><p>MuJoCo <code class="docutils literal notranslate"><span class="pre">intvelocity</span></code></p></th>
+<th class="head"><p>MuJoCo <code class="docutils literal notranslate"><span class="pre">motor</span></code>, <code class="docutils literal notranslate"><span class="pre">general</span></code>, etc.</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p><strong>position</strong></p></th>
+<td><p>Native support</p></td>
+<td><p>Supported using PIDs</p></td>
+<td><p>Supported using PIDs</p></td>
+<td><p>Supported using PIDs</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p><strong>velocity</strong></p></th>
+<td><p>Not supported</p></td>
+<td><p>Native support</p></td>
+<td><p>Native support</p></td>
+<td><p>Supported using PIDs</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p><strong>effort</strong></p></th>
+<td><p>Not supported</p></td>
+<td><p>Not supported</p></td>
+<td><p>Not supported</p></td>
+<td><p>Native support</p></td>
+</tr>
+</tbody>
+</table>
+<p>MuJoCo’s <code class="docutils literal notranslate"><span class="pre">intvelocity</span></code> actuator integrates its <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input into an internal position setpoint. The input itself has
+velocity semantics, so it maps natively to a ros2_control <code class="docutils literal notranslate"><span class="pre">velocity</span></code> command interface without changing the actuator’s
+integrated-velocity dynamics.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">torque</span></code> and <code class="docutils literal notranslate"><span class="pre">force</span></code> command/state interfaces are semantically equivalent to <code class="docutils literal notranslate"><span class="pre">effort</span></code> and map to the same underlying data in the sim.</p>
+</div>
+<section id="joint-state-noise">
+<span id="id1"></span><h3>Joint State Noise<a class="headerlink" href="#joint-state-noise" title="Link to this heading"></a></h3>
+<p>The MJCF standard has no attribute for joint-level noise, so each exported state interface takes its
+standard deviation directly as a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint parameter: <code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code>. Each defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> (disabled) and is independent — set only the ones you need:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"position_noise_stddev"</span><span class="nt">&gt;</span>0.001<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity_noise_stddev"</span><span class="nt">&gt;</span>0.01<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort_noise_stddev"</span><span class="nt">&gt;</span>0.5<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- "gaussian" (default) or "uniform", shared by all three fields above --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"noise_distribution"</span><span class="nt">&gt;</span>gaussian<span class="nt">&lt;/param&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p>As with <a class="reference internal" href="#sensor-noise"><span class="std std-ref">sensor noise</span></a>, noise is applied on every <code class="docutils literal notranslate"><span class="pre">read()</span></code> using its own RNG per
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint (seeded from <code class="docutils literal notranslate"><span class="pre">std::random_device</span></code>; there is no seed parameter), and
+<code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> chooses the shape (<code class="docutils literal notranslate"><span class="pre">uniform</span></code> draws from <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code>, so its
+true standard deviation still matches the configured value). It only perturbs the exported
+<code class="docutils literal notranslate"><span class="pre">HW_IF_POSITION</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_VELOCITY</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_EFFORT</span></code> state read by controllers and broadcasters — MuJoCo’s own
+<code class="docutils literal notranslate"><span class="pre">qpos</span></code>/<code class="docutils literal notranslate"><span class="pre">qvel</span></code>/<code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> are never written to directly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code> affect the built-in mujoco_ros2_control position/velocity
+PIDs if they are used - the noisy values get fed into those controllers, so the resulting control value is affected
+in that case. <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code> does not affect anything about the mujoco side of the simulation directly, but
+shows up on ros2_control state interfaces.</p>
+</div>
+</section>
+<section id="plugin-actuators">
+<span id="id2"></span><h3>Plugin Actuators<a class="headerlink" href="#plugin-actuators" title="Link to this heading"></a></h3>
+<p>Actuators driven by a <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/programming/extension.html">MuJoCo actuator plugin</a> are detected automatically.
+In these instances, the plugin owns the control loop, so the hardware interface does not apply its own PIDs or infer a control mode from the actuator’s gain and bias parameters.
+Instead, whichever command interface is declared in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint is written directly to the actuator’s <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input.
+It is entirely up to the plugin to know what to do with the control input.</p>
+<p>For instance,</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;actuator&gt;</span>
+<span class="w">  </span><span class="nt">&lt;plugin</span><span class="w"> </span><span class="na">joint=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">plugin=</span><span class="s">"mujoco.pid"</span><span class="w"> </span><span class="na">instance=</span><span class="s">"joint1_pid"</span><span class="w"> </span><span class="na">actdim=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/actuator&gt;</span>
+</pre></div>
+</div>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/joint&gt;</span>
+</pre></div>
+</div>
+<p>Note that a MuJoCo actuator has a single <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input, and there is no mechanism to inform a plugin that a command mode has changed.
+For this reason a joint driven by a plugin actuator must declare exactly one command interface; declaring more fails initialization with an error.
+Users should understand the limitations and handle their own plugin implementations accordingly.</p>
+</section>
+</section>
+<section id="grippers-and-mimic-joints">
+<h2>Grippers and Mimic Joints<a class="headerlink" href="#grippers-and-mimic-joints" title="Link to this heading"></a></h2>
+<p>Many robot grippers include mimic joints, where a single actuator drives the state of multiple joints.
+In the current implementation, drivers require a motor-type actuator for joint control and state information.
+Tendons and other non-standard joint types in an MJCF are not directly controllable through the drivers.</p>
+<p>For parallel jaw mechanisms and similar mimic joints, we recommend combining tendon actuators with an equality constraint.
+For example, from the test robot:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;actuator&gt;</span>
+<span class="w">  </span><span class="nt">&lt;position</span><span class="w"> </span><span class="na">tendon=</span><span class="s">"split"</span><span class="w"> </span><span class="na">name=</span><span class="s">"gripper_left_finger_joint"</span><span class="w"> </span><span class="na">kp=</span><span class="s">"1000"</span><span class="w"> </span><span class="na">dampratio=</span><span class="s">"3.0"</span><span class="w"> </span><span class="na">ctrlrange=</span><span class="s">"-0.09 0.005"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/actuator&gt;</span>
+<span class="nt">&lt;tendon&gt;</span>
+<span class="w">  </span><span class="nt">&lt;fixed</span><span class="w"> </span><span class="na">name=</span><span class="s">"split"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">joint=</span><span class="s">"gripper_left_finger_joint"</span><span class="w"> </span><span class="na">coef=</span><span class="s">"0.5"</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">joint=</span><span class="s">"gripper_right_finger_joint"</span><span class="w"> </span><span class="na">coef=</span><span class="s">"-0.5"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/fixed&gt;</span>
+<span class="nt">&lt;/tendon&gt;</span>
+<span class="nt">&lt;equality&gt;</span>
+<span class="w">  </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">joint1=</span><span class="s">"gripper_left_finger_joint"</span><span class="w"> </span><span class="na">joint2=</span><span class="s">"gripper_right_finger_joint"</span><span class="w"> </span><span class="na">polycoef=</span><span class="s">"0 -1 0 0 0"</span><span class="w"> </span><span class="na">solimp=</span><span class="s">"0.95 0.99 0.001"</span><span class="w"> </span><span class="na">solref=</span><span class="s">"0.005 1"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/equality&gt;</span>
+</pre></div>
+</div>
+<p>The tendon name matches the controllable joint in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> configuration.
+The drivers expose control and state for that single joint, while the simulation enforces the mimic constraint internally.</p>
+</section>
+<section id="sensors">
+<h2>Sensors<a class="headerlink" href="#sensors" title="Link to this heading"></a></h2>
+<p>The hardware interface supports force-torque sensors (FTS), inertial measurement units (IMUs), pose sensors, and magnetometers.
+MuJoCo does not model complete FTS and IMUs natively, so we combine supported MJCF sensor constructs to map to a single <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor.</p>
+<section id="force-torque-sensors">
+<h3>Force-Torque Sensors<a class="headerlink" href="#force-torque-sensors" title="Link to this heading"></a></h3>
+<p>Model <code class="docutils literal notranslate"><span class="pre">force</span></code> and <code class="docutils literal notranslate"><span class="pre">torque</span></code> sensors separately in the MJCF, suffixed with <code class="docutils literal notranslate"><span class="pre">_force</span></code> and <code class="docutils literal notranslate"><span class="pre">_torque</span></code>.
+Each optionally takes a <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard deviation, in N / N*m) to add zero-mean Gaussian noise
+to its readings, see <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> below:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
+<span class="w">  </span><span class="nt">&lt;force</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_force"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;torque</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_torque"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<p>Map them to a single <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>fts<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name does not need to match the ros2_control sensor name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>fts_sensor<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- Defaults: _force and _torque --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"force_mjcf_suffix"</span><span class="nt">&gt;</span>_force<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"torque_mjcf_suffix"</span><span class="nt">&gt;</span>_torque<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"force.x"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"force.y"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"force.z"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"torque.x"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"torque.y"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"torque.z"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="imu">
+<h3>IMU<a class="headerlink" href="#imu" title="Link to this heading"></a></h3>
+<p>Simulate a <code class="docutils literal notranslate"><span class="pre">framequat</span></code>, <code class="docutils literal notranslate"><span class="pre">gyro</span></code>, and <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code> as a single IMU. Each optionally takes a <code class="docutils literal notranslate"><span class="pre">noise</span></code>
+attribute (standard deviation) to add zero-mean Gaussian noise to its readings, see
+<a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> below:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
+<span class="w">  </span><span class="nt">&lt;framequat</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor_quat"</span><span class="w"> </span><span class="na">objtype=</span><span class="s">"site"</span><span class="w"> </span><span class="na">objname=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;gyro</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor_gyro"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;accelerometer</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor_accel"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<p>Map to the corresponding <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>imu<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name does not need to match the ros2_control sensor name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>imu_sensor<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- Defaults: _quat, _gyro, _accel --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"orientation_mjcf_suffix"</span><span class="nt">&gt;</span>_quat<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"angular_velocity_mjcf_suffix"</span><span class="nt">&gt;</span>_gyro<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"linear_acceleration_mjcf_suffix"</span><span class="nt">&gt;</span>_accel<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"orientation.x"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"orientation.y"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"orientation.z"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"orientation.w"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"angular_velocity.x"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"angular_velocity.y"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"angular_velocity.z"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"linear_acceleration.x"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"linear_acceleration.y"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"linear_acceleration.z"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<p>These sensor state interfaces work out of the box with the standard ROS 2 broadcasters.</p>
+</section>
+<section id="magnetometer">
+<h3>Magnetometer<a class="headerlink" href="#magnetometer" title="Link to this heading"></a></h3>
+<p>Model a MuJoCo <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code> sensor in the MJCF. It optionally takes a <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard
+deviation) to add zero-mean Gaussian noise to its readings, see <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> below:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
+<span class="w">  </span><span class="nt">&lt;magnetometer</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetometer_sensor"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<p>Map it to the corresponding <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetometer_sensor"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>magnetometer<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name does not need to match the ros2_control sensor name --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>magnetometer_sensor<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetic_field.x"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetic_field.y"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetic_field.z"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="sensor-noise">
+<span id="id3"></span><h3>Sensor Noise<a class="headerlink" href="#sensor-noise" title="Link to this heading"></a></h3>
+<p>Every MJCF sensor element used above (<code class="docutils literal notranslate"><span class="pre">force</span></code>, <code class="docutils literal notranslate"><span class="pre">torque</span></code>, <code class="docutils literal notranslate"><span class="pre">framequat</span></code>, <code class="docutils literal notranslate"><span class="pre">gyro</span></code>, <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">framepos</span></code>, <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code>) accepts MuJoCo’s native <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute: the standard deviation, in the
+sensor’s native units, of the noise added to its reading. It defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> (no noise). Noise magnitude is
+entirely driven by the MJCF, e.g.:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
+<span class="w">  </span><span class="nt">&lt;force</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_force"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.5"</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;torque</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_torque"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.05"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MuJoCo compiles <code class="docutils literal notranslate"><span class="pre">noise</span></code> into <code class="docutils literal notranslate"><span class="pre">mjModel::sensor_noise</span></code> but does not apply it itself (<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> leaves
+<code class="docutils literal notranslate"><span class="pre">sensordata</span></code> noise-free) — it’s normally left for tools like the <code class="docutils literal notranslate"><span class="pre">simulate</span></code> GUI to apply for display.
+This hardware interface applies it on every <code class="docutils literal notranslate"><span class="pre">read()</span></code>, using its own RNG per <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor
+(seeded from <code class="docutils literal notranslate"><span class="pre">std::random_device</span></code>, so the noise sequence differs between runs; there is no seed
+parameter).</p>
+</div>
+<p>MJCF has no concept of noise <em>shape</em> though — <code class="docutils literal notranslate"><span class="pre">noise</span></code> only ever means “standard deviation of zero-mean
+noise”. Choose the shape with the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> parameter, applying to every field
+of that sensor:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>fts<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>fts_sensor<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- "gaussian" (default) or "uniform" --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"noise_distribution"</span><span class="nt">&gt;</span>gaussian<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span>...
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">uniform</span></code> draws from <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code>, so its actual standard deviation still matches
+the configured MJCF <code class="docutils literal notranslate"><span class="pre">noise</span></code> value — switching distributions doesn’t change the noise magnitude, only its
+shape (bounded vs. unbounded tails).</p>
+<p>For an IMU, the configured <code class="docutils literal notranslate"><span class="pre">noise</span></code> values are also surfaced as the diagonal of that field’s (previously
+always-zero) covariance state interfaces (e.g. <code class="docutils literal notranslate"><span class="pre">orientation_covariance.0</span></code>), for controllers that consume a
+covariance estimate.</p>
+</section>
+<section id="sensor-update-rate">
+<h3>Sensor update rate<a class="headerlink" href="#sensor-update-rate" title="Link to this heading"></a></h3>
+<p>By default every sensor (FTS, IMU, pose, magnetometer) is refreshed on every <code class="docutils literal notranslate"><span class="pre">read()</span></code>, i.e. at the
+controller manager rate. Set the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> parameter (Hz) to emulate a slower sensor:
+the state interfaces are then only refreshed once per <code class="docutils literal notranslate"><span class="pre">1/update_rate</span></code> seconds of simulation time, and hold
+their last value (noise included) in between.</p>
+<p>This exists because real sensors are often limited by their own sampling rate or communication bandwidth
+(e.g. an IMU or force/torque sensor streaming over a slow bus). When the control loop runs faster than such
+a sensor, the controller keeps seeing the same reading for several cycles. Setting <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> to the
+real sensor’s rate reproduces this in simulation, so controllers are tested against stale data as they would
+be on hardware.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>imu<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- Refreshed at 20 Hz: with a 200 Hz controller manager the value changes every 10 cycles --&gt;</span>
+<span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"update_rate"</span><span class="nt">&gt;</span>20<span class="nt">&lt;/param&gt;</span>
+<span class="w">  </span>...
+<span class="nt">&lt;/sensor&gt;</span>
+</pre></div>
+</div>
+<p>Rates that don’t divide the controller manager rate keep their average frequency (e.g. 30 Hz at 200 Hz
+alternates between 6 and 7 cycle holds). A missing, non-numeric or non-positive <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> falls back to
+the MJCF sensor’s <code class="docutils literal notranslate"><span class="pre">interval</span></code> (see below), or to refreshing on every <code class="docutils literal notranslate"><span class="pre">read()</span></code> if that is unset too; invalid
+values also log a warning.</p>
+<p><strong>Relation to the MJCF</strong> <code class="docutils literal notranslate"><span class="pre">interval</span></code> <strong>attribute.</strong> MuJoCo &gt;= 3.12 lets an MJCF sensor declare its own
+sampling period (<code class="docutils literal notranslate"><span class="pre">interval</span></code>, in seconds). When a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor has no <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>, the largest
+<code class="docutils literal notranslate"><span class="pre">interval</span></code> among its underlying MJCF sensors (e.g. an IMU’s <code class="docutils literal notranslate"><span class="pre">_quat</span></code>/<code class="docutils literal notranslate"><span class="pre">_gyro</span></code>/<code class="docutils literal notranslate"><span class="pre">_accel</span></code>) is used as its
+refresh period, so the rate can be configured in either place:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- MJCF: refreshed every 0.05 s (20 Hz) without any ros2_control parameter --&gt;</span>
+<span class="nt">&lt;magnetometer</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetometer"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_site"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">interval=</span><span class="s">"0.05"</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+<p>An explicit <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> takes precedence over <code class="docutils literal notranslate"><span class="pre">interval</span></code>. <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> is still needed on top of what
+MuJoCo does with <code class="docutils literal notranslate"><span class="pre">interval</span></code> alone because:</p>
+<ul class="simple">
+<li><p>MuJoCo only holds a sensor’s value between intervals if it also has a history buffer (<code class="docutils literal notranslate"><span class="pre">nsample</span></code> &gt; 0);
+<code class="docutils literal notranslate"><span class="pre">interval</span></code> on its own is silently ignored and the value changes on every step.</p></li>
+<li><p>MuJoCo never applies <code class="docutils literal notranslate"><span class="pre">noise</span></code> itself; this interface adds it on <code class="docutils literal notranslate"><span class="pre">read()</span></code>. Only the <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> gate
+holds the noisy value too, otherwise fresh noise would be drawn every control cycle.</p></li>
+</ul>
+<p>What <code class="docutils literal notranslate"><span class="pre">interval</span></code> adds is skipping the sensor’s computation between samples, and a value that is held
+consistently for every consumer of <code class="docutils literal notranslate"><span class="pre">mjData::sensordata</span></code> (plugins, the simulate UI), not only for the
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> state interfaces. If <code class="docutils literal notranslate"><span class="pre">nsample</span></code> is set as well, MuJoCo samples on its own schedule, which
+may be out of phase with this interface’s, adding up to one period of extra latency.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Cameras and lidar sensors are no longer supported in the base interface, they are now provided as <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code>.
+Refer to the <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html#camera-plugin"><span class="std std-ref">CameraPlugin</span></a> and <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html#rangefinder-lidar-plugin"><span class="std std-ref">RangefinderLidarPlugin</span></a> for more information.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="simulation-topics-and-services">
+<span id="id4"></span><h1>Simulation Topics and Services<a class="headerlink" href="#simulation-topics-and-services" title="Link to this heading"></a></h1>
+<section id="topics">
+<h2>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">/mujoco_actuators_states</span></code> (<code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code>)</dt><dd><p>Provides information on all internal MuJoCo joints, regardless of whether their interfaces are exposed via <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">/clock</span></code> (<code class="docutils literal notranslate"><span class="pre">rosgraph_msgs/msg/Clock</span></code>)</dt><dd><p>Contains the internal physics clock tracked by each MuJoCo simulation step.</p>
+</dd>
+</dl>
+</section>
+<section id="services">
+<h2>Services<a class="headerlink" href="#services" title="Link to this heading"></a></h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">~/set_pause</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/SetPause</span></code>)</dt><dd><p>Pauses or resumes the simulation.</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">paused</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> to pause, or <code class="docutils literal notranslate"><span class="pre">false</span></code> to resume.</p></li>
+<li><p>Returns immediately with no blocking. Returns <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">true</span></code> even if already in the requested state.</p></li>
+<li><p>When resuming, the physics loop automatically re-syncs its wall-clock reference so no catch-up steps are executed.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pause the simulation</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_pause<span class="w"> </span>mujoco_ros2_control_msgs/srv/SetPause<span class="w"> </span><span class="s2">"{paused: true}"</span>
+
+<span class="c1"># Resume the simulation</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_pause<span class="w"> </span>mujoco_ros2_control_msgs/srv/SetPause<span class="w"> </span><span class="s2">"{paused: false}"</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/reset_world</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/ResetWorld</span></code>)</dt><dd><p>Resets the simulation state, optionally applying per-joint state overrides on top of the restored state.</p>
+<ul class="simple">
+<li><p>If the optional <code class="docutils literal notranslate"><span class="pre">keyframe</span></code> string field is empty, the simulation is restored to the state captured at startup (initial joint positions, velocities, and control values).</p></li>
+<li><p>If a <code class="docutils literal notranslate"><span class="pre">keyframe</span></code> name is provided, that named keyframe from the MJCF is applied instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state_overrides</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/SimulationState</span></code>): optional overrides applied on top of the
+restored state — <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> for single-DOF (hinge/slide) joints keyed by MuJoCo joint name, and
+<code class="docutils literal notranslate"><span class="pre">free_joints</span></code> for free joints keyed by the name of the body each one drives.
+The split follows the representation: <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> carries raw scalar joint coordinates, while
+<code class="docutils literal notranslate"><span class="pre">free_joints</span></code> carries a frame-relative Cartesian pose and twist. Ball and other multi-DOF joints fit
+neither and are not supported.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">joint_states</span></code>, <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity</span></code> must each be empty or the same length as <code class="docutils literal notranslate"><span class="pre">name</span></code>, so a given
+field is set for every listed joint or for none of them; an empty array leaves that field at its reset value.
+<code class="docutils literal notranslate"><span class="pre">effort</span></code> is not supported and must be empty.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">free_joints</span></code>, entries behave exactly like the <code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> service (see below), except that any
+<code class="docutils literal notranslate"><span class="pre">pose</span></code>/<code class="docutils literal notranslate"><span class="pre">twist</span></code> <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> is resolved against body poses <em>after</em> the reset and <em>after</em> any <code class="docutils literal notranslate"><span class="pre">joint_states</span></code>
+overrides have been written. An object can therefore be placed relative to where another body ends up, rather than
+where it was before the reset.</p></li>
+<li><p>Returns <code class="docutils literal notranslate"><span class="pre">success</span></code> and a human-readable <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is no standalone service for setting a single-DOF joint; unlike free-joint bodies, articulated joints are
+usually actuated, so writing one has to re-sync the hardware interface’s command interfaces and reset its PIDs.
+That reconciliation only happens as part of a reset, which is why the capability lives here.</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Reset to startup state</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/reset_world<span class="w"> </span>mujoco_ros2_control_msgs/srv/ResetWorld<span class="w"> </span><span class="s2">"{}"</span>
+
+<span class="c1"># Reset to a named MJCF keyframe</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/reset_world<span class="w"> </span>mujoco_ros2_control_msgs/srv/ResetWorld<span class="w"> </span><span class="s2">"{keyframe: 'home'}"</span>
+
+<span class="c1"># Reset to a keyframe, but with the cabinet door open and "box_1" placed on the table</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/reset_world<span class="w"> </span>mujoco_ros2_control_msgs/srv/ResetWorld<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{keyframe: 'home',</span>
+<span class="s2">    state_overrides: {</span>
+<span class="s2">      joint_states: {name: ['door_hinge'], position: [1.57]},</span>
+<span class="s2">      free_joints: [</span>
+<span class="s2">        {name: 'box_1', pose: {header: {frame_id: 'table'}, pose: {position: {z: 0.4}}}}</span>
+<span class="s2">      ]</span>
+<span class="s2">    }</span>
+<span class="s2">  }"</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>If controllers are active during the service call, the robot may reset to the initial state and then immediately
+snap back to its previous commanded position. Deactivate any active joint controllers before calling this service.
+This applies equally to <code class="docutils literal notranslate"><span class="pre">state_overrides.joint_states</span></code> targeting controlled joints: the hardware interface re-syncs
+its command interfaces to the overridden positions as part of the reset, but an active controller may still
+command the joints elsewhere on its next update.</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/StepSimulation</span></code>)</dt><dd><p>Advances the paused simulation by an exact number of physics steps and blocks until all steps have completed.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>): number of physics steps to execute. Must be ≥ 1.</p></li>
+<li><p>Blocks until all requested steps finish, the simulation diverges, or a timeout is reached.</p></li>
+<li><p>Returns <code class="docutils literal notranslate"><span class="pre">success</span></code> and a human-readable <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p></li>
+<li><p><strong>The simulation must be paused</strong> before calling this service. Returns <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">false</span></code> immediately if the simulation is running.</p></li>
+<li><p>Timeout: whichever is larger — 30 s, or 10 ms × <code class="docutils literal notranslate"><span class="pre">steps</span></code>.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Step the simulation forward by 100 physics steps</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/step_simulation<span class="w"> </span>mujoco_ros2_control_msgs/srv/StepSimulation<span class="w"> </span><span class="s2">"{steps: 100}"</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/SetFreeJointState</span></code>)</dt><dd><p>Directly sets the pose and velocity of one or more MuJoCo free-joint objects (e.g. manipulable
+props) in a single call, each identified by the name of the body its free joint drives. Useful
+for teleporting or resetting object poses.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">free_joints</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/FreeJointState[]</span></code>): list of free-joint
+bodies to set. Each entry has:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>): name of the MuJoCo body driven by the target free joint.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pose</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/PoseStamped</span></code>): desired pose. An unset <code class="docutils literal notranslate"><span class="pre">orientation</span></code>
+defaults to identity. <code class="docutils literal notranslate"><span class="pre">pose.header.frame_id</span></code> selects the reference frame: empty
+(default) means the world frame; set to the name of another MuJoCo body to compose
+<code class="docutils literal notranslate"><span class="pre">pose.pose</span></code> onto that body’s current world pose, letting you place an object relative
+to a link instead of computing its world pose yourself. <code class="docutils literal notranslate"><span class="pre">pose.header.stamp</span></code> is not
+used.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">twist</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/TwistStamped</span></code>): desired velocity. Left at its default
+(all-zero), the object comes to rest at the new pose. <code class="docutils literal notranslate"><span class="pre">twist.header.frame_id</span></code> selects
+the reference frame the same way as <code class="docutils literal notranslate"><span class="pre">pose.header.frame_id</span></code>, but <strong>independently</strong>: if
+set, <code class="docutils literal notranslate"><span class="pre">twist.twist</span></code> is rotated into the world frame using that body’s current world
+orientation (the reference body’s own velocity is not added). <code class="docutils literal notranslate"><span class="pre">twist.header.stamp</span></code> is
+not used.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pose</span></code> and <code class="docutils literal notranslate"><span class="pre">twist</span></code> are resolved <strong>independently</strong> – they may reference different
+bodies, or one may be world-frame while the other is relative.</p></li>
+<li><p>Application is <strong>atomic across the whole list</strong>: every entry is validated (body exists, is
+driven by a free joint, and any <code class="docutils literal notranslate"><span class="pre">pose</span></code>/<code class="docutils literal notranslate"><span class="pre">twist</span></code> <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> names a known body) before
+anything is written. Returns <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">false</span></code> (with no data modified for <em>any</em> entry) if
+a single entry is invalid; <code class="docutils literal notranslate"><span class="pre">message</span></code> identifies the offending entry by index and body
+name.</p></li>
+<li><p>If the same body name appears more than once in the list, entries are applied in order, so
+the last one wins.</p></li>
+<li><p>To <em>observe</em> the current state of every free-joint object, see the <code class="docutils literal notranslate"><span class="pre">FreeJointPlugin</span></code> in
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code> (published on its <code class="docutils literal notranslate"><span class="pre">free_joint_states</span></code> topic).</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Teleport "box_1" to (x=0, y=0, z=1) with identity orientation, at rest</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_free_joint_state<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mujoco_ros2_control_msgs/srv/SetFreeJointState<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{free_joints: [{name: 'box_1', pose: {pose: {position: {x: 0.0, y: 0.0, z: 1.0}}}}]}"</span>
+
+<span class="c1"># Place "box_1" 10 cm above the "gripper_link" body, in that link's frame, while giving</span>
+<span class="c1"># it a world-frame velocity</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_free_joint_state<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mujoco_ros2_control_msgs/srv/SetFreeJointState<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{free_joints: [{name: 'box_1',</span>
+<span class="s2">                   pose: {header: {frame_id: 'gripper_link'}, pose: {position: {z: 0.1}}},</span>
+<span class="s2">                   twist: {twist: {linear: {x: 0.2}}}}]}"</span>
+
+<span class="c1"># Teleport both "box_1" and "box_2" in a single, atomic call</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_free_joint_state<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mujoco_ros2_control_msgs/srv/SetFreeJointState<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"{free_joints: [</span>
+<span class="s2">    {name: 'box_1', pose: {pose: {position: {x: 0.0, y: 0.0, z: 1.0}}}},</span>
+<span class="s2">    {name: 'box_2', pose: {pose: {position: {x: 1.0, y: 0.0, z: 1.0}}}}</span>
+<span class="s2">  ]}"</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+<section id="debugging">
+<h1>Debugging<a class="headerlink" href="#debugging" title="Link to this heading"></a></h1>
+<p>The simulator provides several mechanisms for pausing execution and advancing it in a controlled, step-by-step fashion.
+This is useful for inspecting robot state, verifying controller output, or reproducing intermittent issues.</p>
+<section id="pausing-the-simulation">
+<h2>Pausing the Simulation<a class="headerlink" href="#pausing-the-simulation" title="Link to this heading"></a></h2>
+<p>Click the <strong>Pause</strong> button in the MuJoCo Simulate window (or press <strong>Space</strong>) to pause the physics loop.
+When paused, the simulation clock stops advancing and no physics steps are executed until explicitly requested.</p>
+</section>
+<section id="single-stepping-via-the-keyboard">
+<h2>Single-Stepping via the Keyboard<a class="headerlink" href="#single-stepping-via-the-keyboard" title="Link to this heading"></a></h2>
+<p>While the simulation window is focused and the simulation is <strong>paused</strong>, press the <strong>right arrow key</strong> (<code class="docutils literal notranslate"><span class="pre">→</span></code>) to
+advance the simulation by exactly one physics step.
+Holding the key down advances the simulation continuously one step at a time, allowing slow frame-by-frame inspection.</p>
+<p>The status overlay in the top-right corner of the simulation window shows the current state (<code class="docutils literal notranslate"><span class="pre">Running</span></code> / <code class="docutils literal notranslate"><span class="pre">Paused</span></code>)
+and the total number of physics steps executed.</p>
+</section>
+<section id="single-stepping-via-ros-2-service">
+<h2>Single-Stepping via ROS 2 Service<a class="headerlink" href="#single-stepping-via-ros-2-service" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> service allows programmatic step-by-step control from the command line or from test/debug scripts.
+This is particularly useful for automated testing scenarios where a reproducible sequence of physics steps is needed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pause the simulation first (from the UI or via the set_pause service), then:</span>
+
+<span class="c1"># Advance by a single physics step</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/step_simulation<span class="w"> </span>mujoco_ros2_control_msgs/srv/StepSimulation<span class="w"> </span><span class="s2">"{steps: 1}"</span>
+
+<span class="c1"># Advance by 500 steps (blocks until complete)</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/step_simulation<span class="w"> </span>mujoco_ros2_control_msgs/srv/StepSimulation<span class="w"> </span><span class="s2">"{steps: 500}"</span>
+</pre></div>
+</div>
+<p>The service call blocks until all requested steps have been executed, the simulation diverges, or a timeout is reached.
+This makes it safe to pipeline service calls sequentially without additional synchronisation (send a command → step N times → read state → repeat).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> requires the simulation to be <strong>paused</strong>. Calling it while the simulation is running
+returns <code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">false</span></code> immediately without executing any steps.</p>
+</div>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../doc/index.html" class="btn btn-neutral float-left" title="mujoco_ros2_control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tools.html" class="btn btn-neutral float-right" title="URDF to MJCF Conversion" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

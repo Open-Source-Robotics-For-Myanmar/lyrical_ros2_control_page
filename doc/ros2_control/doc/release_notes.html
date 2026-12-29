@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release Notes: Kilted Kaiju to Lyrical Luth &mdash; control.ros.org Dec 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reviewer_stats.css?v=068b34ac" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon_ros-controls.ico"/>
+    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/doc/release_notes.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-domain="control.ros.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Release Notes: Kilted Kaiju to Lyrical Luth" href="../../ros2_controllers/doc/release_notes.html" />
+    <link rel="prev" title="ထုတ်ဝေမှု မှတ်စုများ (Release Notes)" href="../../release_notes/release_notes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/logo_ros-controls.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">ros2_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">Demos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">ros2_control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#controller-interface">controller_interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#controller-manager">controller_manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hardware-interface">hardware_interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#joint-limits">joint_limits</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ros2controlcli">ros2controlcli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rqt-controller-manager">rqt_controller_manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#transmission-interface">transmission_interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../ros2_controllers/doc/release_notes.html">ros2_controllers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../control_toolbox/doc/release_notes.html">control_toolbox</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../realtime_tools/doc/release_notes.html">realtime_tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">Documentation အသုံးပြုမှု</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">control.ros.org</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
+      <li class="breadcrumb-item active">Release Notes: Kilted Kaiju to Lyrical Luth</li>
+      <li class="wy-breadcrumbs-aside">
+              <!-- User defined GitHub URL -->
+              <a href="https://github.com/ros-controls/ros2_control/blob/master/doc/release_notes.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="release-notes-kilted-kaiju-to-lyrical-luth">
+<h1>Release Notes: Kilted Kaiju to Lyrical Luth<a class="headerlink" href="#release-notes-kilted-kaiju-to-lyrical-luth" title="Link to this heading"></a></h1>
+<p>This list summarizes important changes between Kilted Kaiju (previous) and Lyrical Luth (current) releases.</p>
+<section id="controller-interface">
+<h2>controller_interface<a class="headerlink" href="#controller-interface" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">IMUSensor</span></code> and <code class="docutils literal notranslate"><span class="pre">PoseSensor</span></code> now report NaN for each field until its first successful read. Later timeouts keep that field’s last reading. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3902">#3902</a>)</p></li>
+<li><p>The new <code class="docutils literal notranslate"><span class="pre">MagneticFieldSensor</span></code> semantic component provides an interface for reading data from magnetometers. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2627">#2627</a>)</p></li>
+<li><p>The controller_manager will now deactivate the entire controller chain if a controller in the chain fails during the update cycle. <a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2681">(#2681</a>)</p></li>
+<li><p>The update rate of the controller will now be approximated to a closer achievable frequency, when its frequency is not achievable with the current controller manager update rate. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2828">#2828</a>)</p></li>
+<li><p>The lifecycle ID is cached internally in the controller to avoid calls to get_lifecycle_state() in the real-time control loop. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2884">#2884</a>)</p></li>
+<li><p>Added 2 new interface_configuration_types: <code class="docutils literal notranslate"><span class="pre">INDIVIDUAL_BEST_EFFORT</span></code> and <code class="docutils literal notranslate"><span class="pre">REGEX</span></code>. These allow for more flexible controller interface configurations. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2902">#2902</a>)
+<code class="docutils literal notranslate"><span class="pre">REGEX</span></code> entries may mix plain interface names with patterns, and an interface matched by several entries is claimed only once. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3810">#3810</a>)</p></li>
+<li><p>Added new methods <code class="docutils literal notranslate"><span class="pre">on_export_state_interfaces_list</span></code> and <code class="docutils literal notranslate"><span class="pre">on_export_reference_interfaces_list</span></code> are added exporting the interface pointers for chainable controller. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2988">#2988</a>)</p></li>
+<li><p>The controller parameters <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">is_async</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> are now declared via <code class="docutils literal notranslate"><span class="pre">generate_parameter_library</span></code>, so they come with a description and are documented in the <a class="reference internal" href="../controller_manager/doc/userdoc.html#controller-parameters"><span class="std std-ref">controller_manager user doc</span></a>. The deprecated <code class="docutils literal notranslate"><span class="pre">thread_priority</span></code> controller parameter is removed. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3782">#3782</a>)</p></li>
+</ul>
+</section>
+<section id="controller-manager">
+<h2>controller_manager<a class="headerlink" href="#controller-manager" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">bcolors</span></code> class now respects the <code class="docutils literal notranslate"><span class="pre">RCUTILS_COLORIZED_OUTPUT</span></code> environment
+variable to automatically disable colors in non-TTY and CI environments.</p></li>
+<li><p>New parameters <code class="docutils literal notranslate"><span class="pre">diagnostics.controller_manager.window_duration</span></code>, <code class="docutils literal notranslate"><span class="pre">diagnostics.controllers.window_duration</span></code> and <code class="docutils literal notranslate"><span class="pre">diagnostics.hardware_components.window_duration</span></code> make the periodicity diagnostics (and the execution time diagnostics of the controllers and hardware components) judge the last <code class="docutils literal notranslate"><span class="pre">window_duration</span></code> seconds instead of all cycles since startup, so a single slow cycle at bring-up no longer holds the diagnostic in <code class="docutils literal notranslate"><span class="pre">WARN</span></code> or <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> for the rest of the run. The since-startup statistics are still reported, and the recent ones are added as <code class="docutils literal notranslate"><span class="pre">periodicity.recent</span></code> and <code class="docutils literal notranslate"><span class="pre">execution_time.recent</span></code>. The default <code class="docutils literal notranslate"><span class="pre">-1.0</span></code> keeps the previous behavior. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3749">#3749</a>)</p></li>
+<li><p>The default strictness for <code class="docutils literal notranslate"><span class="pre">switch_controller</span></code> is changed to <code class="docutils literal notranslate"><span class="pre">strict</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2742">#2742</a>)</p></li>
+<li><p>A new parameter <code class="docutils literal notranslate"><span class="pre">handle_exceptions</span></code> is added to the controller manager to control whether exceptions thrown by controllers during update are caught and handled internally or propagated. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2807">#2807</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">spawner</span></code> now supports per controller arguments, while parsing the arguments for multiple controllers using <code class="docutils literal notranslate"><span class="pre">--controller</span></code> option. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2895">#2895</a>)</p></li>
+<li><p>Added new <code class="docutils literal notranslate"><span class="pre">cleanup_controller</span></code> service to the controller manager to allow cleaning up controllers from external clients. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2414">#2414</a>)</p></li>
+<li><p>Removed forwarding of the controller manager’s ros arguments to the controllers via NodeOptions. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3016">#3016</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">spawner</span></code> now forwards all the parameter files parsed to the spawner node to the spawned controllers. This would support <code class="docutils literal notranslate"><span class="pre">allow_substs</span></code> approach. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3136">#3136</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">configure_controller</span></code> no longer implicitly cleans up an <code class="docutils literal notranslate"><span class="pre">inactive</span></code> controller before configuring; it now strictly requires the <code class="docutils literal notranslate"><span class="pre">unconfigured</span></code> state and returns an error otherwise. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3196">#3196</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">spawner</span></code> skips configuring an already configured controller. Use the new <code class="docutils literal notranslate"><span class="pre">--reconfigure</span></code> argument to cleanup and configure it again. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3196">#3196</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">spawner</span></code> now unloads a controller that fails to configure, so it can be spawned again with fixed parameters. Use <code class="docutils literal notranslate"><span class="pre">--no-unload-on-configure-failure</span></code> to leave it loaded in the <code class="docutils literal notranslate"><span class="pre">unconfigured</span></code> state. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3899">#3899</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">spawner</span></code> and <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span> <span class="pre">load_controller</span></code> now accept parameter files with the controller namespace split across nested keys (e.g. <code class="docutils literal notranslate"><span class="pre">/ns:</span> <span class="pre">{controller:</span> <span class="pre">{ros__parameters:</span> <span class="pre">...}}</span></code>), with or without the leading slash, and match entries (including <code class="docutils literal notranslate"><span class="pre">/*</span></code> and <code class="docutils literal notranslate"><span class="pre">/**</span></code> wildcards anywhere in the name) and their precedence the same way as <code class="docutils literal notranslate"><span class="pre">rclcpp</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3719">#3719</a>)</p></li>
+<li><p>The controller manager now resolves its clocks once per cycle instead of once per controller in the real-time update loop, reducing the per-controller overhead. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3754">#3754</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">list_hardware_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">list_hardware_components</span></code> services now scale linearly with the number of interfaces, making them significantly faster on robots with many interfaces. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3755">#3755</a>)</p></li>
+<li><p>The real-time fallback path no longer re-queries every controller’s command interface configuration once per fallback interface when a controller fails. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3756">#3756</a>)</p></li>
+<li><p>Controllers without chain relationships are now updated in the order they were loaded, instead of an unspecified order. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3781">#3781</a>)</p></li>
+<li><p>Controllers can remap the interfaces they claim with the <code class="docutils literal notranslate"><span class="pre">remap.command_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">remap.state_interfaces</span></code> parameters, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;joint1/effort:=joint1/torque&quot;</span></code>, without changes in the controller. See <a class="reference internal" href="../controller_manager/doc/userdoc.html#controller-manager-userdoc"><span class="std std-ref">controller_manager</span></a> for details. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3880">#3880</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hardware_spawner</span></code> now exits with a nonzero status if any requested component is missing or fails to reach the requested state.
+It still attempts the remaining components. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3779">#3779</a>)</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">hardware_synchronization.expect_blocking_read_write</span></code>, the control loop now sleeps periodically at <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> without warning when a cycle didn’t block while no hardware component is <code class="docutils literal notranslate"><span class="pre">active</span></code>, instead of spinning at <code class="docutils literal notranslate"><span class="pre">minimum_cycle_time</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3825">#3825</a>)</p></li>
+<li><p>A controller’s <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;.stats/*</span></code> statistics are now registered only once it is successfully added, so a failed or duplicate load no longer leaves stale or duplicate entries. Controllers added through <code class="docutils literal notranslate"><span class="pre">add_controller</span></code> now also get these statistics. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3879">#3879</a>)</p></li>
+<li><p>The launch test helpers of <code class="docutils literal notranslate"><span class="pre">controller_manager.test_utils</span></code> moved to the new <code class="docutils literal notranslate"><span class="pre">controller_manager_testing</span></code> package. <code class="docutils literal notranslate"><span class="pre">controller_manager.test_utils</span></code> still re-exports them with a <code class="docutils literal notranslate"><span class="pre">FutureWarning</span></code> and will be removed after Lyrical. Then <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> also drops its runtime dependency on <code class="docutils literal notranslate"><span class="pre">controller_manager_testing</span></code>, so installing it no longer pulls in <code class="docutils literal notranslate"><span class="pre">launch_testing_ros</span></code> and <code class="docutils literal notranslate"><span class="pre">launch_testing</span></code>. See the migration guide. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3819">#3819</a>)</p></li>
+<li><p>New parameters <code class="docutils literal notranslate"><span class="pre">publish_introspection_data</span></code> and <code class="docutils literal notranslate"><span class="pre">publish_statistics</span></code> turn off the publishing on the <code class="docutils literal notranslate"><span class="pre">~/introspection_data</span></code> and <code class="docutils literal notranslate"><span class="pre">~/statistics</span></code> topics, which saves time in the real-time loop and the CPU usage of the publisher threads. Both are <code class="docutils literal notranslate"><span class="pre">true</span></code> by default. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3953">#3953</a>)</p></li>
+</ul>
+</section>
+<section id="hardware-interface">
+<h2>hardware_interface<a class="headerlink" href="#hardware-interface" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The lifecycle ID is cached internally in the controller to avoid calls to get_lifecycle_state() in the real-time control loop. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2884">#2884</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LoanedCommandInterface</span></code> and <code class="docutils literal notranslate"><span class="pre">LoanedStateInterface</span></code> can be loaned under an alias name, and <code class="docutils literal notranslate"><span class="pre">ResourceManager::claim_command_interface</span></code> / <code class="docutils literal notranslate"><span class="pre">claim_state_interface</span></code> have overloads taking it. <code class="docutils literal notranslate"><span class="pre">get_name()</span></code>, <code class="docutils literal notranslate"><span class="pre">get_prefix_name()</span></code> and <code class="docutils literal notranslate"><span class="pre">get_interface_name()</span></code> return the alias, and the new <code class="docutils literal notranslate"><span class="pre">get_handle_name()</span></code> returns the name of the underlying handle. This is used for interface remapping and breaks ABI. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3880">#3880</a>)</p></li>
+<li><p>Handles now also support <code class="docutils literal notranslate"><span class="pre">float32</span></code>, <code class="docutils literal notranslate"><span class="pre">uint8</span></code>, <code class="docutils literal notranslate"><span class="pre">int8</span></code>, <code class="docutils literal notranslate"><span class="pre">uint16</span></code>, <code class="docutils literal notranslate"><span class="pre">int16</span></code>, <code class="docutils literal notranslate"><span class="pre">uint32</span></code>, <code class="docutils literal notranslate"><span class="pre">int32</span></code> data types in addition to double and bool. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2879">#2879</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CommandInterface::is_limited()</span></code> now returns <code class="docutils literal notranslate"><span class="pre">bool</span></code> by value instead of <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">bool</span> <span class="pre">&amp;</span></code>, as the limited flag is now atomic to avoid a data race with the introspection sampler. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3618">#3618</a>)</p></li>
+<li><p>The dependency on <code class="docutils literal notranslate"><span class="pre">libstatistics_collector</span></code> is removed, as it is no longer available from ROS 2 Rolling onwards. The <code class="docutils literal notranslate"><span class="pre">StatisticData</span></code> struct is now provided as <code class="docutils literal notranslate"><span class="pre">ros2_control::StatisticData</span></code> in <code class="docutils literal notranslate"><span class="pre">hardware_interface/types/statistic_data.hpp</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3772">#3772</a>)</p></li>
+<li><p>Mock hardware (<code class="docutils literal notranslate"><span class="pre">mock_components/GenericSystem</span></code>) supports the <code class="docutils literal notranslate"><span class="pre">self_paced</span></code> scheduling policy of async components. Its <code class="docutils literal notranslate"><span class="pre">read()</span></code> waits one period of <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code>, the same as a real hardware with a blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">on_error()</span></code> of a hardware component is no longer called a second time when it returns <code class="docutils literal notranslate"><span class="pre">FAILURE</span></code> or <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> after a failed <code class="docutils literal notranslate"><span class="pre">read()</span></code>/<code class="docutils literal notranslate"><span class="pre">write()</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3791">#3791</a>)</p></li>
+<li><p>Handles now also support <code class="docutils literal notranslate"><span class="pre">uint64</span></code> and <code class="docutils literal notranslate"><span class="pre">int64</span></code> data types. They are not castable to double and are therefore not included in the introspection. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3806">#3806</a>)</p></li>
+<li><p>The new real-time safe <code class="docutils literal notranslate"><span class="pre">ResourceManager::has_active_components()</span></code> tells whether any hardware component is <code class="docutils literal notranslate"><span class="pre">active</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3825">#3825</a>)</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">TimeWindowStatistics</span></code> type is added next to <code class="docutils literal notranslate"><span class="pre">MovingAverageStatistics</span></code>: average, minimum, maximum and standard deviation over the samples of the last <code class="docutils literal notranslate"><span class="pre">window_duration</span></code> seconds, in constant memory independent of the sample rate. The hardware components collect their read/write periodicity and execution time in it too, exposed as <code class="docutils literal notranslate"><span class="pre">HardwareComponentStatisticsData::recent_periodicity</span></code> and <code class="docutils literal notranslate"><span class="pre">HardwareComponentStatisticsData::recent_execution_time</span></code> and enabled through <code class="docutils literal notranslate"><span class="pre">ResourceManagerParams::hardware_components_statistics_window_duration</span></code>. The read and write execution times of asynchronous components are now recorded once per completed read or write, instead of being repeated on every cycle while the async thread is busy or stalled (e.g. with the <code class="docutils literal notranslate"><span class="pre">detached</span></code> scheduling policy). (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3749">#3749</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sdformat_urdf</span></code> is now a test dependency instead of a runtime dependency, so installs of <code class="docutils literal notranslate"><span class="pre">hardware_interface</span></code> no longer pull in SDFormat and the Gazebo libraries. If an SDF robot description fails to parse, the error now points to <code class="docutils literal notranslate"><span class="pre">sdformat_urdf</span></code>. See the migration guide if you use SDF descriptions without <code class="docutils literal notranslate"><span class="pre">gz_ros2_control</span></code>. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3820">#3820</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> no longer aborts when loading the hardware fails after some interfaces were already imported. It keeps waiting for a corrected robot description. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/issues/3940">#3940</a>)</p></li>
+</ul>
+</section>
+<section id="joint-limits">
+<h2>joint_limits<a class="headerlink" href="#joint-limits" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>When a position command is beyond a soft limit, the <code class="docutils literal notranslate"><span class="pre">JointSoftLimiter</span></code> now moves it back towards the soft limit at no more than <code class="docutils literal notranslate"><span class="pre">max_velocity</span></code> instead of jumping straight to the soft limit in one update, so the hard velocity limit is always respected. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3798">#3798</a>)</p></li>
+</ul>
+</section>
+<section id="ros2controlcli">
+<h2>ros2controlcli<a class="headerlink" href="#ros2controlcli" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Added CLI support for invoking controller cleanup. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2414">#2414</a>)</p></li>
+<li><p>Add option <code class="docutils literal notranslate"><span class="pre">--all-inactive</span></code> to <code class="docutils literal notranslate"><span class="pre">unload_controller</span></code> verb. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3466">#3466</a>)</p></li>
+</ul>
+</section>
+<section id="rqt-controller-manager">
+<h2>rqt_controller_manager<a class="headerlink" href="#rqt-controller-manager" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Service calls no longer block the GUI. A controller manager that stops responding is deselected automatically, and failed context-menu actions are logged instead of freezing the GUI. (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/3732">#3732</a>)</p></li>
+</ul>
+</section>
+<section id="transmission-interface">
+<h2>transmission_interface<a class="headerlink" href="#transmission-interface" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">simple_transmission</span></code> and <code class="docutils literal notranslate"><span class="pre">differential_transmission</span></code> now also support the <code class="docutils literal notranslate"><span class="pre">force</span></code> interface (<a class="reference external" href="https://github.com/ros-controls/ros2_control/pull/2588">#2588</a>).</p></li>
+</ul>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../release_notes/release_notes.html" class="btn btn-neutral float-left" title="ထုတ်ဝေမှု မှတ်စုများ (Release Notes)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../ros2_controllers/doc/release_notes.html" class="btn btn-neutral float-right" title="Release Notes: Kilted Kaiju to Lyrical Luth" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

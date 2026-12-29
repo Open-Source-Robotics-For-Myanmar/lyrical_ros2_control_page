@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>realtime_tools &mdash; control.ros.org Dec 2026 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css?v=a5c4661c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reviewer_stats.css?v=068b34ac" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d85a351e" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/favicon_ros-controls.ico"/>
+    <link rel="canonical" href="https://control.ros.org/lyrical/doc/realtime_tools/doc/index.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script data-domain="control.ros.org" defer="defer" src="https://plausible.io/js/script.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Simulator ပေါင်းစပ်မှုများ" href="../../simulators/simulators.html" />
+    <link rel="prev" title="control_toolbox" href="../../control_toolbox/doc/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html">
+            
+              <img src="../../../_static/logo_ros-controls.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control/doc/index.html">ros2_control</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">Demos</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../ros2_control/ros2controlcli/doc/userdoc.html">Command Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../control_toolbox/doc/index.html">control_toolbox</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">realtime_tools</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#exchange-data-between-different-threads">Exchange data between different threads</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#provided-concepts">Provided concepts</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#realtimethreadsafebox">RealtimeThreadSafeBox</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#realtimetriplebuffer">RealtimeTripleBuffer</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#lockfreequeue">LockFreeQueue</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#realtimepublisher">RealtimePublisher</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="#guidelines">Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#other-classes-and-helper-methods">Other classes and helper methods</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#async-scheduling-policies">Async Scheduling Policies</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#synchronized">SYNCHRONIZED</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#detached">DETACHED</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#self-paced">SELF_PACED</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">Documentation အသုံးပြုမှု</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">control.ros.org</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
+      <li class="breadcrumb-item active">realtime_tools</li>
+      <li class="wy-breadcrumbs-aside">
+              <!-- User defined GitHub URL -->
+              <a href="https://github.com/ros-controls/realtime_tools/blob/master/realtime_tools/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+
+  <section id="realtime-tools">
+<h1>realtime_tools<a class="headerlink" href="#realtime-tools" title="Link to this heading"></a></h1>
+<p>Contains a set of tools that can be used from a hard realtime thread, without breaking the realtime behavior.</p>
+<section id="exchange-data-between-different-threads">
+<h2>Exchange data between different threads<a class="headerlink" href="#exchange-data-between-different-threads" title="Link to this heading"></a></h2>
+<p>This package contains different concepts for exchanging data between different threads. In the following, a guideline for the usage for ros2_controllers is given.</p>
+<section id="provided-concepts">
+<h3>Provided concepts<a class="headerlink" href="#provided-concepts" title="Link to this heading"></a></h3>
+<section id="realtimethreadsafebox">
+<h4>RealtimeThreadSafeBox<a class="headerlink" href="#realtimethreadsafebox" title="Link to this heading"></a></h4>
+<p>A Box that ensures thread-safe access to the boxed contents. Access is best effort. If it can not lock it will return.</p>
+</section>
+<section id="realtimetriplebuffer">
+<h4>RealtimeTripleBuffer<a class="headerlink" href="#realtimetriplebuffer" title="Link to this heading"></a></h4>
+<p>A lock-free single-producer single-consumer channel that always holds the latest value. Three slots are preallocated and the writer and reader only swap slot indices with one atomic exchange, so neither side ever blocks, fails or allocates. It is wait-free on targets where that exchange is a single instruction (e.g. x86-64, ARMv8.1+ with LSE atomics). Intermediate values are dropped.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;realtime_tools/realtime_triple_buffer.hpp&gt;</span>
+
+<span class="c1">// Preallocate every slot, e.g. with one entry per joint</span>
+<span class="n">realtime_tools</span><span class="o">::</span><span class="n">RealtimeTripleBuffer</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">positions</span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n_joints</span><span class="p">)};</span>
+
+<span class="c1">// Driver thread (single writer): fill the slot in place, then publish it</span>
+<span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">positions</span><span class="p">.</span><span class="n">write_buffer</span><span class="p">();</span>
+<span class="n">std</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">raw</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">raw</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="n">slot</span><span class="p">.</span><span class="n">begin</span><span class="p">());</span>
+<span class="n">positions</span><span class="p">.</span><span class="n">publish</span><span class="p">();</span>
+
+<span class="c1">// Realtime thread (single reader): always get the latest published value</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">positions</span><span class="p">.</span><span class="n">has_new_data</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* optional: react to fresh data */</span><span class="w"> </span><span class="p">}</span>
+<span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">latest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">positions</span><span class="p">.</span><span class="n">read</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="lockfreequeue">
+<h4>LockFreeQueue<a class="headerlink" href="#lockfreequeue" title="Link to this heading"></a></h4>
+<p>This class provides a base implementation for lock-free queues on top of <a class="reference external" href="https://www.boost.org/doc/libs/latest/doc/html/lockfree.html">Boost.Lockfree</a> for lock-free queues with various functionalities, such as pushing, popping, and checking the state of the queue. It supports both single-producer single-consumer (SPSC) and multiple-producer multiple-consumer (MPMC) queues.</p>
+</section>
+<section id="realtimepublisher">
+<h4>RealtimePublisher<a class="headerlink" href="#realtimepublisher" title="Link to this heading"></a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimePublisher</span></code> allows users that write C++ ros2_controllers to publish messages on a ROS topic from a hard realtime loop. The normal ROS publisher is not realtime safe, and should not be used from within the update loop of a realtime controller. The realtime publisher is a wrapper around the ROS publisher; the wrapper creates an extra non-realtime thread that publishes messages on a ROS topic. The example below shows a typical usage of the realtime publisher in the <code class="docutils literal notranslate"><span class="pre">on_configure()</span></code> (non-realtime method) and <code class="docutils literal notranslate"><span class="pre">update()</span></code> (realtime method) methods of a realtime controller:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;realtime_tools/realtime_publisher.hpp&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyController</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">controller_interface</span><span class="o">::</span><span class="n">ControllerInterface</span>
+<span class="p">{</span>
+<span class="p">...</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">realtime_tools</span><span class="o">::</span><span class="n">RealtimePublisher</span><span class="o">&lt;</span><span class="n">my_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">MyMsg</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">state_publisher_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Publisher</span><span class="o">&lt;</span><span class="n">my_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">MyMsg</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">s_publisher_</span><span class="p">;</span>
+<span class="w">  </span><span class="n">my_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">MyMsg</span><span class="w"> </span><span class="n">some_msg_</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">controller_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="n">MyController</span><span class="o">::</span><span class="n">on_configure</span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*previous_state*/</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="n">s_publisher_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_node</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">create_publisher</span><span class="o">&lt;</span><span class="n">my_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">MyMsg</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="s">"~/status"</span><span class="p">,</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">SystemDefaultsQoS</span><span class="p">());</span>
+<span class="w">  </span><span class="n">state_publisher_</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">realtime_tools</span><span class="o">::</span><span class="n">RealtimePublisher</span><span class="o">&lt;</span><span class="n">my_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">MyMsg</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">s_publisher_</span><span class="p">);</span>
+<span class="w">  </span><span class="n">some_msg_</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">frame_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">params_</span><span class="p">.</span><span class="n">frame_id</span><span class="p">;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">}</span>
+
+<span class="n">controller_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="n">MyController</span><span class="o">::</span><span class="n">update</span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*time*/</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*period*/</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="c1">// Publish controller state</span>
+<span class="w">  </span><span class="n">some_msg_</span><span class="p">.</span><span class="n">header</span><span class="p">.</span><span class="n">stamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_node</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">now</span><span class="p">();</span>
+<span class="w">  </span><span class="c1">// Fill in the rest of the message</span>
+<span class="w">  </span><span class="p">....</span>
+<span class="w">  </span><span class="n">state_publisher_</span><span class="o">-&gt;</span><span class="n">try_publish</span><span class="p">(</span><span class="n">some_msg_</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="guidelines">
+<h3>Guidelines<a class="headerlink" href="#guidelines" title="Link to this heading"></a></h3>
+<p>There exist the following typical use-cases for ros2_controllers:</p>
+<ul>
+<li><p>Passing command messages from topic subscribers in a non-realtime thread to the realtime-thread (one-way).</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>If you care only about the latest received message, use the <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeThreadSafeBox</span></code>, or the <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeTripleBuffer</span></code> if the realtime thread must never miss an update because of lock contention.</p></li>
+<li><p>If you care about the intermediate messages, i.e., receiving more than one message before the realtime-thread can process it: Use the <code class="docutils literal notranslate"><span class="pre">realtime_tools::LockFreeQueue</span></code> and set a suitable queue size for your application, i.e., consider the maximum expected topic rate vs controller update rate.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Passing the latest sample from a hardware driver thread to the realtime thread (one-way, e.g. in <code class="docutils literal notranslate"><span class="pre">read()</span></code>): Use the <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeTripleBuffer</span></code>. Neither the driver nor the control loop ever blocks.</p></li>
+<li><p>Send data from the realtime thread to the non-realtime thread for publishing data (one-way): Use the <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimePublisher</span></code>.</p></li>
+<li><p>Exchange data (two-way) between a non-realtime thread and a realtime-thread like state information, current goals etc.:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>For primitive types like <code class="docutils literal notranslate"><span class="pre">bool</span></code>, you can simply use <code class="docutils literal notranslate"><span class="pre">std::atomic&lt;bool&gt;</span></code>, see <a class="reference external" href="https://en.cppreference.com/w/cpp/atomic/atomic">cppreference</a>.</p></li>
+<li><p>For all other types, when missing some data samples from RT loop is not of major importance, then use the <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeThreadSafeBox</span></code> with <code class="docutils literal notranslate"><span class="pre">try_set</span></code> method. In the contrary situation, it is recommended to use <code class="docutils literal notranslate"><span class="pre">realtime_tools::LockFreeQueue</span></code> to avoid missing any samples.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+<section id="other-classes-and-helper-methods">
+<h2>Other classes and helper methods<a class="headerlink" href="#other-classes-and-helper-methods" title="Link to this heading"></a></h2>
+<section id="async-scheduling-policies">
+<h3>Async Scheduling Policies<a class="headerlink" href="#async-scheduling-policies" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">realtime_tools</span></code> allows hardware interfaces to be run in a thread separate from the main <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">AsyncFunctionHandler</span></code> supports three distinct scheduling policies as to how the asynchronous worker thread executes its callback.</p>
+<section id="synchronized">
+<span id="scheduling-policies"></span><h4>SYNCHRONIZED<a class="headerlink" href="#synchronized" title="Link to this heading"></a></h4>
+<p>In <code class="docutils literal notranslate"><span class="pre">SYNCHRONIZED</span></code> mode, the async worker thread does not govern its own timing. Instead, it waits on a condition variable and is explicitly triggered by the main thread.</p>
+<p>Used when the asynchronous task must run in lockstep with the main control loop, but needs to be offloaded to a separate thread to prevent blocking the real-time path. Used with slow hardware interfaces doing heavy processing.</p>
+<ul class="simple">
+<li><p><strong>Scheduling Control:</strong> <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> main thread.</p></li>
+<li><p><strong>Sleep Mechanism:</strong> Waits on a <code class="docutils literal notranslate"><span class="pre">condition_variable</span></code> from the main thread.</p></li>
+</ul>
+</section>
+<section id="detached">
+<h4>DETACHED<a class="headerlink" href="#detached" title="Link to this heading"></a></h4>
+<p>In <code class="docutils literal notranslate"><span class="pre">DETACHED</span></code> mode, the async worker thread runs completely independently of the main <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread clock. It acts similarly to a standalone ROS 2 node, maintaining its own execution cycle based on a target <code class="docutils literal notranslate"><span class="pre">exec_rate</span></code>.</p>
+<p>Hardware interfaces that need to poll or update at a fixed, independent frequency.</p>
+<ul class="simple">
+<li><p><strong>Scheduling Control:</strong> Internal software clock.</p></li>
+<li><p><strong>Sleep Mechanism:</strong> Calculates the elapsed time and explicitly calls <code class="docutils literal notranslate"><span class="pre">std::this_thread::sleep_until()</span></code>, same as <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> executable.</p></li>
+</ul>
+</section>
+<section id="self-paced">
+<h4>SELF_PACED<a class="headerlink" href="#self-paced" title="Link to this heading"></a></h4>
+<p>In <code class="docutils literal notranslate"><span class="pre">SELF_PACED</span></code> mode, the async worker thread runs independently of the main thread and normally relies on the callback (for example, a blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code>) to pace execution. If the callback returns in less than 10% of the <code class="docutils literal notranslate"><span class="pre">exec_rate</span></code> period, the handler sleeps for 100 us to prevent CPU burning, with a warning.</p>
+<p>Used when hardware interfaces must synchronize directly with an external hardware clock. Avoids drift between control loops of manipulator controllers and <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread. This requires the hardware interface to wait on a heartbeat/sync signal from hardware that a new control cycle can start.</p>
+<p>Note that while the hardware interface is synchronized to the external hardware, controllers might still experience drift, as their <code class="docutils literal notranslate"><span class="pre">update()</span></code> is still called in the main <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> thread.</p>
+<ul class="simple">
+<li><p><strong>Scheduling Control:</strong> Blocking in hardware interface <code class="docutils literal notranslate"><span class="pre">read()</span></code> function.</p></li>
+<li><p><strong>Sleep Mechanism:</strong> None. Relies on a blocking hardware <code class="docutils literal notranslate"><span class="pre">read()</span></code> to pace the thread. The handler sleeps for 100 us only if the callback returns in less than 10% of the <code class="docutils literal notranslate"><span class="pre">exec_rate</span></code> period to prevent CPU burning.</p></li>
+</ul>
+</section>
+</section>
+</section>
+</section>
+
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../control_toolbox/doc/index.html" class="btn btn-neutral float-left" title="control_toolbox" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../simulators/simulators.html" class="btn btn-neutral float-right" title="Simulator ပေါင်းစပ်မှုများ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
