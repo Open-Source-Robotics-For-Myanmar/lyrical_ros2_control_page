@@ -5,10 +5,10 @@
 motion_primitive_controllers
 ==========================================
 
-Package to control robots using motion primitives like LINEAR_JOINT (PTP/ MOVEJ), LINEAR_CARTESIAN (LIN/ MOVEL) and CIRCULAR_CARTESIAN (CIRC/ MOVEC)
+LINEAR_JOINT (PTP/MOVEJ), LINEAR_CARTESIAN (LIN/MOVEL) နှင့် CIRCULAR_CARTESIAN (CIRC/MOVEC) ကဲ့သို့ motion primitives များဖြင့် robots ကို ထိန်းချုပ်ရန် package။
 
 .. warning::
-   There is no guarantee that the motion defined by the motion primitive will actually be executed exactly as planned. In particular, for motions in Cartesian space such as LIN primitives, it is not necessarily ensured that the robot will execute the motion exactly in that way, since the inverse kinematics is not always unique.
+   motion primitive မှ သတ်မှတ်သော motion ကို စီစဉ်ထားသည့်အတိုင်း အတိအကျ လုပ်ဆောင်မည်ဟု အာမမခံပါ။ အထူးသဖြင့် LIN primitives ကဲ့သို့ Cartesian space 内 motions များတွင် inverse kinematics သည် တစ်မျိုးတည်း မဖြစ်တတ်သောကြောင့် robot က ထိုနည်းအတိုင်း အတိအကျ လုပ်ဆောင်မည်ဟု မသေချာပါ။
 
 .. include:: README.md
    :parser: myst_parser.sphinx_
@@ -16,11 +16,11 @@ Package to control robots using motion primitives like LINEAR_JOINT (PTP/ MOVEJ)
 Parameters
 ----------
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/motion_primitives_controllers/src/motion_primitives_forward_controller_parameter.yaml>`__ contains descriptions for all the parameters used by this controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/motion_primitives_controllers/src/motion_primitives_forward_controller_parameter.yaml>`__ တွင် ဤ controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
 .. generate_parameter_library_details:: ../src/motion_primitives_forward_controller_parameter.yaml
 
-An example parameter file for this controller can be found in `the test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/motion_primitives_controllers/test/motion_primitives_forward_controller_params.yaml>`__:
+ဤ controller အတွက် နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/motion_primitives_controllers/test/motion_primitives_forward_controller_params.yaml>`__ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/motion_primitives_forward_controller_params.yaml
    :language: yaml

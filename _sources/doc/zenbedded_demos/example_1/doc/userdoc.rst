@@ -3,19 +3,19 @@
 .. _example_1_servo_joint:
 
 ======================
-Example 1: Servo Joint
-======================
+နမူနာ ၁: Servo Joint
+=====================
 
-A minimal end-to-end demo driving a hobby servo from ROS 2 over Zenoh. It demonstrates both
-**Tier 1** (native ROS 2 CDR messages) and **Tier 2** (packed numeric schema for
-``ros2_control``) on an ESP32-S3 running Zephyr RTOS.
+ROS 2 မှ Zenoh ပေါ်တွင် hobby servo ကို မောင်းနှင်သော အနည်းဆုံး end-to-end demo ဖြစ်သည်။
+Zephyr RTOS လည်ပတ်သော ESP32-S3 တွင် **Tier 1** (native ROS 2 CDR message) နှင့်
+**Tier 2** (``ros2_control`` အတွက် packed numeric schema) နှစ်မျိုးစလုံးကို ပြသသည်။
 
-Both tiers sweep the servo position between ``0`` and ``pi`` radians by default using the same
-host-side sweep profile, but through different mediums:
+Tier နှစ်မျိုးစလုံးသည် မူလအတိုင်း servo position ကို host-side sweep profile တူတူဖြင့်
+``0`` နှင့် ``pi`` radian ကြားတွင် ရွေ့လျားစေသော်လည်း မတူညီသော মাধ্যমများဖြင့် လုပ်ဆောင်သည်။
 
-- **Tier 1** publishes ``control_msgs/msg/JointCommand`` directly to the firmware topic.
-- **Tier 2** drives the stock ``joint_trajectory_controller/JointTrajectoryController`` action
-  interface through ``zenbedded_hardware_interface``.
+- **Tier 1** သည် ``control_msgs/msg/JointCommand`` ကို firmware topic သို့ တိုက်ရိုက် publish လုပ်သည်။
+- **Tier 2** သည် ``zenbedded_hardware_interface`` မှတစ်ဆင့် တပ်ဆင်ထားသော
+  ``joint_trajectory_controller/JointTrajectoryController`` action interface ကို မောင်းနှင်သည်။
 
 .. code-block:: text
 
@@ -27,8 +27,8 @@ host-side sweep profile, but through different mediums:
    │ • PWM servo (GPIO4)                  │                       │ • zenbedded_hardware_interface               │
    └──────────────────────────────────────┘                       └──────────────────────────────────────────────┘
 
-Wiring (ESP32-S3 DevKitC)
--------------------------
+ဝါယာကြိုးချိတ်ပုံ (ESP32-S3 DevKitC)
+------------------------------------
 
 .. list-table::
    :header-rows: 1
@@ -36,10 +36,10 @@ Wiring (ESP32-S3 DevKitC)
 
    * - Servo
      - ESP32-S3
-   * - Signal (orange/yellow)
+   * - အချက်ပြ (လိမ္မော်/အဝါ)
      - GPIO4
    * - VCC (red)
-     - 5V (external recommended)
+     - 5V (ပြင်ပဖြည့်စွက်အားဖြင့် သုံးရန် အကြံပြု)
    * - GND (brown/black)
      - GND (common)
 
@@ -47,50 +47,50 @@ Wiring (ESP32-S3 DevKitC)
    :alt: ESP32-S3 servo wiring pinout
    :width: 480
 
-Firmware
---------
+Firmware ပရိုဂရမ်
+----------------
 
-Tier 1 uses typed ROS 2 ``JointCommand``/``JointState`` messages; Tier 2 uses the packed
-``ros2_control`` interface schema. The ``cdc-ecm`` and ``wifi`` snippets select the Zenoh
-transport and can be used with either tier. Both firmware apps try USB CDC ECM first when it is
-enabled, then Wi-Fi.
+Tier 1 သည် typed ROS 2 ``JointCommand``/``JointState`` message အသုံးပြုပြီး
+Tier 2 သည် packed ``ros2_control`` interface schema အသုံးပြုသည်။
+``cdc-ecm`` နှင့် ``wifi`` snippet များသည် Zenoh transport ကို ရွေးချယ်ပြီး Tier နှစ်မျိုးစလုံးတွင် အသုံးပြုနိုင်သည်။
+Firmware app နှစ်မျိုးစလုံးတွင် enable လုပ်ထားပါက USB CDC ECM ကို အရင် စမ်းပြီးနောက် Wi-Fi သို့ ပြောင်းသည်။
 
-Tier 1 build with USB CDC ECM:
+USB CDC ECM ဖြင့် Tier 1 build:
 
 .. code-block:: bash
 
    west build -b esp32s3_devkitc/esp32s3/procpu zenbedded_demos/example_1/example_1_tier1 -p always -S cdc-ecm
    west flash
 
-Tier 2 build with Wi-Fi:
+Wi-Fi ဖြင့် Tier 2 build:
 
 .. code-block:: bash
 
    west build -b esp32s3_devkitc/esp32s3/procpu zenbedded_demos/example_1/example_1_tier2 -p always -S wifi
    west flash
 
-For Wi-Fi builds, set credentials in the Zephyr shell:
+Wi-Fi build အတွက် Zephyr shell တွင် credential သတ်မှတ်ပါ:
 
 .. code-block:: text
 
    wifi cred add -s "<SSID>" -k 1 -p "<PASS>"
    wifi cred auto_connect
 
-Set ``CONFIG_ZENBEDDED_ZENOH_LOCATOR="<HOST_IP>:7447"`` in the firmware ``prj.conf`` and
-``zenoh_endpoint`` to ``tcp/<HOST_IP>:7447`` in ``example_1_ros/urdf/example_1.urdf``, where
-``<HOST_IP>`` is the host running the Zenoh router.
+Firmware ``prj.conf`` တွင် ``CONFIG_ZENBEDDED_ZENOH_LOCATOR="<HOST_IP>:7447"`` ကို သတ်မှတ်ပြီး
+``example_1_ros/urdf/example_1.urdf`` တွင် ``zenoh_endpoint`` ကို ``tcp/<HOST_IP>:7447`` သို့ သတ်မှတ်ပါ။
+``<HOST_IP>`` သည် Zenoh router လည်ပတ်သော host ဖြစ်သည်။
 
-Host Setup
-----------
+Host တပ်ဆင်ခြင်း
+----------------
 
-Start the Zenoh router:
+Zenoh router ကို စတင်ပါ:
 
 .. code-block:: bash
 
    export RMW_IMPLEMENTATION=rmw_zenoh_cpp
    ros2 run rmw_zenoh_cpp rmw_zenohd
 
-Build and source the workspace:
+Workspace ကို build နှင့် source လုပ်ပါ:
 
 .. code-block:: bash
 
@@ -99,47 +99,47 @@ Build and source the workspace:
    source install/setup.bash
    export RMW_IMPLEMENTATION=rmw_zenoh_cpp
 
-Running the Demo
+Demo လည်ပတ်ခြင်း
 ----------------
 
-Both launches sweep between ``0`` and ``pi`` radians by default.
+Launch နှစ်မျိုးစလုံးသည် မူလအတိုင်း ``0`` နှင့် ``pi`` radian ကြားကို sweep လုပ်သည်။
 
-Tier 1 publishes ``JointCommand`` directly and plots command/state:
+Tier 1 သည် ``JointCommand`` ကို တိုက်ရိုက် publish လုပ်ပြီး command/state ကို graph ပုံဖော်သည်။
 
 .. code-block:: bash
 
    ros2 launch zenbedded_example_1 example_1_tier1.launch.xml
 
-Tier 2 uses ``ros2_control``, ``zenbedded_hardware_interface``, and a JTC action client:
+Tier 2 သည် ``ros2_control``၊ ``zenbedded_hardware_interface`` နှင့် JTC action client ကို အသုံးပြုသည်။
 
 .. code-block:: bash
 
    ros2 launch zenbedded_example_1 example_1_tier2.launch.xml
 
-Launch Arguments
-~~~~~~~~~~~~~~~~
+Launch Argument များ
+~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
    :widths: 25 20 55
 
    * - Argument
-     - Default
-     - Description
+     - မူလတန်ဖိုး
+     - ဖော်ပြချက်
    * - ``use_sweep``
      - ``true``
-     - Run the automatic 0 to ``pi`` sweep node
+     - အလိုအလျောက် 0 မှ ``pi`` sweep node ကို လည်ပတ်စေသည်
    * - ``use_rqt_plot``
      - ``true``
-     - Launch ``rqt_plot`` for command/state visualization
+     - command/state မြင်ကွင်းအတွက် ``rqt_plot`` ကို စတင်သည်
 
-Manual Control
---------------
+လက်ဖြင့် ထိန်းချုပ်ခြင်း
+------------------------
 
-Disable automatic sweeping with ``use_sweep:=false`` for manual commands. Run each launch in one
-terminal, then the command below in a second terminal.
+လက်ဖြင့် command ပို့ရန် အလိုအလျောက် sweep ကို ``use_sweep:=false`` ဖြင့် ပိတ်ပါ။
+Launch တစ်ခုစီကို terminal တစ်ခုတွင် လည်ပတ်ပြီး အောက်ပါ command ကို terminal အမှားတစ်ခုတွင် လုပ်ဆောင်ပါ။
 
-Manual Tier 1 command (radians):
+လက်ဖြင့် Tier 1 command (radian):
 
 .. code-block:: bash
 
@@ -149,7 +149,7 @@ Manual Tier 1 command (radians):
 
    ros2 topic pub -1 /zenbedded/example_1/cmd control_msgs/msg/JointCommand "{header: {frame_id: 'servo_joint'}, joint_names: ['servo_joint'], interface_name: 'position', values: [1.57]}"
 
-Manual Tier 2 command (radians, via JTC):
+လက်ဖြင့် Tier 2 command (radian, JTC မှတစ်ဆင့်):
 
 .. code-block:: bash
 

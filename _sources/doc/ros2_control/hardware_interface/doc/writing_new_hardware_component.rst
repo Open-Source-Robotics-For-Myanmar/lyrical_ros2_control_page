@@ -2,11 +2,11 @@
 
 .. _writing_new_hardware_component:
 
-Writing a Hardware Component
+Hardware Component ရေးသားခြင်း
 ============================
 
 In ros2_control hardware system components are libraries, dynamically loaded by the controller manager using the `pluginlib <https://ros.org/wiki/pluginlib>`_ interface.
-The following is a step-by-step guide to create source files, basic tests, and compile rules for a new hardware interface.
+အောက်ပါအရာသည် hardware interface အသစ်အတွက် source file, basic test နှင့် compile rule များ ဖန်တီးရန် အဆင့်ဆင့်လမ်းညွှန်ဖြစ်သည်။
 
 #. **Preparing package**
 
@@ -291,7 +291,7 @@ The following is a step-by-step guide to create source files, basic tests, and c
 That's it! Enjoy writing great controllers!
 
 
-Useful External References
+အသုံးဝင်သော ပြင်ပရည်ညွှန်းချက်များ
 ---------------------------
 
 - `Templates and scripts for generating controllers shell <https://rtw.b-robotized.com/master/use-cases/ros2_control/setup_robot_hardware_interface.html>`_

@@ -5,14 +5,14 @@
 zenbedded_hardware_interface
 ============================
 
-A ``ros2_control`` ``SystemInterface`` implementation that communicates with microcontrollers via Zenoh.
-Reads sensor state from a Zenoh subscriber and writes joint commands to a Zenoh publisher.
+Zenoh မှတစ်ဆင့် microcontroller များနှင့် ဆက်သွယ်သော ``ros2_control`` ``SystemInterface`` implementation ဖြစ်သည်။
+Zenoh subscriber မှ sensor state ကို ဖတ်ပြီး joint command ကို Zenoh publisher သို့ ရေးသည်။
 
 
-Setup
------
+တပ်ဆင်ခြင်း
+-------------
 
-Build the workspace from source with ``colcon``:
+Workspace ကို ``colcon`` ဖြင့် source မှ build လုပ်ပါ:
 
 .. code:: bash
 
@@ -24,58 +24,57 @@ Build the workspace from source with ``colcon``:
    colcon build
 
 
-Features
---------
+လုပ်ဆောင်ချက်များ
+----------------
 
-- Agent-less communication -- no ROS 2 bridge process required on the MCU
-- Real-time safe state buffer using ``realtime_tools::RealtimeThreadSafeBox``
-- YAML-driven interface schema (via ``zenbedded_transport``) for wire-format
-  compatibility between host and firmware
-- Configurable Zenoh endpoint, mode (client/peer), and topic keys
-- Interfaces declared dynamically from the schema YAML
+- Agent-less ဆက်သွယ်မှု -- MCU တွင် ROS 2 bridge process မလိုအပ်ပါ
+- ``realtime_tools::RealtimeThreadSafeBox`` အသုံးပြုသည့် real-time safe state buffer
+- Host နှင့် firmware အကြား wire-format သဟဇာတဖြစ်စေရန်
+  (``zenbedded_transport`` မှတစ်ဆင့်) YAML-driven interface schema
+- ပြင်ဆင်နိုင်သော Zenoh endpoint၊ mode (client/peer) နှင့် topic key
+- Schema YAML မှ interface များကို dynamic အဖြစ် ကြေညာသည်
 
 
-Parameters
-----------
+Parameter များ
+---------------
 
-The following parameters are read from the ``ros2_control`` URDF ``<param>``
-tags:
+အောက်ပါ parameter များကို ``ros2_control`` URDF ``<param>`` tag များမှ ဖတ်သည်။
 
 .. list-table::
    :header-rows: 1
 
    * - Parameter
-     - Type
-     - Required
-     - Default
-     - Description
+     - အမျိုးအစား
+     - လိုအပ်မှု
+     - မူလတန်ဖိုး
+     - ဖော်ပြချက်
    * - ``zenoh_endpoint``
      - string
      - yes
      - --
-     - Zenoh endpoint (e.g. ``tcp/127.0.0.1:7447``)
+     - Zenoh endpoint (ဥပမာ ``tcp/127.0.0.1:7447``)
    * - ``state_topic``
      - string
      - yes
      - --
-     - Zenoh key expression for MCU state publications
+     - MCU state publication အတွက် Zenoh key expression
    * - ``command_topic``
      - string
      - yes
      - --
-     - Zenoh key expression for host command publications
+     - Host command publication အတွက် Zenoh key expression
    * - ``schema_path``
      - string
      - yes
      - --
-     - Path to the interface schema YAML file
+     - Interface schema YAML file တည်နေရာ
    * - ``zenoh_mode``
      - string
      - no
      - ``"client"``
-     - Zenoh session mode (``"client"`` or ``"peer"``)
+     - Zenoh session mode (``"client"`` သို့မဟုတ် ``"peer"``)
 
-Example URDF snippet:
+နမူနာ URDF snippet:
 
 .. code:: xml
 
@@ -98,8 +97,8 @@ Example URDF snippet:
    </ros2_control>
 
 
-Example schema (``config/interface_schema.yaml``)
---------------------------------------------------
+နမူနာ schema (``config/interface_schema.yaml``)
+------------------------------------------------
 
 .. code:: yaml
 
@@ -112,7 +111,7 @@ Example schema (``config/interface_schema.yaml``)
      motor_arm:
        position: float32
 
-This generates the following packed C struct via ``zenbedded_transport``:
+၎င်းသည် ``zenbedded_transport`` မှတစ်ဆင့် အောက်ပါ packed C struct ကို ထုတ်ပေးသည်။
 
 .. code:: c
 
@@ -127,9 +126,9 @@ This generates the following packed C struct via ``zenbedded_transport``:
 
 
 Real-time safe state access
------------------------------
+---------------------------
 
-State updates from the Zenoh callback are written into a
-``realtime_tools::RealtimeThreadSafeBox<std::vector<uint8_t>>``, allowing the
-real-time control loop to read the latest state snapshot without
-blocking on the network callback.
+Zenoh callback မှလာသော state update များကို
+``realtime_tools::RealtimeThreadSafeBox<std::vector<uint8_t>>`` တွင် ရေးသွင်းထားသည်။
+Network callback ကို ပိတ်ဆို့မထားဘဲ real-time control loop က နောက်ဆုံး state snapshot ကို
+ဖတ်နိုင်စေသည်။

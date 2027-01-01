@@ -3,23 +3,23 @@
 .. _ros2_control_demos_example_14_userdoc:
 
 **************************************************************
-Example 14: Modular robot with actuators not providing states
+ဥပမာ ၁၄: state မပေးသော actuator ပါသော Modular စက်ရုပ်
 **************************************************************
 
-The example shows how to implement robot hardware with separate communication to each actuator as well as separate sensors for position feedback:
+actuator တစ်ခုစီကို သီးခြားဆက်သွယ်သော စက်ရုပ် hardware နှင့် position feedback အတွက် sensor များကို သီးခြားအသုံးပြုနည်းကို ဤဥပမာက ပြသသည်-
 
-* The communication is done on actuator level using proprietary or standardized API (e.g., canopen_402, Modbus, RS232, RS485).
-* Data for all actuators and sensors is exchanged separately from each other
-* Examples: Arduino-based-robots, custom robots
+* ဆက်သွယ်မှုကို actuator အဆင့်တွင် proprietary သို့မဟုတ် standardized API (ဥပမာ canopen_402၊ Modbus၊ RS232၊ RS485) ဖြင့် လုပ်ဆောင်သည်။
+* actuator နှင့် sensor အားလုံး၏ ဒေတာကို တစ်ခုနှင့်တစ်ခု သီးခြား ဖလှယ်သည်။
+* ဥပမာ- Arduino-based-robots၊ custom robots
 
-This is implemented with hardware interfaces of type ``hardware_interface::ActuatorInterface`` and ``hardware_interface::SensorInterface``.
+၎င်းကို ``hardware_interface::ActuatorInterface`` နှင့် ``hardware_interface::SensorInterface`` အမျိုးအစား hardware interface များဖြင့် အကောင်အထည်ဖော်ထားသည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *RRBot* descriptions are working properly use following launch commands
+1. *RRBot* ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်ကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
@@ -27,25 +27,25 @@ Tutorial steps
 
    .. note::
 
-    Getting the following output in terminal is OK: ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``.
-    This happens because ``joint_state_publisher_gui`` node need some time to start.
-    The ``joint_state_publisher_gui`` provides a GUI to generate  a random configuration for rrbot. It is immediately displayed in *RViz*.
+    Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``။
+    ၎င်းသည် ``joint_state_publisher_gui`` node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။
+    ``joint_state_publisher_gui`` က RRBot အတွက် random configuration ဖန်တီးနိုင်သော GUI ပေးသည်။ *RViz* တွင် ချက်ချင်းပြသသည်။
 
 
-2. To start *RRBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+2. *RRBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_14 rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.launch.py
 
-   The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-   In starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-   This is only of exemplary purposes and should be avoided as much as possible in a hardware interface implementation.
+   launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်ကာ *RViz* ကို ဖွင့်သည်။
+   စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာ ရှိမည်။
+   ၎င်းသည် demo သက်သက်သာဖြစ်ပြီး hardware interface implementation တွင် လျော့ပါးအောင် ရှောင်သင့်သည်။
 
-   If you can see two orange and one yellow rectangle in in *RViz* everything has started properly.
-   Still, to be sure, let's introspect the control system before moving *RRBot*.
+   *RViz* တွင် လိမ္မော်ရောင်စတုဂံနှစ်ခုနှင့် အဝါရောင်စတုဂံတစ်ခု မြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
+   သေချာစေရန် *RRBot* မရွေ့မီ control system ကို စစ်ဆေးပါ။
 
-3. Check if the hardware interface loaded properly, by opening another terminal and executing
+3. terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -60,15 +60,15 @@ Tutorial steps
         joint1/position
         joint2/position
 
-   Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   command interface ရှိ ``[claimed]`` marker က controller တွင် *RRBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-   Now, let's introspect the hardware components with
+   ယခု hardware component များကို အောက်ပါအတိုင်း စစ်ဆေးကြပါစို့-
 
    .. code-block:: shell
 
     ros2 control list_hardware_components
 
-   There are four hardware components, one for each actuator and one for each sensor:
+   actuator တစ်ခုစီနှင့် sensor တစ်ခုစီအတွက် တစ်ခုစီဖြင့် hardware component လေးခုရှိသည်-
 
    .. code-block:: shell
 
@@ -100,7 +100,7 @@ Tutorial steps
               command interfaces
 
 
-4. Check if controllers are running
+4. controller များ လုပ်ဆောင်နေကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -111,7 +111,7 @@ Tutorial steps
     joint_state_broadcaster[joint_state_broadcaster/JointStateBroadcaster] active
     forward_velocity_controller[forward_command_controller/ForwardCommandController] active
 
-5. If you get output from above you can send commands to *Forward Command Controller*:
+5. အထက်ပါ output ရပါက *Forward Command Controller* သို့ command ပို့နိုင်သည်-
 
    .. code-block:: shell
 
@@ -119,8 +119,8 @@ Tutorial steps
     - 5
     - 5"
 
-   You should now see orange and yellow blocks moving in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started, e.g.
+   *RViz* တွင် လိမ္မော်နှင့် အဝါရောင်အကွက်များ ရွေ့လျားနေသည်ကို မြင်ရမည်။
+   ထို့ပြင် launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည် (ဥပမာ)-
 
    .. code-block:: shell
 
@@ -142,24 +142,23 @@ Tutorial steps
     [ros2_control_node-1]
 
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_14/bringup/launch/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.launch.py>`__
-* Controllers yaml: `rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_14/bringup/config/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.yaml>`__
+* Launch ဖိုင်: `rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_14/bringup/launch/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_14/bringup/config/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.yaml>`__
 * URDF: `rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_14/description/urdf/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.urdf.xacro>`__
 
-  * Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   * ``ros2_control`` URDF tag: `rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_14/description/ros2_control/rrbot_modular_actuators_without_feedback_sensors_for_position_feedback.ros2_control.xacro>`__
 
-* RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
-
-* Hardware interface plugins:
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
+* ဟာ့ဒ်ဝဲ interface plugin:
 
   * `rrbot_actuator_without_feedback.cpp <https://github.com/ros-controls/ros2_control_demos/blob/{REPOS_FILE_BRANCH}/example_14/hardware/rrbot_actuator_without_feedback.cpp>`__
   * `rrbot_sensor_for_position_feedback.cpp <https://github.com/ros-controls/ros2_control_demos/blob/{REPOS_FILE_BRANCH}/example_14/hardware/rrbot_sensor_for_position_feedback.cpp>`__
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
 * ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

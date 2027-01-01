@@ -3,41 +3,41 @@
 .. _joints_userdoc:
 
 
-Joint Kinematics for ros2_control
+ros2_control အတွက် အဆစ် Kinematics
 ---------------------------------------------------------
 
-This page should give an overview of the joint kinematics in the context of ros2_control. It is intended to give a brief introduction to the topic and to explain the current implementation in ros2_control.
+ဤစာမျက်နှာသည် ros2_control အကြောင်းအရာအတွင်းရှိ joint kinematics အားပုံစံပြအကျဉ်းချုပ်ပေးရန်ဖြစ်သည်။ ထိုအကြောင်းအရာကို မိတ်ဆက်ဖော်ပြခြင်းနှင့် ros2_control အတွင်းရှိ လက်ရှိအကောင်အထည်ဖော်မှုကို ရှင်းလင်းပြသရန် ရည်ရွယ်သည်။
 
-Nomenclature
+အမည်နာမသတ်မှတ်ချက်
 ############
 
-Degrees of Freedom (DoF)
-  From `wikipedia <https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)>`__:
+လွတ်လပ်စွာလှုပ်ရှားနိုင်သော အတိုင်းအတာ (Degrees of Freedom, DoF)
+  `wikipedia <https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)>`__ အရ:
 
-    In physics, the degrees of freedom (DoF) of a mechanical system is the number of independent parameters that define its configuration or state.
+    ရူပဗေဒတွင် စက်ပိုင်းဆိုင်ရာစနစ်တစ်ခု၏ လွတ်လပ်စွာလှုပ်ရှားနိုင်သော အတိုင်းအတာ (DoF) ဆိုသည်မှာ ထိုစနစ်၏ ပုံစံ သို့မဟုတ် အခြေအနေကို သတ်မှတ်သော independent parameter အရေအတွက်ဖြစ်သည်။
 
-Joint
-  A joint is a connection between two links. In the ROS ecosystem, three types are more typical: Revolute (A hinge joint with position limits), Continuous (A continuous hinge without any position limits) or Prismatic (A sliding joint that moves along the axis).
+အဆစ် (Joint)
+  Joint ဆိုသည်မှာ link နှစ်ခုကို ဆက်ပေးသည့် ဆက်စပ်ပုံစံဖြစ်သည်။ ROS ecosystem တွင် အများဆုံးတွေ့ရသော type သုံးမျိုးမှာ Revolute (အနေအထားကန့်သတ်ချက်ရှိသော hinge joint)၊ Continuous (အနေအထားကန့်သတ်ချက်မရှိသော continuous hinge) နှင့် Prismatic (ဝင်ရိုးတစ်လျှောက် ရွေ့လျားနိုင်သော sliding joint) တို့ဖြစ်သည်။
 
-  In general, a joint can be actuated or non-actuated, also called passive. Passive joints are joints that do not have their own actuation mechanism but instead allow movement by external forces or by being passively moved by other joints. A passive joint can have a DoF of one, such as a pendulum, or it can be part of a parallel kinematic mechanism with zero DoF.
+  အထွေထွေအားဖြင့် joint များကို actuated သို့မဟုတ် non-actuated (passive) အဖြစ် ခွဲခြားနိုင်သည်။ Passive joint ဆိုသည်မှာ ကိုယ်ပိုင် actuation စနစ်မရှိဘဲ ပြင်ပ အားတစ်ခုခု သို့မဟုတ် အခြား joint တို့၏ လှုပ်ရှားမှုကြောင့် ရွေ့လျားသော joint ဖြစ်သည်။ Pendulum ကဲ့သို့ passive joint တစ်ခုတွင် DoF တစ်ခု ရှိနိုင်သည်။ တစ်နည်းအားဖြင့် ၎င်းသည် DoF သုညရှိသော parallel kinematic mechanism တစ်ခု၏ အစိတ်အပိုင်းလည်း ဖြစ်နိုင်သည်။
 
-Serial Kinematics
-  Serial kinematics refers to the arrangement of joints in a robotic manipulator where each joint is independent of the others, and the number of joints is equal to the DoF of the kinematic chain.
+Serial Kinematics (အစဉ်လိုက် Kinematics)
+  Serial kinematics ဆိုသည်မှာ manipulator တစ်ခု၏ joint တစ်ခုစီသည် တစ်ခုနှင့်တစ်ခု အပြန်အလှန် လွတ်လပ်စွာ လှုပ်ရှားနိုင်ပြီး joint အရေအတွက်နှင့် kinematic chain၏ DoF အရေအတွက် တူညီသည့် joint အစီအစဉ်ကို ဆိုလိုသည်။
 
-  A typical example is an industrial robot with six revolute joints, having 6-DoF. Each joint can be actuated independently, and the end-effector can be moved to any position and orientation in the workspace.
+  ယင်း၏ အများသိသော နမူနာမှာ revolute joint ခြောက်ခုပါရှိသော industrial robot ဖြစ်ပြီး 6-DoF ရှိသည်။ Joint တစ်ခုစီကို သီးခြား actuate လုပ်နိုင်သောကြောင့် end-effector ကို workspace အတွင်းရှိ မည်သည့်နေရာနှင့် မည်သည့် orientation သို့မဆို ရွှေ့နိုင်သည်။
 
-Kinematic Loops
-  On the other hand, kinematic loops, also known as closed-loop mechanisms, involve several joints that are connected in a kinematic chain and being actuated together. This means that the joints are coupled and cannot be moved independently: In general, the number of DoFs is smaller than the number of joints.
-  This structure is typical for parallel kinematic mechanisms, where the end-effector is connected to the base by several kinematic chains.
+Kinematic Loop (ပိတ်ကွင်း Kinematics)
+  ကွဲပြားသောအနေဖြင့် closed-loop mechanism ဟုလည်း ခေါ်သော kinematic loop တွင် kinematic chain တစ်ခုအတွင်း ချိတ်ဆက်ထားသော joint အများအပြားကို ပေါင်းစည်း၍ actuate လုပ်သည်။ ဒါဟာ joint များသည် တစ်ဦးနှင့်တစ်ဦး ဆက်နွယ်နေပြီး တစ်ခုချင်း လွတ်လပ်စွာ မရွေ့နိုင်သည့်အဓိပ္ပါယ်ဖြစ်သည်။ အထွေထွေအားဖြင့် DoF အရေအတွက်သည် joint အရေအတွက်ထက် နည်းသည်။
+  ဤဖွဲ့စည်းပုံသည် end-effector ကို kinematic chain အများဖြင့် base သို့ ချိတ်ဆက်ထားသည့် parallel kinematic mechanism များတွင် တွေ့ရလေ့ရှိသည်။
 
-  An example is the four-bar linkage, which consists of four links and four joints. It can have one or two actuators and consequently one or two DoFs, despite having four joints. Furthermore, we can say that we have one (two) actuated joint and three (two) passive joints, which must satisfy the kinematic constraints of the mechanism.
+  နမူနာတစ်ခုမှာ link လေးခုနှင့် joint လေးခုပါသော four-bar linkage ဖြစ်သည်။ ဤစနစ်တွင် joint လေးခုရှိသော်လည်း actuator တစ်ခု သို့မဟုတ် နှစ်ခုသာရှိ၍ DoF တစ်ခု သို့မဟုတ် နှစ်ခုသာ ရှိနိုင်သည်။ ထို့အပြင် actuated joint တစ်ခု (သို့မဟုတ် နှစ်ခု) နှင့် passive joint သုံးခု (သို့မဟုတ် နှစ်ခု) ပါဝင်ပြီး စက်၏ kinematic constraint များကို လိုက်နာရသည်ဟု ဆိုနိုင်သည်။
 
 URDF
 #############
 
-URDF is the default format to describe robot kinematics in ROS. However, only serial kinematic chains are supported, except for the so-called mimic joints. See the `URDF specification <http://wiki.ros.org/urdf/XML/joint>`__ for more details.
+URDFသည် ROS တွင် robot kinematics ကို ဖော်ပြရန် အဓိကအသုံးပြုသည့် format ဖြစ်သည်။ သို့သော် mimic joint ကို ခြွင်းချက်ထားပြီး serial kinematic chain များကိုသာ ပံ့ပိုးသည်။ အသေးစိတ်အတွက် `URDF specification <http://wiki.ros.org/urdf/XML/joint>`__ ကို ကြည့်ပါ။
 
-Mimic joints can be defined in the following way in the URDF
+URDF တွင် mimic joint ကို အောက်ပါပုံစံဖြင့် သတ်မှတ်နိုင်သည်။
 
   .. code-block:: xml
 
@@ -57,14 +57,14 @@ Mimic joints can be defined in the following way in the URDF
       <limit effort="1000.0" lower="0" upper="0.38" velocity="10"/>
     </joint>
 
-Mimic joints are an abstraction of the real world. For example, they can be used to describe
+Mimic joint များသည် လက်တွေ့ကမ္ဘာကို abstract လုပ်ထားသည့် ဖော်ပြချက်များဖြစ်သည်။ ဥပမာအားဖြင့် အောက်ပါအရာများကို ဖော်ပြရန် အသုံးပြုနိုင်သည်။
 
-* simple closed-loop kinematics with linear dependencies of the joint positions and velocities
-* links connected with belts, like belt and pulley systems or telescope arms
-* a simplified model of passive joints, e.g. a pendulum at the end-effector always pointing downwards
-* abstract complex groups of actuated joints, where several joints are directly controlled by low-level control loops and move synchronously. Without giving a real-world example, this could be several motors with their individual power electronics but commanded with the same setpoint.
+* Joint position နှင့် velocity များအကြား linear ဆက်နွယ်မှုရှိသော ရိုးရှင်းသည့် closed-loop kinematics
+* Belt နှင့် pulley system သို့မဟုတ် telescope arm ကဲ့သို့ belt ဖြင့် ချိတ်ဆက်ထားသော link များ
+* Passive joint တို့၏ ရိုးရှင်းသော မော်ဒယ်၊ ဥပမာ end-effector မှာ အမြဲအောက်သို့ ညွှန်နေသော pendulum
+* Actuated joint အုပ်စုအတော်ကြီးကို abstract လုပ်ထားသော ဖော်ပြချက်။ Joint အများအပြားကို low-level control loop များဖြင့် တိုက်ရိုက်ထိန်းချုပ်ပြီး တစ်ပြိုင်တည်းလှုပ်ရှားစေသည်။ လက်တွေ့ဥပမာမပေးဘဲဆိုလျှင် ကိုယ်စီ၏ power electronics ပါရှိသော်လည်း setpoint တစ်ခုတည်းဖြင့် command လုပ်သော motor အများအပြားကို ဆိုလိုသည်။
 
-Mimic joints defined in the URDF are parsed from the resource manager and stored in a class variable of type ``HardwareInfo``, which can be accessed by the hardware components. The mimic joints must not have command interfaces but can have state interfaces.
+URDF တွင် သတ်မှတ်ထားသော mimic joint များကို resource manager က parse လုပ်ပြီး hardware component များက အသုံးပြုနိုင်သော ``HardwareInfo`` type ရှိ class variable တွင် သိမ်းဆည်းသည်။ Mimic joint များတွင် command interface မရှိရသော်လည်း state interface ရှိနိုင်သည်။
 
 .. code-block:: xml
 
@@ -82,17 +82,17 @@ Mimic joints defined in the URDF are parsed from the resource manager and stored
     </joint>
   </ros2_control>
 
-From the officially released packages, the following packages are already using this information:
+တရားဝင် ဖြန့်ချိထားသော package များအနက် အောက်ပါ package များသည် ဤအချက်အလက်ကို အသုံးပြုနေပြီဖြစ်သည်။
 
 * :ref:`mock_components (generic system) <mock_components_userdoc>`
 * :ref:`gz_ros2_control <gz_ros2_control>`
 
-As the URDF specifies only the kinematics, the mimic tag has to be independent of the hardware interface type used in ros2_control. This means that we interpret this info in the following way:
+URDF သည် kinematics ကိုသာ သတ်မှတ်သောကြောင့် mimic tag ကို ros2_control တွင် အသုံးပြုသည့် hardware interface type မှ လွတ်လပ်စေရမည်။ ဆိုလိုသည်မှာ ဤအချက်အလက်ကို အောက်ပါအတိုင်း အဓိပ္ပါယ်ဖွင့်ဆိုသည်။
 
 * **position = multiplier * other_joint_position + offset**
 * **velocity = multiplier * other_joint_velocity**
 
-If someone wants to deactivate the mimic joint behavior for whatever reason without changing the URDF, it can be done by setting the attribute ``mimic=false`` of the joint tag in the ``<ros2_control>`` section of the XML.
+URDF ကို မပြင်ဘဲ mimic joint behavior ကို မည်သည့်အကြောင်းပြချက်ဖြင့်မဆို deactivate လုပ်လိုပါက XML ရဲ့ ``<ros2_control>`` section အတွင်းရှိ joint tag မှာ ``mimic=false`` attribute ကို သတ်မှတ်နိုင်သည်။
 
 .. code-block:: xml
 
@@ -102,30 +102,30 @@ If someone wants to deactivate the mimic joint behavior for whatever reason with
     <state_interface name="effort"/>
   </joint>
 
-Transmission Interface
+Transmission Interface (Transmission အင်တာဖေ့စ်)
 #######################
-Mechanical transmissions transform effort/flow variables such that their product (power) remains constant. Effort variables for linear and rotational domains are force and torque; while the flow variables are respectively linear velocity and angular velocity.
+စက်ပိုင်းဆိုင်ရာ transmission များသည် effort/flow variable များကို ၎င်းတို့၏ မြှောက်လဒ် (power) က လှိုင်းမပြောင်းမီဖြစ်စေရန် ပြောင်းလဲပေးသည်။ Linear နှင့် rotational domain များအတွက် effort variable များမှာ force နှင့် torque ဖြစ်သည်။ flow variable များမှာ linear velocity နှင့် angular velocity တို့ဖြစ်သည်။
 
-In robotics it is customary to place transmissions between actuators and joints. This interface adheres to this naming to identify the input and output spaces of the transformation. The provided interfaces allow bidirectional mappings between actuator and joint spaces for effort, velocity and position. Position is not a power variable, but the mappings can be implemented using the velocity map plus an integration constant representing the offset between actuator and joint zeros.
+Robotics တွင် actuator နှင့် joint များအကြား transmission ကို ထည့်သွင်းခြင်းသည် သာမန်ဖြစ်သည်။ ၎င်း interface တွင် transformation ရဲ့ input နှင့် output space ကို ခွဲခြားသိရှိရန် အမည်သတ်မှတ်ချက်ကို လိုက်နာထားသည်။ ပေးထားသော interface များသည် actuator နှင့် joint space များအကြား effort, velocity နှင့် position တို့အတွက် bidirectional mapping ကို လုပ်ဆောင်သည်။ Position သည် power variable မဟုတ်သော်လည်း actuator နှင့် joint တို့၏ zero position ကွာဟမှုကို ပြသည့် integration constant တစ်ခုနှင့် velocity map ကို အသုံးပြု၍ mapping ကို အကောင်အထည်ဖော်နိုင်သည်။
 
-The ``transmission_interface`` provides a base class and some implementations for plugins, which can be integrated and loaded by custom hardware components. They are not automatically loaded by any hardware component or the gazebo plugins, each hardware component is responsible for loading the appropriate transmission interface to map the actuator readings to joint readings.
+``transmission_interface`` က custom hardware component များက integrate လုပ်၍ load လုပ်နိုင်သော base class နှင့် plugin implementation အချို့ကို ပေးသည်။ ၎င်းတို့ကို hardware component သို့မဟုတ် gazebo plugin တစ်ခုခုက အလိုအလျောက် မload လုပ်ပါ။ Actuator reading ကို joint reading သို့ map လုပ်ရန် သင့်လျော်သော transmission interface ကို hardware component တစ်ခုစီက လိုက်အပ်လုပ်ရမည်။
 
-Currently the following implementations are available:
+လက်ရှိတွင် အောက်ပါ implementation များကို အသုံးပြုနိုင်သည်။
 
-* ``SimpleTransmission``: A simple transmission with a constant reduction ratio and no additional dynamics.
-* ``DifferentialTransmission``: A differential transmission with two actuators and two joints.
-* ``FourBarLinkageTransmission``: A four-bar-linkage transmission with two actuators and two joints.
+* ``SimpleTransmission``: reduction ratio ကိန်းသေရှိပြီး dynamics အပိုမပါသော ရိုးရှင်းသည့် transmission။
+* ``DifferentialTransmission``: actuator နှစ်ခုနှင့် joint နှစ်ခုပါသော differential transmission။
+* ``FourBarLinkageTransmission``: actuator နှစ်ခုနှင့် joint နှစ်ခုပါသော four-bar-linkage transmission။
 
-For more information, see :ref:`example_8 <ros2_control_demos_example_8_userdoc>` or the `transmission_interface <http://docs.ros.org/en/{DISTRO}/p/transmission_interface/index.html>`__ documentation.
+အသေးစိတ်သိလိုပါက :ref:`example_8 <ros2_control_demos_example_8_userdoc>` သို့မဟုတ် `transmission_interface <http://docs.ros.org/en/{DISTRO}/p/transmission_interface/index.html>`__ documentation ကို ကြည့်ပါ။
 
-Simulating Closed-Loop Kinematic Chains
+Closed-Loop Kinematic Chain များကို simulation လုပ်ခြင်း
 #######################################
-Depending on the simulation plugin, different approaches can be used to simulate closed-loop kinematic chains. The following list gives an overview of the available simulation plugins and their capabilities:
+Closed-loop kinematic chain ကို simulation လုပ်ရန် simulation plugin အပေါ်မူတည်၍ မတူညီသော နည်းလမ်းများကို အသုံးပြုနိုင်သည်။ အောက်ပါစာရင်းသည် အသုံးပြုနိုင်သော simulation plugin များနှင့် ၎င်းတို့၏ စွမ်းရည်ကို အကျဉ်းချုပ်ဖော်ပြသည်။
 
 gazebo_ros2_control:
-  * mimic joints
-  * closed-loop kinematics are supported with ``<gazebo>`` tags in the URDF, see, e.g., `here <http://classic.gazebosim.org/tutorials?tut=kinematic_loop>`__.
+  * mimic joint
+  * URDF အတွင်းရှိ ``<gazebo>`` tag များဖြင့် closed-loop kinematics ကို ပံ့ပိုးသည်။ ဥပမာ `ဒီနေရာ <http://classic.gazebosim.org/tutorials?tut=kinematic_loop>`__ တွင် ကြည့်ပါ။
 
 gz_ros2_control:
-  * mimic joints
-  * closed-loop kinematics are not directly supported yet, but can be implemented by using a ``DetachableJoint`` via custom plugins. Follow `this issue <https://github.com/gazebosim/gz-physics/issues/25>`__ for updates on this topic.
+  * mimic joint
+  * Closed-loop kinematics ကို တိုက်ရိုက် မပံ့ပိုးရသေးသော်လည်း custom plugin တစ်ခုတွင် ``DetachableJoint`` ကို အသုံးပြု၍ အကောင်အထည်ဖော်နိုင်သည်။ ဤအကြောင်းအရာ၏ နောက်ဆုံးအခြေအနေကို `ဒီ issue <https://github.com/gazebosim/gz-physics/issues/25>`__ တွင် လိုက်ပါနိုင်သည်။

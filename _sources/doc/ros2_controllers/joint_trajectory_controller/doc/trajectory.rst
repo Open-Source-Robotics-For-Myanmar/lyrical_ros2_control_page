@@ -5,63 +5,56 @@
 Trajectory Representation
 ---------------------------------
 
-Trajectories are represented internally with ``trajectory_msgs/msg/JointTrajectory`` data structure.
+Trajectories များကို အတွင်းပိုင်းတွင် ``trajectory_msgs/msg/JointTrajectory`` data structure ဖြင့် ဖော်ပြသည်။
 
-Currently, two interpolation methods are implemented: ``none`` and ``spline``.
-By default, a spline interpolator is provided, but it's possible to support other representations.
+လက်ရှိ interpolation methods နှစ်မျိုး ဖြစ်သော ``none`` နှင့် ``spline`` ကို အကောင်အထည်ဖော်ထားသည်။
+default အားဖြင့် spline interpolator ပေးပြီး အခြား representations များလည်း ထောက်ပံ့နိုင်သည်။
 
 .. warning::
-  The user has to ensure that the correct inputs are provided for the trajectory, which are needed
-  by the controller's setup of command interfaces and PID configuration. There is no sanity check and
-  missing fields in the sampled trajectory might cause segmentation faults.
+  controller の command interfaces setup နှင့် PID configuration လိုအပ်သော trajectory အတွက် inputs မှန်များပေးရန် အသုံးပြုသူက သေချာရမည်။ sanity check မရှိသောကြောင့် sampled trajectory 内 fields ပျောက်ပါက segmentation faults ဖြစ်နိုင်သည်။
 
 Interpolation Method ``none``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-It returns the initial point until the time for the first trajectory data point is reached. Then, it simply takes the next given datapoint.
+ပထမ trajectory data point の အချိန်မရောက်မချင်း initial point ကို ပြန်ပေးသည်။ ထို့နောက် ပေးထားသော နောက် datapoint ကို ယူသည်။
 
 .. warning::
-  It does not deduce (integrate) trajectory from derivatives, nor does it calculate derivatives.
-  I.e., one has to provide position and its derivatives as needed.
+  Derivatives မှ trajectory ကို deduce (integrate) မလုပ်သလို derivatives ကိုလည်း မတွက်ပါ။
+  သို့ဖြစ်၍ လိုအပ်သလို position နှင့် ၎င်း၏ derivatives များပေးရမည်။
 
 Interpolation Method ``spline``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The spline interpolator uses the following interpolation strategies depending on the waypoint specification:
+spline interpolator သည် waypoint specification အပေါ်မူတည်၍ အောက်ပါ interpolation strategies အသုံးပြုသည်-
 
 * Linear:
 
-  * Used, if only position is specified.
-  * Returns position and velocity
-  * Guarantees continuity at the position level.
-  * Discouraged because it yields trajectories with discontinuous velocities at the waypoints.
+  * position တစ်ခုသာ သတ်မှတ်ပါက အသုံးပြု
+  * position နှင့် velocity ပြန်ပေး
+  * position level continuity အာမခံ
+  * waypoints 内 discontinuous velocities ဖြစ်စေသောကြောင့် မသုံးစေလို
 
 * Cubic:
 
-  * Used, if position and velocity are specified.
-  * Returns position, velocity, and acceleration.
-  * Guarantees continuity at the velocity level.
+  * position နှင့် velocity သတ်မှတ်ပါက အသုံးပြု
+  * position, velocity, acceleration ပြန်ပေး
+  * velocity level continuity အာမခံ
 
 * Quintic:
 
-  * Used, if position, velocity and acceleration are specified
-  * Returns position, velocity, and acceleration.
-  * Guarantees continuity at the acceleration level.
+  * position, velocity, acceleration သတ်မှတ်ပါက အသုံးပြု
+  * position, velocity, acceleration ပြန်ပေး
+  * acceleration level continuity အာမခံ
 
 .. note::
-  The linear case above is discouraged because positions-only waypoints yield discontinuous
-  velocities. Enabling ``positions_upsampling`` avoids this for positions-only inputs: the controller
-  pre-solves the knot velocities of a global cubic spline (``fill_cubic_spline_velocities``) and
-  writes them into the trajectory, so the cubic strategy is used instead and the sampled motion is
-  continuous in acceleration from the last commanded state onwards. See :ref:`Ingesting
-  positions-only action chunks <joint_trajectory_controller_userdoc>`.
+  အထက်ရှိ linear case ကို မသုံးစေလိုပါ။ positions-only waypoints များကြောင့် discontinuous velocities ဖြစ်သည်။ ``positions_upsampling`` enable လုပ်ပါက positions-only inputs အတွက် ကွာဟမှုကို ရှောင်နိုင်သည်- controller က global cubic spline の knot velocities ကို ကြိုဖြေရှင်း (``fill_cubic_spline_velocities``) ပြီး trajectory 内ရေးသွင်းသောကြောင့် cubic strategy အသုံးပြုမည်။ sampled motion သည် နောက်ဆုံး command state မှစ၍ acceleration continuity ရှိမည်။ :ref:`Ingesting positions-only action chunks <joint_trajectory_controller_userdoc>` ကို ကြည့်ပါ။
 
-Trajectories with velocity fields only, velocity and acceleration only, or acceleration fields only can be processed and are accepted, if ``allow_integration_in_goal_trajectories`` is true. Position (and velocity) is then integrated from velocity (or acceleration, respectively) by Heun's method.
+``allow_integration_in_goal_trajectories=true`` ဖြစ်ပါက velocity fields သာ၊ velocity+acceleration သာ သို့မဟုတ် acceleration fields သာပါသော trajectories များကို လက်ခံနိုင်သည်။ Position (နှင့် velocity) ကို velocity (သို့မဟုတ် acceleration) မှ Heun's method ဖြင့် integrate လုပ်သည်။
 
-Effort trajectories are allowed for controllers that claim the ``effort`` command interface and they are treated as feed-forward effort that is added to the position feedback. Effort is handled separately from position, velocity and acceleration. We use linear interpolation for effort when the ``spline`` interpolation method is selected.
+``effort`` command interface claim လုပ်သော controllers များအတွက် effort trajectories ကို ခွင့်ပြုပြီး position feedback に ထပ်ဖြည့်သော feed-forward effort အဖြစ် သတ်မှတ်သည်။ Effort ကို position, velocity, acceleration များနှင့် သီးခြား စီမံသည်။ ``spline`` interpolation method ရွေးထားပါက effort အတွက် linear interpolation အသုံးပြုသည်။
 
-Visualized Examples
+မြင်ယောင်ပြဥပမာများ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-To visualize the difference of the different interpolation methods and their inputs, different trajectories defined at a 0.5s grid and are sampled at a rate of 10ms.
+Interpolation methods များနှင့် ၎င်းတို့၏ inputs အကြားကွာခြားချက်ကို မြင်ယောင်ရန် 0.5s grid ဖြင့်သတ်မှတ် trajectory များကို 10ms rate ဖြင့် sample လုပ်ထားသည်။
 
 * Sampled trajectory with linear spline if position is given only:
 
@@ -71,9 +64,7 @@ To visualize the difference of the different interpolation methods and their inp
 * Sampled trajectory with the same positions-only points, with ``positions_upsampling`` disabled and enabled:
 
 .. note::
-  The linear strategy reports no acceleration, so only the enabled series is drawn in the bottom
-  plot. The last commanded state joins the solve as a waypoint at ``t=0``, so the motion leaves the
-  initial point without a step in acceleration.
+  Linear strategy သည် acceleration မပေးသောကြောင့် enabled series ကိုသာ bottom plot 内ရေးသည်။ နောက်ဆုံး command state ကို ``t=0`` waypoint အဖြစ် solve 内ပေါင်းထည့်ပြီး motion は acceleration step မပါဘဲ initial point မှ ထွက်သွားသည်။
 
 .. image:: spline_position_upsampling.png
   :alt: Sampled trajectory with positions-only points, with and without positions_upsampling
@@ -86,7 +77,7 @@ To visualize the difference of the different interpolation methods and their inp
 * Sampled trajectory if position and velocity is given:
 
 .. note::
-  If the same integration method was used (``Trajectory`` class uses Heun's method), then the ``spline`` method this gives identical results as above where velocity only was given as input.
+  Integration method အတူတူ အသုံးပြုပါက (``Trajectory`` class သည် Heun's method) ``spline`` method は velocity-only input case နှင့် တူညီသော ရလဒ်ပေးသည်။
 
 .. image:: spline_position_velocity.png
   :alt: Sampled trajectory if position and velocity is given
@@ -99,7 +90,7 @@ To visualize the difference of the different interpolation methods and their inp
 * Sampled trajectory if position, velocity, and acceleration points are given:
 
 .. note::
-  If the same integration method was used (``Trajectory`` class uses Heun's method), then the ``spline`` method this gives identical results as above where acceleration only was given as input.
+  Integration method အတူတူ အသုံးပြုပါက (``Trajectory`` class သည် Heun's method) ``spline`` method は acceleration-only input case နှင့် တူညီသော ရလဒ်ပေးသည်။
 
 .. image:: spline_position_velocity_acceleration.png
   :alt: Sampled trajectory with splines if position, velocity, and acceleration is given
@@ -112,7 +103,7 @@ To visualize the difference of the different interpolation methods and their inp
 * Sampled trajectory if the same position, velocity, and acceleration points as above are given but with the first point starting at ``t=0``:
 
 .. note::
-  If the first point is starting at ``t=0``, there is no interpolation from the initial point to the trajectory.
+  ပထမ point ကို ``t=0`` မှစပါက initial point မှ trajectory သို့ interpolation မရှိပါ။
 
 .. image:: spline_position_velocity_acceleration_initialpoint_notime.png
   :alt: Sampled trajectory with splines if position, velocity, and acceleration is given with nonzero initial point and first point starting at ``t=0``
@@ -131,55 +122,46 @@ Trajectory Replacement
 ---------------------------------
 *Parts of this documentation were originally published in the ROS 1 wiki under the* `CC BY 3.0 license <https://creativecommons.org/licenses/by/3.0/>`_. [#f1]_
 
-Joint trajectory messages allow to specify the time at which a new trajectory should start executing by means of the header timestamp, where zero time (the default) means "start now".
+Joint trajectory messages များတွင် header timestamp ဖြင့် trajectory အသစ် စတင်လုပ်ဆောင်ရမည့်အချိန်ကို သတ်မှတ်နိုင်ပြီး default zero time သည် "ယခုစတင်" ဟု ဆိုလိုသည်။
 
 .. note::
-  This behavior is implemented in ROS 2 via the ``allow_trajectory_replacement`` parameter
-  (default ``true``).
-  When enabled, a newly arriving trajectory is spliced into the active one exactly as described below,
-  rather than discarding it. ``speed_scaling`` continues to govern how fast the trajectory is
-  executed, while the header timestamp still selects *when* the handoff occurs: it is honoured as a
-  wall-clock instant whatever the scaling factor. The handoff anchor is sampled from the active
-  trajectory at that instant, so the transition is velocity-continuous and free of position jumps.
+  ဤ behavior ကို ROS 2 内 ``allow_trajectory_replacement`` parameter (default ``true``) ဖြင့် အကောင်အထည်ဖော်သည်။
+  Enable ဖြစ်ပါက trajectory အသစ်သည် discard မခံဘဲ အောက်တွင်ဖော်ပြထားသည့်အတိုင်း active trajectory 内 splice လုပ်မည်။ ``speed_scaling`` သည် trajectory の speed ကို ဆက်စဉ်းစားပြီး header timestamp က handoff ဖြစ်မည့်အချိန်ကို သတ်မှတ်သည်။ scaling factor မည်သို့ရှိစေကာမူ wall-clock instant အဖြစ် လေးစားသည်။ Handoff anchor ကို active trajectory မှ ထို instant တွင် sample လုပ်သောကြောင့် transition は velocity-continuous ဖြစ်ပြီး position jumps မရှိ။
 
 .. warning::
-  One difference from ROS 1 remains: because ROS 2 uses a single monolithic trajectory, joints
-  omitted from a partial goal are re-sampled onto the new trajectory's time grid. With sparse new
-  waypoints, this re-interpolation may deviate slightly from the omitted joint's original path.
+  ROS 1 မှ ကွာခြားမှုတစ်ခု ရှိနေသေးသည်- ROS 2 သည် monolithic trajectory တစ်ခုသာ အသုံးပြုသောကြောင့် partial goal 内မပါသော joints များကို trajectory အသစ်၏ time grid 上 re-sample လုပ်သည်။ sparse new waypoints များရှိပါက re-interpolation は မပါသော joint の မူလလမ်းကြောင်းမှ အနည်းငယ် ကွာနိုင်သည်။
 
-The arrival of a new trajectory command does not necessarily mean that the controller will completely discard the currently running trajectory and substitute it with the new one.
-Rather, the controller will take the useful parts of both and combine them appropriately, yielding a smarter trajectory replacement strategy.
+trajectory command အသစ်ရောက်လာခြင်းသည် လက်ရှိ executeနေသော trajectory ကို အပြည့်အဝဖျက်ပြီး အသစ်ဖြင့် အစားထိုးသည် မဟုတ်ပါ။
+controller သည် နှစ်ခုစလုံး၏ အသုံးဝင်သော အစိတ်အပိုင်းများကိုယူပြီး သင့်တင့်စွာ ပေါင်းစပ်ကာ ပိုမိုထိရောက်သော replacement strategy ဖြစ်စေသည်။
 
-The steps followed by the controller for trajectory replacement are as follows:
+trajectory replacement အတွက် controller လုပ်ဆောင်သော အဆင့်များမှာ-
 
   + Get useful parts of the new trajectory: Preserve all waypoints whose time to be reached is in the future, and discard those with times in the past.
-    If there are no useful parts (ie. all waypoints are in the past) the new trajectory is rejected and the current one continues execution without changes.
+    အသုံးဝင်သော အစိတ်အပိုင်းမရှိပါက (waypoints အားလုံးအတိတ်内) trajectory အသစ်ကို ပယ်ချပြီး လက်ရှိ trajectory ကို ပြင်မဲ့ ဆက် execute လုပ်သည်။
 
   + Get useful parts of the current trajectory: Preserve the current trajectory up to the start time of the new trajectory, discard the later parts.
 
   + Combine the useful parts of the current and new trajectories.
 
-The following examples describe this behavior in detail.
+အောက်ပါဥပမာများတွင် ဤ behavior ကို အသေးစိတ် ရှင်းပြသည်။
 
-The first example shows a joint which is in hold position mode (flat grey line labeled *pos hold* in the figure below).
-A new trajectory (shown in red) arrives at the current time (now), which contains three waypoints and a start time in the future (*traj start*).
-The time at which waypoints should be reached (``time_from_start`` member of ``trajectory_msgs/JointTrajectoryPoint``) is relative to the trajectory start time.
+ပထမဥပမာသည် hold position mode 内ရှိ joint ကို ပြသည် (အောက်ပုံ内 *pos hold* ဟုညွှန်ထားသော flat grey line)။
+အနာဂတ် (*traj start*) start time နှင့် waypoints သုံးခုပါသော trajectory အသစ် (အနီ) ကို လက်ရှိအချိန်တွင် ရောက်လာသည်။
+waypoints ရောက်ရမည့်အချိန် (``trajectory_msgs/JointTrajectoryPoint`` の ``time_from_start`` member)သည် trajectory start time နှင့်နှိုင်းစဉ်ဖြစ်သည်။
 
-The controller splices the current hold trajectory at time *traj start* and appends the three waypoints.
-Notice that between now and *traj start* the previous position hold is still maintained, as the new trajectory is not supposed to start yet.
-After the last waypoint is reached, its position is held until new commands arrive.
+controller သည် လက်ရှိ hold trajectory ကို *traj start* အချိန်တွင် splice လုပ်ပြီး waypoints သုံးခုကို ပေါင်းထည့်သည်။
+ယခုနှင့် *traj start* ကြားတွင် trajectory အသစ် မစတင်သေးသောကြောင့် ယခင် position hold ကို ဆက်ထားသည်။
+နောက်ဆုံး waypoint ရောက်ပြီးနောက် trajectory အသစ် command မရမချင်း position ကို hold လုပ်သည်။
 
 .. image:: new_trajectory.png
   :alt: Receiving a new trajectory.
 
 |
 
-The controller guarantees that the transition between the current and new trajectories will be smooth. Longer times to reach the first waypoint mean slower transitions.
+controller သည် လက်ရှိနှင့် trajectory အသစ်အကြား transition ကို smooth ဖြစ်စေသည်။ ပထမ waypoint သို့ ရောက်ရန်အချိန်ရှည်ပါက transition ပိုနှေးသည်။
 
-The next examples discuss the effect of sending the same trajectory to the controller with different start times.
-The scenario is that of a controller executing the trajectory from the previous example (shown in red),
-and receiving a new command (shown in green) with a trajectory start time set to either zero (start now),
-a future time, or a time in the past.
+နောက်ဥပမာများတွင် start time မတူညီသော trajectory တစ်ခုတည်းကို controller သို့ ပို့ခြင်း၏အကျိုးသက်ရောက်မှုကို ရှင်းပြသည်။
+အစောပိုင်းဥပမာ trajectory (အနီ) executeနေသော controller သည် start time ကို သုည (ယခုစ), အနာဂတ် သို့မဟုတ် အတိတ်အဖြစ်သတ်ထားသော command အသစ် (အစိမ်း) လက်ခံသည်။
 
 .. image:: trajectory_replacement_future.png
   :alt: Trajectory start time in the future.

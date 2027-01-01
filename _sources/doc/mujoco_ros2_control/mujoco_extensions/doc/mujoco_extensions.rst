@@ -1,32 +1,32 @@
 .. _custom_mujoco_extensions:
 
-Custom MuJoCo Extensions
+စိတ်ကြိုက် MuJoCo Extension များ
 ========================
 
-MuJoCo includes support for `custom extensions <https://mujoco.readthedocs.io/en/stable/programming/extension.html>`_ that can be loaded directly into the application at runtime.
-This gives developers the ability to interact with the simulation at a very low level, and to connect custom applications that work directly with the ``Simulate`` application.
-To build custom extensions, follow the guide in the upstream documentation.
+MuJoCo တွင် runtime တွင် application ထဲသို့ တိုက်ရိုက် load လုပ်နိုင်သော `စိတ်ကြိုက် extension <https://mujoco.readthedocs.io/en/stable/programming/extension.html>`_ အထောက်အပံ့ ပါဝင်သည်။
+၎င်းက တီထွင်သူများအား simulation ကို အလွန်နိမ့်သော level တွင် အပြန်အလှန်တုံ့ပြန်နိုင်စေပြီး ``Simulate`` application နှင့် တိုက်ရိုက်လုပ်ဆောင်သော စိတ်ကြိုက် application များကို ချိတ်ဆက်နိုင်စေသည်။
+စိတ်ကြိုက် extension များ တည်ဆောက်ရန် upstream documentation ရှိ လမ်းညွှန်ကို လိုက်နာပါ။
 
-Adding Extensions
+Extension များ ထည့်ခြင်း
 -----------------
 
-``mujoco_ros2_control`` automatically discovers and loads MuJoCo plugin libraries at runtime using the following mechanisms, in order:
+``mujoco_ros2_control`` က runtime တွင် အောက်ပါ နည်းလမ်းများအတိုင်း MuJoCo plugin library များကို အလိုအလျောက် ရှာဖွေပြီး load လုပ်သည်:
 
-1. **MUJOCO_PLUGIN_PATH**: Any directory in the colon-separated ``MUJOCO_PLUGIN_PATH`` environment variable.
-2. **Ament resource index**: Any ROS 2 package that registers itself as a ``mujoco_plugins`` resource provider.
-3. **Stock MuJoCo plugins**: Any ``.so`` files in ``mujoco_plugin/`` next to ``libmujoco.so`` or in ``../bin/mujoco_plugin/`` relative to it.
+1. **MUJOCO_PLUGIN_PATH**: colon ဖြင့် ခွဲထားသော ``MUJOCO_PLUGIN_PATH`` environment variable ရှိ directory မည်သည့်မဆို။
+2. **Ament resource index**: ကိုယ်ကို ``mujoco_plugins`` resource provider အဖြစ် မှတ်ပုံတင်ထားသော ROS 2 package မည်သည့်မဆို။
+3. **Stock MuJoCo plugins**: ``libmujoco.so`` အနားရှိ ``mujoco_plugin/`` သို့မဟုတ် ၎င်းနှင့် ဆက်စပ်၍ ``../bin/mujoco_plugin/`` ထဲရှိ ``.so`` ဖိုင်မည်သည့်မဆို။
 
-A library is only loaded once, so a plugin with the same filename found by an earlier mechanism takes precedence.
-If a later library is skipped because a same-named library was loaded from a different directory, a warning naming both paths is logged.
-Users should check the launch logs when starting if there are any issues finding plugins.
+library တစ်ခုကို တစ်ကြိမ်သာ load လုပ်သည်။ ထို့ကြောင့် ယခင်နည်းလမ်းဖြင့် တွေ့သော ဖိုင်နာမည်တူ plugin က ဦးစားပေးရရှိသည်။
+အမည်တူ library ကို အခြား directory မှ load လုပ်ထားသဖြင့် နောက်ပိုင်း library ကို ကျော်သွားပါက လမ်းကြောင်းနှစ်ခုလုံးကို ဖော်ပြသော သတိပေးချက်ကို log ထဲတွင် မှတ်တမ်းတင်မည်။
+plugin ရှာဖွေရေးပြဿနာရှိပါက စတင်သည့်အခါ launch log ကို စစ်ဆေးသင့်သည်။
 
-To add a new MuJoCo plugin to the system, create a standard ament package that builds a shared library and register it with the ament resource index.
-The ``mujoco_ros2_control`` node will find and load it automatically at startup.
+စနစ်ထဲသို့ MuJoCo plugin အသစ်ထည့်ရန် shared library တည်ဆောက်သော စံ ament package ဖန်တီးပြီး ament resource index တွင် မှတ်ပုံတင်ပါ။
+စတင်စဉ် ``mujoco_ros2_control`` node က ၎င်းကို အလိုအလျောက် ရှာဖွေပြီး load လုပ်မည်။
 
 CMakeLists.txt
 ~~~~~~~~~~~~~~
 
-A minimal ``CMakeLists.txt`` for a MuJoCo plugin package:
+MuJoCo plugin package အတွက် အနည်းဆုံး ``CMakeLists.txt``:
 
 .. code-block:: cmake
 
@@ -39,12 +39,12 @@ A minimal ``CMakeLists.txt`` for a MuJoCo plugin package:
     add_library(my_plugin SHARED src/my_plugin.cpp src/register.cpp)
     target_link_libraries(my_plugin PRIVATE mujoco::mujoco)
 
-    # Install the plugin .so into a known location
+    # plugin .so ကို သိသာသော တည်နေရာတွင် ထည့်သွင်းရန်
     install(TARGETS my_plugin
       LIBRARY DESTINATION lib/${PROJECT_NAME}/mujoco_plugin
     )
 
-    # Register with the ament resource index so mujoco_ros2_control discovers it
+    # mujoco_ros2_control က ရှာဖွေနိုင်ရန် ament resource index တွင် မှတ်ပုံတင်ခြင်း
     ament_index_register_resource(mujoco_plugins
       CONTENT "lib/${PROJECT_NAME}/mujoco_plugin")
 
@@ -52,11 +52,11 @@ A minimal ``CMakeLists.txt`` for a MuJoCo plugin package:
     ament_package()
 
 
-Using with ``simulate``
+``simulate`` နှင့် အသုံးပြုခြင်း
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-The standalone ``simulate`` application only loads plugins from the ``mujoco_plugin/`` directory next to its own binary.
-Users can attempt to install the plugin to that directory by adding a best-effort copy to ``CMakeLists.txt``:
+standalone ``simulate`` application က မိမိ binary အနီးရှိ ``mujoco_plugin/`` directory မှ plugin များကိုသာ load လုပ်သည်။
+အသုံးပြုသူများက အကောင်းဆုံးကြိုးပမ်း copy လုပ်ကိုင်ခြင်းကို ``CMakeLists.txt`` ထဲတွင် ထည့်ပြီး plugin ကို ထို directory သို့ ထည့်သွင်းနိုင်သည်:
 
 .. code-block:: cmake
 
@@ -74,38 +74,38 @@ Users can attempt to install the plugin to that directory by adding a best-effor
       ")
     endif()
 
-If the copy fails due to permissions, the warning message will include the exact ``cp`` command to run manually (e.g., with ``sudo``).
+permission အကြောင့် copy မအောင်မြင်ပါက သတိပေးစာတွင် manual အဖြစ် လုပ်ဆောင်ရမည့် တိကျသော ``cp`` command ကို ထည့်ပေးမည် (ဥပမာ ``sudo`` ဖြင့်)။
 
-Supported Extensions
+အထောက်အပံ့ပြု Extension များ
 --------------------
 
 3D Lidar (``mujoco.plugin.lidar``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This sensor uses ray casting to simulate lidar.
+ဤ sensor က lidar simulation အတွက် ray casting အသုံးပြုသည်။
 
-A ``lidar`` sensor is associated with a site and finds the nearest collision points from the site along a set of vectors.
-The vectors are determined by the size and field of view parameters.
+``lidar`` sensor တစ်ခုသည် site တစ်ခုနှင့် ဆက်စပ်ပြီး vector အစုတစ်လျှောက် site မှ အနီးဆုံး collision အမှတ်များကို ရှာဖွေသည်။
+vector များကို အရွယ်အစားနှင့် field of view parameter များက ဆုံးဖြတ်သည်။
 
-- ``resolution``: Horizontal and vertical ray count (e.g., ``"360 1"`` for a 2D scanner, ``"24 10"`` for 3D).
-- ``azimuth_range``: Min and max horizontal angles in radians (e.g., ``"-3.14159 3.14159"``).
-- ``elevation_range``: Min and max vertical angles in radians. For 2D sensors, a single value is sufficient (e.g., ``"0.0"``).
-- ``max_range``: Maximum detection distance in meters.
-- ``min_range``: Minimum detection distance in meters (optional, defaults to 0).
-- ``update_rate``: Sensor update frequency in Hz (optional, defaults to 1 Hz; ``0`` updates every timestep).
+- ``resolution``: အလျားလိုက်နှင့် ဒေါင်လိုက် ray အရေအတွက် (ဥပမာ 2D scanner အတွက် ``"360 1"``, 3D အတွက် ``"24 10"``)။
+- ``azimuth_range``: အလျားလိုက် ထောင့်နိမ့်/မြင့်ကို radians ဖြင့် (ဥပမာ ``"-3.14159 3.14159"``)။
+- ``elevation_range``: ဒေါင်လိုက် ထောင့်နိမ့်/မြင့်ကို radians ဖြင့်။ 2D sensor များအတွက် တန်ဖိုးတစ်ခုဖြင့် လုံလောက်သည် (ဥပမာ ``"0.0"``)။
+- ``max_range``: မက်တာဖြင့် အမြင့်ဆုံး စူးစမ်းတွေ့ရှိအကွာဝေး။
+- ``min_range``: မက်တာဖြင့် အနည်းဆုံး စူးစမ်းတွေ့ရှိအကွာဝေး (လိုချင်ပါက၊ မူလ 0)။
+- ``update_rate``: sensor update ကြိမ်နှုန်းကို Hz ဖြင့် (လိုချင်ပါက၊ မူလ 1 Hz၊ timestep တစ်ခုစီတွင် ``0`` update)။
 
-    * Setting an ``update_rate`` can drastically save time when calling ``mj_step``.
-    * This may be removed in future versions after the `interval attribute <https://mujoco.readthedocs.io/en/stable/modeling.html#sensors>`_ is available for sensors.
+    * ``update_rate`` သတ်မှတ်ခြင်းက ``mj_step`` ခေါ်ရာတွင် အချိန်အများကြီး ချွေတာနိုင်သည်။
+    * sensor များအတွက် `interval attribute <https://mujoco.readthedocs.io/en/stable/modeling.html#sensors>`_ ရရှိသောအခါ အနာဂတ်ဗားရှင်းတွင် ၎င်းကို ဖယ်ရှားနိုင်သည်။
 
-- ``async``: Whether or not to do raycasting synchronously or in a background thread.
+- ``async``: raycasting ကို synchronous သို့မဟုတ် background thread ဖြင့် လုပ်ဆောင်မည်လား။
 
-    * For high density sensors, background processing will help avoid blocking ``mj_step`` for long periods.
-    * Async processing requires a copy of the entirety of ``mjData``, so consumers should decide if the tradeoff is worth it.
-    * We recommend using the profiler in the simulate application to evaluate the timing differences.
+    * density မြင့်သော sensor များအတွက် background processing က ``mj_step`` ကို ကြာရှည်ကန့်သတ်ခြင်းမှ ကာကွယ်နိုင်သည်။
+    * async processing က ``mjData`` တစ်ခုလုံး၏ မိတ္တူလိုအပ်သဖြင့် အသုံးပြုသူများက tradeoff ကို ဆင်ခြင်သင့်သည်။
+    * timing ကွာခြားမှုများကို စိစစ်ရန် simulate application ရှိ profiler ကို အသုံးပြုရန် အကြံပြုပါသည်။
 
-Note that rays that hit nothing or fall outside the min/max range return ``-1``.
+ray မထိခြင်း သို့မဟုတ် min/max အကွာအဝေးပြင်ပတွင် ရှိခြင်းတွင် ``-1`` ပြန်ပေးသည်။
 
-Example MJCF for a 2D lidar sensor:
+2D lidar sensor အတွက် နမူနာ MJCF:
 
 .. code-block:: xml
 
@@ -127,7 +127,7 @@ Example MJCF for a 2D lidar sensor:
      <plugin name="2d_lidar" instance="2d_lidar" objtype="site" objname="lidar_sensor_frame"/>
    </sensor>
 
-For a 3D lidar, increase the vertical resolution and specify an elevation range.
+3D lidar အတွက် vertical resolution ကို တိုးပြီး elevation range ကို သတ်မှတ်ပါ။
 
 .. code-block:: xml
 

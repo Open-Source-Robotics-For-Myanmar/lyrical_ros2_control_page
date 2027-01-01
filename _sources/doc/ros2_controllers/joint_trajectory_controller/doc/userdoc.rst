@@ -5,19 +5,18 @@
 joint_trajectory_controller
 ===========================
 
-Controller for executing joint-space trajectories on a group of joints.
-The controller interpolates in time between the points so that their distance can be arbitrary.
-Even trajectories with only one point are accepted.
-Trajectories are specified as a set of waypoints to be reached at specific time instants,
-which the controller attempts to execute as well as the mechanism allows.
-Waypoints consist of positions, and optionally velocities and accelerations.
+joints အုပ်စု上 joint-space trajectories ကို လုပ်ဆောင်ရန် controller။
+controller သည် points အကြား အချိန်အလိုက် interpolate လုပ်ပြီး points အကွာအဝေးကို မည်မျှမဆို ရှိနိုင်သည်။
+point တစ်ခုတည်းသာပါသော trajectories များကိုပင် လက်ခံသည်။
+trajectories များကို သတ်မှတ်အချိန်တိုင်း ရောက်ရှိရန် waypoints စုအဖြစ် သတ်မှတ်ပြီး hardware ဖြင့် လုပ်ဆောင်နိုင်သလောက် controller က execute ရန် ကြိုးစားသည်။
+waypoints များတွင် positions ပါပြီး velocity/acceleration ကို ရွေးချယ် ထည့်နိုင်သည်။
 
 *Parts of this documentation were originally published in the ROS 1 wiki under the* `CC BY 3.0 license <https://creativecommons.org/licenses/by/3.0/>`_. *Citations are given in the respective section, but were adapted for the ROS 2 implementation.* [#f1]_
 
 Hardware interface types
 -------------------------------
 
-Currently, joints with hardware interface types ``position``, ``velocity``, ``acceleration``, and ``effort`` (defined `here <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp>`_) are supported in the following combinations as command interfaces:
+လက်ရှိတွင် hardware interface types ``position``၊ ``velocity``၊ ``acceleration`` နှင့် ``effort`` (`here <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp>`_ 内သတ်မှတ်) ကို command interfaces အဖြစ် အောက်ပါပေါင်းစပ်ပုံစံများဖြင့် ထောက်ပံ့သည်-
 
 * ``position``
 * ``position``, ``velocity``
@@ -26,54 +25,51 @@ Currently, joints with hardware interface types ``position``, ``velocity``, ``ac
 * ``effort``
 * ``position``, ``effort``
 
-This means that the joints can have one or more command interfaces, where the following control laws are applied at the same time:
+ဒါက joints များတွင် command interfaces တစ်မျိုး သို့မဟုတ် ပိုများ ရှိနိုင်ပြီး အောက်ပါ control laws များကို တစ်ပြိုင်နက် အသုံးပြုသည်-
 
-* For command interfaces ``position``, the desired positions are simply forwarded to the joints,
-* For command interfaces ``acceleration``, desired accelerations are simply forwarded to the joints.
-* For ``velocity`` command interfaces, the position+velocity trajectory following error is mapped to ``velocity`` commands through a PID loop if it is configured (:ref:`parameters`).
-* For ``effort`` command interface (without ``position`` command interface), the position+velocity trajectory following error is mapped to ``effort`` commands through a PID loop if it is configured (:ref:`parameters`). In addition, it adds trajectory's effort as feedforward effort to the PID output.
-* For ``position, effort`` command interface, PID loop is not used. If the trajectory contains effort, its value will be passed directly to the ``effort`` interface while the desired positions will be forwarded to the ``position`` interface. This could be useful for manipulation tasks where you need to add that extra force to maintain contact.
+* ``position`` command interfaces အတွက် desired positions ကို joints များသို့ တိုက်ရိုက် forward လုပ်သည်။
+* ``acceleration`` command interfaces အတွက် desired accelerations ကို joints များသို့ တိုက်ရိုက် forward လုပ်သည်။
+* ``velocity`` command interfaces အတွက် configure ထားပါက position+velocity trajectory following error ကို PID loop ဖြင့် ``velocity`` commands သို့ map လုပ်သည် (:ref:`parameters`)။
+* (``position`` မပါသော) ``effort`` command interface အတွက် configure ထားပါက position+velocity trajectory following error ကို PID loop ဖြင့် ``effort`` commands သို့ map လုပ်သည် (:ref:`parameters`)။ ထို့အပြင် trajectory の effort ကို feedforward effort အဖြစ် PID output に ထည့်သည်။
+* ``position, effort`` command interface အတွက် PID loop မသုံးပါ။ trajectory 内 effort ပါပါက ၎င်း၏ value ကို ``effort`` interface သို့ တိုက်ရိုက်ပို့ပြီး desired positions ကို ``position`` interface သို့ forward လုပ်သည်။ ဆက်သွယ်မှုထိန်းရန် အပိုအား လိုသော manipulation tasks အတွက် အသုံးဝင်သည်။
 
-This leads to the following allowed combinations of command and state interfaces:
+ဒါက အောက်ပါအတိုင်း ခွင့်ပြုသော command/state interface ပေါင်းစပ်ပုံစံများ ဖြစ်စေသည်-
 
-* With command interface ``position``, there are no restrictions for state interfaces.
-* With command interface ``velocity``:
+* ``position`` command interface ရှိပါက state interfaces 上 ကန့်သတ်ချက်မရှိ။
+* ``velocity`` command interface ရှိပါက-
 
-  * if command interface ``velocity`` is the only one, state interfaces must include  ``position, velocity`` .
+  * ``velocity`` တစ်မျိုးတည်းသာပါက state interfaces 内 ``position, velocity`` ပါရမည်။
 
-* With command interface ``effort`` or ``position, effort``, state interfaces must include  ``position, velocity``.
+* ``effort`` သို့မဟုတ် ``position, effort`` command interface ရှိပါက state interfaces 内 ``position, velocity`` ပါရမည်။
 
-* With command interface ``acceleration``, state interfaces must include  ``position, velocity``.
+* ``acceleration`` command interface ရှိပါက state interfaces 内 ``position, velocity`` ပါရမည်။
 
 Further restrictions of state interfaces exist:
 
 * ``velocity`` state interface cannot be used if ``position`` interface  is missing.
 * ``acceleration`` state interface cannot be used if ``position`` and ``velocity`` interfaces are not present.
 
-Example controller configurations can be found :ref:`below <ROS 2 interface>`.
+နမူနာ controller configurations များကို :ref:`below <ROS 2 interface>` တွင် ရှာနိုင်သည်။
 
 Other features
 --------------
 
-* Realtime-safe implementation.
-
-* Proper handling of wrapping (continuous) joints.
-
-* Robust to system clock changes: Discontinuous system clock changes do not cause discontinuities in the execution of already queued trajectory segments.
-
-* Optional smooth deceleration on cancel: Instead of abruptly holding position, the controller can decelerate joints to a stop using configurable per-joint deceleration limits. See :ref:`joint_trajectory_controller_decelerate_on_cancel`.
+* Realtime-safe implementation
+* Wrapping (continuous) joints များကို မှန်ကန်စွာ စီမံ
+* system clock ပြောင်းလဲမှုနှင့် ခံနိုင်- discontinuous system clock ပြောင်းလဲမှုများက queue 内ရှိ trajectory segments の execution 内 discontinuities မဖြစ်စေပါ။
+* cancel 時 ရွေးချယ်နိုင်သော smooth deceleration- position ကို abrupt hold မလုပ်ဘဲ configure လုပ်နိုင်သော joint တစ်ခုစီ deceleration limits ဖြင့် joints များကို stop သို့ decelerate လုပ်နိုင်သည်။ :ref:`joint_trajectory_controller_decelerate_on_cancel` ကို ကြည့်ပါ။
 
 
-Using Joint Trajectory Controller(s)
+Joint Trajectory Controller(s) အသုံးပြုခြင်း
 ------------------------------------
 
-The controller expects at least position feedback from the hardware.
-Joint velocities and accelerations are optional.
-Currently the controller does not internally integrate velocity from acceleration and position from velocity.
-Therefore if the hardware provides only acceleration or velocity states they have to be integrated in the hardware-interface implementation of velocity and position to use these controllers.
+controller သည် hardware မှ အနည်းဆုံး position feedback မျှော်မှန်းသည်။
+Joint velocities နှင့် accelerations များသည် မဖြစ်မနေမဟုတ်ပါ။
+လက်ရှိ controller သည် acceleration မှ velocity နှင့် velocity မှ position ကို internal integrate မလုပ်ပါ။
+hardware သည် acceleration သို့မဟုတ် velocity states သာပေးပါက controller အသုံးပြုရန် hardware-interface implementation 内 velocity နှင့် position integrate လုပ်ရမည်။
 
-The generic version of Joint Trajectory controller is implemented in this package.
-A yaml file for using it could be:
+Joint Trajectory controller の generic version ကို ဤ package 内အကောင်အထည်ဖော်ထားသည်။
+အသုံးပြုရန် yaml file နမူနာ-
 
    .. code-block:: yaml
 
@@ -114,24 +110,12 @@ A yaml file for using it could be:
 Ingesting positions-only action chunks
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Action policies (e.g. diffusion policy, ACT) emit *action chunks*: short trajectories of
-positions-only waypoints with no velocities and often no timing. Fed positions-only, the controller
-interpolates linearly (C0), yielding discontinuous velocities at every waypoint (see :ref:`trajectory
-representation <joint_trajectory_controller_trajectory_representation>` for the plotted comparison).
+Action policies (ဥပမာ diffusion policy, ACT) က *action chunks* — velocities မရှိ၊ timing မပါတတ်သော positions-only waypoints ပါသည့် အတို trajectory များကို ထုတ်သည်။ positions-only ဖြင့် ပေးပါက controller က linear (C0) interpolate လုပ်ပြီး waypoint တိုင်းတွင် discontinuous velocities ဖြစ်စေသည် (ပုံနှိုင်းယှဉ်အတွက် :ref:`trajectory representation <joint_trajectory_controller_trajectory_representation>` ကို ကြည့်ပါ)။
 
 ``positions_upsampling.enable`` solves the knot velocities of a global cubic spline for incoming
-positions-only messages on ``~/joint_trajectory``, upgrading them from C0 to C2. The state the
-controller last commanded is prepended as an extra waypoint at ``time_from_start = 0``, so the
-segment into the first waypoint is part of the solve and a chunk arriving mid-motion continues it
-rather than braking to a stop. The spline always ends at rest. Messages that already carry
-velocities pass through unchanged; the feature is off by default and has no effect when
-``interpolation_method`` is ``none``.
+``~/joint_trajectory`` 上 positions-only messages များကို C0 မှ C2 သို့ အဆင့်မြှင့်သည်။ controller の နောက်ဆုံး command state ကို ``time_from_start = 0`` တွင် extra waypoint အဖြစ် ရှေ့တွင်ထည့်ပြီး ပထမ waypoint သို့ segment ကို solve 内ပါဝင်စေသည်။ Mid-motion chunk ရောက်လာပါက stop မလုပ်ဘဲ ဆက်လုပ်သည်။ spline は အမြဲ rest သို့ဆုံးသည်။ Velocities ရှိပြီးသား messages မပြောင်းဘဲ pass လုပ်သည်။ Feature は default off ဖြစ်ပြီး ``interpolation_method=none`` ဖြစ်ပါက အကျိုးမရှိ။
 
-The extra waypoint is only prepended when the message has a zero ``header.stamp`` and its first
-waypoint sits at ``time_from_start > 0``. Both hold for chunks timed by ``policy_frequency``.
-Otherwise the solve falls back to a rest start (``v0 = 0``), and the chunk accelerates from a
-standstill into its first waypoint. The same fallback applies to the very first chunk after
-activation, before the controller has commanded anything.
+Message တွင် zero ``header.stamp`` နှင့် ပထမ waypoint の ``time_from_start > 0`` ဖြစ်ပါကသာ extra waypoint ကို ရှေ့တွင်ထည့်သည်။ မဟုတ်ပါက rest start (``v0 = 0``) သို့ fallback လုပ်ပြီး chunk は standstill မှ ပထမ waypoint သို့ accelerate လုပ်သည်။ Activation ပြီးနောက် ပထမ chunk အတွက် controller မ command မီလည်း fallback အတူတူ သက်ရောက်သည်။
 
 ``positions_upsampling.policy_frequency`` (double, Hz) synthesizes
 ``time_from_start = (i + 1) / policy_frequency`` for chunks that arrive without timing, placing the
@@ -154,18 +138,17 @@ strictly-increasing ``time_from_start``.
             policy_frequency: 30.0
 
    .. note::
-      Only the topic interface (``~/joint_trajectory``) is upsampled. ``FollowJointTrajectory``
-      action goals bypass this path and are not upsampled.
+      Topic interface (``~/joint_trajectory``) ကိုသာ upsample လုပ်သည်။ ``FollowJointTrajectory`` action goals များသည် ဤလမ်းကို ကျော်ပြီး upsample မလုပ်ပါ။
 
 
 Preemption policy [#f1]_
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Only one action goal can be active at any moment, or none if the topic interface is used. Path and goal tolerances are checked only for the trajectory segments of the active goal.
+တစ်ချိန်တွင် action goal တစ်ခုသာ active ဖြစ်နိုင်သည်၊ topic interface အသုံးပြုပါက ဘာမှမရှိနိုင်ပါ။ Path နှင့် goal tolerances များကို active goal の trajectory segments အတွက်သာ စစ်သည်။
 
-When an active action goal is preempted by another command coming from the action interface, the goal is aborted and the client is notified. The trajectory is replaced in a defined way, see :ref:`trajectory replacement <joint_trajectory_controller_trajectory_replacement>`.
+active action goal ကို action interface မှ အခြား command ဖြင့် preempt လုပ်ပါက goal ကို abort လုပ်ပြီး client ကို အသိပေးသည်။ trajectory ကို သတ်မှတ်နည်းဖြင့် အစားထိုးသည်၊ :ref:`trajectory replacement <joint_trajectory_controller_trajectory_replacement>` ကို ကြည့်ပါ။
 
-Sending an empty trajectory message from the topic interface (not the action interface) will override the current action goal and not abort the action.
+topic interface (action interface မဟုတ်) မှ အလွတ် trajectory message ပို့ပါက လက်ရှိ action goal ကို override လုပ်ပြီး action ကို abort မလုပ်ပါ။
 
 .. _ROS 2 interface:
 
@@ -175,24 +158,24 @@ Description of controller's interfaces
 References
 ,,,,,,,,,,,,,,,,,,
 
-(the controller is not yet implemented as chainable controller)
+(controller ကို chainable controller အဖြစ် မဖွံ့ဖြိုးရသေးပါ)
 
 States
 ,,,,,,,,,,,,,,,,,,
 
-The state interfaces are defined with ``joints`` and ``state_interfaces`` parameters as follows: ``<joint>/<state_interface>``.
+state interfaces များကို ``joints`` နှင့် ``state_interfaces`` parameters ဖြင့် အောက်ပါအတိုင်း သတ်မှတ်သည်- ``<joint>/<state_interface>``။
 
 Legal combinations of state interfaces are given in section `Hardware Interface Types`_.
 
 Commands
 ,,,,,,,,,
 
-There are two mechanisms for sending trajectories to the controller:
+controller သို့ trajectories ပို့ရန် နည်းလမ်းနှစ်မျိုးရှိသည်-
 
 * via action, see :ref:`actions <Actions>`
 * via topic, see :ref:`subscriber <Subscriber>`
 
-Both use the ``trajectory_msgs/msg/JointTrajectory`` message to specify trajectories, and require specifying values for all the controller joints (as opposed to only a subset) if ``allow_partial_joints_goal`` is not set to ``True``. For further information on the message format, see :ref:`trajectory representation <joint_trajectory_controller_trajectory_representation>`.
+နှစ်မျိုးစလုံးသည် trajectory သတ်မှတ်ရန် ``trajectory_msgs/msg/JointTrajectory`` message အသုံးပြုပြီး ``allow_partial_joints_goal=True`` မသတ်ထားပါက subset တစ်ခုသာမဟုတ် controller joints အားလုံး၏ values များကို သတ်မှတ်ရမည်။ message format အသေးစိတ်အတွက် :ref:`trajectory representation <joint_trajectory_controller_trajectory_representation>` ကို ကြည့်ပါ။
 
 .. _Actions:
 
@@ -200,9 +183,9 @@ Actions  [#f1]_
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 <controller_name>/follow_joint_trajectory [control_msgs::action::FollowJointTrajectory]
-  Action server for commanding the controller
+  controller ကို command လုပ်ရန် action server
 
-The primary way to send trajectories is through the action interface, and should be favored when execution monitoring is desired.
+trajectories ပို့ရန် အဓိကနည်းမှာ action interface ဖြစ်ပြီး execution monitoring လိုချင်ပါက ဦးစားပေးသင့်သည်။
 
 Action goals allow to specify not only the trajectory to execute, but also (optionally) path and goal tolerances. For details, see the `JointTolerance message <https://github.com/ros-controls/control_msgs/blob/master/control_msgs/msg/JointTolerance.msg>`_:
 
@@ -231,25 +214,25 @@ Subscriber [#f1]_
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 <controller_name>/joint_trajectory [trajectory_msgs::msg::JointTrajectory]
-  Topic for commanding the controller
+  controller ကို command လုပ်ရန် topic
 
-The topic interface is a fire-and-forget alternative. Use this interface if you don't care about execution monitoring.
-The goal tolerance specification is not used in this case, as there is no mechanism to notify the sender about tolerance violations. If state tolerances are violated, the trajectory is aborted and the current position is held.
-Note that although some degree of monitoring is available through the ``~/query_state`` service and ``~/controller_state`` topic it is much more cumbersome to realize than with the action interface.
+topic interface သည် fire-and-forget အခြားနည်းဖြစ်သည်။ execution monitoring မစိုးရပါက ဤ interface ကို အသုံးပြုပါ။
+ဤကိစ္စတွင် goal tolerance specification ကို အသုံးမပြုပါ၊ tolerance violate ဖြစ်လျှင် sender ကို အသိမပေးနိုင်သောကြောင့်ဖြစ်သည်။ state tolerances violate ဖြစ်ပါက trajectory ကို abort လုပ်ပြီး လက်ရှိ position ကို hold လုပ်သည်။
+``~/query_state`` service နှင့် ``~/controller_state`` topic ဖြင့် အချို့ monitoring ရနိုင်သော်လည်း action interface နဲ့နှိုင်းလျှင် အသုံးပြုရန် ပိုခက်ခဲသည်။
 
 
 Publishers
 ,,,,,,,,,,,
 
 <controller_name>/controller_state [control_msgs::msg::JointTrajectoryControllerState]
-  Topic publishing internal states with the update-rate of the controller manager
+  controller manager の update-rate ဖြင့် အတွင်းပိုင်း states များကို publish လုပ်သော topic
 
 
 Services
 ,,,,,,,,,,,
 
 <controller_name>/query_state [control_msgs::srv::QueryTrajectoryState]
-  Query controller state at any future time
+  အနာဂတ်အချိန်မည်သည့်အချိန်မဆို controller state ကို စုံစမ်းသည်
 
 
 Further information

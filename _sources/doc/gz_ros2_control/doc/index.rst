@@ -6,29 +6,29 @@
 gz_ros2_control
 =====================
 
-This is a ROS 2 package for integrating the *ros2_control* controller architecture with the `Gazebo <https://gazebosim.org/home>`__ simulator.
+ဤသည်မှာ *ros2_control* controller architecture ကို `Gazebo <https://gazebosim.org/home>`__ simulator နှင့် ပေါင်းစည်းရန် ရည်ရွယ်သော ROS 2 ပက်ကေ့ဂျ် ဖြစ်သည်။
 
-This package provides a Gazebo-Sim system plugin which instantiates a *ros2_control* controller manager and connects it to a Gazebo model.
+ဤပက်ကေ့ဂျ်သည် *ros2_control* controller manager ကို ဖန်တီးပြီး Gazebo မော်ဒယ်နှင့် ချိတ်ဆက်သော Gazebo-Sim system plugin ပေးသည်။
 
-Installation
+ထည့်သွင်းခြင်း
 ============
 
-Binary packages
+Binary ပက်ကေ့ဂျ်များ
 ---------------
-``gz_ros2_control`` is released for ROS 2 {DISTRO} on Ubuntu. To use it, you have to install ``ros-{DISTRO}-gz-ros2-control`` package, e.g., by running the following command:
+``gz_ros2_control`` ကို Ubuntu ပေါ်တွင် ROS 2 {DISTRO} အတွက် ထုတ်ဝေထားသည်။ အသုံးပြုရန် အောက်ပါ command ကို run ရန် ``ros-{DISTRO}-gz-ros2-control`` ပက်ကေ့ဂျ်ကို ထည့်သွင်းရမည်:
 
 .. code-block:: shell
 
   sudo apt install ros-{DISTRO}-gz-ros2-control ros-{DISTRO}-gz-ros2-control-demos
 
-Building from source
+Source မှ တည်ဆောက်ခြင်း
 --------------------
-To use latest yet-to-be-released features or use a non-default Gazebo combination (see the compatibility matrix in the `README <https://github.com/ros-controls/gz_ros2_control/tree/humble?tab=readme-ov-file#compatibility-matrix>`__ for currently supported combinations), you have to build the package from source.
+လက်ရှိမထွက်သေးသော နောက်ဆုံးအင်္ဂါရပ်များကို အသုံးပြုရန် သို့မဟုတ် မူလမဟုတ်သော Gazebo ပေါင်းစပ်မှုကို အသုံးပြုရန် (လက်ရှိအထောက်အပံ့ပေါင်းစပ်မှုများအတွက် `README <https://github.com/ros-controls/gz_ros2_control/tree/humble?tab=readme-ov-file#compatibility-matrix>`__ ရှိ compatibility matrix ကို ကြည့်) ပက်ကေ့ဂျ်ကို source မှ တည်ဆောက်ရမည်။
 
-Note that ``gz_ros2_control`` depends on the version of Gazebo that is provided by the Gazebo Vendor packages `gz_plugin_vendor <https://github.com/gazebo-release/gz_plugin_vendor>`__ and `gz_sim_vendor <https://github.com/gazebo-release/gz_sim_vendor>`__.
-Currently, for ROS 2 Jazzy and Rolling, the Gazebo version is Harmonic.
+``gz_ros2_control`` က Gazebo Vendor ပက်ကေ့ဂျ် `gz_plugin_vendor <https://github.com/gazebo-release/gz_plugin_vendor>`__ နှင့် `gz_sim_vendor <https://github.com/gazebo-release/gz_sim_vendor>`__ က ပေးသော Gazebo ဗားရှင်းကို မူတည်သည်။
+လက်ရှိ ROS 2 Jazzy နှင့် Rolling အတွက် Gazebo ဗားရှင်းသည် Harmonic ဖြစ်သည်။
 
-To compile ``gz_ros2_control`` from source, create a workspace, clone the correct branch of this repo and compile it:
+``gz_ros2_control`` ကို source မှ compile လုပ်ရန် workspace ဖန်တီးပြီး repository の branch မှန်ကို clone လုပ်ကာ compile လုပ်ပါ:
 
 .. code-block:: shell
 
@@ -39,45 +39,46 @@ To compile ``gz_ros2_control`` from source, create a workspace, clone the correc
   cd ~/gz_ros2_control_ws
   colcon build
 
-Using docker
+Docker အသုံးပြုခြင်း
 ---------------------------------
-Build the docker image
+docker image ကို တည်ဆောက်ပါ
 
 .. code-block:: shell
 
   cd Dockerfile
   docker build -t gz_ros2_control .
 
-and run the demo
+ပြီးနောက် demo ကို လုပ်ဆောင်ပါ
 
-1. Using Docker
+1. Docker အသုံးပြုခြင်း
 
-  Docker allows us to run the demo without the GUI if configured properly. The following command runs the demo without the GUI:
+  သင့်တော်စွာ configuration ပြုပါက Docker က demo ကို GUI မပါဘဲ လုပ်ဆောင်နိုင်သည်။ အောက်ပါ command က demo ကို GUI မပါဘဲ လုပ်ဆောင်သည်:
 
   .. code-block:: shell
 
     docker run -it --rm --name gz_ros2_control_demo --net host gz_ros2_control ros2 launch gz_ros2_control_demos cart_example_position.launch.py gui:=false
 
-  Then on your local machine, you can run the Gazebo client:
+  ထို့နောက် သင့် local စက်တွင် Gazebo client ကို လုပ်ဆောင်နိုင်သည်:
 
   .. code-block:: shell
 
     gz sim -g
 
 
-2. Using Rocker
+2. Rocker အသုံးပြုခြင်း
 
-  To run the demo with GUI we are going to use `rocker <https://github.com/osrf/rocker/>`__ which is a tool to run docker
-  images with customized local support injected for things like nvidia support. Rocker also supports user id specific files for cleaner
-  mounting file permissions. You can install this tool with the following `instructions <https://github.com/osrf/rocker/#installation>`__. (make sure you meet all of the `prerequisites <https://github.com/osrf/rocker/#prerequisites>`__.
+  Demo ကို GUI ဖြင့် လုပ်ဆောင်ရန် NVIDIA support ကဲ့သို့ customized local support ပါသော docker image
+  များကို လုပ်ဆောင်နိုင်သည့် `rocker <https://github.com/osrf/rocker/>`__ tool ကို အသုံးပြုမည်။
+  Rocker က mounting file permission ပိုမိုရှင်းလင်းစေရန် user id အလိုက် ဖိုင်များကိုလည်း အထောက်အပံ့ပြုသည်။
+  ဤtool ကို အောက်ပါ `instructions <https://github.com/osrf/rocker/#installation>`__ ဖြင့် ထည့်သွင်းနိုင်သည်။ (လိုအပ်သော `prerequisites <https://github.com/osrf/rocker/#prerequisites>`__ အားလုံး ပြည့်မီကြောင်း သေချာပါ)။
 
-  The following command will launch Gazebo:
+  အောက်ပါ command က Gazebo ကို စတင်မည်:
 
   .. code-block:: xml
 
     rocker --x11 --nvidia --name gz_ros2_control_demo gz_ros2_control:latest
 
-  The following commands allow the cart to be moved along the rail:
+  အောက်ပါ command များက cart ကို rail ပေါ်တွင် ရွှေ့နိုင်စေသည်:
 
   .. code-block:: xml
 
@@ -86,18 +87,18 @@ and run the demo
     ros2 run gz_ros2_control_demos example_position
 
 
-Add ros2_control tag to a URDF or SDF
+URDF သို့မဟုတ် SDF ထဲသို့ ros2_control tag ထည့်ခြင်း
 ==========================================
 
-Simple setup
+ရိုးရှင်းသော setup
 -----------------------------------------------------------
 
-To use *ros2_control* with your robot, you need to add some additional elements to your URDF or SDF.
-You should include the tag ``<ros2_control>`` to access and control the robot interfaces. We should
-include:
+သင့် robot အတွက် *ros2_control* အသုံးပြုရန် URDF သို့မဟုတ် SDF ထဲတွင် ထပ်မံ element အချို့ ထည့်ရမည်။
+robot interface များကို အသုံးပြု၊ ထိန်းချုပ်ရန် ``<ros2_control>`` tag ကို ထည့်သင့်သည်။
+ထည့်ရမည်မှာ:
 
-* a specific ``<plugin>`` for our robot
-* ``<joint>`` tag including the robot controllers: commands and states.
+* robot အတွက် သီးခြား ``<plugin>``
+* command နှင့် state များပါသော robot controller များကို ဖော်ပြသည့် ``<joint>`` tag
 
 .. code-block:: xml
 
@@ -118,10 +119,11 @@ include:
     </joint>
   </ros2_control>
 
-Using mimic joints in simulation
+simulation တွင် mimic joint အသုံးပြုခြင်း
 -----------------------------------------------------------
 
-To use ``mimic`` joints in *gz_ros2_control* you should define its parameters in your URDF or SDF, i.e, set the ``<mimic>`` tag to the mimicked joint (see the `URDF specification <https://wiki.ros.org/urdf/XML/joint>`__ or the `SDF specification <https://sdformat.org/spec/1.11/joint/#axis_mimic>`__)
+*gz_ros2_control* တွင် ``mimic`` joint အသုံးပြုရန် URDF သို့မဟုတ် SDF 内တွင် ၎င်း၏ parameter များကို သတ်မှတ်ရမည်။
+ဆိုလိုသည်မှာ mimicked joint သို့ ``<mimic>`` tag ကို သတ်မှတ်ရမည် (`URDF specification <https://wiki.ros.org/urdf/XML/joint>`__ သို့မဟုတ် `SDF specification <https://sdformat.org/spec/1.11/joint/#axis_mimic>`__ ကြည့်)။
 
 .. code-block:: xml
 
@@ -141,14 +143,14 @@ To use ``mimic`` joints in *gz_ros2_control* you should define its parameters in
     <limit effort="1000.0" lower="0" upper="0.38" velocity="10"/>
   </joint>
 
-The mimic joint must not have command interfaces configured in the ``<ros2_control>`` tag, but state interfaces can be configured.
+mimic joint တွင် ``<ros2_control>`` tag 内တွင် command interface မသတ်မှတ်ရပါ။ state interface များကို သတ်မှတ်နိုင်သည်။
 
-Using force-torque sensors in simulation
+simulation တွင် force-torque sensor အသုံးပြုခြင်း
 -----------------------------------------------------------
 
-To use ``force-torque`` sensors in *gz_ros2_control* you should define its parameters in your URDF or SDF (see the `SDF specification <https://sdformat.org/spec/1.12/sensor/#sensor_force_torque>`__)
+*gz_ros2_control* တွင် ``force-torque`` sensor အသုံးပြုရန် URDF သို့မဟုတ် SDF 内တွင် ၎င်း၏ parameter များကို သတ်မှတ်ရမည် (`SDF specification <https://sdformat.org/spec/1.12/sensor/#sensor_force_torque>`__ ကြည့်)။
 
-An example in SDF is shown here:
+SDF နမူနာကို အောက်တွင် ပြထားသည်:
 
 .. code-block:: xml
 
@@ -159,15 +161,16 @@ An example in SDF is shown here:
     <topic>force_torque_sensor</topic>
   </sensor>
 
-It is important to add this as ``reference`` sensor in the ``<gazebo>`` tag in your URDF file where the reference is the joint you will be attaching the force torque sensor to:
+URDF ဖိုင်内ရှိ ``<gazebo>`` tag တွင် ၎င်းကို force torque sensor တပ်ဆင်မည့် joint ကို reference အဖြစ်
+သတ်မှတ်ပြီး ``reference`` sensor အဖြစ် ထည့်သွင်းခြင်း အရေးကြီးသည်:
 
 .. code-block:: xml
 
   <gazebo reference="attached_joint">
-    <!-- If 'attached_joint' is of 'fixed' type,
-    setting 'preserveFixedJoint' to true will prevent the
-    links from being lumped together during the URDF to
-    SDF conversion. Otherwise, it can be omitted. -->
+    <!-- 'attached_joint' က 'fixed' အမျိုးအစားဖြစ်ပါက
+    'preserveFixedJoint' ကို true သတ်မှတ်ခြင်းက URDF မှ
+    SDF ပြောင်းသည့်အခါ link များကို ပေါင်းမသွားစေပါ။
+    မဖြစ်မနေမသတ်ရပါ။ -->
     <preserveFixedJoint>true</preserveFixedJoint>
     <sensor name="force_torque_sensor" type="force_torque">
       <update_rate>10.0</update_rate>
@@ -177,14 +180,14 @@ It is important to add this as ``reference`` sensor in the ``<gazebo>`` tag in y
     </sensor>
   </gazebo>
 
-Add the gz_ros2_control plugin
+gz_ros2_control plugin ထည့်ခြင်း
 ==========================================
 
-In addition to the *ros2_control* tags, a Gazebo plugin needs to be added to your URDF or SDF that
-actually parses the *ros2_control* tags and loads the appropriate hardware interfaces and
-controller manager. By default the *gz_ros2_control* plugin is very simple, though it is also
-extensible via an additional plugin architecture to allow power users to create their own custom
-robot hardware interfaces between *ros2_control* and Gazebo.
+*ros2_control* tag များအပြင် URDF သို့မဟုတ် SDF ထဲသို့ *ros2_control* tag များကို parse လုပ်ပြီး
+သင့်တော်သော hardware interface နှင့် controller manager ကို load လုပ်သည့် Gazebo plugin ထည့်ရမည်။
+မူလအနေဖြင့် *gz_ros2_control* plugin ရိုးရှင်းသည်။ သို့သော် power user များက
+*ros2_control* နှင့် Gazebo အကြား မိမိစိတ်ကြိုက် robot hardware interface ဖန်တီးနိုင်ရန်
+အပို plugin architecture ဖြင့် ချဲ့နိုင်သည်။
 
 .. tabs::
 
@@ -206,22 +209,21 @@ robot hardware interfaces between *ros2_control* and Gazebo.
         <parameters>$(find gz_ros2_control_demos)/config/cart_controller.yaml</parameters>
       </plugin>
 
-The *gz_ros2_control* ``<plugin>`` tag also has the following optional child elements:
+*gz_ros2_control* ``<plugin>`` tag တွင် အောက်ပါ optional child element များလည်း ရှိသည်:
 
-* ``<parameters>``: A YAML file with the configuration of the controllers. This element can be given multiple times to load multiple files.
-* ``<controller_manager_name>``: Set controller manager name (default: ``controller_manager``)
-* ``<hardware_init_timeout>``: Maximum time in seconds to wait for the controller manager to receive the ``robot_description`` and initialize the hardware.
-  If it expires, the plugin logs an error and the robot is not controlled. (default: ``0``, wait forever)
+* ``<parameters>``: controller configuration ပါသော YAML ဖိုင်။ ဖိုင်များစွာ load လုပ်ရန် ဤelement ကို အကြိမ်များစွာ ပေးနိုင်သည်။
+* ``<controller_manager_name>``: controller manager name သတ်မှတ်ခြင်း (မူလ: ``controller_manager``)
+* ``<hardware_init_timeout>``: controller manager က ``robot_description`` ရယူပြီး hardware initialize လုပ်မည့်အထိ စောင့်မည့်အကြာဆုံးစက္ကန့်။
+  timeout ဖြစ်ပါက plugin က error log လုပ်ပြီး robot ကို မထိန်းချုပ်ပါ။ (မူလ: ``0``၊ အမြဲတမ်းစောင့်)
 
-The following additional parameters can be set via child elements in the URDF/SDF or via ROS parameters in the YAML file above:
+အောက်ပါအပို parameter များကို URDF/SDF ရှိ child element ဖြင့် သို့မဟုတ် အထက် YAML ရှိ ROS parameter ဖြင့် သတ်မှတ်နိုင်သည်:
 
-* ``<hold_joints>``: if set to true (default), it will hold the joints' position if their interface was not claimed, e.g., the controller hasn't been activated yet.
-* ``<position_proportional_gain>``: Set the proportional gain used by the position command interface. (default: 0.1) It determines the joint velocity setpoint as
+* ``<hold_joints>``: true (မူလ) သတ်မှတ်ပါက interface ကို မclaim လုပ်ထားသည့် joint ၏ position ကို ထိန်းထားသည်။ ဥပမာ controller မactivate ရသေးခင်။
+* ``<position_proportional_gain>``: position command interface က အသုံးပြုသော proportional gain သတ်မှတ်ခြင်း။ (မူလ: 0.1) Joint velocity setpoint ကို
   ``joint_velocity = position_proportional_gain * joint_position_error * controller_manager_update_rate``.
-  See `Notes on the command interface`_ for the resulting closed-loop behavior and for the
-  stability bounds on this value.
+  ရလာသော closed-loop အပြုအမူနှင့် ၎င်းတန်ဖိုး၏ stability bound အတွက် `Notes on the command interface`_ ကို ကြည့်ပါ။
 
-or via ROS parameters:
+သို့မဟုတ် ROS parameter ဖြင့်:
 
 .. code-block:: yaml
 
@@ -230,7 +232,8 @@ or via ROS parameters:
       hold_joints: false
       position_proportional_gain: 0.5
 
-Additionally, one can specify a namespace and remapping rules, which will be forwarded to the controller_manager, the hardware component nodes and loaded controllers. Add the following ``<ros>`` section:
+namespace နှင့် remapping rule များကိုလည်း သတ်မှတ်နိုင်ပြီး controller_manager၊ hardware component node နှင့် load လုပ်ထားသော controller များထံ ပေးပို့မည်။
+အောက်ပါ ``<ros>`` section ကို ထည့်ပါ:
 
 .. tabs::
 
@@ -260,17 +263,19 @@ Additionally, one can specify a namespace and remapping rules, which will be for
         </ros>
       </plugin>
 
-Advanced: custom gz_ros2_control Simulation Plugins
+Advanced: စိတ်ကြိုက် gz_ros2_control Simulation Plugin များ
 -----------------------------------------------------------
 
-The *gz_ros2_control* Gazebo plugin also provides a pluginlib-based interface to implement custom interfaces between
-Gazebo and *ros2_control* for simulating more complex mechanisms (nonlinear springs, linkages, etc) or actuator dynamics.
+*gz_ros2_control* Gazebo plugin က pluginlib အခြေခံ interface ကိုလည်း ပေးသည်။ ၤင်းက Gazebo နှင့်
+*ros2_control* အကြား nonlinear spring၊ linkage စသည်နှင့် actuator dynamics ကဲ့သို့
+ပိုမိုရှုပ်ထွေးသော mechanism များကို simulation လုပ်ရန် စိတ်ကြိုက် interface တည်ဆောက်နိုင်စေသည်။
 
-These plugins must inherit the ``gz_ros2_control::GazeboSimSystemInterface``, which implements a simulated *ros2_control*
-``hardware_interface::SystemInterface``.
+ဤplugin များသည် simulation *ros2_control*
+``hardware_interface::SystemInterface`` ကို implementation လုပ်သော
+``gz_ros2_control::GazeboSimSystemInterface`` မှ inherit လုပ်ရမည်။
 
-The respective GazeboSimSystemInterface is specified in a URDF or SDF model and is loaded when the
-robot model is loaded. For example, the following XML will load a custom plugin instead:
+သက်ဆိုင်သော GazeboSimSystemInterface ကို URDF သို့မဟုတ် SDF မော်ဒယ်တွင် သတ်မှတ်ပြီး robot model load လုပ်သည့်အခါ load လုပ်သည်။
+ဥပမာ အောက်ပါ XML က စိတ်ကြိုက် plugin ကို load လုပ်မည်:
 
 .. tabs::
 
@@ -304,20 +309,20 @@ robot model is loaded. For example, the following XML will load a custom plugin 
         ...
       </plugin>
 
-The ``gz_ros2_control_demos/GazeboCustomSimSystem`` demonstrates how to implement actuator dynamics for a joint with
-velocity command interface by using a configurable low pass filter. Run
+``gz_ros2_control_demos/GazeboCustomSimSystem`` က configurable low pass filter ဖြင့်
+velocity command interface ပါ joint တစ်ခုအတွက် actuator dynamics ကို မည်သို့ implementation လုပ်ရမည်ကို ပြသသည်။ လုပ်ဆောင်ရန်:
 
 .. code-block:: shell
 
   ros2 launch gz_ros2_control_demos cart_example_velocity_custom_plugin.launch.py
 
-and compare it with the behavior of ``cart_example_velocity.launch.py`` using any plotting tool like plotjuggler.
+plotjuggler ကဲ့သို့ မည်သည့် plotting tool ဖြင့်မဆို ၎င်း၏ အပြုအမူကို ``cart_example_velocity.launch.py`` နှင့် နှိုင်းယှဉ်ပါ။
 
-Set up controllers
+Controller များ စနစ်ချခြင်း
 -----------------------------------------------------------
 
-Use the tag ``<parameters>`` inside ``<plugin>`` to set the YAML file with the controller configuration
-and use the tag ``<controller_manager_prefix_node_name>`` to set the controller manager node name.
+controller configuration ပါသော YAML ဖိုင် သတ်မှတ်ရန် ``<plugin>`` အတွင်းရှိ ``<parameters>`` tag ကို အသုံးပြုပါ။
+controller manager node name သတ်မှတ်ရန် ``<controller_manager_prefix_node_name>`` tag ကို အသုံးပြုပါ။
 
 .. tabs::
 
@@ -341,10 +346,10 @@ and use the tag ``<controller_manager_prefix_node_name>`` to set the controller 
         <controller_manager_prefix_node_name>controller_manager</controller_manager_prefix_node_name>
       </plugin>
 
-The following is a basic configuration of the controllers:
+အောက်ပါအရာမှာ controller များ၏ အခြေခံ configuration ဖြစ်သည်:
 
-- ``joint_state_broadcaster``: This controller publishes the state of all resources registered to a ``hardware_interface::StateInterface`` to a topic of type ``sensor_msgs/msg/JointState``.
-- ``joint_trajectory_controller``: This controller creates an action called ``/joint_trajectory_controller/follow_joint_trajectory`` of type ``control_msgs::action::FollowJointTrajectory``.
+- ``joint_state_broadcaster``: ဤ controller က ``hardware_interface::StateInterface`` သို့ မှတ်ပုံတင်ထားသော resource အားလုံး၏ state ကို ``sensor_msgs/msg/JointState`` အမျိုးအစား topic ထဲတွင် publish လုပ်သည်။
+- ``joint_trajectory_controller``: ဤ controller က ``control_msgs::action::FollowJointTrajectory`` အမျိုးအစားရှိ ``/joint_trajectory_controller/follow_joint_trajectory`` ဟု ခေါ်သော action ဖန်တီးသည်။
 
 .. literalinclude:: ../gz_ros2_control_demos/config/cart_controller_position.yaml
    :language: yaml
@@ -353,22 +358,22 @@ The following is a basic configuration of the controllers:
 gz_ros2_control_demos
 ==========================================
 
-There are some examples in the *gz_ros2_control_demos* package.
-To specify whether to use URDF or SDF, you can launch the demo in the following way (the default is URDF):
+*gz_ros2_control_demos* ပက်ကေ့ဂျ်တွင် နမူနာအချို့ရှိသည်။
+URDF သို့မဟုတ် SDF အသုံးပြုမည်ကို သတ်မှတ်ရန် အောက်ပါနည်းဖြင့် demo ကို စတင်နိုင်သည် (မူလ URDF ဖြစ်သည်):
 
 .. code-block:: shell
 
   ros2 launch gz_ros2_control_demos <launch file> description_format:=sdf
 
-Cart on rail
+Rail 上ရှိ cart
 -----------------------------------------------------------
 
-These examples allow to launch a cart in a 30 meter rail.
+ဤနမူနာများက 30 မီတာ rail 上ရှိ cart ကို စတင်နိုင်သည်။
 
 .. image:: img/gz_ros2_control.gif
   :alt: Cart
 
-You can run some of the example configurations by running the following commands:
+အောက်ပါ command များဖြင့် နမူနာ configuration အချို့ကို လုပ်ဆောင်နိုင်သည်:
 
 .. code-block:: shell
 
@@ -376,7 +381,7 @@ You can run some of the example configurations by running the following commands
   ros2 launch gz_ros2_control_demos cart_example_velocity.launch.py
   ros2 launch gz_ros2_control_demos cart_example_effort.launch.py
 
-When the Gazebo world is launched, you can run some of the following commands to move the cart.
+Gazebo world စတင်ပြီးနောက် cart ကို ရွှေ့ရန် အောက်ပါ command များအနက် အချို့ကို လုပ်ဆောင်နိုင်သည်:
 
 .. code-block:: shell
 
@@ -384,13 +389,13 @@ When the Gazebo world is launched, you can run some of the following commands to
   ros2 run gz_ros2_control_demos example_velocity
   ros2 run gz_ros2_control_demos example_effort
 
-Mobile robots
+Mobile robot များ
 -----------------------------------------------------------
 
 .. image:: img/diff_drive.gif
   :alt: DiffBot
 
-You can run some of the mobile robots running the following commands:
+အောက်ပါ command များဖြင့် mobile robot အချို့ကို လုပ်ဆောင်နိုင်သည်:
 
 .. code-block:: shell
 
@@ -399,19 +404,19 @@ You can run some of the mobile robots running the following commands:
   ros2 launch gz_ros2_control_demos ackermann_drive_example.launch.py
   ros2 launch gz_ros2_control_demos mecanum_drive_example.launch.py
 
-When the Gazebo world is launched you can run the following command to move the robots.
+Gazebo world စတင်ပြီးနောက် robot များကို ရွှေ့ရန် အောက်ပါ command ကို လုပ်ဆောင်နိုင်သည်:
 
 .. code-block:: shell
 
   ros2 run gz_ros2_control_demos example_mobile_robots --ros-args -p use_sim_time:=true
 
-You can also drive the robots from the keyboard using the following command:
+အောက်ပါ command ဖြင့် keyboard မှ robot များကိုလည်း မောင်းနှင်နိုင်သည်:
 
 .. code-block:: shell
 
   ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p use_sim_time:=true
 
-You can also manually publish on the ``/cmd_vel`` topic to drive the robots:
+robot များကို မောင်းနှင်ရန် ``/cmd_vel`` topic 上တွင် manual publish လုပ်နိုင်သည်:
 
 .. code-block:: shell
 
@@ -429,7 +434,7 @@ You can also manually publish on the ``/cmd_vel`` topic to drive the robots:
 Gripper
 -----------------------------------------------------------
 
-The following example shows a parallel gripper with a mimic joint:
+အောက်ပါနမူနာက mimic joint ပါသော parallel gripper ကို ပြသည်:
 
 .. code-block:: shell
 
@@ -438,80 +443,82 @@ The following example shows a parallel gripper with a mimic joint:
 .. image:: img/gz_gripper.gif
   :alt: Gripper
 
-To demonstrate the setup of the initial position and a position-mimicked joint in
-case of an effort command interface of the joint to be mimicked, run
+မော်ဒယ်လုပ်မည့် joint の effort command interface အတွက် initial position နှင့်
+position-mimicked joint setup ကို ပြသရန် အောက်ပါတို့ကို လုပ်ဆောင်ပါ:
 
 .. code-block:: shell
 
   ros2 launch gz_ros2_control_demos gripper_mimic_joint_example_effort.launch.py
 
-instead.
+အစား။
 
-Send example commands:
+နမူနာ command များ ပို့ခြင်း:
 
 .. code-block:: shell
 
   ros2 run gz_ros2_control_demos example_gripper
 
 
-Pendulum with passive joints (cart-pole)
+Passive joint ပါသော Pendulum (cart-pole)
 -----------------------------------------------------------
 
-The following example shows a cart with a pendulum arm:
+အောက်ပါနမူနာက pendulum arm ပါသော cart ကို ပြသည်:
 
 .. code-block:: shell
 
   ros2 launch gz_ros2_control_demos pendulum_example_effort.launch.py
   ros2 run gz_ros2_control_demos example_effort
 
-This uses the effort command interface for the cart's degree of freedom on the rail. To demonstrate that the physics of the passive joint of the pendulum is solved correctly even with the position command interface, run
+ၤင်းက rail 上 cart の degree of freedom အတွက် effort command interface ကို အသုံးပြုသည်။
+position command interface ဖြင့်လည်း pendulum の passive joint の physics ကို မှန်ကန်စွာ solve လုပ်ကြောင်း ပြရန် အောက်ပါတို့ကို လုပ်ဆောင်ပါ:
 
 .. code-block:: shell
 
   ros2 launch gz_ros2_control_demos pendulum_example_position.launch.py
   ros2 run gz_ros2_control_demos example_position
 
-Notes on the command interface
+command interface အကြောင်း မှတ်စု
 ==============================
 
-The *gz_ros2_control* plugin receives commands from the ROS2 Control controllers through various command interfaces
-and applies them to Gazebo simulated joints. Specifically, there are three types of command interfaces.
-Their current behavior is described below:
+*gz_ros2_control* plugin က ROS2 Control controller များမှ command interface များစွာဖြင့် command ရယူပြီး
+Gazebo simulation joint များတွင် အသုံးချသည်။ အထူးအားဖြင့် command interface အမျိုးအစား သုံးမျိုးရှိပြီး
+လက်ရှိအပြုအမူကို အောက်တွင် ဖော်ပြသည်:
 
-* **Effort Command Interface**: The force or torque requested by the controller is applied directly to the joint as is.
-* **Velocity Command Interface**: The velocity requested by the controller is applied directly to the joint as is.
-  Note that on some vehicle models, using the velocity command interface to drive the wheels may cause slippage and odometer errors.
-  This is because the wheels are accelerated to the required speed instantaneously, but the chassis cannot reach the same speed immediately.
-* **Position Command Interface**: The *gz_ros2_control* plugin controls the velocity of the joints to make them reach the position required by the controller.
-  The velocity is calculated as ``joint_velocity = position_proportional_gain * joint_position_error * controller_manager_update_rate``,
-  where ``position_proportional_gain`` is configurable as described above.
-  For those who are designing control systems: This means that the response of the joint is equivalent to a discrete-time first-order system.
-  The system's time constant is ``T = 1 / (position_proportional_gain * controller_manager_update_rate)``.
-  In theory, ``position_proportional_gain`` cannot be greater than 2 to maintain system stability, and cannot be greater than 1 to avoid oscillations.
+* **Effort Command Interface**: controller က တောင်းဆိုသော force သို့မဟုတ် torque ကို joint ပေါ်သို့ တိုက်ရိုက် အသုံးချသည်။
+* **Velocity Command Interface**: controller က တောင်းဆိုသော velocity ကို joint ပေါ်သို့ တိုက်ရိုက် အသုံးချသည်။
+  အချို့ vehicle model များတွင် velocity command interface ဖြင့် wheel မောင်းနှင်ခြင်းက wheel slippage နှင့် odometer error ဖြစ်စေနိုင်သည်။
+  အကြောင်းမှာ wheel များကို တောင်းဆိုမြန်နှုန်းသို့ ချက်ချင်း accelerate လုပ်သော်လည်း chassis က အမြန်နှုန်းတူကို ချက်ချင်း မရောက်နိုင်သောကြောင့်ဖြစ်သည်။
+* **Position Command Interface**: *gz_ros2_control* plugin က controller လိုချင်သော position ရောက်စေရန် joint の velocity ကို ထိန်းချုပ်သည်။
+  velocity ကို ``joint_velocity = position_proportional_gain * joint_position_error * controller_manager_update_rate`` ဖြင့် တွက်သည်။
+  ၎င်းတွင် ``position_proportional_gain`` ကို အထက်တွင် ဖော်ပြသလို configuration ပြုနိုင်သည်။
+  control system ဒီဇိုင်းဆွဲသူများအတွက် joint の response က discrete-time first-order system နှင့် ညီမျှသည်။
+  system の time constant မှာ ``T = 1 / (position_proportional_gain * controller_manager_update_rate)`` ဖြစ်သည်။
+  သီအိုရီအားဖြင့် stability ထိန်းထားရန် ``position_proportional_gain`` 2 ထက် မကြီးရ၊ oscillation မဖြစ်စေရန် 1 ထက် မကြီးရ။
 
-Notes on the controller update rate
+Controller update rate အကြောင်း မှတ်စု
 ===================================
 
-``gz_ros2_control`` reads state and updates the ``controller_manager`` on the first Gazebo physics
-step at which at least one controller period (``1 / update_rate``) has elapsed since the previous
-update.
+``gz_ros2_control`` က state ကို ဖတ်ပြီး ယခင် update မှ စ၍ controller period
+(``1 / update_rate``) အနည်းဆုံးတစ်ခု ကုန်ဆုံးပြီးပါက ပထမဆုံး Gazebo physics step တွင်
+``controller_manager`` ကို update လုပ်သည်။
 
-For the controllers to run at the configured ``update_rate``:
+controller များကို configuration ပြုထားသော ``update_rate`` တွင် လုပ်ဆောင်ရန်:
 
-* The physics step size (``<max_step_size>`` in the world's ``<physics>`` tag) must be less than or
-  equal to the controller update period.
-* The controller period should be an **integer multiple** of ``<max_step_size>`` (equivalently, the
-  physics update frequency ``1 / max_step_size`` should be an integer multiple of ``update_rate``).
+* physics step size (world の ``<physics>`` tag 内ရှိ ``<max_step_size>``) က
+  controller update period ထက် သို့မဟုတ် တူညီရမည်။
+* controller period က ``<max_step_size>`` の **ကိန်းပြည့်ဆတိုး** ဖြစ်ရမည်
+  (တူညီစွာ physics update frequency ``1 / max_step_size`` က ``update_rate`` の ကိန်းပြည့်ဆတိုး ဖြစ်ရမည်)။
 
-If the controller period is not an integer multiple of the physics step, every update waits until
-the next physics step, rounding the effective period up to
-``ceil(control_period / max_step_size) * max_step_size`` and lowering the actual loop rate. For
-example, with ``update_rate: 750`` (period ``1.333333 ms``) and Gazebo's default
-``<max_step_size>0.001</max_step_size>`` (``1 ms``), the plugin updates every 2 steps
-(``2 ms``), yielding an effective rate of **500 Hz** instead of 750 Hz.
+controller period က physics step の ကိန်းပြည့်ဆတိုး မဟုတ်ပါက update တစ်ခုစီသည် နောက် physics step
+အထိ စောင့်သည်။ effective period ကို
+``ceil(control_period / max_step_size) * max_step_size`` အဖြစ် ကုန်းပြီး actual loop rate ကိုနှိမ့်သည်။
+ဥပမာ ``update_rate: 750`` (period ``1.333333 ms``) နှင့် Gazebo မူလ
+``<max_step_size>0.001</max_step_size>`` (``1 ms``) ပါက plugin က step 2 ခုတိုင်အောင် update လုပ်သည်
+(``2 ms``)။ ၤင်းက effective rate ကို 750 Hz အစား **500 Hz** ဖြစ်စေသည်။
 
-To match a non-divisor controller rate such as ``750 Hz``, configure a smaller world physics step
-in your world SDF whose reciprocal is a multiple of ``update_rate`` (e.g., ``1500 Hz``):
+non-divisor controller rate ဖြစ်သော ``750 Hz`` နှင့် ကိုက်ညီရန် world SDF 内ရှိ
+ပိုမိုသေးငယ်သော world physics step ကို configuration ပြုပါ။ ၎င်း၏ reciprocal က
+``update_rate`` の ဆတိုး ဖြစ်ရမည် (ဥပမာ ``1500 Hz``):
 
 .. code-block:: xml
 
@@ -522,7 +529,8 @@ in your world SDF whose reciprocal is a multiple of ``update_rate`` (e.g., ``150
 
 .. note::
 
-  Because Gazebo and ``rclcpp`` store durations in integer nanoseconds, avoid truncating repeating
-  decimal step sizes: for ``750 Hz`` (``1,333,333 ns``), ``0.000666667`` (``666,667 ns``) triggers
-  updates every 2 steps (``~750 Hz``), whereas ``0.000666`` or ``0.000666666`` falls short at 2
-  steps and drops to 3 steps (``500 Hz``).
+  Gazebo နှင့် ``rclcpp`` က duration များကို integer nanosecond ဖြင့် သိမ်းသဖြင့်
+  repeating decimal step size ကို ချိုင်ခြင်း မလုပ်သင့်ပါ။ ``750 Hz`` (``1,333,333 ns``) အတွက်
+  ``0.000666667`` (``666,667 ns``) က step 2 ခုတိုင်အောင် update trigger လုပ်သည် (``~750 Hz``)။
+  သို့သော် ``0.000666`` သို့မဟုတ် ``0.000666666`` က step 2 ခုတွင် မလုံလောက်ဘဲ step 3 ခု
+  (``500 Hz``) သို့ ကျဆင်းသည်။

@@ -3,25 +3,24 @@
 .. _ros2_control_demos_example_5_userdoc:
 
 *************************************************************
-Example 5: Industrial robot with externally connected sensor
+ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်
 *************************************************************
 
-This example shows how an externally connected sensor can be accessed:
+ဤဥပမာသည် ပြင်ပမှချိတ်ဆက်ထားသော sensor ကို မည်သို့ အသုံးပြုမည်ကို ပြသသည်-
 
-* The communication is done using proprietary API to communicate with the robot control box.
-* Data for all joints is exchanged at once.
-* Sensor data are exchanged independently of joint data.
-* Examples: KUKA RSI and FTS connected to independent PC with ROS 2.
+* ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။
+* joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။
+* Sensor ဒေတာကို joint ဒေတာနှင့် သီးခြား ဖလှယ်သည်။
+* ဥပမာ- ROS 2 ပါသော သီးခြား PC တွင် KUKA RSI နှင့် FTS ကို ချိတ်ဆက်ထားခြင်း။
 
-A 3D Force-Torque Sensor (FTS) is simulated by generating random sensor readings via a hardware interface of
-type ``hardware_interface::SensorInterface``.
+``hardware_interface::SensorInterface`` အမျိုးအစား hardware interface မှ random sensor reading များ ဖန်တီး၍ 3D Force-Torque Sensor (FTS) ကို simulation ပြုလုပ်ထားသည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *RRBot* descriptions are working properly use following launch commands
+1. *RRBot* ဖော်ပြချက်များ ကောင်းစွာအလုပ်လုပ်ကြောင်း စစ်ဆေးရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
@@ -29,30 +28,30 @@ Tutorial steps
 
    .. note::
 
-    Getting the following output in terminal is OK: ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``.
-    This happens because ``joint_state_publisher_gui`` node need some time to start.
-    The ``joint_state_publisher_gui`` provides a GUI to generate  a random configuration for rrbot. It is immediately displayed in *RViz*.
+    Terminal တွင် အောက်ပါ output ရရှိခြင်းသည် ပုံမှန်ဖြစ်သည်- ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``။
+    ``joint_state_publisher_gui`` node စတင်ရန် အချိန်အနည်းငယ် လိုအပ်သောကြောင့် ဤသို့ဖြစ်သည်။
+    ``joint_state_publisher_gui`` သည် rrbot အတွက် ကျပန်း configuration တစ်ခု ဖန်တီးပေးသည့် GUI ဖြစ်ပြီး၊ ၎င်းကို *RViz* တွင် ချက်ချင်းပြသသည်။
 
 
-2. To start *RRBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+2. *RRBot* ဥပမာကို စတင်ရန် terminal တစ်ခုဖွင့်ပြီး ROS 2 workspace ကို source လုပ်ကာ အောက်ပါ command ဖြင့် launch file ကို လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_5 rrbot_system_with_external_sensor.launch.py
 
-   The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-   In starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-   This is only of exemplary purposes and should be avoided as much as possible in a hardware interface implementation.
+   Launch file သည် စက်ရုပ် hardware နှင့် controller များကို load လုပ်၍ စတင်ပေးပြီး *RViz* ကို ဖွင့်ပေးသည်။
+   စတင်အသုံးပြုသည့် terminal တွင် hardware implementation ၏ အတွင်းပိုင်း state များကို ပြသသော output အများအပြားကို တွေ့ရမည်။
+   ဤ output များသည် ဥပမာပြသရန်သာဖြစ်ပြီး hardware interface implementation တွင် ဖြစ်နိုင်သမျှ ရှောင်ကြဉ်သင့်သည်။
 
-   If you can see two orange and one yellow rectangle in in *RViz* everything has started properly.
-   Still, to be sure, let's introspect the control system before moving *RRBot*.
+   *RViz* တွင် လိမ္မော်ရောင် စတုဂံနှစ်ခုနှင့် အဝါရောင် စတုဂံတစ်ခုကို တွေ့ရပါက အားလုံး ကောင်းစွာစတင်နေပြီဖြစ်သည်။
+   သို့သော် သေချာစေရန် *RRBot* ကို မရွှေ့မီ control system ကို စစ်ဆေးကြည့်ကြပါစို့။
 
    .. note::
 
-    The launch file supports an optional ``use_wrench_transformer`` argument to enable the wrench transformer node.
-    See step 7 for details on using the wrench transformer feature.
+    Wrench transformer node ကို ဖွင့်ရန် launch file တွင် ရွေးချယ်အသုံးပြုနိုင်သော ``use_wrench_transformer`` argument ပါရှိသည်။
+    Wrench transformer လုပ်ဆောင်ချက်ကို အသုံးပြုပုံအသေးစိတ်အတွက် အဆင့် ၇ ကို ကြည့်ပါ။
 
-3. Check if the hardware interface loaded properly, by opening another terminal and executing
+3. Terminal အသစ်တစ်ခုဖွင့်ပြီး အောက်ပါ command ကို လုပ်ဆောင်ကာ hardware interface ကောင်းစွာ load ဖြစ်မဖြစ် စစ်ဆေးပါ-
 
    .. code-block:: shell
 
@@ -72,15 +71,15 @@ Tutorial steps
         tcp_fts_sensor/torque.x
         tcp_fts_sensor/torque.y
 
-   Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   Command interface ဘေးရှိ ``[claimed]`` marker သည် controller တစ်ခုက *RRBot* ကို command ပေးရန် အသုံးပြုနေကြောင်း ဖော်ပြသည်။
 
-   Now, let's introspect the hardware components with
+   အောက်ပါ command ဖြင့် hardware component များကို စစ်ဆေးကြည့်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_hardware_components
 
-   There are two hardware components, one for the robot and one for the sensor:
+   Hardware component နှစ်ခုရှိပြီး တစ်ခုမှာ စက်ရုပ်အတွက်ဖြစ်ကာ ကျန်တစ်ခုမှာ sensor အတွက်ဖြစ်သည်-
 
    .. code-block:: shell
 
@@ -99,7 +98,7 @@ Tutorial steps
                     joint1/position [available] [claimed]
                     joint2/position [available] [claimed]
 
-4. Check if controllers are running
+4. Controller များ လုပ်ဆောင်နေကြောင်း စစ်ဆေးပါ-
 
    .. code-block:: shell
 
@@ -111,9 +110,9 @@ Tutorial steps
     fts_broadcaster[force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster] active
     joint_state_broadcaster[joint_state_broadcaster/JointStateBroadcaster] active
 
-5. If you get output from above you can send commands to *Forward Command Controller*, either:
+5. အထက်ပါ output ရပါက *Forward Command Controller* သို့ command ပို့နိုင်သည်။ နည်းလမ်းမှာ-
 
-   #. Manually using ROS 2 CLI interface.
+   #. ROS 2 CLI interface ကို ကိုယ်တိုင်အသုံးပြုခြင်း။
 
       .. code-block:: shell
 
@@ -121,14 +120,14 @@ Tutorial steps
         - 0.5
         - 0.5"
 
-   #. Or you can start a demo node which sends two goals every 5 seconds in a loop
+   #. သို့မဟုတ် ၅ စက္ကန့်တိုင်း goal နှစ်ခုကို ထပ်ခါတလဲလဲ ပို့ပေးသည့် demo node ကို စတင်နိုင်သည်။
 
       .. code-block:: shell
 
          ros2 launch ros2_control_demo_example_5 test_forward_position_controller.launch.py
 
-   You should now see orange and yellow blocks moving in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started, e.g.
+   ယခု *RViz* တွင် လိမ္မော်ရောင်နှင့် အဝါရောင်တုံးများ ရွေ့လျားနေသည်ကို တွေ့ရမည်။
+   ထို့အပြင် launch file စတင်ထားသော terminal တွင် state များ ပြောင်းလဲနေသည်ကိုလည်း အောက်ပါဥပမာအတိုင်း တွေ့ရမည်-
 
    .. code-block:: shell
 
@@ -136,14 +135,14 @@ Tutorial steps
     [ros2_control_node-1]   0.50 for joint 'joint1'
     [ros2_control_node-1]   0.50 for joint 'joint2'
 
-6. Access wrench data from 2D FTS via
+6. 2D FTS မှ wrench ဒေတာကို အောက်ပါအတိုင်း access လုပ်ပါ-
 
    .. code-block:: shell
 
     ros2 topic echo /fts_broadcaster/wrench
 
-   shows the random generated sensor values, republished by *Force Torque Sensor Broadcaster* as
-   ``geometry_msgs/msg/WrenchStamped`` message
+   ဤ command သည် ကျပန်းဖန်တီးထားသော sensor တန်ဖိုးများကို *Force Torque Sensor Broadcaster* က
+   ``geometry_msgs/msg/WrenchStamped`` message အဖြစ် ပြန်လည်ထုတ်လွှင့်ထားသည်ကို ပြသသည်။
 
    .. code-block:: shell
 
@@ -162,45 +161,45 @@ Tutorial steps
         y: 0.647800624370575
         z: 1.7602499723434448
 
-   Wrench data are also visualized in *RViz*:
+   Wrench ဒေတာများကို *RViz* တွင်လည်း မြင်ယောင်ပြသထားသည်-
 
    .. image:: rrbot_wrench.png
     :width: 400
-    :alt: Revolute-Revolute Manipulator Robot with wrench visualization
+    :alt: Wrench ကို မြင်ယောင်ပြသထားသော Revolute-Revolute Manipulator Robot
 
-7. Access transformed wrench data in different frames using the *Wrench Transformer Node* (optional):
+7. (ရွေးချယ်နိုင်သည်) *Wrench Transformer Node* ကို အသုံးပြု၍ မတူညီသော frame များရှိ ပြောင်းလဲပြီး wrench ဒေတာကို ရယူပါ-
 
-   The launch file can optionally start a ``wrench_transformer_node`` that transforms wrench messages
-   from the sensor frame (``tool_link``) to other target frames using TF2. This feature is disabled by default.
+   Launch file တွင် sensor frame (``tool_link``) မှ အခြား target frame များသို့ TF2 ကို အသုံးပြု၍ wrench message များကို ပြောင်းလဲပေးသည့် ``wrench_transformer_node`` ကို ရွေးချယ်စတင်နိုင်သည်။
+   ဤလုပ်ဆောင်ချက်ကို မူလသတ်မှတ်ချက်အရ ပိတ်ထားသည်။
 
-   To enable the wrench transformer, launch with the ``use_wrench_transformer`` argument:
+   Wrench transformer ကို ဖွင့်ရန် ``use_wrench_transformer`` argument ဖြင့် launch လုပ်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_5 rrbot_system_with_external_sensor.launch.py use_wrench_transformer:=true
 
-   Once enabled, check available transformed wrench topics:
+   ဖွင့်ပြီးပါက ရရှိနိုင်သော ပြောင်းလဲထားသည့် wrench topic များကို စစ်ဆေးပါ-
 
    .. code-block:: shell
 
     ros2 topic list | grep wrench
 
-   You should see topics like:
+   အောက်ပါကဲ့သို့သော topic များကို တွေ့ရမည်-
 
    .. code-block:: shell
 
     /fts_wrench_transformer/base_link/wrench
     /fts_wrench_transformer/link1/wrench
 
-   View transformed wrench data in the ``base_link`` frame:
+   ``base_link`` frame ရှိ ပြောင်းလဲထားသော wrench ဒေတာကို ကြည့်ရန်-
 
    .. code-block:: shell
 
     ros2 topic echo /fts_wrench_transformer/base_link/wrench
 
-   The transformed wrench messages will have the same structure as the original wrench, but with
-   ``frame_id`` set to the target frame (e.g., ``base_link``) and the force/torque values transformed
-   to that coordinate frame.
+   ပြောင်းလဲထားသော wrench message များ၏ ဖွဲ့စည်းပုံသည် မူလ wrench နှင့် တူညီသော်လည်း
+   ``frame_id`` ကို target frame (ဥပမာ ``base_link``) အဖြစ် သတ်မှတ်ထားပြီး force/torque တန်ဖိုးများကို
+   ထို coordinate frame သို့ ပြောင်းလဲထားသည်။
 
    .. code-block:: shell
 
@@ -219,28 +218,28 @@ Tutorial steps
         y: <transformed_value>
         z: <transformed_value>
 
-   The wrench transformer configuration can be customized in the parameter file:
+   Wrench transformer ၏ configuration ကို parameter ဖိုင်တွင် စိတ်ကြိုက်ပြင်ဆင်နိုင်သည်-
    `wrench_transformer_params.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/bringup/config/wrench_transformer_params.yaml>`__
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `rrbot_system_with_external_sensor.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/bringup/launch/rrbot_system_with_external_sensor.launch.py>`__
-* Controllers yaml: `rrbot_with_external_sensor_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/bringup/config/rrbot_with_external_sensor_controllers.yaml>`__
+* Launch ဖိုင်: `rrbot_system_with_external_sensor.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/bringup/launch/rrbot_system_with_external_sensor.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `rrbot_with_external_sensor_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/bringup/config/rrbot_with_external_sensor_controllers.yaml>`__
 * Wrench transformer params: `wrench_transformer_params.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/bringup/config/wrench_transformer_params.yaml>`__
 * URDF: `rrbot_with_external_sensor_controllers.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/blob/{REPOS_FILE_BRANCH}/example_5/description/urdf/rrbot_system_with_external_sensor.urdf.xacro>`__
 
-  * Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   * ``ros2_control`` robot: `rrbot_system_position_only.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/description/ros2_control/rrbot_system_position_only.ros2_control.xacro>`__
   * ``ros2_control`` sensor: `external_rrbot_force_torque_sensor.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/description/ros2_control/external_rrbot_force_torque_sensor.ros2_control.xacro>`__
 
-* RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/description/rviz/rrbot.rviz>`__
-* Hardware interface plugin:
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/description/rviz/rrbot.rviz>`__
+* ဟာ့ဒ်ဝဲ interface plugin:
 
-  * robot `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/hardware/rrbot.cpp>`__
-  * sensor `external_rrbot_force_torque_sensor.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/hardware/external_rrbot_force_torque_sensor.cpp>`__
+  * စက်ရုပ်: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/hardware/rrbot.cpp>`__
+  * sensor: `external_rrbot_force_torque_sensor.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/hardware/external_rrbot_force_torque_sensor.cpp>`__
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
 * ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

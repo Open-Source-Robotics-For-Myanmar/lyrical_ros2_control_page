@@ -2,35 +2,32 @@
 
 .. _writing_new_controllers:
 
-Writing a new controller
+Controller အသစ်ရေးသားခြင်း
 ========================
 
-In this framework controllers are libraries, dynamically loaded by the controller manager using the `pluginlib <https://docs.ros.org/en/{DISTRO}/Tutorials/Beginner-Client-Libraries/Pluginlib.html>`_ interface.
-The following is a step-by-step guide to create source files, basic tests, and compile rules for a new controller.
+ဤ framework 内 controllers များသည် controller manager က `pluginlib <https://docs.ros.org/en/{DISTRO}/Tutorials/Beginner-Client-Libraries/Pluginlib.html>`_ interface ဖြင့် dynamically load လုပ်သော libraries ဖြစ်သည်။
+အောက်ပါအရာသည် controller အသစ်အတွက် source files, basic tests နှင့် compile rules ဖန်တီးရန် အဆင့်ဆင့်လမ်းညွှန်ဖြစ်သည်။
 
-1. **Preparing package**
+1. **Package ပြင်ဆင်ခြင်း**
 
-   If the package for the controller does not exist, then create it first.
-   The package should have ``ament_cmake`` as a build type.
-   Generally, you can use ``ros2 pkg create <controller_name_package> --build-type ament_cmake``.
-   Use the ``--help`` flag for more information on how to use this command.
-   There is also an option to create library source files and compile rules to help you in the following steps.
+   Controller အတွက် package မရှိပါက ဦးစွာဖန်တီးပါ။
+   Package の build type မှာ ``ament_cmake`` ဖြစ်ရမည်။
+   ပုံမှန်အားဖြင့် ``ros2 pkg create <controller_name_package> --build-type ament_cmake`` အသုံးပြုနိုင်သည်။
+   command အသေးစိတ်အတွက် ``--help`` flag အသုံးပြုပါ။
+   အောက်ပါအဆင့်များအတွက် library source files နှင့် compile rules ဖန်တီးရာတွင် ကူညီသော ရွေးချယ်မှုလည်း ရှိသည်။
 
-2. **Preparing source files**
+2. **Source files ပြင်ဆင်ခြင်း**
 
-   After creating the package, you should have at least ``CMakeLists.txt`` and ``package.xml`` files in it.
-   Create also ``include/<PACKAGE_NAME>/`` and ``src`` folders if they do not already exist.
-   In ``include/<PACKAGE_NAME>/`` folder add ``<controller_name>.hpp`` and ``<controller_name>.cpp`` in the ``src`` folder.
+   Package ဖန်တီးပြီးနောက် ``CMakeLists.txt`` နှင့် ``package.xml`` အနည်းဆုံးရှိရမည်။
+   မရှိပါက ``include/<PACKAGE_NAME>/`` နှင့် ``src`` folders ဖန်တီးပါ။
+   ``include/<PACKAGE_NAME>/`` 内 ``<controller_name>.hpp`` ထည့်ပြီး ``src`` folder 内 ``<controller_name>.cpp`` ထည့်ပါ။
 
-3. **Adding declarations into header file (.hpp)**
+3. **Header file (.hpp) 内 declarations ထည့်ခြင်း**
 
-   1. Take care that you use header guards. ROS 2-style is using ``#ifndef`` and ``#define`` preprocessor directives.
-
-   2. include ``"controller_interface/controller_interface.hpp"``.
-
-   3. Define a unique namespace for your controller. This is usually a package name written in ``snake_case``.
-
-   4. Define the class of the controller, extending ``ControllerInterface``. Now, your code should look similar to this:
+   1. Header guards အသုံးပြုပါ။ ROS 2 ပုံစံသည် ``#ifndef`` နှင့် ``#define`` preprocessor directives ဖြစ်သည်။
+   2. ``"controller_interface/controller_interface.hpp"`` ကို include လုပ်ပါ။
+   3. controller အတွက် unique namespace သတ်မှတ်ပါ။ ပုံမှန်အားဖြင့် ``snake_case`` package name ဖြစ်သည်။
+   4. ``ControllerInterface`` ကို extends လုပ်သော controller class သတ်မှတ်ပါ။ Code အောက်ပါပုံစံနှင့် တူမည်-
 
       .. code:: c++
 
@@ -51,110 +48,110 @@ The following is a step-by-step guide to create source files, basic tests, and c
 
          #endif  // <CONTROLLER_NAME>_HPP_
 
-   5. Add a constructor without parameters and the following public methods overriding the ``ControllerInterface`` definition: ``on_init``, ``command_interface_configuration``, ``state_interface_configuration``, ``on_configure``, ``on_activate``, ``on_deactivate``, ``update``.
-      For exact definitions check the ``controller_interface/controller_interface.hpp`` header or one of the controllers from `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_.
+   5. parameter မပါသော constructor နှင့် ``ControllerInterface`` の methods အောက်ပါ public methods များကို override လုပ်ပါ- ``on_init``၊ ``command_interface_configuration``၊ ``state_interface_configuration``၊ ``on_configure``၊ ``on_activate``၊ ``on_deactivate``၊ ``update``။
+      တိကျသော definitions အတွက် ``controller_interface/controller_interface.hpp`` သို့မဟုတ် `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ 内 controller တစ်ခုကို ကြည့်ပါ။
 
-   6. (Optional) The NodeOptions of the LifecycleNode can be personalized by overriding the default method ``define_custom_node_options``.
+   6. (ရွေးချယ်) LifecycleNode の NodeOptions ကို default method ``define_custom_node_options`` override ဖြင့် ပြင်နိုင်သည်။
 
-   7. (Optional) Often, controllers accept lists of joint names and interface names as parameters.
-      If so, you can add two protected string vectors to store those values.
+   7. (ရွေးချယ်) controllers များသည် joint names နှင့် interface names စာရင်းများကို parameters အဖြစ် လက်ခံတတ်သည်။
+      ထိုကိစ္စတွင် values များသိမ်းရန် protected string vectors နှစ်ခု ထည့်နိုင်သည်။
 
-4. **Adding definitions into source file (.cpp)**
+4. **Source file (.cpp) 内 definitions ထည့်ခြင်း**
 
-   1. Include the header file of your controller and add a namespace definition to simplify further development.
+   1. Controller の header file ကို include လုပ်ပြီး နောက်ထပ် development ပိုလွယ်အောင် namespace definition ထည့်ပါ။
 
-   2. (optional) Implement a constructor if needed. There, you could initialize member variables.
-      This could also be done in the ``on_init`` method.
+   2. (ရွေးချယ်) လိုအပ်ပါက constructor implement လုပ်ပါ။ ထိုတွင် member variables initialize လုပ်နိုင်သည်။
+      ``on_init`` method 内တွင်လည်း လုပ်နိုင်သည်။
 
-   3. Implement the ``on_init`` method. The first line usually calls the parent ``on_init`` method.
-      Here is the best place to initialize the variables, reserve memory, and most importantly, declare node parameters used by the controller. If everything works fine return ``controller_interface::CallbackReturn::SUCCESS`` or ``controller_interface::CallbackReturn::ERROR`` otherwise.
+   3. ``on_init`` method ကို implement လုပ်ပါ။ ပထမစာကြောင်းတွင် ပုံမှန်အားဖြင့် parent ``on_init`` ကို ခေါ်သည်။
+      variables initialize၊ memory reserve၊ အရေးကြီးဆုံး controller အသုံးပြုမည့် node parameters declare လုပ်ရန် အကောင်းဆုံးနေရာဖြစ်သည်။ အဆင်ပြေပါက ``controller_interface::CallbackReturn::SUCCESS``၊ မအောင်ပါက ``controller_interface::CallbackReturn::ERROR`` ပြန်ပေးပါ။
 
-   4. Write the ``on_configure`` method. Parameters are usually read here, and everything is prepared so that the controller can be started.
+   4. ``on_configure`` method ရေးပါ။ ပုံမှန်အားဖြင့် parameters ကို ဒီတွင်ဖတ်ပြီး controller စတင်နိုင်ရန် အားလုံး ပြင်ဆင်သည်။
 
-   5. Implement ``command_interface_configuration`` and ``state_interface_configuration`` where required interfaces are defined.
-      There are three options of the interface configuration ``ALL``, ``INDIVIDUAL``, and ``NONE`` defined in ``controller_interface/controller_interface.hpp"``.
-      ``ALL`` and ``NONE`` option will ask for access to all available interfaces or none of them. The ``INDIVIDUAL`` configuration needs a detailed list of required interface names. Those are usually provided as parameters.
-      The full interface names have structure ``<joint_name>/<interface_type>``.
+   5. လိုအပ်သော interfaces များ သတ်မှတ်သော ``command_interface_configuration`` နှင့် ``state_interface_configuration`` implement လုပ်ပါ။
+      ``controller_interface/controller_interface.hpp"`` 内သတ်ထားသည့် interface configuration ရွေးချယ်မှု သုံးမျိုးရှိသည်- ``ALL``၊ ``INDIVIDUAL`` နှင့် ``NONE``။
+      ``ALL`` က ရရှိနိုင် interfaces အားလုံး access တောင်းပြီး ``NONE`` က ဘာမှမတောင်းပါ။ ``INDIVIDUAL`` က လိုအပ် interface names の အသေးစိတ်စာရင်းလိုပြီး ၎င်းတို့ကို ပုံမှန်အားဖြင့် parameters မှပေးသည်။
+      Interface full names の ပုံစံမှာ ``<joint_name>/<interface_type>`` ဖြစ်သည်။
 
-   6. Implement the ``on_activate`` method with checking, and potentially sorting, the interfaces and assigning members' initial values.
-      This method is part of the real-time loop, therefore avoid any reservation of memory and, in general, keep it as short as possible.
+   6. Interfaces များကို စစ်/ sorting လုပ်ပြီး members の initial values သတ်မှတ်သော ``on_activate`` method implement လုပ်ပါ။
+      ဤ method は real-time loop の အစိတ်အပိုင်းဖြစ်သောကြောင့် memory reserve မလုပ်နှင့် အတိုဆုံးထားပါ။
 
-   7. Implement the ``on_deactivate`` method, which does the opposite of ``on_activate``.
-      In many cases, this method is empty.
-      This method should also be real-time safe as much as possible.
+   7. ``on_activate`` の တစ်ဆင့်ပြန်လုပ်သော ``on_deactivate`` method ကို implement လုပ်ပါ။
+      များစွာသောကိစ္စတွင် ဤ method ကို အလွတ်ထားနိုင်သည်။
+      ဤ method ကိုလည်း real-time-safe ဖြစ်အောင် ပြုလုပ်ပါ။
 
-   8. Implement the ``update`` method as the main entry point. The method should be implemented with `real-time <https://en.wikipedia.org/wiki/Real-time_computing>`_ constraints in mind.
-      When this method is called, the state interfaces have the most recent values from the hardware, and new commands for the hardware should be written into command interfaces.
+   8. အဓိက entry point အဖြစ် ``update`` method ကို implement လုပ်ပါ။ `real-time <https://en.wikipedia.org/wiki/Real-time_computing>`_ ကန့်သတ်ချက်များကို စဉ်းစားရမည်။
+      ဤ method ကို call သည့်အခါ state interfaces 内 hardware の နောက်ဆုံး values ရှိပြီး hardware အတွက် command အသစ်များကို command interfaces 内ရေးရမည်။
 
-   9. IMPORTANT: At the end of your file after the namespace is closed, add the ``PLUGINLIB_EXPORT_CLASS`` macro.
-      For this you will need to include the ``"pluginlib/class_list_macros.hpp"`` header.
-      As first parameters you should provide exact controller class, e.g., ``<controller_name_namespace>::<ControllerName>``, and as second the base class, i.e., ``controller_interface::ControllerInterface``.
+   9. IMPORTANT: Namespace ပိတ်ပြီးနောက် file の အဆုံးတွင် ``PLUGINLIB_EXPORT_CLASS`` macro ထည့်ပါ။
+      ၎င်းအတွက် ``"pluginlib/class_list_macros.hpp"`` header include လုပ်ရမည်။
+      ပထမ parameter အဖြစ် exact controller class (ဥပမာ ``<controller_name_namespace>::<ControllerName>``)၊ ဒုတိယအဖြစ် base class (``controller_interface::ControllerInterface``) ပေးပါ။
 
-5. **Writing export definition for pluginlib**
+5. **pluginlib အတွက် export definition ရေးခြင်း**
 
-   1. Create the ``<controller_name>.xml`` file in the package and add a definition of the library and controller's class which has to be visible for the pluginlib.
-      The easiest way to do that is to check other controllers in the `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ package.
+   1. Package 内 ``<controller_name>.xml`` ဖန်တီးပြီး pluginlib မျက်နှာပြုနိုင်သော library နှင့် controller class の definition ထည့်ပါ။
+      အလွယ်ကူဆုံးနည်းမှာ `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ package 内အခြား controllers များကို ကြည့်ခြင်းဖြစ်သည်။
 
-   2. Usually, the plugin name is defined by the package (namespace) and the class name, e.g.,
+   2. ပုံမှန်အားဖြင့် plugin name ကို package (namespace) နှင့် class name ဖြင့် သတ်မှတ်သည်၊ ဥပမာ-
       ``<controller_name_package>/<ControllerName>``.
-      This name defines the controller's type when the controller manager searches for it.
-      The other two parameters have to correspond to the definition done in macro at the bottom of the ``<controller_name>.cpp`` file.
+      controller manager ရှာသည့်အခါ ဤ name は controller type ကို သတ်မှတ်သည်။
+      ကျန် parameter နှစ်ခုသည် ``<controller_name>.cpp`` の အောက်ဆုံး macro definition နှင့် တူညီရမည်။
 
-6. **Writing simple test to check if the controller can be found and loaded**
+6. **Controller ရှာတွေ့/ load လုပ်နိုင်ခြင်းစစ်ရန် ရိုးရှင်းသော test ရေးခြင်း**
 
-   1. Create the folder ``test`` in your package, if it does not exist already, and add a file named ``test_load_<controller_name>.cpp``.
+   1. မရှိသေးပါက package 内 ``test`` folder ဖန်တီးပြီး ``test_load_<controller_name>.cpp`` ဖိုင်ထည့်ပါ။
 
-   2. You can safely copy the file's content for any controller defined in the `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ package.
+   2. `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ package 内 controller တစ်ခု၏ file content ကို ကူးနိုင်သည်။
 
-   3. Change the name of the copied test and in the last line, where controller type is specified put the name defined in ``<controller_name>.xml`` file, e.g., ``<controller_name_package>/<ControllerName>``.
+   3. ကူးထားသော test name ကိုပြောင်းပြီး controller type သတ်ထားသော နောက်ဆုံးစာကြောင်းတွင် ``<controller_name>.xml`` 内 name (ဥပမာ ``<controller_name_package>/<ControllerName>``) ထည့်ပါ။
 
-7. **Add compile directives into ``CMakeLists.txt`` file**
+7. **``CMakeLists.txt`` 内 compile directives ထည့်ခြင်း**
 
-   1. Under the line ``find_package(ament_cmake REQUIRED)`` add further dependencies.
+   1. ``find_package(ament_cmake REQUIRED)`` စာကြောင်းအောက်တွင် dependencies နောက်ထပ် ထည့်ပါ။
       Those are at least: ``controller_interface``, ``hardware_interface``, ``pluginlib``, ``rclcpp`` and ``rclcpp_lifecycle``.
 
-   2. Add a compile directive for a shared library providing the ``<controller_name>.cpp`` file as the source.
+   2. ``<controller_name>.cpp`` ကို source အဖြစ် shared library compile directive ထည့်ပါ။
 
-   3. Add targeted include directories for the library. This is usually only ``include``.
+   3. Library အတွက် targeted include directories ထည့်ပါ။ ပုံမှန်အားဖြင့် ``include`` သာဖြစ်သည်။
 
-   4. Add ament dependencies needed by the library. You should add at least those listed under 1.
+   4. Library လိုအပ်သော ament dependencies ထည့်ပါ။ အနည်းဆုံး 1 内စာရင်းသွင်းထားသည်များ ပါရမည်။
 
-   5. Export for pluginlib description file using the following command:
+   5. အောက်ပါ command ဖြင့် pluginlib description file export လုပ်ပါ-
 
       .. code:: cmake
 
          pluginlib_export_plugin_description_file(controller_interface <controller_name>.xml)
 
-   6. Add install directives for targets and include directory.
+   6. Targets နှင့် include directory အတွက် install directives ထည့်ပါ။
 
-   7. In the test section add the following dependencies: ``ament_cmake_gmock``, ``controller_manager``, ``hardware_interface``, ``ros2_control_test_assets``.
+   7. Test section 内 dependencies အောက်ပါတို့ထည့်ပါ- ``ament_cmake_gmock``၊ ``controller_manager``၊ ``hardware_interface``၊ ``ros2_control_test_assets``။
 
-   8. Add compile definitions for the tests using the ``ament_add_gmock`` directive.
-      For details, see how it is done for controllers in the `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ package.
+   8. ``ament_add_gmock`` directive ဖြင့် tests の compile definitions ထည့်ပါ。
+      အသေးစိတ်အတွက် `ros2_controllers <https://github.com/ros-controls/ros2_controllers>`_ package 内 controllers များ၏လုပ်ပုံကို ကြည့်ပါ။
 
-   9. (optional) Add your controller`s library into ``ament_export_libraries`` before ``ament_package()``.
+   9. (ရွေးချယ်) ``ament_package()`` မတိုင်မီ controller library ကို ``ament_export_libraries`` 内ထည့်ပါ။
 
-8. **Add dependencies into ``package.xml`` file**
+8. **``package.xml`` 内 dependencies ထည့်ခြင်း**
 
-   1. Add at least the following packages into ``<depend>`` tag: ``controller_interface``, ``hardware_interface``, ``pluginlib``, ``rclcpp`` and ``rclcpp_lifecycle``.
+   1. ``<depend>`` tag 内အနည်းဆုံး package များထည့်ပါ- ``controller_interface``၊ ``hardware_interface``၊ ``pluginlib``၊ ``rclcpp`` နှင့် ``rclcpp_lifecycle``။
 
-   2. Add at least the following package into ``<test_depend>`` tag: ``ament_add_gmock``, ``controller_manager``, ``hardware_interface``, and ``ros2_control_test_assets``.
+   2. ``<test_depend>`` tag 内အနည်းဆုံး အောက်ပါ packages ထည့်ပါ- ``ament_add_gmock``၊ ``controller_manager``၊ ``hardware_interface`` နှင့် ``ros2_control_test_assets``။
 
-9. **Compiling and testing the controller**
+9. **Controller compile နှင့် test လုပ်ခြင်း**
 
-   1. Now everything is ready to compile the controller using the ``colcon build --packages-select <controller_name_package>`` command.
-      Remember to go into the root of your workspace before executing this command.
+   1. အခု controller ကို ``colcon build --packages-select <controller_name_package>`` command ဖြင့် compile လုပ်ရန် အဆင်သင့်ဖြစ်ပြီ။
+      Command မလုပ်မီ workspace root သို့သွားရမည်။
 
-   2. If compilation was successful, source the ``setup.bash`` file from the install folder and execute ``colcon test --packages-select <controller_name_package>`` to check if the new controller can be found through ``pluginlib`` library and be loaded by the controller manager.
-
-
-That's it! Enjoy writing great controllers!
+   2. Compilation အောင်မြင်ပါက install folder 内ရှိ ``setup.bash`` ကို source လုပ်ပြီး ``colcon test --packages-select <controller_name_package>`` execute ပါ။ controller အသစ်ကို ``pluginlib`` ဖြင့် ရှာတွေ့ပြီး controller manager က load လုပ်နိုင်မလား စစ်သည်။
 
 
-Useful External References
+ပြီးပါပြီ! Controller ကောင်းများ ရေးသားပျော်ရွှင်ပါစေ!
+
+
+အသုံးဝင်သော ပြင်ပ References
 ---------------------------
 
 - `Templates and scripts for generating controllers shell <https://rtw.b-robotized.com/master/use-cases/ros2_control/setup_controller.html>`_
 
 
-  .. NOTE:: The script is currently only recommended to use with Humble, not compatible with the API from Jazzy and onwards.
+  .. NOTE:: Script ကို လက်ရှိ Humble အတွက်သာ အကြံပြုသည်။ Jazzy နှင့် အထက် API များနှင့် compatible မဟုတ်ပါ။

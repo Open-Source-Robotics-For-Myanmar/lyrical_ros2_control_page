@@ -2,67 +2,67 @@
 
 .. _ros2_control_demos_example_17_userdoc:
 
-Example 17: RRBot with Hardware Component that publishes diagnostics and status messages
+ဥပမာ ၁၇: Diagnostics နှင့် status message ထုတ်ပြန်သော Hardware Component ပါသော RRBot
 ========================================================================================
 
-This example shows how to publish diagnostics and status messages from a hardware component using ROS 2 features available within the ``ros2_control`` framework.
+ဤဥပမာသည် ``ros2_control`` framework အတွင်းရှိ ROS 2 လုပ်ဆောင်ချက်များဖြင့် hardware component တစ်ခုမှ diagnostics နှင့် status message များကို မည်သို့ ထုတ်ပြန်မည်ကို ပြသသည်။
 
-It is essentially the same as Example 1, but with a modified hardware interface plugin that demonstrates three methods for publishing status information:
+ဤဥပမာသည် အခြေခံအားဖြင့် Example 1 နှင့် တူသော်လည်း status information ထုတ်ပြန်ရန် နည်းလမ်းသုံးမျိုးကို ပြသသော ပြုပြင်ထားသော hardware interface plugin ပါဝင်သည်-
 
-1.  Using the standard ``diagnostic_updater`` on the default node to publish to the ``/diagnostics`` topic.
-2.  Using the Controller Manager's Executor to add a custom ROS 2 node for publishing to a separate, non-standard topic.
-3.  Using the framework managed default publisher, which publishes with a ``HardwareStatus`` message, this is the recommended way when you want to publish structured messages.
+1. မူလ node ပေါ်ရှိ စံ ``diagnostic_updater`` ကို အသုံးပြု၍ ``/diagnostics`` topic သို့ ထုတ်ပြန်ခြင်း။
+2. Controller Manager၏ Executor ဖြင့် ပုံမှန်မဟုတ်သော သီးခြား topic တစ်ခုသို့ ထုတ်ပြန်ရန် custom ROS 2 node ထည့်ခြင်း။
+3. framework က စီမံသော မူလ publisher ကို အသုံးပြု၍ ``HardwareStatus`` message ဖြင့် ထုတ်ပြန်ခြင်း။ structured message ထုတ်ပြန်လိုပါက ဤနည်းကို အကြံပြုသည်။
 
-Note: Structured messages mentioned above are in reference to `hardware_status roadmap <https://github.com/ros-controls/roadmap/blob/master/design_drafts/hardware_status.md>`__
+မှတ်ချက်: အထက်ဖော်ပြထားသော structured message များသည် `hardware_status roadmap <https://github.com/ros-controls/roadmap/blob/master/design_drafts/hardware_status.md>`__ ကို ရည်ညွှန်းသည်။
 
-See :ref:`Implementation Details of the Diagnostic Publisher <diagnostic_publisher_implementation>` and :ref:`Implementation Details of the Hardware Status Publisher <hardware_status_publisher_implementation>` for more information.
+အသေးစိတ်အတွက် :ref:`Diagnostic Publisher အကောင်အထည်ဖော်မှုအသေးစိတ် <diagnostic_publisher_implementation>` နှင့် :ref:`Hardware Status Publisher အကောင်အထည်ဖော်မှုအသေးစိတ် <hardware_status_publisher_implementation>` ကို ကြည့်ပါ။
 
-For *example_17*, the hardware interface plugin is implemented having only one interface.
+*example_17* အတွက် hardware interface plugin တွင် interface တစ်ခုသာ ပါဝင်အကောင်အထည်ဖော်ထားသည်။
 
-* The communication is done using proprietary API to communicate with the robot control box.
-* Data for all joints is exchanged at once.
-* Examples: KUKA RSI
+* ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။
+* joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။
+* ဥပမာ- KUKA RSI
 
-The *RRBot* URDF files can be found in the ``description/urdf`` folder.
+*RRBot* URDF ဖိုင်များကို ``description/urdf`` ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
-Follow the same basic steps as in Example 1. You can find the details here:
-:ref:`Example 1: RRBot System Position Only <ros2_control_demos_example_1_userdoc>`.
+Example 1 နှင့်အလားတူ အခြေခံအဆင့်များကို လိုက်နာပါ။ အသေးစိတ်ကို အောက်တွင် ကြည့်နိုင်သည်-
+:ref:`ဥပမာ ၁: RRBot System Position Only <ros2_control_demos_example_1_userdoc>`။
 
-This tutorial differs by including a hardware interface that publishes diagnostics using two different mechanisms:
+ဤသင်တန်းသည် မတူညီသော နည်းလမ်းနှစ်မျိုးဖြင့် diagnostics ထုတ်ပြန်သော hardware interface ပါဝင်ခြင်းဖြင့် ကွဲပြားသည်-
 
-1.  A **default node** is automatically provided to the hardware component. We use the standard ``diagnostic_updater`` library on this node to publish structured diagnostic data.
-2.  A **custom ROS 2 node** is created inside the hardware interface and added to the executor provided by the controller manager. This demonstrates a more manual approach useful for non-diagnostic topics.
+1. hardware component အတွက် **မူလ node** ကို အလိုအလျောက် ပေးထားသည်။ structured diagnostic data ထုတ်ပြန်ရန် ၎င်း node ပေါ်ရှိ စံ ``diagnostic_updater`` library ကို အသုံးပြုသည်။
+2. hardware interface အတွင်း **custom ROS 2 node** ကို ဖန်တီးပြီး controller manager ပေးသော executor တွင် ထည့်သည်။ ၎င်းသည် diagnostic မဟုတ်သော topic များအတွက် အသုံးဝင်သည့် ပိုမိုလက်ဖြင့်ထိန်းသော နည်းလမ်းကို ပြသသည်။
 
-as well as
+အပြင်-
 
-3.  A  **default publisher** is automatically created through steps detailed in :ref:`Implementation Details of the Hardware Status Publisher <hardware_status_publisher_implementation>`.
+3. :ref:`Hardware Status Publisher အကောင်အထည်ဖော်မှုအသေးစိတ် <hardware_status_publisher_implementation>` တွင် အသေးစိတ်ဖော်ပြထားသော အဆင့်များဖြင့် **မူလ publisher** ကို အလိုအလျောက် ဖန်တီးသည်။
 
-The nodes and topics:
+Node နှင့် topic များ-
 
-- Default node (via ``diagnostic_updater``):
+- မူလ node (``diagnostic_updater`` မှတဆင့်)-
 
-  - Is named after the hardware component (e.g., ``/RRBot``).
-  - Publishes periodically to the standard ``/diagnostics`` topic.
-  - Uses message type ``diagnostic_msgs/msg/DiagnosticArray``.
+  - hardware component အမည်ဖြင့် သတ်မှတ်သည် (ဥပမာ ``/RRBot``)။
+  - စံ ``/diagnostics`` topic သို့ အချိန်အလိုက် ထုတ်ပြန်သည်။
+  - ``diagnostic_msgs/msg/DiagnosticArray`` message type ကို အသုံးပြုသည်။
 
-- Custom node:
+- Custom node-
 
-  - Is named ``<hardware_name>_custom_node`` (e.g., ``/rrbot_custom_node``).
-  - Publishes on the topic ``/rrbot_custom_status``.
-  - Uses message type ``std_msgs/msg/String``.
-  - Sends a message every 2 seconds.
+  - ``<hardware_name>_custom_node`` ဟု အမည်ပေးသည် (ဥပမာ ``/rrbot_custom_node``)။
+  - ``/rrbot_custom_status`` topic တွင် ထုတ်ပြန်သည်။
+  - ``std_msgs/msg/String`` message type ကို အသုံးပြုသည်။
+  - ၂ စက္ကန့်တစ်ကြိမ် message ပို့သည်။
 
-- Default Publisher:
+- မူလ Publisher-
 
-  - Publishes on the topic ``/rrbot/hardware_status``.
-  - Uses message type ``control_msgs/msg/HardwareStatus``.
-  - Sends a message at rate specified by ``status_publish_rate`` parameter in ros2_control tag.
+  - ``/rrbot/hardware_status`` topic တွင် ထုတ်ပြန်သည်။
+  - ``control_msgs/msg/HardwareStatus`` message type ကို အသုံးပြုသည်။
+  - ros2_control tag ရှိ ``status_publish_rate`` parameter ဖြင့် သတ်မှတ်ထားသောနှုန်းဖြင့် message ပို့သည်။
 
-To check that the nodes are running and diagnostics are published correctly:
+Node များ လုပ်ဆောင်နေပြီး diagnostics ကောင်းစွာထုတ်ပြန်နေကြောင်း စစ်ရန်-
 
 .. tabs::
 
@@ -105,13 +105,13 @@ To check that the nodes are running and diagnostics are published correctly:
 
    .. group-tab:: Docker
 
-      Enter the running container shell first:
+      အလုပ်လုပ်နေသော container shell ကို ဦးစွာ ဝင်ပါ-
 
       .. code-block:: shell
 
          docker exec -it ros2_control_demos ./entrypoint.sh bash
 
-      Then run the same commands inside the container:
+      ထို့နောက် container အတွင်း တူညီသော command များကို လုပ်ဆောင်ပါ-
 
       .. code-block:: shell
 
@@ -123,7 +123,7 @@ To check that the nodes are running and diagnostics are published correctly:
          ros2 topic echo /rrbot_custom_status
          ros2 topic echo /rrbot/hardware_status
 
-The echoed messages should look similar to:
+Echo လုပ်ထားသော message များက အောက်ပါအတိုင်းမျိုး ဖြစ်မည်-
 
 .. code-block:: yaml
 
@@ -199,16 +199,16 @@ The echoed messages should look similar to:
 
 .. note::
 
-   The custom diagnostics node and its timer are created only if the executor is successfully passed to the hardware component. If you don't see the topic or node, ensure the hardware plugin is correctly implemented and that the controller manager is providing an executor.
+  custom diagnostics node နှင့် ယင်း၏ timer များကို executor ကို hardware component သို့ အောင်မြင်စွာ ပေးပို့ထားမှသာ ဖန်တီးသည်။ topic သို့မဟုတ် node မမြင်ရပါက hardware plugin ကို ကောင်းစွာအကောင်အထည်ဖော်ထားပြီး controller manager က executor ပေးနေကြောင်း သေချာပါစေ။
 .. _hardware_status_publisher_implementation:
 
-Implementation Details of the Hardware Status Publisher
+Hardware Status Publisher အကောင်အထည်ဖော်မှု အသေးစိတ်
 -------------------------------------------------------
-**1. Using the Framework-Managed Status Publisher (Recommended for HardwareStatus Messages)**
+**၁. Framework စီမံသော Status Publisher အသုံးပြုခြင်း (HardwareStatus Message အတွက် အကြံပြု)**
 
-   The ``ros2_control`` framework provides a built-in, real-time safe mechanism for publishing standardized hardware status via the ``control_msgs/msg/HardwareStatus`` message. This is the simplest and most robust way to provide detailed status messages. It is enabled by implementing two virtual methods in your hardware component.
+   ``ros2_control`` framework က ``control_msgs/msg/HardwareStatus`` message မှတဆင့် စံ hardware status ထုတ်ပြန်ရန် built-in၊ real-time safe နည်းလမ်းကို ပေးသည်။ ၧင်းသည် အသေးစိတ် status message များပေးရန် အရိုးရှင်းဆုံးနှင့် ခိုင်မာဆုံးနည်းဖြစ်သည်။ hardware component တွင် virtual method နှစ်ခု အကောင်အထည်ဖော်ခြင်းဖြင့် ဖွင့်နိုင်သည်။
 
-   a. **Override init_hardware_status_message**: This non-realtime method is called once during initialization. You must override it to define the **static structure** of your status message. This includes setting the ``hardware_id``, resizing the ``hardware_device_states`` vector, and for each device, resizing its specific status vectors (e.g., ``generic_hardware_status``) and populating static fields like ``device_id``.
+   a. **init_hardware_status_message ကို override လုပ်ခြင်း**: initialization ကာလတွင် တစ်ကြိမ်သာ ခေါ်သော non-realtime method ဖြစ်သည်။ status message၏ **static structure** သတ်မှတ်ရန် override လုပ်ရမည်။ ၎င်းတွင် ``hardware_id`` သတ်မှတ်ခြင်း၊ ``hardware_device_states`` vector အရွယ်ပြောင်းခြင်း၊ device တစ်ခုစီအတွက် မိမိ၏ status vector (ဥပမာ ``generic_hardware_status``) အရွယ်ပြောင်းခြင်းနှင့် ``device_id`` ကဲ့သို့ static field များဖြည့်ခြင်း ပါဝင်သည်။
 
       .. code-block:: cpp
 
@@ -232,7 +232,7 @@ Implementation Details of the Hardware Status Publisher
            return hardware_interface::CallbackReturn::SUCCESS;
          }
 
-   b. **Override update_hardware_status_message**: This real-time safe method is called from the framework's internal timer. You override it to **fill in the dynamic values** of the pre-structured message, typically by copying your hardware's internal state variables (updated in your ``read()`` method) into the fields of the message.
+   b. **update_hardware_status_message ကို override လုပ်ခြင်း**: framework ရှိ internal timer မှ ခေါ်သော real-time safe method ဖြစ်သည်။ ၎င်းကို override လုပ်၍ ကြိုတင်ဖွဲ့ထားသော message ရှိ **dynamic value** များကို ဖြည့်ရမည်။ ယေဘုယျအားဖြင့် hardware ၏ internal state variable များ (``read()`` method တွင် update လုပ်ထားသည်) ကို message field များသို့ မိတ္တူကူးသည်။
 
       .. code-block:: cpp
 
@@ -263,7 +263,7 @@ Implementation Details of the Hardware Status Publisher
            return hardware_interface::return_type::OK;
          }
 
-   c. **Enable in URDF**: To activate the publisher, add the ``status_publish_rate`` parameter to your ``<hardware>`` tag in the URDF. Setting it to 0.0 disabled the feature.
+   c. **URDF တွင် ဖွင့်ခြင်း**: publisher ကို active လုပ်ရန် URDF ရှိ ``<hardware>`` tag တွင် ``status_publish_rate`` parameter ထည့်ပါ။ 0.0 သတ်မှတ်ပါက လုပ်ဆောင်ချက် ပိတ်မည်။
 
       .. code-block:: xml
 
@@ -275,24 +275,24 @@ Implementation Details of the Hardware Status Publisher
            ...
          </ros2_control>
 
-      This will create a publisher on the topic ``/rrbot/hardware_status``.
+      ၎င်းသည် ``/rrbot/hardware_status`` topic တွင် publisher တစ်ခု ဖန်တီးမည်။
 
 .. _diagnostic_publisher_implementation:
 
-Implementation Details of the Diagnostic Publisher
+Diagnostic Publisher အကောင်အထည်ဖော်မှု အသေးစိတ်
 --------------------------------------------------
 
-This example demonstrates the two recommended ways for a hardware component to perform ROS 2 communications: using the standard ``diagnostic_updater`` on the default node, and creating a separate custom node added to the Controller Manager's executor.
+ဤဥပမာသည် hardware component က ROS 2 ဆက်သွယ်ရေး လုပ်ရန် အကြံပြုသော နည်းလမ်းနှစ်မျိုးကို ပြသသည်- မူလ node ပေါ်တွင် စံ ``diagnostic_updater`` အသုံးပြုခြင်းနှင့် Controller Manager၏ executor တွင် ထည့်သွင်းသော သီးခြား custom node ဖန်တီးခြင်း။
 
-**1. Using the ``diagnostic_updater`` with the Default Node (Standard Method)**
+**၁. မူလ Node ဖြင့် ``diagnostic_updater`` အသုံးပြုခြင်း (စံနည်းလမ်း)**
 
-The ``diagnostic_updater`` library is the standard ROS 2 tool for publishing diagnostics. It automatically handles timer creation and publishing to the ``/diagnostics`` topic, making it the preferred method. The ``HardwareComponentInterface`` provides a ``get_node()`` method to access the default node, which is passed to the updater.
+``diagnostic_updater`` library သည် diagnostics ထုတ်ပြန်ရန် စံ ROS 2 tool ဖြစ်သည်။ timer ဖန်တီးခြင်းနှင့် ``/diagnostics`` topic သို့ ထုတ်ပြန်ခြင်းကို အလိုအလျောက် စီမံသဖြင့် ဦးစားပေးနည်းလမ်း ဖြစ်သည်။ ``HardwareComponentInterface`` က မူလ node ကို access လုပ်နိုင်သော ``get_node()`` method ပေးပြီး ၎င်းကို updater သို့ ပေးပို့သည်။
 
-The key steps are:
+အဓိကအဆင့်များမှာ-
 
-1.  **Create an Updater**: Instantiate ``diagnostic_updater::Updater``, passing it the default node. The updater internally creates a publisher to ``/diagnostics`` and a periodic timer (default 1 Hz).
-2.  **Set Hardware ID**: Set a unique identifier for the hardware component.
-3.  **Add a Diagnostic Task**: Add a function that will be called periodically by the updater's internal timer. This function populates a ``DiagnosticStatusWrapper`` with the current status of the hardware.
+1. **Updater ဖန်တီးခြင်း**: မူလ node ကို ပေးပြီး ``diagnostic_updater::Updater`` ကို instantiate လုပ်ပါ။ updater က ``/diagnostics`` သို့ publisher နှင့် အချိန်ပေါက် timer (မူလ 1 Hz) ကို အတွင်း၌ ဖန်တီးသည်။
+2. **Hardware ID သတ်မှတ်ခြင်း**: hardware component အတွက် unique identifier သတ်မှတ်ပါ။
+3. **Diagnostic Task ထည့်ခြင်း**: updater ရှိ internal timer က အချိန်အလိုက် ခေါ်မည့် function ထည့်ပါ။ ထို function က hardware လက်ရှိအခြေအနေဖြင့် ``DiagnosticStatusWrapper`` ကို ဖြည့်သည်။
 
 .. code-block:: cpp
 
@@ -317,18 +317,18 @@ The key steps are:
   }
 
 
-**2. Creating a Custom Node with the Executor (Advanced Method)**
+**၂. Executor ဖြင့် Custom Node ဖန်တီးခြင်း (အဆင့်မြင့်နည်းလမ်း)**
 
-For non-diagnostic topics or when a separate node identity is required, a hardware component can create its own node and add it to the Controller Manager's executor.
+Diagnostic မဟုတ်သော topic သို့မဟုတ် သီးခြား node identity လိုအပ်သောအခါ hardware component က ကိုယ်ပိုင် node ဖန်တီး၍ Controller Manager၏ executor တွင် ထည့်နိုင်သည်။
 
-1.  **Receiving the Executor Reference**: The ``on_init`` method of the hardware interface is implemented with an updated signature that accepts ``HardwareComponentInterfaceParams``. This struct contains a weak pointer to the ``ControllerManager``'s executor.
+1. **Executor ရည်ညွှန်းချက် လက်ခံခြင်း**: hardware interface ရှိ ``on_init`` method ကို ``HardwareComponentInterfaceParams`` လက်ခံသည့် update လုပ်ထားသော signature ဖြင့် အကောင်အထည်ဖော်ထားသည်။ ၎င်း struct တွင် ``ControllerManager``၏ executor သို့ weak pointer ပါဝင်သည်။
 
 .. code-block:: cpp
 
       // Get Weak Pointer to Executor from HardwareComponentInterfaceParams
       executor_ = params.executor;
 
-2.  **Safely Accessing the Executor**: Before using the executor, its ``weak_ptr`` must be "locked" into a ``shared_ptr``. This is a crucial safety check to ensure the executor is still valid.
+2. **Executor ကို လုံခြုံစွာ အသုံးပြုခြင်း**: executor မသုံးမီ ၎င်း၏ ``weak_ptr`` ကို ``shared_ptr`` သို့ "lock" လုပ်ရမည်။ executor မှန်ကန်နေဆဲဖြစ်ကြောင်း သေချာစေရန် အရေးကြီးသော safety check ဖြစ်သည်။
 
 .. code-block:: cpp
 
@@ -341,7 +341,7 @@ For non-diagnostic topics or when a separate node identity is required, a hardwa
         return hardware_interface::CallbackReturn::ERROR;
       }
 
-3.  **Creating and Adding a Node**: Inside the locked scope, a standard ``rclcpp::Node`` is created. This new node is then added to the ``ControllerManager``'s executor. This allows the node's callbacks (e.g., for timers or subscriptions) to be processed by the same multi-threaded executor.
+3. **Node ဖန်တီး၍ ထည့်ခြင်း**: locked scope အတွင်း စံ ``rclcpp::Node`` ဖန်တီးသည်။ ဖန်တီးသော node အသစ်ကို ``ControllerManager``၏ executor တွင် ထည့်သည်။ ၎င်း node ရှိ callback များကို တူညီသော multi-threaded executor ဖြင့် လုပ်ဆောင်နိုင်သည်။
 
 .. code-block:: cpp
 
@@ -350,7 +350,7 @@ For non-diagnostic topics or when a separate node identity is required, a hardwa
       locked_executor->add_node(custom_status_node_->get_node_base_interface());
 
 
-4.  **Publishing Status Messages**: A publisher and a periodic wall timer are created on the new custom node. The timer's callback periodically publishes a status message, demonstrating that the node is alive and running alongside the main control loop.
+4. **Status Message ထုတ်ပြန်ခြင်း**: custom node အသစ်တွင် publisher နှင့် အချိန်ပေါက် wall timer တစ်ခု ဖန်တီးသည်။ timer callback က status message ကို အချိန်အလိုက် ထုတ်ပြန်ပြီး node က အဓိက control loop နှင့်အတူ လုပ်ဆောင်နေကြောင်း ပြသသည်။
 
 .. code-block:: cpp
 
@@ -361,9 +361,9 @@ For non-diagnostic topics or when a separate node identity is required, a hardwa
       custom_status_timer_ = custom_status_node_->create_wall_timer(
         2s, [this](){ /* ... lambda to publish message ... */ });
 
-**3. (Extra)Using the Default Node, but with a Custom Publisher**
+**၃. (အပို) Custom Publisher ပါသော မူလ Node အသုံးပြုခြင်း**
 
-This is not implemented in the example, but is also a viable option.
+ဤနည်းကို ဥပမာတွင် အကောင်အထည်မဖော်ထားသော်လည်း အသုံးဝင်သော ရွေးချယ်မှု ဖြစ်သည်။
 
 .. code-block:: cpp
 
@@ -377,28 +377,27 @@ This is not implemented in the example, but is also a viable option.
     }
 
 
-This pattern is the recommended approach for hardware components that need to perform their own ROS communications without interfering with the real-time control loop.
+real-time control loop ကို မနှောင့်ယှက်ဘဲ ကိုယ်ပိုင် ROS ဆက်သွယ်ရေး လုပ်ရန်လိုသော hardware component များအတွက် ဤပုံစံကို အကြံပြုသည်။
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 -------------------------
 
-* Launch file: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/bringup/launch/rrbot.launch.py>`__
-* Controllers yaml:
+* Launch ဖိုင်: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/bringup/launch/rrbot.launch.py>`__
+* Controller များ၏ YAML ဖိုင်:
 
   * `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/bringup/config/rrbot_controllers.yaml>`__
   * `rrbot_jtc.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/bringup/config/rrbot_jtc.yaml>`__
 
-* URDF file: `rrbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/description/urdf/rrbot.urdf.xacro>`__
+* URDF ဖိုင်: `rrbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/description/urdf/rrbot.urdf.xacro>`__
 
-  * Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   * ``ros2_control`` tag: `rrbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_1/description/ros2_control/rrbot.ros2_control.xacro>`__
 
-* RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
+* ဟာ့ဒ်ဝဲ interface plugin: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_17/hardware/rrbot.cpp>`__
 
-* Hardware interface plugin: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_17/hardware/rrbot.cpp>`__
 
-
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
   * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
   * ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

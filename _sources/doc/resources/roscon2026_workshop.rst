@@ -1,6 +1,6 @@
 .. _roscon2026_workshop:
 
-ROSCon 2026 Workshop
+ROSCon 2026 လက်တွေ့သင်တန်း
 =======================
 
 .. figure:: images/ROSCon2026.png
@@ -34,12 +34,12 @@ Copy & paste အတွက် အကောင်းဆုံးအတွေ့အ
 
   git clone https://github.com/ros-controls/roscon2026_control_workshop
 
-Slides
+တင်ဆက်မှုဆလိုက်များ
 ------
 
-:download:`Slides - Scaling ros2_control: From Async Hardware Drivers to RL Inference Engines <presentations/ROSCon2026_Workshop_From-async-hw-drivers-to-RL-inference-engines.pdf>`
+:download:`တင်ဆက်မှုဆလိုက်များ - ros2_control ကို ချဲ့ထွင်ခြင်း: Async ဟာ့ဒ်ဝဲ Driver များမှ RL Inference Engine များအထိ <presentations/ROSCon2026_Workshop_From-async-hw-drivers-to-RL-inference-engines.pdf>`
 
-လူများ (People)
+လူများ
 ------
 
 ဤလက်တွေ့သင်တန်းကို ပံ့ပိုးပေးသူများ-

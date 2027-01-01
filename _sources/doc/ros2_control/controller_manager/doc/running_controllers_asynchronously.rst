@@ -2,52 +2,41 @@
 
 .. _running_controllers_asynchronously:
 
-Running Controllers Asynchronously
-====================================
+Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း
+====================================================
 
-The ``ros2_control`` framework allows controllers to run asynchronously.
-This is useful when a controller's ``update()`` method contains blocking calls or requires more execution time that affects the controller manager's control loop period, which would
-otherwise affect the periodicity of the control loop causing overruns.
+``ros2_control`` framework က controller များကို asynchronous အနေဖြင့် လည်ပတ်စေနိုင်သည်။
+Controller တစ်ခု၏ ``update()`` method တွင် blocking call များ ပါဝင်သောအခါ သို့မဟုတ် controller manager၏ control loop period ကို ထိခိုက်စေမည့် အလုပ်လုပ်ချိန် ပိုကြာသောအခါ ဤနည်းလမ်းကို အသုံးပြုသည်။ ဤသို့မလုပ်ပါက control loop၏ လုပ်ဆောင်မှုကာလမတည်မငြိမ်ဖြစ်ပြီး overruns ဖြစ်နိုင်သည်။
 
-For example, if the ``update_rate`` for the controller manager is 100Hz, the sum of the
-execution times of all controllers' ``update()`` calls and hardware components ``read()``
-and ``write()`` calls must be below 10ms. If one controller requires 15ms of execution
-time, it cannot be executed synchronously without affecting the overall system update rate.
-Running such a controller asynchronously allows it to execute on a dedicated thread without
-blocking the main control loop.
+ဥပမာအားဖြင့် controller manager၏ ``update_rate`` ကို 100Hz သတ်မှတ်ထားပါက controller အားလုံး၏ ``update()`` call များနှင့် hardware component များ၏ ``read()`` နှင့် ``write()`` call များ၏ အလုပ်လုပ်ချိန်ပေါင်းသည် 10ms အောက်တွင် ရှိရမည်။ Controller တစ်ခု၏ အလုပ်လုပ်ချိန် 15ms လိုအပ်ပါက စနစ်၏ update rate တစ်ခုလုံးကို မထိခိုက်စေဘဲ synchronous အနေဖြင့် လည်ပတ်မရနိုင်ပါ။
+ထိုကဲ့သို့သော controller ကို asynchronous အနေဖြင့် လည်ပတ်စေခြင်းဖြင့် dedicated thread တစ်ခုပေါ်တွင် main control loop ကို မပိတ်ဆို့စေဘဲ လည်ပတ်နိုင်သည်။
 
 .. note::
-  The async update support is transparent to each controller implementation.
-  Any existing controller can be run asynchronously just by setting
-  the ``is_async`` parameter to ``true``.
+  Async update ပံ့ပိုးမှုသည် controller implementation တစ်ခုချင်းစီတွင် မျက်နှာစာမလိုအပ်ပါ။
+  ရှိပြီးသား controller များကို ``is_async`` parameter ကို ``true`` သတ်မှတ်ခြင်းဖြင့်သာ asynchronous အနေဖြင့် လည်ပတ်စေနိုင်သည်။
 
-Parameters
------------
+Parameters (ကန့်သတ်ချက်များ)
+--------------------------
 
-The following parameters are declared by ``controller_interface`` for every controller
-and can be set in the controller's configuration, e.g., to run it asynchronously:
+အောက်ပါ parameter များကို controller တစ်ခုစီအတွက် ``controller_interface`` က declare လုပ်ထားပြီး controller configuration တွင် asynchronous အနေဖြင့် လည်ပတ်စေရန် သတ်မှတ်နိုင်သည်။
 
 .. generate_parameter_library_details::
   ../../controller_interface/src/controller_interface_parameters.yaml
 
-Additional thread parameters can be set under the ``async_parameters`` namespace:
+အခြား thread parameter များကို ``async_parameters`` namespace အောက်တွင် သတ်မှတ်နိုင်သည်။
 
-* ``thread_priority``: (optional) The priority of the thread that runs the controller's
-  ``update()``. The priority is an integer value between 0 and 99. If not set, the thread
-  inherits the same priority as the controller manager thread.
-* ``cpu_affinity``: (optional) A list of CPU core IDs to pin the async thread to.
-  Default is an empty list, meaning the thread can run on any CPU core.
+* ``thread_priority``: (ရွေးချယ်နိုင်) Controller၏ ``update()`` ကို လည်ပတ်စေသည့် thread၏ priority ဖြစ်သည်။ ၎င်းသည် 0 မှ 99 ကြား integer value ဖြစ်သည်။ သတ်မှတ်မထားပါက controller manager threadနှင့် တူညီသော priority ကို inherit လုပ်သည်။
+* ``cpu_affinity``: (ရွေးချယ်နိုင်) Async thread ကို pin လုပ်မည့် CPU core ID စာရင်းဖြစ်သည်။
+  Default အနေနှင့် empty list ဖြစ်ပြီး thread ကို မည်သည့် CPU core တွင်မဆို လည်ပတ်စေနိုင်သည်။
 
 .. note::
-  The thread priority is only used when the controller runs asynchronously.
-  Asynchronous controller threads use the FIFO scheduling policy.
+  Thread priority ကို controller asynchronous အနေဖြင့် လည်ပတ်သောအခါသာ အသုံးပြုသည်။
+  Asynchronous controller thread များသည် FIFO scheduling policy ကို အသုံးပြုသည်။
 
-Examples
+နမူနာများ
 ---------
 
-The following example shows how to configure an asynchronous controller in a ROS 2
-YAML parameters file. The controller manager runs at 100Hz and the async controller
-is configured to run at 20Hz:
+အောက်ပါနမူနာသည် ROS 2 YAML parameter ဖိုင်တွင် asynchronous controller ကို မည်သို့ configure လုပ်ရမည်ကို ပြသသည်။ Controller manager ကို 100Hz တွင် လည်ပတ်စေပြီး async controller ကို 20Hz တွင် လည်ပတ်စေရန် configure လုပ်ထားသည်။
 
 .. code-block:: yaml
 
@@ -61,10 +50,9 @@ is configured to run at 20Hz:
         is_async: true
         update_rate: 20  # Hz
 
-This will result in the controller being triggered at 20Hz while the controller manager
-runs at 100Hz.
+ဤ configuration အရ controller manager 100Hz တွင် လည်ပတ်နေစဉ် controller ကို 20Hz တွင် trigger လုပ်မည်။
 
-Additional thread parameters can be configured using the ``async_parameters`` namespace:
+နောက်ထပ် thread parameter များကို ``async_parameters`` namespace ဖြင့် configure လုပ်နိုင်သည်။
 
 .. code-block:: yaml
 
@@ -77,41 +65,27 @@ Additional thread parameters can be configured using the ``async_parameters`` na
           thread_priority: 50
           cpu_affinity: [2, 4]
 
-The description of all parameters can be found in the `Common Controller Parameters
+Parameter အားလုံး၏ ဖော်ပြချက်ကို ``ros2_controllers`` documentation တွင် `Common Controller Parameters
 <https://control.ros.org/master/doc/ros2_controllers/doc/controllers_index.html#common-controller-parameters>`_
-section of the ``ros2_controllers`` documentation.
+အပိုင်းတွင် ကြည့်နိုင်သည်။
 
-Scheduling Behavior
+Scheduling အပြုအမူ
 --------------------
 
-From a design perspective, the controller manager functions as a scheduler that triggers
-updates for asynchronous controllers during the control loop.
+ဒီဇိုင်းအမြင်အရ controller managerသည် control loop အတွင်း asynchronous controller များ၏ update ကို trigger လုပ်သော scheduler အဖြစ် လုပ်ဆောင်သည်။
 
-The ``ControllerInterfaceBase`` calls ``AsyncFunctionHandler`` to handle the actual
-``update()`` callback of the controller. The ``AsyncFunctionHandler`` is part of the `realtime_tools
-<https://control.ros.org/rolling/doc/realtime_tools/doc/index.html>`__ package. This is the same mechanism used by the resource
-manager to support ``read()`` and ``write()`` operations for asynchronous hardware
-components (see :ref:`asynchronous_components`). When a controller is configured to run
-asynchronously, the controller interface creates an async handler during the controller's
-configuration phase and binds it to the controller's ``update()`` method. The async
-handler thread is created with either the same thread priority as the controller manager
-or the priority specified by the ``async_parameters.thread_priority`` parameter.
+``ControllerInterfaceBase``သည် controller၏ လက်တွေ့ ``update()`` callback ကို စီမံခန့်ခွဲရန် ``AsyncFunctionHandler``ကို ခေါ်သည်။ ``AsyncFunctionHandler``သည် `realtime_tools
+<https://control.ros.org/rolling/doc/realtime_tools/doc/index.html>`__ package၏ အစိတ်အပိုင်းဖြစ်သည်။ Resource managerက asynchronous hardware component များ၏ ``read()`` နှင့် ``write()`` operation ကို ပံ့ပိုးရာတွင် အသုံးပြုသော နည်းလမ်းတစ်ခုတည်းဖြစ်သည် (ကြည့်ရန်: :ref:`asynchronous_components`)။ Controller ကို asynchronous အနေဖြင့် configure လုပ်ပါက controller interfaceသည် configuration phase အတွင်း async handler ကိုဖန်တီးပြီး controller၏ ``update()`` method ကိုချိတ်သည်။ Async handler threadကို controller managerနှင့် တူညီသော thread priority ဖြင့် သို့မဟုတ် ``async_parameters.thread_priority`` parameter မှသတ်မှတ်ထားသော priority ဖြင့် ဖန်တီးသည်။
 
-When triggered by the controller manager, the async handler checks whether the previous
-trigger has completed and then calls the ``update()`` method. If the previous ``update()``
-is still running when the next trigger arrives, the previous result is reused and the
-controller manager prints a warning:
+Controller managerမှ trigger လုပ်သည့်အခါ async handlerသည် ယခင် trigger ပြီးစီးပြီလား စစ်ဆေးပြီးနောက် ``update()`` method ကိုခေါ်သည်။ နောက် trigger ရောက်လာချိန်တွင် ယခင် ``update()`` ရှိနေသေးပါက ယခင်ရလဒ်ကို ပြန်လည်အသုံးပြုပြီး controller managerသည် warning ထုတ်သည်။
 
 .. code-block:: console
 
    [ros2_control_node-1] [WARN] [1741626670.311533972] [example_async_controller]: The controller missed xx update cycles out of yy total triggers.
 
-If this warning appears frequently, the controller's ``update_rate`` should be reduced, as
-the computation is taking longer than the configured period allows.
+ဤ warning မကြာခဏပေါ်လာပါက computation လုပ်ဆောင်ချိန်သည် configure လုပ်ထားသော period ထက် ကြာနေလိမ့်မည်။ ထို့ကြောင့် controller၏ ``update_rate`` ကိုလျှော့ထားသင့်သည်။
 
-If the async controller's ``update()`` method throws an unhandled exception, the controller
-manager handles it the same way as for synchronous controllers — by deactivating the
-controller. An error message is printed similar to the following:
+Async controller၏ ``update()`` methodတွင် unhandled exception ဖြစ်ပေါ်ပါက controller managerသည် synchronous controller နည်းတူ controller ကို deactivate လုပ်၍ အဖြေပြန်မည်။ အောက်ပါပုံစံနှင့်တူသော error message ထုတ်ပေးမည်။
 
 .. code-block:: console
 
@@ -121,8 +95,8 @@ controller. An error message is printed similar to the following:
   [ros2_control_node-1] [ERROR] [1741629098.352940701] [controller_manager]: Deactivating controllers : [example_async_controller] as their update resulted in an error!
 
 
-See Also
----------
+ဆက်လက်ကြည့်ရှုရန်
+-----------------
 
-* :ref:`asynchronous_components` — Running hardware components asynchronously
-* :ref:`different_update_rates_userdoc` — Running hardware components at different update rates
+* :ref:`asynchronous_components` — Hardware component များကို asynchronous အနေဖြင့် လည်ပတ်ခြင်း
+* :ref:`different_update_rates_userdoc` — Hardware component များကို မတူညီသော update rate များဖြင့် လည်ပတ်ခြင်း

@@ -4,24 +4,24 @@
 
 Pose Broadcaster
 --------------------------------
-Broadcaster for poses measured by a robot or a sensor.
-Poses are published as ``geometry_msgs/msg/PoseStamped`` messages and optionally as tf transforms.
+robot သို့မဟုတ် sensor မှ တိုင်းတာသော poses အတွက် broadcaster။
+poses များကို ``geometry_msgs/msg/PoseStamped`` messages အဖြစ်နှင့် လိုအပ်ပါက tf transforms အဖြစ် publish လုပ်သည်။
 
-The controller is a wrapper around the ``PoseSensor`` semantic component (see ``controller_interface`` package).
+controller သည် ``PoseSensor`` semantic component ကို ထုပ်ပိုးထားသော wrapper ဖြစ်သည် (``controller_interface`` package ကို ကြည့်ပါ)။
 
 Parameters
 ^^^^^^^^^^^
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pose_broadcaster/src/pose_broadcaster_parameters.yaml>`_ contains descriptions for all the parameters used by the controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pose_broadcaster/src/pose_broadcaster_parameters.yaml>`_ တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
-List of parameters
+Parameters စာရင်း
 =========================
 .. generate_parameter_library_details:: ../src/pose_broadcaster_parameters.yaml
 
 
-An example parameter file
+နမူနာ parameter file
 =========================
 
-An example parameter file for this controller can be found in `the test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pose_broadcaster/test/pose_broadcaster_params.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pose_broadcaster/test/pose_broadcaster_params.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/pose_broadcaster_params.yaml
    :language: yaml

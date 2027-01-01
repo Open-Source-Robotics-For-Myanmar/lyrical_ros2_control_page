@@ -4,21 +4,21 @@
 စတင်အသုံးပြုခြင်း
 #################
 
-Installation (တပ်ဆင်ခြင်း)
+တပ်ဆင်ခြင်း
 ============================
 
-Binary package များ
--------------------
-ros2_control ဖရိမ်းဝက်ကို `REP-2000 <https://www.ros.org/reps/rep-2000.html>`__ အရ Ubuntu နှင့် RHEL အတွက် ROS 2 {DISTRO} အတွက် ထုတ်ဝေထားပါသည်။
-အသုံးပြုရန် ``ros-{DISTRO}-ros2-control`` နှင့် ``ros-{DISTRO}-ros2-controllers`` ပက်ကေ့ချ်များကို install လုပ်ရပါမည်၊ ဥပမာ အောက်ပါ command များဖြင့်-
+ကြိုတင်တည်ဆောက်ထားသော ပက်ကေ့ချ်များ
+-----------------------------------
+ros2_control ဖရိမ်းဝက်ကို `REP-2000 <https://www.ros.org/reps/rep-2000.html>`__ အရ Ubuntu နှင့် RHEL ပေါ်ရှိ ROS 2 {DISTRO} အတွက် ထုတ်ဝေထားပါသည်။
+အသုံးပြုရန် ``ros-{DISTRO}-ros2-control`` နှင့် ``ros-{DISTRO}-ros2-controllers`` ပက်ကေ့ချ်များကို တပ်ဆင်ရပါမည်။ ဥပမာ အောက်ပါ command များကို အသုံးပြုနိုင်ပါသည်-
 
-Ubuntu deb package များအတွက်
+Ubuntu deb ပက်ကေ့ချ်များအတွက်
 
   .. code-block:: shell
 
     sudo apt install ros-{DISTRO}-ros2-control ros-{DISTRO}-ros2-controllers
 
-RHEL (RPM) package များအတွက်
+RHEL (RPM) ပက်ကေ့ချ်များအတွက်
 
   .. code-block:: shell
 
@@ -27,10 +27,10 @@ RHEL (RPM) package များအတွက်
 
 
 
-Source မှ build လုပ်ခြင်း
----------------------------
+ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ခြင်း
+----------------------------
 
-rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ်ခုလုံးနှင့် လိုက်ဖက်ပါသည်။ ဤလိုက်ဖက်မှုအကြောင်း ပိုမိုသိရှိလိုပါက ဤစာမျက်နှာ၏ သက်ဆိုင်ရာ `Humble <https://control.ros.org/humble/doc/getting_started/getting_started.html#building-from-source>`__ နှင့် `Jazzy <https://control.ros.org/jazzy/doc/getting_started/getting_started.html#building-from-source>`__ version များတွင် ကြည့်ပါ။
+rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ်ခုစလုံးနှင့် လိုက်ဖက်ပါသည်။ ဤလိုက်ဖက်မှုအကြောင်း ပိုမိုသိရှိလိုပါက ဤစာမျက်နှာ၏ သက်ဆိုင်ရာ `Humble <https://control.ros.org/humble/doc/getting_started/getting_started.html#building-from-source>`__ နှင့် `Jazzy <https://control.ros.org/jazzy/doc/getting_started/getting_started.html#building-from-source>`__ မူကွဲများကို ကြည့်ပါ။
 
 .. raw:: html
 
@@ -41,9 +41,9 @@ rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ
     <a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml">
         <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml/badge.svg" alt="Rolling Compatibility Humble"/></a>
 
-ဖရိမ်းဝက်ကို source မှ install လုပ်လိုပါက (ဥပမာ ဖရိမ်းဝက်ကို ပံ့ပိုးရန်) အောက်ပါ command များကို အသုံးပြုပါ-
+ဖရိမ်းဝက်ကို ရင်းမြစ်ကုဒ်မှ တပ်ဆင်လိုပါက (ဥပမာ ဖရိမ်းဝက်ကို ပံ့ပိုးရန်) အောက်ပါ command များကို အသုံးပြုပါ-
 
-* Repository အားလုံးကို download လုပ်ပါ-
+* Repository အားလုံးကို ဒေါင်းလုဒ်ရယူပါ-
 
   .. code-block:: shell
 
@@ -52,7 +52,7 @@ rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ
     wget https://raw.githubusercontent.com/ros-controls/ros2_control_ci/master/ros_controls.$ROS_DISTRO.repos
     vcs import src < ros_controls.$ROS_DISTRO.repos
 
-* Dependency များကို install လုပ်ပါ-
+* လိုအပ်သော မှီခိုပက်ကေ့ချ်များကို တပ်ဆင်ပါ-
 
   .. code-block:: shell
 
@@ -60,17 +60,17 @@ rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ
     sudo apt-get update
     rosdep install --from-paths src --ignore-src -r -y
 
-* အားလုံးကို build လုပ်ပါ၊ ဥပမာ-
+* အားလုံးကို တည်ဆောက်ပါ၊ ဥပမာ-
 
   .. code-block:: shell
 
     . /opt/ros/${ROS_DISTRO}/setup.sh
     colcon build --symlink-install
 
-* ``install`` folder ထဲမှ ``setup.bash`` ကို source လုပ်ရန် မမေ့ပါနှင့်!
+* ``install`` ဖိုင်တွဲထဲမှ ``setup.bash`` ကို source လုပ်ရန် မမေ့ပါနှင့်!
 
 
-ဗိသုကာဖွဲ့စည်းပုံ (Architecture)
+ဗိသုကာဖွဲ့စည်းပုံ
 ================================
 
 ros2_control ဖရိမ်းဝက်၏ source code ကို `ros2_control`_ နှင့် `ros2_controllers`_ GitHub repository များတွင် တွေ့နိုင်ပါသည်။ အောက်ပါပုံသည် ros2_control ဖရိမ်းဝက်၏ ဗိသုကာဖွဲ့စည်းပုံကို ပြသထားပါသည်။

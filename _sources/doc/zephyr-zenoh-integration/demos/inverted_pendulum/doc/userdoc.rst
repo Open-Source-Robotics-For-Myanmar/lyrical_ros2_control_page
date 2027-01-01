@@ -1,34 +1,33 @@
 ================================
-Zenbedded Inverted Pendulum Demo
-================================
+Zenbedded ပြောင်းပြန် Pendulum Demo
+==================================
 
-A stepper-driven Furuta (rotary) inverted pendulum balancing system. An ESP32-S3
-running Zephyr RTOS samples an AS5600 magnetic angle encoder and commands a
-stepper motor, while the non-linear energy-shaping swing-up and LQR balancing
-controller runs on the host PC within the ``ros2_control`` framework.
+Stepper မောင်းနှင်သော Furuta (rotary) ပြောင်းပြန် pendulum အချိန်ညှိစနစ် ဖြစ်သည်။
+Zephyr RTOS လည်ပတ်သော ESP32-S3 က AS5600 သံလိုက်ထောင့် encoder ကို ဖတ်ပြီး
+stepper motor ကို ထိန်းချုပ်ရာတွင် host PC မှ
+non-linear energy-shaping swing-up နှင့် LQR balancing controller ကို
+``ros2_control`` framework အတွင်း လည်ပတ်စေသည်။
 
-Architecture
-------------
+ဖွဲ့စည်းပုံ
+-----------
 
-The demo supports three execution tiers under a unified ``ros2_control`` stack:
+Demo သည် ပေါင်းစည်းထားသော ``ros2_control`` stack အောက်တွင် လုပ်ဆောင်မှု tier သုံးမျိုးကို ပံ့ပိုးသည်။
 
-- **Tier 1 (ROS 2 CDR Topics)**: The ESP32-S3 firmware uses ``ZenbeddedClient``
-  with ``JointStateCodec`` and ``JointCommandCodec``, communicating over standard
-  ROS 2 CDR topics (``/zenbedded/inverted_pendulum/state`` and
-  ``/zenbedded/inverted_pendulum/cmd``). On the host,
-  ``InvertedPendulumTier1Hardware`` relays these topics directly into
-  ``ros2_control``.
-- **Tier 2 (High-Performance Packed Binary)**: The firmware exchanges compact
-  binary C-struct payloads governed by ``interface_schema.yaml`` directly over
-  Zenoh. On the host, ``ZenbeddedHardware`` bridges these binary buffers into
-  ``ros2_control``.
-- **Mock Hardware (In-Process Simulation)**: Simulates coupled 2-DOF Lagrangian
-  dynamics with Coulomb friction and motor torque saturation in software,
-  enabling development and automated testing without physical hardware.
+- **Tier 1 (ROS 2 CDR Topic များ)**: ESP32-S3 firmware က ``ZenbeddedClient`` ကို
+  ``JointStateCodec`` နှင့် ``JointCommandCodec`` တို့နှင့် အသုံးပြုပြီး စံ ROS 2 CDR topic
+  (``/zenbedded/inverted_pendulum/state`` နှင့်
+  ``/zenbedded/inverted_pendulum/cmd``) မှတစ်ဆင့် ဆက်သွယ်သည်။ Host တွင်
+  ``InvertedPendulumTier1Hardware`` က ဤ topic များကို တိုက်ရိုက် ``ros2_control`` ထဲသို့ ထပ်ဆင့်ပေးသည်။
+- **Tier 2 (အမြင့်ဆုံး စွမ်းဆောင်ရည် Packed Binary)**: Firmware က ``interface_schema.yaml`` ဖြင့်
+  ထိန်းညှိထားသော အရွယ်တစ်သိန်း C-struct payload ကို Zenoh ပေါ်တွင် တိုက်ရိုက် ဖလှယ်သည်။
+  Host တွင် ``ZenbeddedHardware`` က binary buffer များကို ``ros2_control`` သို့ ပေါင်းစည်းပေးသည်။
+- **Mock Hardware (In-Process Simulation)**: Coulomb friction နှင့် motor torque saturation ပါဝင်သော
+  coupled 2-DOF Lagrangian dynamics ကို software ဖြင့် simulate လုပ်ပြီး
+  physical hardware မလိုဘဲ development နှင့် automated testing ပြုလုပ်နိုင်သည်။
 
-In all tiers, the exact same controller (``inverted_pendulum_controller``),
-joint state broadcaster, robot state publisher, and RViz 3D visualization run
-identically.
+Tier အားလုံးတွင် တူညီသော controller (``inverted_pendulum_controller``),
+joint state broadcaster, robot state publisher နှင့် RViz 3D visualization များ
+တစ်မျိုးတည်း လည်ပတ်သည်။
 
 .. code-block:: text
 
@@ -40,133 +39,134 @@ identically.
     └──────────────────────┘                         │ • robot_state_pub + RViz2   │
                                                      └─────────────────────────────┘
 
-Prerequisites
+လိုအပ်ချက်များ
 -------------
 
-1. Git LFS 3D Meshes
-~~~~~~~~~~~~~~~~~~~~
+1. Git LFS 3D Mesh
+~~~~~~~~~~~~~~~~~~
 
-The URDF model uses detailed STL meshes for visual rendering in RViz. Ensure
-binary meshes are pulled:
+URDF model က RViz တွင် မြင်ကွင်းဖော်ရန် အသေးစိတ် STL mesh အသုံးပြုသည်။
+Binary mesh များကို pull လုပ်ထားရမည်။
 
 .. code-block:: bash
 
     git lfs pull
 
-Verify that the files in ``demos/inverted_pendulum/inverted_pendulum_ros/meshes/``
-are binary STLs (several megabytes each) rather than 132-byte pointer text files.
+``demos/inverted_pendulum/inverted_pendulum_ros/meshes/`` ရှိ file များသည်
+132-byte pointer text file မဟုတ်ဘဲ (တစ်ခုစီ megabyte အနည်းငယ်ရှိသော) binary STL ဖြစ်ကြောင်း စစ်ပါ။
 
 2. Zenoh Router
 ~~~~~~~~~~~~~~~
 
-When running ROS 2 with ``RMW_IMPLEMENTATION=rmw_zenoh_cpp``, a Zenoh router must
-be running on the network:
+``RMW_IMPLEMENTATION=rmw_zenoh_cpp`` ဖြင့် ROS 2 လည်ပတ်သောအခါ network တွင်
+Zenoh router လည်ပတ်နေရမည်။
 
 .. code-block:: bash
 
     zenohd -l tcp/0.0.0.0:7447
 
-Alternatively:
+နောက်တစ်နည်း:
 
 .. code-block:: bash
 
     export ZENOH_CONFIG_OVERRIDE='mode="peer";listen/endpoints=["tcp/0.0.0.0:7447"]'
     ros2 run rmw_zenoh_cpp rmw_zenohd
 
-3. Host NTP Time Synchronization (Chrony)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3. Host NTP အချိန် Sync (Chrony)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To ensure microsecond-level timestamp synchronization between the host and MCU,
-configure the host Chrony daemon to serve local subnets. In ``/etc/chrony/chrony.conf``:
+Host နှင့် MCU အကြား microsecond အဆင့် timestamp sync ရှိစေရန်
+host Chrony daemon ကို local subnet များအတွက် ပေးစေပါ။
+``/etc/chrony/chrony.conf`` တွင်။
 
 .. code-block:: text
 
     allow 192.0.2.0/24
     allow 127.0.0.1
 
-Replace ``127.0.0.1`` with your Wi-Fi subnet (shown by ``ip addr``) so the ESP32 can
-reach the NTP server.
+ESP32 က NTP server သို့ ချိတ်ဆက်နိုင်ရန် ``127.0.0.1`` ကို
+(``ip addr`` ဖြင့် တွေ့ရသည့်) သင့် Wi-Fi subnet ဖြင့် အစားထိုးပါ။
 
-Then restart the service:
+ပြီးလျှင် service ကို restart လုပ်ပါ။
 
 .. code-block:: bash
 
     sudo systemctl restart chrony
 
-Firmware Setup (ESP32-S3)
--------------------------
+Firmware တပ်ဆင်ခြင်း (ESP32-S3)
+-------------------------------
 
-The firmware supports both USB CDC-ECM (wired Ethernet over USB) and Wi-Fi
-transports via Zephyr snippets.
+Firmware က Zephyr snippet များမှတစ်ဆင့် USB CDC-ECM (USB ပေါ် ကြိုးတပ် Ethernet)
+နှင့် Wi-Fi transport နှစ်မျိုးစလုံးကို ပံ့ပိုးသည်။
 
 .. note::
 
-   For Wi-Fi builds, set ``CONFIG_ZENBEDDED_ZENOH_LOCATOR="<HOST_IP>:7447"`` in ``prj.conf``.
+   Wi-Fi build အတွက် ``prj.conf`` တွင် ``CONFIG_ZENBEDDED_ZENOH_LOCATOR="<HOST_IP>:7447"`` ကို သတ်မှတ်ပါ။
 
-1. Build Firmware
-~~~~~~~~~~~~~~~~~
+1. Firmware Build လုပ်ခြင်း
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Tier 1 (ROS 2 Topics over USB CDC-ECM):
+Tier 1 (USB CDC-ECM ပေါ် ROS 2 Topic):
 
 .. code-block:: bash
 
     west build -b esp32s3_devkitc/esp32s3/procpu -p always \
       demos/inverted_pendulum/inverted_pendulum_tier1 -S cdc-ecm
 
-Tier 2 (Zenbedded Binary over USB CDC-ECM):
+Tier 2 (USB CDC-ECM ပေါ် Zenbedded Binary):
 
 .. code-block:: bash
 
     west build -b esp32s3_devkitc/esp32s3/procpu -p always \
       demos/inverted_pendulum/inverted_pendulum_tier2 -S cdc-ecm
 
-To enable Wi-Fi, use ``-S wifi`` instead. For concurrent dual transport
-(USB CDC-ECM priority with Wi-Fi fallback), pass both snippets:
+Wi-Fi ဖွင့်ရန် ``-S wifi`` ကို အသုံးပြုပါ။ Concurrent dual transport
+(USB CDC-ECM ဦးစားပေး၊ Wi-Fi fallback) အတွက် snippet နှစ်မျိုးစလုံးကို ပေးပါ။
 
 .. code-block:: bash
 
-    # Dual Transport (USB CDC-ECM priority with Wi-Fi fallback)
+    # Dual Transport (USB CDC-ECM ဦးစားပေး၊ Wi-Fi fallback)
     west build -b esp32s3_devkitc/esp32s3/procpu -p always \
       demos/inverted_pendulum/inverted_pendulum_tier2 -S cdc-ecm -S wifi
 
-2. Flash and Monitor
-~~~~~~~~~~~~~~~~~~~~
+2. Flash နှင့် Monitor
+~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
     west flash
     west espressif monitor
 
-3. Wi-Fi Credentials (if using Wi-Fi)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3. Wi-Fi Credential (Wi-Fi သုံးပါက)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the serial console, save network credentials to NVS:
+Serial console တွင် network credential ကို NVS သို့ သိမ်းပါ။
 
 .. code-block:: text
 
     wifi cred add -s "YourSSID" -k 1 -p "YourPassword"
 
-4. LED Status Codes
-~~~~~~~~~~~~~~~~~~~
+4. LED အခြေအနေ Code များ
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
    :widths: 25 75
 
-   * - LED Color
-     - Meaning
-   * - Blue (solid)
-     - Initialization: peripherals up, acquiring network IP and boot-time
-       encoder zero. If the LED stays solid blue, the Zenoh connection never
-       completed (see Troubleshooting).
-   * - Flashing Green (toggles every 250 ms)
-     - Zenoh session live; publishing state and executing control commands.
+   * - LED အရောင်
+     - အဓိပ္ပါယ်
+   * - အပြာ (တင်းတင်း)
+     - Initialization: peripheral များ စတင်ပြီး network IP နှင့် boot-time
+       encoder zero ကို ရယူသည်။ LED အပြာတင်းတင်း ဖြစ်နေလျှင် Zenoh connection
+       မပြီးစီးပါ (Troubleshooting ကို ကြည့်ပါ)။
+   * - အစိမ်း မှိန်တောက် (250 ms တစ်ကြိမ်)
+     - Zenoh session လည်ပတ်နေပြီး state publish နှင့် control command လုပ်ဆောင်နေသည်။
 
-Host Bringup (ROS 2)
---------------------
+Host စတင်ခြင်း (ROS 2)
+----------------------
 
-1. Build the ROS 2 Workspace
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. ROS 2 Workspace ကို Build လုပ်ခြင်း
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: bash
 
@@ -174,8 +174,8 @@ Host Bringup (ROS 2)
     colcon build --packages-select zenbedded_inverted_pendulum zenbedded_hardware_interface --symlink-install
     source install/setup.bash
 
-2. Launch Stack
-~~~~~~~~~~~~~~~
+2. Stack ကို Launch လုပ်ခြင်း
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Tier 1 (Topic-Based Hardware Interface + RViz):
 
@@ -189,108 +189,109 @@ Tier 2 (Zenoh Binary Hardware Interface + RViz):
 
     ros2 launch zenbedded_inverted_pendulum inverted_pendulum.launch.py tier:=2
 
-In-Process Simulation (Mock Hardware + RViz with Periodic Random Kicks):
+In-Process Simulation (Mock Hardware + ကာလစဉ် Random Kicks ပါသော RViz):
 
 .. code-block:: bash
 
-    # Periodic random disturbance kicks enabled by default:
+    # Mူလအတိုင်း ကာလစဉ် random disturbance kick ကို ဖွင့်ထားသည်။
     ros2 launch zenbedded_inverted_pendulum inverted_pendulum.launch.py use_mock_hardware:=true
 
-    # Disable disturbance kicks:
+    # Disturbance kick ကို ပိတ်ရန်:
     ros2 launch zenbedded_inverted_pendulum inverted_pendulum.launch.py use_mock_hardware:=true enable_kicking:=false
 
-Headless Mode (disable RViz):
+Headless Mode (RViz ပိတ်ရန်):
 
 .. code-block:: bash
 
     ros2 launch zenbedded_inverted_pendulum inverted_pendulum.launch.py tier:=2 use_rviz:=false
 
-Hardware Wiring & Pinout
-------------------------
+Hardware ဝါယာကြိုးချိတ်ပုံ & Pinout
+-----------------------------------
 
 AS5600 12-Bit Magnetic Encoder (I2C)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
    :widths: 20 25 55
 
-   * - Signal
+   * - အချက်ပြ
      - ESP32 GPIO
-     - Notes
+     - မှတ်ချက်
    * - SDA
      - GPIO1
-     - Internal pull-up enabled, 400 kHz Fast-Mode
+     - Internal pull-up enable၊ 400 kHz Fast-Mode
    * - SCL
      - GPIO2
-     - Internal pull-up enabled, 400 kHz Fast-Mode
+     - Internal pull-up enable၊ 400 kHz Fast-Mode
    * - VCC
      - 3.3V
-     - Connect to 3V3 rail
+     - 3V3 rail သို့ ချိတ်ပါ
    * - GND
      - GND
-     - Common ground
+     - Ground ပေါင်း
 
 Stepper Driver (TMC2209)
-~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-The demo wires a TMC2209 driver with GPIO-controlled microstepping pins,
-resolved to 32 microsteps in the overlay (matching ``micro-step-res = <32>``).
+Demo တွင် GPIO ထိန်းချုပ်သော microstepping pin ပါရှိသည့် TMC2209 driver ကို ချိတ်ပြီး
+overlay တွင် 32 microstep အဖြစ် သတ်မှတ်ထားသည် (``micro-step-res = <32>`` နှင့် တူညီသည်)။
 
 .. list-table::
    :header-rows: 1
    :widths: 20 25 55
 
-   * - Signal
+   * - အချက်ပြ
      - ESP32 GPIO
-     - Notes
+     - မှတ်ချက်
    * - EN
      - GPIO4
      - Enable output (active low)
    * - M0
      - GPIO5
-     - Microstepping select 0
+     - Microstepping ရွေးချယ်မှု 0
    * - M1
      - GPIO6
-     - Microstepping select 1
+     - Microstepping ရွေးချယ်မှု 1
    * - STEP
      - GPIO7
      - Step pulse output
    * - DIR
      - GPIO8
-     - Direction output (inverted in overlay via ``invert-direction``)
+     - Direction output (overlay တွင် ``invert-direction`` ဖြင့် ပြောင်းပြန်ထားသည်)
    * - VMOT
      - Motor V+
-     - External 12V-24V power with 100 µF capacitor
+     - 100 µF capacitor ပါသော ပြင်ပ 12V-24V power
    * - GND
      - GND
-     - Common ground with ESP32
+     - ESP32 နှင့် common ground
 
-The legacy A4988 mapping (EN = GPIO13, STEP = GPIO3, DIR = GPIO8) remains
-available as a commented-out ``a4988`` node in the board overlay.
+Legacy A4988 mapping (EN = GPIO13, STEP = GPIO3, DIR = GPIO8) သည်
+board overlay တွင် comment လုပ်ထားသော ``a4988`` node အဖြစ် ရှိနေသေးသည်။
 
-Status LED (WS2812 NeoPixel)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+အခြေအနေ LED (WS2812 NeoPixel)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
    :widths: 20 25 55
 
-   * - Signal
+   * - အချက်ပြ
      - ESP32 GPIO
-     - Notes
+     - မှတ်ချက်
    * - DIN
      - GPIO48
-     - On-board NeoPixel data line on ESP32-S3 DevKitC
+     - ESP32-S3 DevKitC ရှိ on-board NeoPixel data line
 
-Troubleshooting
----------------
+ပြဿနာရှာဖွေပြင်ဆင်ခြင်း
+--------------------------
 
-- **Robot model is invisible or white in RViz**:
-  Ensure Git LFS binary STLs are pulled (``git lfs pull``) and the RobotModel
-  display has ``Durability Policy`` set to ``Transient Local``.
-- **Controller manager hangs waiting for robot_description**:
-  When using ``rmw_zenoh_cpp``, make sure ``zenohd -l tcp/0.0.0.0:7447`` is running.
-- **LED stays Blue on MCU**:
-  MCU cannot resolve or connect to the Zenoh router. For USB CDC-ECM, verify
-  the host interface (``enx...`` or ``usb0``) has IP ``192.0.2.1/24``.
+- **RViz တွင် robot model မမြင်ရ သို့မဟုတ် အဖြူရောင် ဖြစ်ခြင်း**:
+  Git LFS binary STL ကို pull လုပ်ထားကြောင်း (``git lfs pull``) နှင့် RobotModel
+  display ရှိ ``Durability Policy`` ကို ``Transient Local`` ထားကြောင်း စစ်ပါ။
+- **Controller manager က robot_description ကို စောင့်နေတာ ရပ်မသွားခြင်း**:
+  ``rmw_zenoh_cpp`` အသုံးပြုချိန်တွင် ``zenohd -l tcp/0.0.0.0:7447`` လည်ပတ်နေကြောင်း သေချာပါ။
+- **MCU ရှိ LED အပြာရောင် တင်းတင်းဖြစ်နေလျှင်**:
+  MCU မှ Zenoh router ကို resolve မလုပ်နိုင်ခြင်း သို့မဟုတ် ချိတ်မဆက်နိုင်ခြင်း ဖြစ်သည်။
+  USB CDC-ECM အတွက် host interface (``enx...`` သို့မဟုတ် ``usb0``) တွင်
+  IP ``192.0.2.1/24`` ရှိကြောင်း စစ်ပါ။

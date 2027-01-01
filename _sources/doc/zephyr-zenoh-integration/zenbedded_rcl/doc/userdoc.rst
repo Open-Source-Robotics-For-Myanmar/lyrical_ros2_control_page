@@ -5,33 +5,26 @@
 zenbedded_rcl
 =============
 
-The embedded client library for Zephyr RTOS that provides a high-level API for ROS 2 communication.
+ROS 2 ဆက်သွယ်မှုအတွက် အဆင့်မြင့် API ပေးသည့် Zephyr RTOS embedded client library ဖြစ်သည်။
 
 .. warning::
 
-   This package is **work in progress**.
+   ဤ package သည် **လက်ရှိ တိုးတက်ဖွံ့ဖြိုးဆဲ** ဖြစ်သည်။
 
 
-Features
---------
+လုပ်ဆောင်ချက်များ
+----------------
 
-- **Agent-less**: Communicates directly with ROS 2 via Zenoh, with no bridge
-  process running on the MCU.
-- **Double-buffered**: Lock-free state/command buffers with ABA-prevention
-  versioning, safe for the control thread.
-- **ROS-like API**: ``state()`` / ``command()`` accessors plus ``sync()`` to
-  publish and consume buffers; an optional control thread is started via
-  ``start_thread(control_freq)``.
-- **Optimized**: Designed for a low memory footprint and real-time execution
-  within the Zephyr thread model.
+- **Agent-less**: MCU ပေါ်တွင် bridge process မလိုဘဲ Zenoh မှတစ်ဆင့် ROS 2 နှင့် တိုက်ရိုက်ဆက်သွယ်သည်။
+- **Double-buffered**: ABA-prevention versioning ပါသော lock-free state/command buffer များဖြင့် control thread အတွက် ဘေးကင်းသည်။
+- **ROS-like API**: Buffer များကို publish နှင့် consume လုပ်ရန် ``state()`` / ``command()`` accessor နှင့် ``sync()`` ပါဝင်သည်။ ရွေးချယ်နိုင်သော control thread ကို ``start_thread(control_freq)`` ဖြင့် စတင်သည်။
+- **Optimized**: Memory footprint နည်းပြီး Zephyr thread model အတွင်း real-time execution ကို ထောက်ပံ့ရန် ဒီဇိုင်းပြုထားသည်။
 
 
-Setup
------
+တပ်ဆင်ခြင်း
+------------
 
-``zenbedded_rcl`` is a Zephyr module; build it as part of a demo application
-in a west workspace that also provides ``zenoh-pico`` (e.g. the Docker
-development environment mounts ``demos/`` into a ready-made workspace):
+``zenbedded_rcl`` သည် Zephyr module ဖြစ်သည်။ ``zenoh-pico`` ပါဝင်သော west workspace တွင် demo application တစ်ခုအဖြစ် build လုပ်ရမည် (ဥပမာ Docker development environment တွင် အဆင်သင့် workspace အတွင်း ``demos/`` ကို mount လုပ်သည်)။
 
 .. code:: bash
 

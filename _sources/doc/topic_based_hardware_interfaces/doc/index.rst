@@ -13,15 +13,12 @@ joint_command_topic_hardware_interface
 
 cm_topic_hardware_component
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-The controller_manager topic System implements a ros2_control ``hardware_interface::SystemInterface`` that subscribes
-to topics of type ``pal_statistics_msgs::msg::StatisticsNames`` and ``pal_statistics_msgs::msg::StatisticsValues``,
-and sets its state interface to the received values (if present).
+controller_manager topic System သည် ``pal_statistics_msgs::msg::StatisticsNames`` နှင့် ``pal_statistics_msgs::msg::StatisticsValues`` အမျိုးအစားရှိ topic များကို subscribe လုပ်ပြီး လက်ခံရရှိသော တန်ဖိုးများ (ရှိပါက) ကို state interface သို့ သတ်မှတ်ပေးသော ros2_control ``hardware_interface::SystemInterface`` ကို implement လုပ်သည်။
 
-Per default, the ros2_control controller manager publishes these topics to ``/controller_manager/introspection_data/names``
-and ``/controller_manager/introspection_data/values``.
+မူလသတ်မှတ်ချက်အရ ros2_control controller manager သည် ဤ topic များကို ``/controller_manager/introspection_data/names`` နှင့် ``/controller_manager/introspection_data/values`` သို့ publish လုပ်သည်။
 
-This component serves as a possibility to replay ROS bags and inject the states from a hardware component into the ros2_control stack.
-For example, use ``ros2bag`` CLI to extract these two topics via
+ဤ component သည် ROS bag များကို ပြန်လည်ဖွင့်နိုင်ရန်နှင့် hardware component တစ်ခု၏ state များကို ros2_control stack ထဲသို့ ထည့်ပေးနိုင်ရန် ဖြစ်သည်။
+ဥပမာ၊ အောက်ပါနည်းဖြင့် ဤ topic နှစ်ခုကို extract လုပ်ရန် ``ros2bag`` CLI ကို အသုံးပြုပါ-
 
 .. code:: bash
 
@@ -30,11 +27,11 @@ For example, use ``ros2bag`` CLI to extract these two topics via
     --remap /controller_manager/introspection_data/names:=/<hardware_component_name>/names\
             /controller_manager/introspection_data/values:=/<hardware_component_name>/values
 
-Note that with this setup the current time of your OS is used and not published from the ROS bag.
-If you want to control the speed of playback, run
+ဤ setup ဖြင့် သင့် OS၏ လက်ရှိအချိန်ကို အသုံးပြုပြီး ROS bag မှ publish မလုပ်ကြောင်း မှတ်သားပါ။
+Playback အမြန်နှုန်းကို ထိန်းချုပ်လိုပါက အောက်ပါ command ကို run ပါ-
 
-* your ros2_control_node with ``--ros-args -p --use_sim_time:=true``
-* and the ``--rate`` and ``--clock`` options, for example
+* ``--ros-args -p --use_sim_time:=true`` ဖြင့် သင့် ros2_control_node ကို run ပါ
+* ဥပမာအနေဖြင့် ``--rate`` နှင့် ``--clock`` ရွေးချယ်မှုများကို အသုံးပြုပါ
 
   .. code:: bash
 
@@ -43,12 +40,12 @@ If you want to control the speed of playback, run
       --remap /controller_manager/introspection_data/names:=/<hardware_component_name>/names\
               /controller_manager/introspection_data/values:=/<hardware_component_name>/values
 
-ROS subscribers
-----------------------------
+ROS subscriber များ
+--------------------
 * /<hardware_component_name>/names: ``pal_statistics_msgs::msg::StatisticsNames``
 * /<hardware_component_name>/values:  ``pal_statistics_msgs::msg::StatisticsValues``
 
-ros2_control section in URDF
+URDF ရှိ ros2_control အပိုင်း
 ----------------------------
 
 .. code:: xml

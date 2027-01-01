@@ -1,9 +1,9 @@
 :github_url: https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/doc/release_notes.rst
 
-Release Notes: Kilted Kaiju to Lyrical Luth
+ထုတ်ဝေမှုမှတ်စု: Kilted Kaiju မှ Lyrical Luth သို့
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This list summarizes important changes between Kilted Kaiju (previous) and Lyrical Luth (current) releases.
+ဤစာရင်းသည် Kilted Kaiju (ပြီးခဲ့သော) နှင့် Lyrical Luth (လက်ရှိ) ထုတ်ဝေမှုများကြား အရေးကြီးပြောင်းလဲမှုများကို အကျဉ်းချုပ်ဖော်ပြသည်။
 
 controller_interface
 ********************

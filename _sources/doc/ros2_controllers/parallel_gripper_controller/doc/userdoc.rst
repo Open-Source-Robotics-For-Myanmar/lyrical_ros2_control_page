@@ -5,15 +5,15 @@
 Parallel Gripper Action Controller
 -----------------------------------
 
-Controller for executing a ``ParallelGripperCommand`` action for simple parallel grippers.
-This controller supports grippers that offer position only control as well as grippers that allow configuring the velocity and effort.
-By default, the controller will only claim the ``{joint}/position`` interface for control.
-The velocity and effort interfaces can be optionally claimed by setting the ``max_velocity_interface`` and ``max_effort_interface`` parameter, respectively.
-By default, the controller will try to claim position and velocity state interfaces.
-The claimed state interfaces can be configured by setting the ``state_interfaces`` parameter.
+ရိုးရှင်းသော parallel grippers အတွက် ``ParallelGripperCommand`` action လုပ်ဆောင်ရန် controller။
+ဤ controller သည် position-only control ပေးသော grippers များနှင့် velocity/effort configure နိုင်သော grippers များကို ထောက်ပံ့သည်။
+default အားဖြင့် controller သည် control အတွက် ``{joint}/position`` interface ကိုသာ claim လုပ်သည်။
+velocity နှင့် effort interfaces များကို ``max_velocity_interface`` နှင့် ``max_effort_interface`` parameters ဖြင့် အသီးသီး သတ်မှတ်၍ ရွေးချယ် claim နိုင်သည်။
+default အားဖြင့် controller သည် position နှင့် velocity state interfaces ကို claim လုပ်ရန် ကြိုးစားသည်။
+claim လုပ်သော state interfaces များကို ``state_interfaces`` parameter ဖြင့် configure နိုင်သည်။
 
 Parameters
 ^^^^^^^^^^^
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
 .. generate_parameter_library_details:: ../src/gripper_action_controller_parameters.yaml

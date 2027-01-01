@@ -3,80 +3,50 @@
 Speed scaling
 =============
 
-The ``joint_trajectory_controller`` (JTC) supports dynamically scaling its trajectory execution speed.
-That means, when specifying a scaling factor :math:`{f}` of less than 1, execution will proceed only
-:math:`{f \cdot \Delta_t}` per control step where :math:`{\Delta_t}` is the controller's cycle time.
+``joint_trajectory_controller`` (JTC) သည် trajectory execution speed ကို dynamically scaling လုပ်နိုင်သည်။
+ဆိုလိုသည်မှာ scaling factor :math:`{f}` ကို 1 ထက်နိမ့် သတ်မှတ်ပါက control step တစ်ခုစီတွင် execution は :math:`{\Delta_t}` controller cycle time 内 :math:`{f \cdot \Delta_t}` အတိုင်းသာ ဆက်လုပ်မည်။
 
-Methods of speed scaling
+Speed scaling နည်းလမ်းများ
 ------------------------
 
-Generally, the speed scaling feature has two separate scaling approaches in mind: On-Robot scaling
-and On-Controller scaling. They are both conceptually different and to correctly configure speed
-scaling it is important to understand the differences.
+ပုံမှန်အားဖြင့် speed scaling feature တွင် On-Robot scaling နှင့် On-Controller scaling ဟူ၍ နည်းလမ်းနှစ်မျိုးရှိသည်။ နှစ်မျိုး အယူအဆအရ ကွဲပြားသောကြောင့် မှန်ကန်စွာ configure လုပ်ရန် ကွာခြားချက်ကို နားလည်ရမည်။
 
 On-Robot speed scaling
 ~~~~~~~~~~~~~~~~~~~~~~
 
-This scaling method is intended for robots that provide a scaling feature directly on the robot's
-teach pendant and / or through a safety feature. One example of such robots are the `Universal
-Robots manipulators <https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver>`_.
+ဤ scaling နည်းလမ်းသည် robot の teach pendant သို့မဟုတ် safety feature မှတိုက်ရိုက် scaling ပေးနိုင်သော robots အတွက်ဖြစ်သည်။ ဥပမာ `Universal Robots manipulators <https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver>`_။
 
-The hardware interface needs to report the speed scaling through a state interface so it can be
-read by the controller. Optionally, a command interface for setting the speed scaling value on the
-hardware can be provided (if applicable) in order to set speed scaling through a ROS topic.
+hardware interface သည် speed scaling ကို state interface ဖြင့် controller ဖတ်နိုင်အောင် report လုပ်ရမည်။ လိုအပ်ပါက hardware 上 speed scaling value သတ်ရန် command interface ကို ROS topic ဖြင့် သတ်မှတ်နိုင်သည်။
 
-For the scope of this documentation a user-defined scaling and a safety-limited scaling will be
-treated the same resulting in a "hardware scaling factor".
+ဤ documentation အတွင်း အသုံးပြုသူသတ်မှတ် scaling နှင့် safety-limited scaling နှစ်မျိုးကို တူညီသော "hardware scaling factor" အဖြစ် သတ်မှတ်သည်။
 
-In this setup, the hardware will treat the command sent from the ROS controller (e.g. Reach joint
-configuration :math:`{\theta}` within :math:`{\Delta_t}` seconds.). This effectively means that the
-robot will only make half of the way towards the target configuration when a scaling factor of 0.5
-is given (neglecting acceleration and deceleration influences during this time period).
+ဤ setup 内 hardware သည် ROS controller မှ ပေးသော command ကို (ဥပမာ joint configuration :math:`{\theta}` ကို :math:`{\Delta_t}` စက္ကန့်အတွင်း ရောက်ရန်) အတိုင်း လုပ်သည်။ scaling factor 0.5 ဖြစ်လျှင် robot သည် ပစ်မှတ် configuration の တစ်ဝက်သာ ရောက်မည် (acceleration/deceleration အကျိုးသက်ရောက်မှု မတွက်)။
 
-The following plot shows trajectory execution (for one joint) with a hardware-scaled execution and
-a controller that is **not** aware of speed scaling:
+အောက်ပါ plot သည် hardware-scaled execution နှင့် speed scaling ကို မသိသော controller ပါသော joint တစ်ခု၏ trajectory execution ကို ပြသည်-
 
 .. image:: traj_without_speed_scaling.png
    :alt: Trajectory with a hardware-scaled-down execution with a non-scaled controller
 
-The graph shows a trajectory with one joint being moved to a target point and back to its starting
-point. As the joint's speed is limited to a very low setting on the teach pendant, speed scaling
-(black line) activates and limits the joint speed (green line). As a result, the target trajectory
-(light blue) doesn't get executed by the robot, but instead the pink trajectory is executed. The
-vertical distance between the light blue line and the pink line is the path error in each control
-cycle. We can see that the path deviation gets above 300 degrees at some point and the target point
-at -6 radians never gets reached.
+graph 内 joint တစ်ခုကို target point သို့ ရွေ့ပြီး မူလနေရာသို့ ပြန်လာသော trajectory ကို ပြသည်။ teach pendant 上 joint speed ကို အလွန်နိမ့်သတ်ထားသောကြောင့် speed scaling (black line) activate ဖြစ်ပြီး joint speed (green line) ကို ကန့်သတ်သည်။ ရလဒ်အနေဖြင့် target trajectory (light blue) ကို robot မ execute ဘဲ pink trajectory ကို execute သည်။ light blue line နှင့် pink line အကြား vertical distance က control cycle တစ်ခုစီ၏ path error ဖြစ်သည်။ တချို့နေရာတွင် path deviation ကို 300 degrees ကျော်ပြီး -6 radians target point ကို ရောက်မလာမည်။
 
-With the scaled version of the trajectory controller the example motion shown in the previous diagram becomes:
+scaled version trajectory controller သုံးပါက ယခင် diagram 的 motion အောက်ပါအတိုင်း ဖြစ်သည်-
 
 .. image:: traj_with_speed_scaling.png
    :alt: Trajectory with a hardware-scaled-down execution with a scaled controller
 
-The deviation between trajectory interpolation on the ROS side and actual robot execution stays
-minimal and the robot reaches the intermediate setpoint instead of returning "too early" as in the
-example above.
+ROS side trajectory interpolation နှင့် လက်တွေ့ robot execution အကြား deviation သည် အနည်းဆုံးဖြစ်ပြီး robot သည် ယခင်ဥပမာကဲ့သို့ "စောလွန်း" ပြန်မလာဘဲ intermediate setpoint သို့ ရောက်သည်။
 
-Scaling is done in such a way, that the time in the trajectory is virtually scaled. For example, if
-a controller runs with a cycle time of 100 Hz, each control cycle is 10 ms long. A speed scaling of
-0.5 means that in each time step the trajectory is moved forward by 5 ms instead.
-So, the beginning of the 3rd timestep is 15 ms instead of 30 ms in the trajectory.
+Scaling ကို trajectory 内အချိန်ကို virtual scaling ဖြစ်အောင် လုပ်သည်။ controller 100 Hz cycle time ဖြစ်ပါက control cycle တစ်ခုသည် 10 ms။ speed scaling 0.5 ဖြစ်ပါက time step တစ်ခုစီတွင် trajectory ကို 5 ms အတိုင်းသာ forward လုပ်သည်။ 3rd timestep の စတင်အချိန်သည် trajectory 内 30 ms အစား 15 ms ဖြစ်သည်။
 
-Command sampling is performed as in the unscaled case, with the timestep's start plus the **full**
-cycle time of 10 ms. The robot will scale down the motion command by 50% resulting in only half of
-the distance being executed, which is why the next control cycle will be started at the current
-start plus half of the step time.
+Command sampling ကို unscaled case အတိုင်း timestep start နှင့် **full** cycle time 10 ms ဖြင့် လုပ်သည်။ robot က motion command ကို 50% scaling down လုပ်သောကြောင့် တစ်ဝက်သာ execute လုပ်မည်။ ထို့ကြောင့် နောက် control cycle ကို လက်ရှိ start + step time の တစ်ဝက်တွင် စတင်မည်။
 
 
 On-Controller speed scaling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Conceptually, with this scaling the robot hardware isn't aware of any scaling happening. The JTC
-generates commands to be sent to the robot that are already scaled down accordingly, so they can be
-directly executed by the robot.
+သဘောအရ ဤ scaling 内 robot hardware သည် scaling ဖြစ်ပေါ်နေသည်ကို မသိပါ။ JTC က robot သို့ ပို့ရန် scaled-down commands ကို ထုတ်ပေးပြီး robot က တိုက်ရိုက် execute လုပ်နိုင်သည်။
 
-Since the hardware isn't aware of speed scaling, the speed-scaling related command and state
-interfaces should not be specified and the scaling factor will be set through the
-``~/speed_scaling_input`` topic directly:
+hardware က speed scaling မသိသောကြောင့် speed-scaling ဆိုင်ရာ command/state interfaces မသတ်မှတ်ရဘဲ scaling factor ကို ``~/speed_scaling_input`` topic ဖြင့် တိုက်ရိုက် သတ်မှတ်သည်-
 
 .. code:: console
 
@@ -85,26 +55,20 @@ interfaces should not be specified and the scaling factor will be set through th
 
 
 .. note::
-   The ``~/speed_scaling_input`` topic uses the QoS durability profile ``transient_local``. This
-   means you can restart the controller while still having a publisher on that topic active.
+   ``~/speed_scaling_input`` topic သည် QoS durability profile ``transient_local`` အသုံးပြုသည်။ ထို့ကြောင့် ထို topic 上 publisher active ရှိနေစဉ် controller ကို restart နိုင်သည်။
 
 .. note::
-   The current implementation only works for position-based interfaces.
+   လက်ရှိ implementation သည် position-based interfaces အတွက်သာ အလုပ်လုပ်သည်။
 
 
-Effect on tolerances
+Tolerances 上 အကျိုးသက်ရောက်မှု
 --------------------
 
-When speed scaling is used while executing a trajectory, the tolerances configured for execution
-will be scaled, as well.
+trajectory execute လုပ်စဉ် speed scaling အသုံးပြုပါက execution အတွက် configure လုပ်ထားသော tolerances များလည်း scaling ဖြစ်မည်။
 
-Since commands are generated from the scaled trajectory time, **path errors** will also be compared
-to the scaled trajectory.
+commands များကို scaled trajectory time မှ ထုတ်ပေးသောကြောင့် **path errors** များကို scaled trajectory နှင့် နှိုင်းယှဉ်မည်။
 
-The **goal time tolerance** also uses the virtual trajectory time. This means that a trajectory
-being executed with a constant scaling factor of 0.5 will take twice as long for execution than the
-``time_from_start`` value of the last trajectory point specifies. As long as the robot doesn't take
+**goal time tolerance** သည် virtual trajectory time ကိုလည်း အသုံးပြုသည်။ ဆိုလိုသည်မှာ constant scaling factor 0.5 ဖြင့် execute လုပ်သော trajectory は နောက်ဆုံး trajectory point の ``time_from_start`` က ဖော်ပြထားသော အချိန်၏ နှစ်ဆ ကြာမည်။ robot က ၎င်းထက်ပိုမကြာပါက
 longer than that the goal time tolerance is considered to be met.
 
-If an application relies on the actual execution time as set in the ``time_from_start`` fields, an
-external monitoring has to be wrapped around the trajectory execution action.
+application သည် ``time_from_start`` fields 内သတ်ထားသော actual execution time ကို အခြေခံပါက trajectory execution action 周囲တွင် external monitoring ထည့်ရမည်။

@@ -2,51 +2,50 @@
 
 .. _ros2_control_demos_example_9_userdoc:
 
-Example 9: Simulation with RRBot
+ဥပမာ ၉: RRBot ဖြင့် simulation
 =================================
 
-With *example_9*, we demonstrate the interaction of simulators with ros2_control. More specifically,
-gazebo is used for this purpose.
+*example_9* ဖြင့် simulator များနှင့် ros2_control အကြား ဆက်သွယ်ပြုမူမှုကို ပြသသည်။ ပိုမိုတိကျစွာဆိုသော် gazebo ကို အသုံးပြုသည်။
 
 .. note::
 
-  Follow the installation instructions on :ref:`ros2_control_demos_install` how to install all dependencies,
-  gazebo should be automatically installed. For details on the ``gz_ros2_control`` plugin, see :ref:`gz_ros2_control`.
+  မှီခိုလိုအပ်ချက်များအားလုံးကို ထည့်သွင်းရန် :ref:`ros2_control_demos_install` ရှိ ထည့်သွင်းမှုညွှန်ကြားချက်များကို လိုက်နာပါ။
+  Gazebo ကို အလိုအလျောက် ထည့်သွင်းပေးမည်ဖြစ်သည်။ ``gz_ros2_control`` plugin အသေးစိတ်အတွက် :ref:`gz_ros2_control` ကို ကြည့်ပါ။
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *RRBot* descriptions are working properly use following launch commands
+1. *RRBot* ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်ကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_9 view_robot.launch.py
 
-   The ``joint_state_publisher_gui`` provides a GUI to change the configuration for *RRbot*. It is immediately displayed in *RViz*.
+   ``joint_state_publisher_gui`` က *RRBot* configuration ပြောင်းရန် GUI ပေးသည်။ *RViz* တွင် ချက်ချင်းပြသသည်။
 
 
-2. To start *RRBot* with the hardware interface instead of the simulators, open a terminal, source your ROS2-workspace and execute its launch file with
+2. simulator မသုံးဘဲ hardware interface ဖြင့် *RRBot* ကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_9 rrbot.launch.py
 
-   It uses an identical hardware interface as already discussed with *example_1*, see its docs on details on the hardware interface.
+   *example_1* တွင် ဖော်ပြခဲ့သည့်အတိုင်း တူညီသော hardware interface ကို အသုံးပြုသည်။ hardware interface အသေးစိတ်အတွက် ထို docs ကို ကြည့်ပါ။
 
-3. To start *RRBot* in the simulators, open a terminal, source your ROS2-workspace first. Then, execute the launch file with
+3. simulator တွင် *RRBot* ကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို ဦးစွာ source လုပ်ပါ။ ထို့နောက် launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_9 rrbot_gazebo.launch.py
 
-  The launch file loads the robot description, starts gazebo, *Joint State Broadcaster* and *Forward Command Controller*.
-  If you can see two orange and one yellow "box" in gazebo everything has started properly.
+  launch file က စက်ရုပ်ဖော်ပြချက်ကို ဖွင့်တင်ပြီး gazebo၊ *Joint State Broadcaster* နှင့် *Forward Command Controller* ကို စတင်သည်။
+  gazebo တွင် လိမ္မော်ရောင်အိမ်ရာနှစ်ခုနှင့် အဝါရောင်အိမ်ရာတစ်ခု မြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
 
   .. image:: rrbot_gazebo.png
     :width: 400
-    :alt: Revolute-Revolute Manipulator Robot in gazebo
+    :alt: Gazebo အတွင်းရှိ Revolute-Revolute Manipulator Robot
 
-4. Check if the hardware interface loaded properly, by opening another terminal and executing
+4. terminal အသစ်ဖွင့်ပြီး hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ရန် အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
@@ -61,9 +60,9 @@ Tutorial steps
           joint1/position
           joint2/position
 
-   Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   command interface ရှိ ``[claimed]`` marker က controller တွင် *RRBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-5. Check if controllers are running by
+5. controller များ လုပ်ဆောင်နေကြောင်း အောက်ပါအတိုင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -74,9 +73,9 @@ Tutorial steps
     joint_state_broadcaster[joint_state_broadcaster/JointStateBroadcaster] active
     forward_position_controller[forward_command_controller/ForwardCommandController] active
 
-6. If you get output from above you can send commands to *Forward Command Controller*, either:
+6. အထက်ပါ output ရပါက *Forward Command Controller* သို့ command ပို့နိုင်သည်။ နည်းလမ်းမှာ-
 
-   a. Manually using ROS 2 CLI interface:
+   a. ROS 2 CLI interface ကို ကိုယ်တိုင်အသုံးပြုခြင်း-
 
    .. code-block:: shell
 
@@ -84,45 +83,45 @@ Tutorial steps
     - 0.5
     - 0.5"
 
-   B. Or you can start a demo node which sends two goals every 5 seconds in a loop
+   B. သို့မဟုတ် ၅ စက္ကန့်တိုင်း goal နှစ်ခုကို ထပ်ခါတလဲလဲ ပို့ပေးသည့် demo node ကို စတင်နိုင်သည်။
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_9 test_forward_position_controller.launch.py
 
-   You should now see the robot moving in gazebo.
+   ယခု Gazebo တွင် စက်ရုပ်ရွေ့လျားနေသည်ကို တွေ့ရမည်။
 
-   If you echo the ``/joint_states`` topic you should see the changing values,
-   namely the simulated states of the robot
+   ``/joint_states`` topic ကို echo လုပ်ပါက ပြောင်းလဲနေသော တန်ဖိုးများကို တွေ့ရမည်ဖြစ်ပြီး၊
+   ယင်းတို့မှာ စက်ရုပ်၏ simulation ပြုလုပ်ထားသော state များဖြစ်သည်။
 
    .. code-block:: shell
 
     ros2 topic echo /joint_states
 
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 -------------------------
 
-- Launch files:
+- Launch ဖိုင်များ-
 
-  + Hardware: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/launch/rrbot.launch.py>`__
-  + gazebo: `rrbot_gazebo.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/launch/rrbot_gazebo.launch.py>`__
+  + Hardware အတွက်: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/launch/rrbot.launch.py>`__
+  + Gazebo အတွက်: `rrbot_gazebo.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/launch/rrbot_gazebo.launch.py>`__
 
-- Controllers yaml: `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/config/rrbot_controllers.yaml>`__
-- URDF file: `rrbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/description/urdf/rrbot.urdf.xacro>`__
+- Controller များ၏ YAML ဖိုင်: `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/config/rrbot_controllers.yaml>`__
+- URDF ဖိုင်: `rrbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/description/urdf/rrbot.urdf.xacro>`__
 
-  + Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  + ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   + ``ros2_control`` tag: `rrbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/description/ros2_control/rrbot.ros2_control.xacro>`__
 
-- RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
-- Test nodes goals configuration:
+- RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
+- Test node များအတွက် goal ပြင်ဆင်သတ်မှတ်မှု-
 
   + `rrbot_forward_position_publisher <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/bringup/config/rrbot_forward_position_publisher.yaml>`__
 
-- Hardware interface plugin: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/hardware/rrbot.cpp>`__
+- ဟာ့ဒ်ဝဲ interface plugin: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_9/hardware/rrbot.cpp>`__
 
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 - ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
 - ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

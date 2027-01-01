@@ -5,11 +5,11 @@
 PID Controller
 --------------------------------
 
-PID Controller implementation that uses PidROS implementation from `control_toolbox <https://github.com/ros-controls/control_toolbox/>`_ package.
-The controller can be used directly by sending references through a topic or in a chain having preceding or following controllers.
-It also enables to use the first derivative of the reference and its feedback to have second-order PID control.
+`control_toolbox <https://github.com/ros-controls/control_toolbox/>`_ package 内ရှိ PidROS implementation ကို အသုံးပြုသော PID Controller။
+controller ကို topic မှတစ်ဆင့် references ပို့၍ တိုက်ရိုက်အသုံးပြုနိုင်သည် သို့မဟုတ် preceding/following controllers များပါသော chain 内အသုံးပြုနိုင်သည်။
+reference နှင့် ၎င်း၏ feedback の first derivative ကို အသုံးပြု၍ second-order PID control ပြုလုပ်နိုင်သည်။
 
-Depending on the reference/state and command interface of the hardware a different parameter setup of PidROS should be used as for example:
+hardware の reference/state နှင့် command interface အပေါ်မူတည်၍ PidROS の parameter setup မတူညီရမည်၊ ဥပမာ-
 
 - reference/state POSITION; command VELOCITY --> PI CONTROLLER
 - reference/state VELOCITY; command ACCELERATION --> PI CONTROLLER
@@ -24,16 +24,15 @@ Depending on the reference/state and command interface of the hardware a differe
 
 .. note::
 
-   Theoretically one can misuse :ref:`Joint Trajectory Controller (JTC)<joint_trajectory_controller_userdoc>` for the same purpose by sending only one reference point into it.
-   Nevertheless, this is not recommended. JTC should be used if you need to interpolate between trajectory points using linear, cubic or quintic interpolation. PID Controller doesn't do that.
-   PID term of JTC has different purpose - it enables commanding only ``velocity`` or ``effort`` interfaces to hardware.
+   သီအိုရီအားဖြင့် reference point တစ်ခုသာ ပို့၍ :ref:`Joint Trajectory Controller (JTC)<joint_trajectory_controller_userdoc>` ကို အလားတူရည်ရွယ်ချက်ဖြင့် အသုံးပြုနိုင်သော်လည်း အကြံမပြုပါ။ trajectory points အကြား linear, cubic သို့မဟုတ် quintic interpolation လိုအပ်ပါက JTC ကို အသုံးပြုရမည်။ PID Controller က ထိုလုပ်ငန်းမလုပ်ပါ။
+   JTC の PID term ကို အခြားရည်ရွယ်ချက်ဖြင့်အသုံးပြုပြီး hardware သို့ ``velocity`` သို့မဟုတ် ``effort`` interfaces ကိုသာ command လုပ်နိုင်စေသည်။
 
 Execution logic of the controller
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The controller can be also used in "feed-forward" mode where feed-forward gain is used to increase controllers dynamics.
-If one type of the reference and state interfaces is used, only immediate error is used. If there are two, then the second interface type is considered to be the first derivative of the first type.
-For example a valid combination would be ``position`` and ``velocity`` interface types.
+"feed-forward" mode 内တွင် feed-forward gain အသုံးပြု၍ controller dynamics ကို တိုးပွားစေနိုင်သည်။
+reference နှင့် state interface အမျိုးအစားတစ်မျိုးသာအသုံးပြုပါက immediate error ကိုသာ အသုံးပြုသည်။ နှစ်မျိုးရှိပါက ဒုတိယ interface အမျိုးအစားကို ပထမအမျိုးအစား၏ first derivative အဖြစ် သတ်မှတ်သည်။
+ဥပမာ တရားဝင်ပေါင်းစပ်ပုံစံမှာ ``position`` နှင့် ``velocity`` interface types ဖြစ်သည်။
 
 Using the controller
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -61,11 +60,11 @@ States
 
 Subscribers
 ,,,,,,,,,,,,
-If controller is not in chained mode (``in_chained_mode == false``):
+controller သည် chained mode မဟုတ်ပါက (``in_chained_mode == false``)-
 
 - <controller_name>/reference  [control_msgs/msg/MultiDOFCommand]
 
-If controller parameter ``use_external_measured_states`` is true:
+controller parameter ``use_external_measured_states=true`` ဖြစ်ပါက-
 
 - <controller_name>/measured_state  [control_msgs/msg/MultiDOFCommand]
 
@@ -74,28 +73,28 @@ Publishers
 - <controller_name>/controller_state  [control_msgs/msg/MultiDOFStateStamped]
 - <controller_name>/<dof>/pid_state  [control_msgs/msg/PidState]
 
-Initially the PidState publisher is turned off. It can be turned on by using  ``gains.<dof>.activate_state_publisher`` parameter.
+PidState publisher ကို အစတွင် ပိတ်ထားသည်။ ``gains.<dof>.activate_state_publisher`` parameter ဖြင့် ဖွင့်နိုင်သည်။
 
 Parameters
 ,,,,,,,,,,,
 
-The PID controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+PID controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
-List of parameters
+Parameters စာရင်း
 =========================
 .. generate_parameter_library_details:: ../src/pid_controller.yaml
 
 
-An example parameter file
+နမူနာ parameter file
 =========================
 
 
-An example parameter file for this controller can be found in `the test folder (standalone) <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pid_controller/test/pid_controller_params.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test folder (standalone) <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pid_controller/test/pid_controller_params.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/pid_controller_params.yaml
    :language: yaml
 
-or as `preceding controller <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pid_controller/test/pid_controller_preceding_params.yaml>`_:
+သို့မဟုတ် `preceding controller <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/pid_controller/test/pid_controller_preceding_params.yaml>`_ အဖြစ်-
 
 .. literalinclude:: ../test/pid_controller_preceding_params.yaml
    :language: yaml

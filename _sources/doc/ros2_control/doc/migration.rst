@@ -1,9 +1,9 @@
 :github_url: https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/doc/migration.rst
 
-Migration Guides: Kilted Kaiju to Lyrical Luth
+ရွှေ့ပြောင်းလမ်းညွှန်များ: Kilted Kaiju မှ Lyrical Luth သို့
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This list summarizes important changes between Kilted Kaiju (previous) and Lyrical Luth (current) releases, where changes to user code might be necessary.
+ဤစာရင်းသည် Kilted Kaiju (ပြီးခဲ့သော) နှင့် Lyrical Luth (လက်ရှိ) ထုတ်ဝေမှုများကြား ဖြစ်ပေါ်သော အရေးကြီးပြောင်းလဲမှုများကို အကျဉ်းချုပ်ဖော်ပြသည်။ User code တွင် ပြင်ဆင်မှု လိုအပ်နိုင်သည်။
 
 
 controller_interface

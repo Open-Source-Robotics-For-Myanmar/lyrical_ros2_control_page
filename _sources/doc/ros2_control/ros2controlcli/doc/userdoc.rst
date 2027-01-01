@@ -5,9 +5,9 @@
 Command Line Interface
 ======================
 
-The following commands support interacting with the ``controller_manager`` from the command line. They are available through the standard ROS2 CLI framework.
+အောက်ပါ command များသည် command line မှ ``controller_manager`` နှင့် ဆက်သွယ်ရန် ပံ့ပိုးသည်။ ROS2 CLI framework စံပုံစံဖြင့် ရရှိနိုင်သည်။
 
-Currently supported commands are
+လက်ရှိပံ့ပိုးထားသော command များ
 
     - ros2 control list_controllers
     - ros2 control list_controller_types
@@ -54,7 +54,7 @@ list_controllers
                             Consider hidden nodes as well
       --ros-args ...        Pass arbitrary arguments to the executable
 
-Example output:
+အထွက်ဥပမာ:
 
 .. code-block:: console
 
@@ -345,15 +345,15 @@ unload_controller
                             Consider hidden nodes as well
       --ros-args ...        Pass arbitrary arguments to the executable
 
-Either ``controller_name`` or ``--all-inactive`` must be given, but not both.
+``controller_name`` သို့မဟုတ် ``--all-inactive`` မှ အနည်းဆုံးတစ်ခုသာ ပေးရမည်၊ နှစ်ခုလုံး မပေးရ။
 
-Example unloading a single controller:
+Controller တစ်ခုကို unload လုပ်ခြင်း ဥပမာ:
 
 .. code-block:: console
 
     $ ros2 control unload_controller test_controller_name
 
-Example unloading every currently inactive controller:
+လက်ရှိ inactive ဖြစ်သော controller အားလုံးကို unload လုပ်ခြင်း ဥပမာ:
 
 .. code-block:: console
 

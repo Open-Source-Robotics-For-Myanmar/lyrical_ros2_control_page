@@ -4,8 +4,8 @@
 
 Controller Manager
 ==================
-Controller Manager is the main component in the ros2_control framework.
-It manages lifecycle of controllers, access to the hardware interfaces and offers services to the ROS-world.
+Controller Manager သည် ros2_control framework の အဓိက component ဖြစ်သည်။
+Controller lifecycle၊ hardware interface များへの access နှင့် ROS-world အတွက် service များကို စီမံခန့်ခွဲသည်။
 
 ROS Interface
 -------------
@@ -58,7 +58,7 @@ Parameters
 Controller Parameters
 ^^^^^^^^^^^^^^^^^^^^^
 
-The following parameters are declared by ``controller_interface`` on the node of every controller,
+အောက်ပါ parameter များကို controller တစ်ခုစီ၏ node တွင် ``controller_interface`` က declare လုပ်သည်။
 independent of whether it runs synchronously or :ref:`asynchronously <running_controllers_asynchronously>`.
 ``update_rate``, ``is_async`` and ``remap.*`` are read during the configure transition; ``type`` is declared read-only for documentation and validation of the parameter file only.
 
@@ -66,10 +66,10 @@ independent of whether it runs synchronously or :ref:`asynchronously <running_co
   ../../controller_interface/src/controller_interface_parameters.yaml
 
 
-Remapping Controller Interfaces
+Controller Interface ကို Remap လုပ်ခြင်း
 -------------------------------
-A controller can claim a different interface than the one it requests, without any change in the controller.
-For example, a controller that commands ``joint1/effort`` can drive hardware that exports ``joint1/torque``.
+Controller ကို မပြင်ဘဲ ၎င်းတောင်းဆိုသော interface အစား ကွဲပြားသော interface ကို claim လုပ်နိုင်သည်။
+ဥပမာအားဖြင့် ``joint1/effort`` ကို command လုပ်သော controller က ``joint1/torque`` export လုပ်သော hardware ကို ပိုင်းညှိနိုင်သည်။
 Set the ``remap.command_interfaces`` and ``remap.state_interfaces`` :ref:`controller parameters <doc/ros2_control/controller_manager/doc/userdoc:controller parameters>` in the controller's namespace; they are read when the controller is configured.
 
 .. code-block:: yaml
@@ -81,9 +81,8 @@ Set the ``remap.command_interfaces`` and ``remap.state_interfaces`` :ref:`contro
         command_interfaces: ["joint1/effort:=joint1/torque"]
         state_interfaces: ["joint1/effort:=joint1/torque"]
 
-The loaned interfaces report the requested name from ``get_name()``, ``get_prefix_name()`` and ``get_interface_name()``,
-so the controller sees ``joint1/effort``. ``get_handle_name()`` returns the claimed name, here ``joint1/torque``.
-Resource conflicts and ``list_controllers`` use the claimed name.
+Loan လုပ်ထားသော interface များသည် ``get_name()``, ``get_prefix_name()`` နှင့် ``get_interface_name()`` မှ တောင်းဆိုထားသော name ကို report လုပ်သောကြောင့် controller က ``joint1/effort`` ကို မြင်သည်။ ``get_handle_name()`` သည် claim လုပ်ထားသော name ကို ပြန်ပေးပြီး ဤဥပမာတွင် ``joint1/torque`` ဖြစ်သည်။
+Resource conflict နှင့် ``list_controllers`` များတွင် claim လုပ်ထားသော name ကို အသုံးပြုသည်။
 
 Remapping is only supported for the ``INDIVIDUAL`` and ``INDIVIDUAL_BEST_EFFORT`` interface configuration types; for ``INDIVIDUAL_BEST_EFFORT`` the availability of the target is checked.
 Configuring the controller fails if an entry is malformed (the target must be ``<prefix>/<interface>``), an interface is remapped twice, a remapped name is not requested by the controller, two requested names resolve to the same interface, or the controller uses the ``ALL`` or ``REGEX`` configuration type. Swapping two requested interfaces is allowed.
@@ -93,21 +92,21 @@ The data type of the target is not checked; make sure it is the one the controll
 Determinism
 -----------
 
-For best performance when controlling hardware you want the controller manager to have as little jitter as possible in the main control loop.
+Hardware ကို ထိန်းချုပ်ရာတွင် အကောင်းဆုံး performance ရရှိရန် controller manager の main control loop တွင် jitter ကို နည်းဆုံးထားရန် လိုအပ်သည်။
 
-Independent of the kernel installed, the main thread of Controller Manager attempts to
+Install လုပ်ထားသော kernel မည်သို့ဖြစ်စေ Controller Manager の main thread သည်
 configure ``SCHED_FIFO`` with a priority of ``50``. Read more about the scheduling policies
 `for example here <https://blogs.oracle.com/linux/post/task-priority>`__.
 
-For real-time tasks, a priority range of 0 to 99 is expected, with higher numbers indicating higher priority. By default, users do not have permission to set such high priorities.
-To give the user such permissions, add a group named realtime and add the user controlling your robot to this group:
+Real-time task များအတွက် priority range 0 မှ 99 ဖြစ်ပြီး နံပါတ်မြင့်လေ priority မြင့်လေ ဖြစ်သည်။ Default အားဖြင့် user များတွင် priority အမြင့်ထိ သတ်မှတ်ခွင့် မရှိပါ။
+User ကို ထိုခွင့်ပြုချက်ပေးရန် realtime အမည်ရှိ group ထည့်ပြီး robot ကို ထိန်းချုပ်သော user ကို ထို group ထဲသို့ ထည့်ပါ။
 
 .. code-block:: console
 
     $ sudo addgroup realtime
     $ sudo usermod -a -G realtime $(whoami)
 
-Afterwards, add the following limits to the realtime group in ``/etc/security/limits.conf``:
+ထို့နောက် ``/etc/security/limits.conf`` の realtime group တွင် အောက်ပါ limit များကို ထည့်ပါ။
 
 .. code-block:: console
 
@@ -116,9 +115,9 @@ Afterwards, add the following limits to the realtime group in ``/etc/security/li
     @realtime hard rtprio 99
     @realtime hard memlock unlimited
 
-The limits will be applied after you log out and in again.
+User ကို logout/login ပြုလုပ်ပြီးနောက် limit များ အသက်ဝင်မည်။
 
-You can run ros2_control with real-time requirements also from a docker container. Pass the following capability options to allow the container to set the thread priority and lock memory, e.g.,
+Ros2_control ကို real-time လိုအပ်ချက်ဖြင့် docker container မှလည်း လည်ပတ်နိုင်သည်။ Container ကို thread priority သတ်မှတ်ပြီး memory lock လုပ်ခွင့်ပေးရန် အောက်ပါ capability option များကို ထည့်ပါ။
 
 .. code-block:: console
 
@@ -130,22 +129,21 @@ You can run ros2_control with real-time requirements also from a docker containe
 
 For more information, see the Docker engine documentation about `resource_constraints <https://docs.docker.com/engine/containers/resource_constraints/#configure-the-real-time-scheduler>`__ and `linux capabilities <https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities>`__.
 
-The normal linux kernel is optimized for computational throughput and therefore is not well suited for hardware control.
-Alternatives to the standard kernel include
+ပုံမှန် Linux kernel ကို computational throughput အတွက် optimize လုပ်ထား၍ hardware control အတွက် အလွန်သင့်တော်မည်မဟုတ်ပါ။
+Standard kernel အစား အသုံးပြုနိုင်သော alternative များမှာ
 
 - `Real-time Ubuntu <https://ubuntu.com/real-time>`_ on Ubuntu
 - `linux-raspi-realtime <https://packages.ubuntu.com/resolute/linux-raspi-realtime>`_ on Ubuntu on Raspberry Pi: ``sudo apt install linux-raspi-realtime``
 - `linux-image-rt-amd64 <https://packages.debian.org/search?searchon=names&keywords=linux-image-rt-amd64>`__ or `linux-image-rt-arm64 <https://packages.debian.org/search?suite=default&section=all&arch=any&searchon=names&keywords=linux-image-rt-arm64>`__ on Debian for 64-bit PCs
 - `lowlatency kernel <https://ubuntu.com/blog/industrial-embedded-systems>`__ (``sudo apt install linux-lowlatency``) on any Ubuntu
 
-Though installing a realtime-kernel will definitely get the best results when it comes to low
-jitter, using a lowlatency kernel can improve things a lot with being really easy to install.
+Realtime kernel install လုပ်ခြင်းသည် jitter နည်းရန် အကောင်းဆုံးဖြစ်သော်လည်း lowlatency kernel ကို အသုံးပြုခြင်းသည် install လုပ်ရန် အလွန်လွယ်ကူပြီး တိုးတက်မှုအများကြီး ရှိစေနိုင်သည်။
 
 .. note::
   Avoid using the get_lifecycle_state() method in the real-time control loop of the controllers and the hardware components as it is not real-time safe.
 
 
-Factors that affect Determinism
+Determinism ကို ထိခိုက်စေသော အချက်များ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 When run under the conditions determined in the above section, the determinism is assured up to the limitations of the hardware and the real-time kernel. However, there are some situations that can affect determinism:
@@ -154,13 +152,13 @@ When run under the conditions determined in the above section, the determinism i
 * If a controller does not complete a successful update cycle in the realtime loop (for example, returns ``return_type::ERROR``), the controller manager will deactivate that controller (or) the entire controller chain it is part of. It will then invoke ``prepare_command_mode_switch`` and ``perform_command_mode_switch`` to stop the interfaces used by the affected controller(s). These actions can introduce jitter into the main control loop.
 
 
-Launching controller_manager
+controller_manager ကို Launch လုပ်ခြင်း
 ----------------------------
 
-Using ros2_control_node
+ros2_control_node အသုံးပြုခြင်း
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The controller_manager can be launched with the ros2_control_node executable. The following example shows how to launch the controller_manager with the ros2_control_node executable:
+controller_manager ကို ros2_control_node executable ဖြင့် launch လုပ်နိုင်သည်။ အောက်ပါဥပမာသည် ros2_control_node executable ဖြင့် controller_manager ကို launch လုပ်နည်းကို ပြသည်။
 
 .. code-block:: python
 
@@ -212,7 +210,7 @@ hardware_synchronization.minimum_cycle_time (optional; double; default: 0.0001)
   If the cycle is shorter than this, it will sleep for this period and print a warning.
 
 
-Handling Multiple Controller Managers (single/multiple)
+Controller Manager များစွာ ကိုင်တွယ်ခြင်း (တစ်ခု/များ)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 When dealing with multiple controller managers, you have two options for managing different robot descriptions:
@@ -256,7 +254,7 @@ When dealing with multiple controller managers, you have two options for managin
    )
 
 
-Using the Controller Manager in a Process
+Process အတွင်း Controller Manager ကို အသုံးပြုခြင်း
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ``ControllerManager`` may also be instantiated in a process as a class, but proper care must be taken when doing so.
@@ -286,9 +284,9 @@ The workaround for this is to specify another node name remap rule in the ``Node
       executor, "_target_node_name", "some_optional_namespace", options);
 
 
-Helper Scripts
+Helper Script များ
 --------------
-There are two scripts to interact with controller manager from launch files:
+Launch file မှ controller manager နှင့် ဆက်သွယ်ရန် script နှစ်ခုရှိသည်။
 
   1. ``spawner`` - loads, configures and start a controller on startup.
   2. ``unspawner`` - stops and unloads a controller.
@@ -560,7 +558,7 @@ Missing components and failed transitions produce a nonzero exit code, including
 reports success but returns a different state. The remaining components are still attempted.
 
 
-Color Output Handling
+အရောင်ထွက်ရှိခြင်းကို ကိုင်တွယ်ခြင်း
 ^^^^^^^^^^^^^^^^^^^^^
 
 The helper scripts (``spawner`` and ``hardware_spawner``) now use an environment-aware ``bcolors`` class.
@@ -572,7 +570,7 @@ The color output automatically adapts to the environment:
   terminals
 
 
-Utility scripts
+Utility script များ
 ---------------
 
 In addition to the ``spawner``, ``unspawner``, and ``hardware_spawner`` helper scripts, the controller_manager package provides utility modules for programmatic interaction with the controller manager.
@@ -796,21 +794,21 @@ It can be launched independently using the following command or as rqt plugin:
 * Right-click on a controller or hardware component to show a context menu with options for lifecycle management.
 
 
-Operations
+လုပ်ဆောင်ချက်များ
 ----------
 
-Restarting all controllers
+Controller အားလုံးကို Restart လုပ်ခြင်း
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The simplest way to restart all controllers is by using ``switch_controllers`` services or CLI and adding all controllers to ``start`` and ``stop`` lists.
 Note that not all controllers have to be restarted, e.g., broadcasters.
 
-Restarting hardware
+Hardware ကို Restart လုပ်ခြင်း
 ^^^^^^^^^^^^^^^^^^^
 
 If hardware gets restarted then you should go through its lifecycle again in order to reconfigure and export the interfaces
 
-Hardware and Controller Errors
+Hardware နှင့် Controller Error များ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If the hardware during it's ``read`` or ``write`` method returns ``return_type::ERROR``, the controller manager will stop all controllers that are using the hardware's command and state interfaces.

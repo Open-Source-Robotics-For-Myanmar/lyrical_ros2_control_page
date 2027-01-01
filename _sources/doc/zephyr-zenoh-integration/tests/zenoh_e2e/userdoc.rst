@@ -1,7 +1,7 @@
-Zenoh E2E Test
-==============
+Zenoh E2E စမ်းသပ်မှု
+===================
 
-This test checks a Zenoh connection from firmware to a host router.
+Firmware မှ host router သို့ Zenoh ချိတ်ဆက်မှုကို စစ်ဆေးသည့် စမ်းသပ်မှု ဖြစ်သည်။
 
-The firmware runs on ``native_sim``. It connects to ``rmw_zenohd`` on port
-7447.
+Firmware ကို ``native_sim`` တွင် လည်ပတ်စေသည်။ ၄၇၄၇ port ရှိ
+``rmw_zenohd`` သို့ ချိတ်ဆက်သည်။

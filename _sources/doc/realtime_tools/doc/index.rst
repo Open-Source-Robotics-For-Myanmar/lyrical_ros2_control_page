@@ -4,6 +4,6 @@
 realtime_tools
 ##############
 
-Contains a set of tools that can be used from a hard realtime thread, without breaking the realtime behavior.
+realtime အပြုအမူကို မနှောင့်ယှက်ဘဲ hard realtime thread တစ်ခုမှ အသုံးပြုနိုင်သည့် ကိရိယာများအစုကို ပါဝင်သည်။
 
 .. include:: ../realtime_tools/doc/userdoc.rst

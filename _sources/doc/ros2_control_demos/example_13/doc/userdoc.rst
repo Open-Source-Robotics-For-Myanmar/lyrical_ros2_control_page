@@ -2,30 +2,30 @@
 
 .. _ros2_control_demos_example_13_userdoc:
 
-Example 13: Multi-robot system with lifecycle management
+ဥပမာ ၁၃: lifecycle management ပါသော စက်ရုပ်များစနစ်
 ==========================================================
 
-This example shows how to include multiple robots in a single controller manager instance.
-Additionally, hardware lifecycle management is demonstrated.
+ဤဥပမာသည် controller manager instance တစ်ခုတွင် စက်ရုပ်များစွာ ထည့်သွင်းနည်းကို ပြသသည်။
+ထို့ပြင် hardware lifecycle management ကိုလည်း ပြသသည်။
 
-Hardware and interfaces
+Hardware နှင့် interface များ
 -------------------------
 
 - RRBotSystemPositionOnly (auto-start)
 
-  - Command interfaces:
+  - Command ပေးသည့် interface:
 
     - rrbot_joint1/position
     - rrbot_joint2/position
 
-  - State interfaces:
+  - State ဖော်ပြသည့် interface:
 
     - rrbot_joint1/position
     - rrbot_joint2/position
 
 - ExternalRRBotFTSensor (auto-start)
 
-  - State interfaces:
+  - State ဖော်ပြသည့် interface:
 
     - rrbot_tcp_fts_sensor/force.x
     - rrbot_tcp_fts_sensor/force.y
@@ -36,12 +36,12 @@ Hardware and interfaces
 
 - RRBotSystemWithSensor (auto-configure)
 
-  - Command interfaces:
+  - Command ပေးသည့် interface:
 
     - rrbot_with_sensor_joint1/position
     - rrbot_with_sensor_joint2/position
 
-  - State interfaces:
+  - State ဖော်ပြသည့် interface:
 
     - rrbot_with_sensor_joint1/position
     - rrbot_with_sensor_joint2/position
@@ -50,7 +50,7 @@ Hardware and interfaces
 
 - ThreeDofBot
 
-  - Command interfaces
+  - Command interface
 
     - threedofbot_joint1/position
     - threedofbot_joint1/pid_gain
@@ -59,7 +59,7 @@ Hardware and interfaces
     - threedofbot_joint3/position
     - threedofbot_joint3/pid_gain
 
-  - State interfaces:
+  - State ဖော်ပြသည့် interface:
 
     - threedofbot_joint1/position
     - threedofbot_joint1/pid_gain
@@ -68,7 +68,7 @@ Hardware and interfaces
     - threedofbot_joint3/position
     - threedofbot_joint3/pid_gain
 
-Available controllers
+ရရှိနိုင်သော controller များ
 -------------------------
 
 - Global
@@ -97,71 +97,67 @@ Available controllers
   - ``threedofbot_pid_gain_controller[forward_command_controller/ForwardCommandController]``
 
 
-Caveats on hardware lifecycling
+Hardware lifecycle အတွက် သတိပြုချက်များ
 --------------------------------
 
-- There is currently no synchronization between available interface and controllers using them.
-  This means that you should stop controller before making interfaces they are using unavailable.
-  If you don't do this and deactivate/cleanup your interface first your computer will catch fire!
-- Global Joint State Broadcaster will not broadcast interfaces that become available after it is started.
-  To solve this restart it manually, for now. During restart TF-transforms are not available.
-- There is a possibility that hardware lifecycling (state changes) interfere with the ``update``-loop
-  if you are trying to start/stop a controller at the same time.
+- လက်ရှိတွင် အသုံးပြုနိုင်သော interface နှင့် ၎င်းကိုအသုံးပြုသော controller များအကြား synchronization မရှိသေးပါ။
+  ဒါကြောင့် ၎င်းတို့အသုံးပြုသော interface ကို unavailable မလုပ်မီ controller ကို ရပ်သင့်သည်။
+  မပြုဘဲ interface ကို အရင် deactivate/cleanup လုပ်ပါက ကွန်ပျူတာတွင် ပြဿနာ ဖြစ်နိုင်သည်။
+- Global Joint State Broadcaster က စတင်ပြီးနောက် အသုံးပြုနိုင်လာသော interface များကို ထုတ်လွှင့်မည်မဟုတ်ပါ။
+  ယာယီအားဖြင့် ၎င်းကို လက်ဖြင့် restart လုပ်ပါ။ restart ကာလတွင် TF-transform မရရှိနိုင်ပါ။
+- controller ကို တစ်ပြိုင်နက် စတင်/ရပ်နေစဉ် hardware lifecycle (state ပြောင်းလဲမှု) က ``update`` loop ကို အနှောင့်အယှက် ဖြစ်စေနိုင်သည်။
 
-Introspecting controllers with ``rqt_controller_manager``
+``rqt_controller_manager`` ဖြင့် controller များကို စစ်ဆေးခြင်း
 ----------------------------------------------------------
 
-``rqt_controller_manager`` is launched automatically alongside RViz when starting this example.
-It provides a graphical interface to view, activate, deactivate, and inspect all controllers
-and hardware components under a single controller manager — making it especially useful for
-this multi-robot example with 10 controllers across 4 hardware components.
+ဤဥပမာကို စတင်သောအခါ ``rqt_controller_manager`` ကို RViz နှင့်အတူ အလိုအလျောက် launch လုပ်သည်။
+controller manager တစ်ခုအောက်ရှိ controller နှင့် hardware component အားလုံးကို ကြည့်ရန်၊ active/deactive လုပ်ရန်၊ စစ်ဆေးရန် graphical interface ပေးသည်။ hardware component ၄ ခုတွင် controller ၁၀ ခုပါသော စက်ရုပ်များစွာ ဥပမာအတွက် အထူးအသုံးဝင်သည်။
 
-To open it manually:
+လက်ဖြင့် ဖွင့်ရန်-
 
 .. code-block:: shell
 
   ros2 run rqt_controller_manager rqt_controller_manager
 
-Set the controller manager namespace to ``/controller_manager`` in the top-left drop-down.
-All operations in the Tutorial steps below (activating hardware, switching controllers) can
-also be performed directly from this GUI without using the CLI.
+အပေါ်ဘယ် drop-down မှ controller manager namespace ကို ``/controller_manager`` သို့ သတ်မှတ်ပါ။
+အောက်ပါသင်တန်းအဆင့်များရှိ လုပ်ဆောင်ချက်များ (hardware active လုပ်ခြင်း၊ controller ပြောင်းခြင်း) ကို CLI မလိုဘဲ ဤ GUI မှ တိုက်ရိုက်လုပ်နိုင်သည်။
 
-To launch without the rqt GUI, pass ``rqt:=false``:
+GUI မပါဘဲ launch လုပ်ရန် ``rqt:=false`` ပေးပါ-
 
 .. code-block:: shell
 
   ros2 launch ros2_control_demo_example_13 three_robots.launch.py rqt:=false
 
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
 .. include:: ../../doc/run_from_docker.rst
 
-1. After starting the example with
+1. အောက်ပါ command ဖြင့် ဥပမာကို စတင်ပြီးနောက်-
 
   .. code-block:: shell
 
    ros2 launch ros2_control_demo_example_13 three_robots.launch.py
 
-  there should be the following scene:
+  အောက်ပါမြင်ကွင်း ဖြစ်မည်-
 
-  - right robot is moving (RRBotSystemPositionOnly - using auto-start)
+  - ညာဘက်စက်ရုပ် ရွေ့နေသည် (RRBotSystemPositionOnly - auto-start အသုံးပြု)
 
-    - All interfaces are available and position controller is started and receives commands
-    - all controllers running
+    - interface အားလုံး အသုံးပြုနိုင်ပြီး position controller စတင်ကာ command လက်ခံနေသည်
+    - controller အားလုံး လုပ်ဆောင်နေသည်
 
-  - left robot is standing upright (RRBotWithSensor - using auto-configure)
+  - ဘယ်ဘက်စက်ရုပ် မတ်တပ်ရပ်နေသည် (RRBotWithSensor - auto-configure အသုံးပြု)
 
-    - only state interfaces are available therefore it can visualized, but not moved
-    - only position command controller is not running
+    - state interface များသာ အသုံးပြုနိုင်သဖြင့် မြင်ယောင်ဖော်နိုင်သော်လည်း မရွေ့နိုင်
+    - position command controller မလုပ်ဆောင်
 
-  - middle robot is "broken" (FakeThreeDofBot - it is only initialized)
+  - အလယ်စက်ရုပ် "ပျက်နေသည်" (FakeThreeDofBot - initialize လုပ်ထားခြင်းသာ)
 
-    - no interfaces are available
-    - all controllers inactive
+    - interface မရှိ
+    - controller အားလုံး inactive
 
-  Hardware status:
+  Hardware အခြေအနေ-
 
   .. code-block:: shell
 
@@ -201,7 +197,7 @@ Tutorial steps
                     rrbot_joint1/position [available] [claimed]
                     rrbot_joint2/position [available] [claimed]
 
-  Controllers status:
+  Controller အခြေအနေ-
 
   .. code-block:: shell
 
@@ -218,13 +214,13 @@ Tutorial steps
     threedofbot_position_controller[forward_command_controller/ForwardCommandController] inactive
 
 
-2. Activate ``RRBotWithSensor`` hardware component. Use either the ros2controlcli
+2. ``RRBotWithSensor`` hardware component ကို active လုပ်ပါ။ ros2controlcli ကို အသုံးပြုနိုင်သည်-
 
   .. code-block:: shell
 
     ros2 control set_hardware_component_state RRBotSystemWithSensor active
 
-  or call the service manually
+  သို့မဟုတ် service ကို လက်ဖြင့် ခေါ်နိုင်သည်-
 
   .. code-block:: shell
 
@@ -234,19 +230,19 @@ Tutorial steps
       id: 0
       label: active"
 
-  Then activate its position controller via
+  ထို့နောက် ယင်း၏ position controller ကို အောက်ပါအတိုင်း active လုပ်ပါ-
 
   .. code-block:: shell
 
     ros2 control switch_controllers --activate rrbot_with_sensor_position_controller
 
-  Scenario state:
+  အခြေအနေ-
 
-  - right robot is moving
-  - left robot is moving
-  - middle robot is "broken"
+  - ညာဘက်စက်ရုပ် ရွေ့နေသည်
+  - ဘယ်ဘက်စက်ရုပ် ရွေ့နေသည်
+  - အလယ်စက်ရုပ် "ပျက်နေသည်"
 
-  Hardware status: ``RRBotSystemWithSensor`` is now in active state
+  Hardware အခြေအနေ: ``RRBotSystemWithSensor`` ယခု active အခြေအနေနှင့် ရှိသည်
 
   .. code-block:: shell
 
@@ -262,7 +258,7 @@ Tutorial steps
                 rrbot_with_sensor_joint2/position [available] [claimed]
     ...
 
-  Controllers status: ``rrbot_with_sensor_position_controller`` is now in active state:
+  Controller အခြေအနေ: ``rrbot_with_sensor_position_controller`` ယခု active ဖြစ်သည်-
 
   .. code-block:: shell
 
@@ -279,20 +275,20 @@ Tutorial steps
     threedofbot_position_controller[forward_command_controller/ForwardCommandController] inactive
 
 
-3. Configure ``FakeThreeDofBot`` and its joint state broadcaster. Call
+3. ``FakeThreeDofBot`` နှင့် ယင်း၏ joint state broadcaster ကို configure လုပ်ပါ။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 control set_hardware_component_state FakeThreeDofBot inactive
     ros2 control switch_controllers --activate threedofbot_joint_state_broadcaster
 
-  Scenario state:
+  အခြေအနေ-
 
-  - right robot is moving
-  - left robot is moving
-  - middle robot is still "broken"
+  - ညာဘက်စက်ရုပ် ရွေ့နေသည်
+  - ဘယ်ဘက်စက်ရုပ် ရွေ့နေသည်
+  - အလယ်စက်ရုပ် "ပျက်နေဆဲ"
 
-  Hardware status: ``FakeThreeDofBot`` is in inactive state.
+  Hardware အခြေအနေ: ``FakeThreeDofBot`` inactive ဖြစ်သည်။
 
   .. code-block:: shell
 
@@ -311,7 +307,7 @@ Tutorial steps
                   threedofbot_joint3/pid_gain [available] [unclaimed]
     ...
 
-  Controllers status, ``threedofbot_joint_state_broadcaster`` is in active state now:
+  Controller အခြေအနေ: ``threedofbot_joint_state_broadcaster`` ယခု active ဖြစ်သည်-
 
   .. code-block:: shell
 
@@ -328,45 +324,45 @@ Tutorial steps
     threedofbot_position_controller[forward_command_controller/ForwardCommandController] inactive
 
 
-4. Restart global joint state broadcaster to broadcast all available states from the framework. First check output to have comparison:
+4. framework မှ အသုံးပြုနိုင်သော state အားလုံးကို ထုတ်လွှင့်ရန် global joint state broadcaster ကို restart လုပ်ပါ။ နှိုင်းယှဉ်ရန် output ကို ဦးစွာစစ်ပါ-
 
   .. code-block:: shell
 
     ros2 topic echo /joint_states --once
 
-  Restart:
+  Restart လုပ်ပါ-
 
   .. code-block:: shell
 
     ros2 control switch_controllers --deactivate joint_state_broadcaster
     ros2 control switch_controllers --activate joint_state_broadcaster
 
-  Check output for comparison, now the joint_states of ``threedofbot`` and ``rrbot_with_sensor`` are broadcasted, too.
+  နှိုင်းယှဉ်ရန် output စစ်ပါက ယခု ``threedofbot`` နှင့် ``rrbot_with_sensor`` ရှိ joint state များကိုလည်း ထုတ်လွှင့်သည်-
 
   .. code-block:: shell
 
     ros2 topic echo /joint_states --once
 
-  Scenario state (everything is broken during ``joint_state_broadcaster`` restart):
+  အခြေအနေ (``joint_state_broadcaster`` restart ကာလတွင် အားလုံး ရပ်နေသည်)-
 
-  - right robot is moving
-  - left robot is moving
-  - middle robot is now still "standing"
+  - ညာဘက်စက်ရုပ် ရွေ့နေသည်
+  - ဘယ်ဘက်စက်ရုပ် ရွေ့နေသည်
+  - အလယ်စက်ရုပ် ယခု "မတ်တပ်ရပ်" နေသည်
 
-5. Activate ``FakeThreeDofBot`` and its controllers. Call
+5. ``FakeThreeDofBot`` နှင့် ယင်း၏ controller များကို active လုပ်ပါ။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 control set_hardware_component_state FakeThreeDofBot active
     ros2 control switch_controllers --activate threedofbot_pid_gain_controller threedofbot_position_controller
 
-  Scenario state:
+  အခြေအနေ-
 
-  - right robot is moving
-  - left robot is moving
-  - middle robot is moving
+  - ညာဘက်စက်ရုပ် ရွေ့နေသည်
+  - ဘယ်ဘက်စက်ရုပ် ရွေ့နေသည်
+  - အလယ်စက်ရုပ် ရွေ့နေသည်
 
-  Hardware status: ``FakeThreeDofBot`` is in active state.
+  Hardware အခြေအနေ: ``FakeThreeDofBot`` active ဖြစ်သည်။
 
   .. code-block:: shell
 
@@ -385,7 +381,7 @@ Tutorial steps
                 threedofbot_joint3/pid_gain [available] [claimed]
     ...
 
-  Controllers status (all active now):
+  Controller အခြေအနေ (အားလုံး ယခု active)-
 
   .. code-block:: shell
 
@@ -402,20 +398,20 @@ Tutorial steps
     threedofbot_position_controller[forward_command_controller/ForwardCommandController] active
 
 
-6. Deactivate ``RRBotSystemPositionOnly`` and its position controller (first). Call
+6. ``RRBotSystemPositionOnly`` နှင့် ယင်း၏ position controller ကို (ဦးစွာ) deactivate လုပ်ပါ။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 control switch_controllers --deactivate rrbot_position_controller
     ros2 control set_hardware_component_state RRBotSystemPositionOnly inactive
 
-  Scenario state:
+  အခြေအနေ-
 
-  - right robot is now "standing" at the last position
-  - left robot is moving
-  - middle robot is moving
+  - ညာဘက်စက်ရုပ် ယခင်နေရာတွင် "မတ်တပ်ရပ်" နေသည်
+  - ဘယ်ဘက်စက်ရုပ် ရွေ့နေသည်
+  - အလယ်စက်ရုပ် ရွေ့နေသည်
 
-  Hardware status: ``RRBotSystemPositionOnly`` is in inactive state.
+  Hardware အခြေအနေ: ``RRBotSystemPositionOnly`` inactive ဖြစ်သည်။
 
   .. code-block:: shell
 
@@ -431,7 +427,7 @@ Tutorial steps
                 rrbot_joint2/position [available] [unclaimed]
     ...
 
-  Controllers status: ``rrbot_position_controller`` is now in inactive state
+  Controller အခြေအနေ: ``rrbot_position_controller`` ယခု inactive ဖြစ်သည်-
 
   .. code-block:: shell
 
@@ -448,7 +444,7 @@ Tutorial steps
     threedofbot_position_controller[forward_command_controller/ForwardCommandController] active
 
 
-7. Set ``RRBotSystemPositionOnly`` in unconfigured state, and deactivate its joint state broadcaster. Also restart global joint state broadcaster. Call
+7. ``RRBotSystemPositionOnly`` ကို unconfigured အခြေအနေသို့ သတ်မှတ်ပြီး ယင်း၏ joint state broadcaster ကို deactivate လုပ်ပါ။ global joint state broadcaster ကိုလည်း restart လုပ်ပါ။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
@@ -456,13 +452,13 @@ Tutorial steps
     ros2 control set_hardware_component_state RRBotSystemPositionOnly unconfigured
     ros2 control switch_controllers --activate joint_state_broadcaster
 
-  Scenario state (everything is broken during ``joint_state_broadcaster`` restart):
+  အခြေအနေ (``joint_state_broadcaster`` restart ကာလတွင် အားလုံး ရပ်နေသည်)-
 
-  - right robot is standing still.
-  - left robot is moving
-  - middle robot is moving
+  - ညာဘက်စက်ရုပ် မရွေ့ဘဲ ရပ်နေသည်
+  - ဘယ်ဘက်စက်ရုပ် ရွေ့နေသည်
+  - အလယ်စက်ရုပ် ရွေ့နေသည်
 
-  Controllers status:
+  Controller အခြေအနေ-
 
   .. code-block:: shell
 
@@ -478,21 +474,21 @@ Tutorial steps
     threedofbot_pid_gain_controller[forward_command_controller/ForwardCommandController] active
     threedofbot_position_controller[forward_command_controller/ForwardCommandController] active
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 -------------------------
 
-- Launch file: `three_robots.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/bringup/launch/three_robots.launch.py>`__
-- Controllers yaml: `three_robots_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/bringup/config/three_robots_controllers.yaml>`__
-- URDF file: `three_robots.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/description/urdf/three_robots.urdf.xacro>`__
+- Launch ဖိုင်: `three_robots.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/bringup/launch/three_robots.launch.py>`__
+- Controller များ၏ YAML ဖိုင်: `three_robots_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/bringup/config/three_robots_controllers.yaml>`__
+- URDF ဖိုင်: `three_robots.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/description/urdf/three_robots.urdf.xacro>`__
 
-  + Description: `threedofbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/r3bot/urdf/threedofbot_description.urdf.xacro>`__
+  + ဖော်ပြချက်: `threedofbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/r3bot/urdf/threedofbot_description.urdf.xacro>`__
   + ``ros2_control`` tag:
     + `threedofbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/description/ros2_control/threedofbot.ros2_control.xacro>`__
     + `rrbot_system_position_only.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_5/description/ros2_control/rrbot_system_position_only.ros2_control.xacro>`__
     + `rrbot_system_with_sensor.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/description/ros2_control/rrbot_system_with_sensor.ros2_control.xacro>`__
-- RViz configuration: `three_robots.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/description/rviz/three_robots.rviz>`__
+- RViz ပြင်ဆင်သတ်မှတ်မှု: `three_robots.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_13/description/rviz/three_robots.rviz>`__
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 - ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): `doc <https://control.ros.org/{REPOS_FILE_BRANCH}/doc/ros2_controllers/joint_state_broadcaster/doc/userdoc.html>`__
 - ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): `doc <https://control.ros.org/{REPOS_FILE_BRANCH}/doc/ros2_controllers/forward_command_controller/doc/userdoc.html>`__

@@ -7,24 +7,23 @@ tricycle_controller
 
 .. warning::
 
-    This controller is deprecated and will be removed with the ROS 2 Makoa Mata-Mata release. Please use the :ref:`tricycle_steering_controller_userdoc` instead.
-    See the :doc:`migration guide <../../doc/migration>` for the necessary changes.
+    ဤ controller ကို deprecated လုပ်ထားပြီး ROS 2 Makoa Mata-Mata release တွင် ဖယ်ရှားမည်။ အစားထိုးအတွက် :ref:`tricycle_steering_controller_userdoc` ကို အသုံးပြုပါ။
+    လိုအပ်သော ပြောင်းလဲမှုများအတွက် :doc:`migration guide <../../doc/migration>` ကို ကြည့်ပါ။
 
-Controller for mobile robots with a single double-actuated wheel, including traction and steering. An example is a tricycle robot with the actuated wheel in the front and two trailing wheels on the rear axle.
+traction နှင့် steering ပါသော တစ်လုံးတည်း double-actuated wheel ရှိ mobile robots အတွက် controller။ ဥပမာ- front တွင် actuated wheel တစ်လုံးနှင့် rear axle 上 trailing wheels နှစ်လုံးပါသော tricycle robot။
 
-Input for control are robot base_link twist commands which are translated to traction and steering
-commands for the tricycle drive base. Odometry is computed from hardware feedback and published.
+control အတွက် input မှာ robot base_link twist commands ဖြစ်ပြီး tricycle drive base の traction နှင့် steering commands အဖြစ် ပြောင်းလဲသည်။ Odometry ကို hardware feedback မှ တွက်ချက်ပြီး publish လုပ်သည်။
 
-For an introduction to mobile robot kinematics and the nomenclature used here, see :ref:`mobile_robot_kinematics`.
+Mobile robot kinematics နှင့် ဤတွင်အသုံးပြုသော သဘောတရားအမည်များ မိတ်ဆက်အတွက် :ref:`mobile_robot_kinematics` ကို ကြည့်ပါ။
 
 
 Other features
 --------------
 
-    Realtime-safe implementation.
+    Realtime-safe implementation
     Odometry publishing
-    Velocity, acceleration and jerk limits
-    Automatic stop after command timeout
+    Velocity, acceleration နှင့် jerk limits
+    command timeout ပြီးနောက် အလိုအလျောက် stop
 
 ROS 2 Interfaces
 ------------------------
@@ -33,12 +32,12 @@ Subscribers
 ,,,,,,,,,,,,
 
 ~/cmd_vel [geometry_msgs/msg/TwistStamped]
-  Velocity command for the controller. The controller extracts the x component of the linear velocity and the z component of the angular velocity. Velocities on other components are ignored.
+  controller အတွက် velocity command။ controller သည် linear velocity の x component နှင့် angular velocity の z component ကို ရယူသည်။ အခြား components の velocities များကို လျစ်လျူရှုသည်။
 
 
 Parameters
 --------------
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
 .. generate_parameter_library_details:: ../src/tricycle_controller_parameter.yaml

@@ -2,20 +2,20 @@
 
 .. _parameters:
 
-Details about parameters
+Parameters အကြောင်း အသေးစိတ်
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/joint_trajectory_controller/src/joint_trajectory_controller_parameters.yaml>`_ contains descriptions for all the parameters used by the controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/joint_trajectory_controller/src/joint_trajectory_controller_parameters.yaml>`_ တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
 
-List of parameters
+Parameters စာရင်း
 =========================
 
 .. generate_parameter_library_details::
   ../src/joint_trajectory_controller_parameters.yaml
   parameters_context.yaml
 
-An example parameter file
+နမူနာ parameter file
 =========================
 
 .. generate_parameter_library_default::

@@ -11,38 +11,38 @@ steering_controllers_library
 .. _tf_msg: https://github.com/ros2/geometry2/blob/{DISTRO}/tf2_msgs/msg/TFMessage.msg
 .. _set_odometry_srv: https://github.com/ros-controls/control_msgs/blob/master/control_msgs/srv/SetOdometry.srv
 
-Library with shared functionalities for mobile robot controllers with steering drives (2 degrees of freedom), with so-called non-holonomic constraints.
+Steering drive (degrees of freedom 2) နှင့် non-holonomic constraints ရှိ mobile robot controllers အတွက် မျှဝေထားသော functionalities ပါဝင်သော library။
 
-The library implements generic odometry and update methods and defines the main interfaces.
+library သည် generic odometry နှင့် update methods ကို အကောင်အထည်ဖော်ပြီး အဓိက interfaces များကို သတ်မှတ်သည်။
 
-The update methods only use inverse kinematics, it does not implement any feedback control loops like path-tracking controllers etc.
+update methods များသည် inverse kinematics ကိုသာ အသုံးပြုပြီး path-tracking controllers စသည့် feedback control loops များကို အကောင်အထည်မဖော်ပါ။
 
-For an introduction to mobile robot kinematics and the nomenclature used here, see :ref:`mobile_robot_kinematics`.
+Mobile robot kinematics နှင့် ဤတွင်အသုံးပြုသော သဘောတရားအမည်များ မိတ်ဆက်အတွက် :ref:`mobile_robot_kinematics` ကို ကြည့်ပါ။
 
 Execution logic of the controller
 ----------------------------------
 
-The controller uses velocity input, i.e., stamped `twist messages <twist_msg_>`_ where linear ``x`` and angular ``z`` components are used.
-Values in other components are ignored.
+controller သည် linear ``x`` နှင့် angular ``z`` components အသုံးပြုသော stamped `twist messages <twist_msg_>`_ ကို velocity input အဖြစ်ယူသည်။
+အခြား components の values များကို လျစ်လျူရှုသည်။
 
-In the chain mode the controller provides two reference interfaces, one for linear velocity and one for steering angle position.
-Other relevant features are:
+chain mode 内တွင် controller သည် reference interfaces နှစ်ခု ပေးသည်- linear velocity တစ်ခုနှင့် steering angle position တစ်ခု။
+အခြားသက်ဆိုင်သော features များမှာ-
 
-* support for front and rear steering configurations;
-* odometry publishing as Odometry and TF message;
-* input command timeout based on a parameter;
-* optional velocity, acceleration and jerk limits on the linear ``x`` and angular ``z`` reference (``linear.x.*`` and ``angular.z.*`` parameters, ``NaN`` means not set). Each group of limits is enabled by its maximum: a ``NaN`` ``max_velocity``, ``max_acceleration`` or ``max_jerk`` disables the velocity, acceleration/deceleration or jerk limits. Other unset limits fall back to the values given in the parameter descriptions below. The limits can be changed at runtime. When the reference times out or is ``NaN``, the traction wheels stop immediately without applying the deceleration limits, and the next reference ramps up from zero.
+* front နှင့် rear steering configurations ထောက်ပံ့မှု
+* Odometry နှင့် TF message အဖြစ် odometry publishing
+* parameter အပေါ်မူတည်သော input command timeout
+* linear ``x`` နှင့် angular ``z`` reference 上တွင် ရွေးချယ်နိုင်သော velocity, acceleration နှင့် jerk limits (``linear.x.*`` နှင့် ``angular.z.*`` parameters၊ ``NaN`` သည် မသတ်မှတ်ဟု ဆိုလိုသည်)။ limit အုပ်စုတစ်ခုစီကို ၎င်း၏ maximum ဖြင့် enable လုပ်သည်- ``NaN`` ``max_velocity``၊ ``max_acceleration`` သို့မဟုတ် ``max_jerk`` သည် velocity၊ acceleration/deceleration သို့မဟုတ် jerk limits ကို disable လုပ်သည်။ မသတ်မှတ်ထားသော အခြား limits များသည် အောက်ပါ parameter ဖော်ပြချက်ထဲရှိ values သို့ ပြန်လည်သုံးသည်။ limits များကို runtime 内ပြောင်းနိုင်သည်။ reference timeout သို့မဟုတ် ``NaN`` ဖြစ်ပါက traction wheels များသည် deceleration limits အသုံးမပြုဘဲ ချက်ချင်း stop လုပ်ပြီး နောက် reference ကို သုညမှ ramp up လုပ်သည်။
 
-The command for the wheels are calculated using ``odometry`` library where based on concrete kinematics traction and steering commands are calculated.
+wheels の commands များကို concrete kinematics အပေါ်မူတည်၍ traction နှင့် steering commands တွက်ချက်သော ``odometry`` library ဖြင့် တွက်သည်။
 
-On deactivation, the traction commands are set to ``0.0`` and the steering commands keep their last value.
+deactivation 時 traction commands များကို ``0.0`` သတ်မှတ်ပြီး steering commands များသည် ၎င်းတို့၏ နောက်ဆုံး value ကို ဆက်ထားသည်။
 
-Currently implemented kinematics
+လက်ရှိအကောင်အထည်ဖော်ထားသော kinematics များ
 --------------------------------------------------------------
 
-* Bicycle - with one steering and one drive joints;
-* Tricycle - with one steering and one or two drive joints;
-* Ackermann - with two steering and two drive joints.
+* Bicycle - steering joint တစ်ခုနှင့် drive joint တစ်ခု
+* Tricycle - steering joint တစ်ခုနှင့် drive joint တစ်ခု သို့မဟုတ် နှစ်ခု
+* Ackermann - steering joint နှစ်ခုနှင့် drive joint နှစ်ခု
 
 .. toctree::
    :titlesonly:
@@ -57,12 +57,12 @@ Description of controller's interfaces
 References (from a preceding controller)
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
-Used when controller is in chained mode (``in_chained_mode == true``).
+controller သည် chained mode 内ရှိသည့်အခါ အသုံးပြုသည် (``in_chained_mode == true``)။
 
 - ``<controller_name>/linear/velocity``      double, in m/s
 - ``<controller_name>/angular/velocity``     double, in rad/s
 
-representing the body twist.
+body twist ကို ကိုယ်စားပြုသည်။
 
 Command interfaces
 ,,,,,,,,,,,,,,,,,,,
@@ -73,7 +73,7 @@ Command interfaces
 State interfaces
 ,,,,,,,,,,,,,,,,,
 
-Depending on the ``position_feedback``, different feedback types are expected
+``position_feedback`` အပေါ်မူတည်၍ မတူညီသော feedback types မျှော်မှန်းသည်-
 
 * ``position_feedback == true`` --> ``TRACTION_FEEDBACK_TYPE = position``
 * ``position_feedback == false`` --> ``TRACTION_FEEDBACK_TYPE = velocity``
@@ -86,7 +86,7 @@ With the following state interfaces:
 Subscribers
 ,,,,,,,,,,,,
 
-Used when controller is not in chained mode (``in_chained_mode == false``).
+controller သည် chained mode မဟုတ်သည့်အခါ အသုံးပြုသည် (``in_chained_mode == false``)။
 
 - ``<controller_name>/reference``  [`geometry_msgs/msg/TwistStamped <twist_msg_>`_]
 
@@ -96,7 +96,7 @@ Publishers
 - ``<controller_name>/odometry``          [`nav_msgs/msg/Odometry <odometry_msg_>`_]
 - ``<controller_name>/tf_odometry``       [`tf2_msgs/msg/TFMessage <tf_msg_>`_]
 - ``<controller_name>/controller_state``  [`control_msgs/msg/SteeringControllerStatus <steering_controller_status_msg_>`_]
-- ``<controller_name>/cmd_vel_out``  [`geometry_msgs/msg/TwistStamped <twist_msg_>`_], the reference after the limits were applied
+- ``<controller_name>/cmd_vel_out``  [`geometry_msgs/msg/TwistStamped <twist_msg_>`_], limits အသုံးပြုပြီးနောက် reference
 
 Services
 ,,,,,,,,,,,
@@ -105,8 +105,8 @@ Services
 Parameters
 ,,,,,,,,,,,
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
-For an exemplary parameterization see the ``test`` folder of the controller's package.
+parameterization နမူနာအတွက် controller ပါကေ့၏ ``test`` ဖိုင်တွဲကို ကြည့်ပါ။
 
 .. generate_parameter_library_details:: ../src/steering_controllers_library.yaml

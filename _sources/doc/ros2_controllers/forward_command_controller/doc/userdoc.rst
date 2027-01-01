@@ -5,16 +5,16 @@
 forward_command_controller
 ==========================
 
-A selection of controllers that forward commands of different types.
+command မျိုးစုံကို forward လုပ်သော controllers များစုစည်းမှု။
 
 forward_command_controller and multi_interface_forward_command_controller
 #########################################################################
-Both controllers forward ``std_msgs::msg::Float64MultiArray`` to a set of interfaces, which can be parameterized as follows: While ``forward_command_controller/ForwardCommandController`` only claims a single interface type per joint (``joint[i] + "/" + interface_name``), the ``forward_command_controller/MultiInterfaceForwardCommandController`` claims the combination of all interfaces specified in the ``interface_names`` parameter (``joint[i] + "/" + interface_names[j]``).
+controller နှစ်မျိုးစလုံးသည် ``std_msgs::msg::Float64MultiArray`` ကို interfaces စုတစ်စုသို့ forward လုပ်သည်။ parameterize နည်းမှာ အောက်ပါအတိုင်း ဖြစ်သည်- ``forward_command_controller/ForwardCommandController`` က joint တစ်ခုစီအတွက် interface type တစ်မျိုးသာ claim လုပ်သော်လည်း (``joint[i] + "/" + interface_name``)၊ ``forward_command_controller/MultiInterfaceForwardCommandController`` က ``interface_names`` parameter 内 သတ်မှတ်ထားသော interfaces အားလုံး၏ ပေါင်းစပ်ကို claim လုပ်သည် (``joint[i] + "/" + interface_names[j]``)။
 
 Hardware interface type
 -----------------------
 
-This controller can be used for every type of command interface, not only limited to joints.
+ဤ controller ကို joints အထိသာမက မည်သည့် command interface အမျိုးအစားအတွက်မဆို အသုံးပြုနိုင်သည်။
 
 
 ROS 2 interface of the controller
@@ -24,12 +24,12 @@ Topics
 ^^^^^^^
 
 ~/commands (input topic) [std_msgs::msg::Float64MultiArray]
-  Target joint commands
+  ပစ်မှတ် joint commands
 
 Parameters
 ^^^^^^^^^^^^^^
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
    .. tabs::
 

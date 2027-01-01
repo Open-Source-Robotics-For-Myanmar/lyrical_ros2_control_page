@@ -1,20 +1,20 @@
 :github_url: https://github.com/ros-controls/control_toolbox/blob/{REPOS_FILE_BRANCH}/doc/release_notes.rst
 
-Release Notes: Jazzy to Lyrical
+ထုတ်ဝေမှုမှတ်စုများ- Jazzy မှ Lyrical သို့
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-This list summarizes the changes between Jazzy (previous) and Lyrical (current) releases.
+ဤစာရင်းသည် Jazzy (ယခင်) နှင့် Lyrical (လက်ရှိ) ထုတ်ဝေမှုများကြား ပြောင်းလဲမှုများကို အကျဉ်းချုပ် ဖော်ပြထားသည်။
 
 Pid/PidROS
 ***********************************************************
-* Added a saturation feature to PID output and two anti-windup techniques (back calculation and conditional integration) (`#298 <https://github.com/ros-controls/control_toolbox/pull/298>`_).
-* Added a constructor argument to ``PidROS`` to control if the PID state publisher is initially active or not. Can be changed during runtime by using  ``activate_state_publisher`` parameter. (`#431 <https://github.com/ros-controls/control_toolbox/pull/431>`_).
-* An integral-only ``Pid`` with the ``back_calculation`` anti-windup strategy and the default ``tracking_time_constant`` no longer returns NaN.
+* PID output တွင် saturation လုပ်ဆောင်ချက်နှင့် anti-windup နည်းလမ်းနှစ်ခု (back calculation နှင့် conditional integration) ထည့်သွင်းထားသည် (`#298 <https://github.com/ros-controls/control_toolbox/pull/298>`_)။
+* PID state publisher ကို အစတွင် active ဖြစ်မဖြစ် ထိန်းချုပ်နိုင်ရန် ``PidROS`` constructor argument ထည့်သွင်းထားသည်။ runtime အတွင်း ``activate_state_publisher`` parameter ဖြင့် ပြောင်းလဲနိုင်သည်။ (`#431 <https://github.com/ros-controls/control_toolbox/pull/431>`_)။
+* ``back_calculation`` anti-windup strategy နှင့် default ``tracking_time_constant`` အသုံးပြုသော integral-only ``Pid`` သည် NaN ပြန်မပေးတော့ပါ။
 
 Filters
 ***********************************************************
-* Added a templated ``control_toolbox::ExponentialFilter`` class, which is now used by ``control_filters::ExponentialFilter``. ``filters::exponentialSmoothing()`` is now a template, too. (`#493 <https://github.com/ros-controls/control_toolbox/pull/493>`_).
-* Added a ``LowPassFilter::configure(initial_state)`` overload to start the filter from a given state instead of from the first input. (`#657 <https://github.com/ros-controls/control_toolbox/pull/657>`_).
+* ယခုအခါ ``control_filters::ExponentialFilter`` က အသုံးပြုသော templated ``control_toolbox::ExponentialFilter`` class ကို ထည့်သွင်းထားသည်။ ``filters::exponentialSmoothing()`` လည်း template ဖြစ်သွားပြီ။ (`#493 <https://github.com/ros-controls/control_toolbox/pull/493>`_)။
+* ပထမဆုံး input မှ မစဘဲ ပေးထားသည့် state မှ filter ကို စတင်နိုင်ရန် ``LowPassFilter::configure(initial_state)`` overload ကို ထည့်သွင်းထားသည်။ (`#657 <https://github.com/ros-controls/control_toolbox/pull/657>`_)။
 
 SineSweep
 ***********************************************************
-* ``SineSweep::init()`` returns ``false`` for non-finite parameters, a non-positive start frequency, a start frequency that is not below the end frequency and a non-positive duration instead of silently producing a NaN command.
+* finite မဟုတ်သော parameter၊ အနုတ် သို့မဟုတ် သုည start frequency၊ end frequency အောက်မနိမ့်သော start frequency၊ နှင့် အနုတ် သို့မဟုတ် သုည duration များအတွက် ``SineSweep::init()`` သည် NaN command ကို တိတ်တဆိတ် ထုတ်မည့်အစား ``false`` ပြန်ပေးသည်။

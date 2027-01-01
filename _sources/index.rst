@@ -1,6 +1,6 @@
 .. _documentation_home:
 
-ros2_control documentation မှ ကြိုဆိုပါသည်!
+ros2_control စာတမ်းမှ ကြိုဆိုပါသည်!
 ==================================================
 
 .. raw:: html
@@ -31,7 +31,7 @@ ros2_control documentation မှ ကြိုဆိုပါသည်!
    doc/statistics.rst
    doc/documentation_downloads.rst
 
-ros2_control သည် (`ROS 2 <https://docs.ros.org/en/rolling/>`_) ကို အသုံးပြု၍ ရိုဘော့များကို (အချိန်နှင့်တပြေးညီ) ထိန်းချုပ်ရန် ဖရိမ်းဝပ်တစ်ခု ဖြစ်ပါသည်။
+ros2_control သည် (`ROS 2 <https://docs.ros.org/en/rolling/>`_) ကို အသုံးပြု၍ ရိုဘော့များကို (အချိန်နှင့်တပြေးညီ) ထိန်းချုပ်ရန် ဖရိမ်းဝက်တစ်ခု ဖြစ်ပါသည်။
 ၎င်း၏ ပက်ကေ့ချ်များသည် ``ROS`` (`Robot Operating System <https://wiki.ros.org>`_) တွင် အသုံးပြုခဲ့သော `ros_control <http://wiki.ros.org/ros_control>`_ ပက်ကေ့ချ်များကို ပြန်လည်ရေးသားထားခြင်း ဖြစ်ပါသည်။
 ros2_control ၏ ရည်ရွယ်ချက်မှာ ဟာ့ဒ်ဝဲအသစ်များ ပေါင်းစပ်ရာတွင် လွယ်ကူစေရန်နှင့် မူလ၏ အားနည်းချက်အချို့ကို ကျော်လွှားရန် ဖြစ်ပါသည်။
 
@@ -66,16 +66,16 @@ ros2_control ၏ ရည်ရွယ်ချက်မှာ ဟာ့ဒ်ဝ�
 ဖွံ့ဖြိုးရေး ဖွဲ့စည်းပုံနှင့် ဆက်သွယ်ရေး
 -------------------------------------------
 OSRA
-   ros-controls ပရောဂျက်ကို `Open Source Robotics Alliance (OSRA) <https://osralliance.org/>`__ က အုပ်ချုပ်ပါသည်။ အသေးစိတ်ကို :ref:`Governance` တွင် ကြည့်ပါ။
+   ros-controls ပရောဂျက်ကို `Open Source Robotics Alliance (OSRA) <https://osralliance.org/>`__ က စီမံအုပ်ချုပ်ပါသည်။ အသေးစိတ်ကို :ref:`Governance` တွင် ကြည့်ပါ။
 
 မေးခွန်းများ
-   ကျေးဇူးပြု၍ `Robotics Stack Exchange <https://robotics.stackexchange.com>`_ ကို အသုံးပြုပြီး သင်၏မေးခွန်းများကို ``ros2_control`` ဖြင့် tag လုပ်ပါ။
+   ကျေးဇူးပြု၍ `Robotics Stack Exchange <https://robotics.stackexchange.com>`_ ကို အသုံးပြုပြီး သင်၏မေးခွန်းများကို ``ros2_control`` အမှတ်အသားဖြင့် တင်ပါ။
 
 PMC အစည်းအဝေး
-   ဗုဒ္ဓဟူးနေ့တိုင်း ဒုတိယအပတ်တွင် PMC အစည်းအဝေး ရှိပါသည်။
-   အစည်းအဝေးသို့ တက်ရောက်ရန် `ROS Discourse`_ ပေါ်ရှိ ကြေညာချက်ကို ကြည့်ပါ။
+   နှစ်ပတ်တစ်ကြိမ် ဗုဒ္ဓဟူးနေ့တွင် PMC အစည်းအဝေး ကျင်းပပါသည်။
+   အစည်းအဝေးတက်ရောက်ရန် `ROS Discourse`_ ပေါ်ရှိ ကြေညာချက်ကို ကြည့်ပါ။
    အစည်းအဝေးကို `google groups <https://groups.google.com/forum/#!forum/ros-control-working-group-invites>`_ မှတစ်ဆင့် သို့မဟုတ် Zoom တွင် တိုက်ရိုက် (ကြေညာချက်ကို ကြည့်ပါ) တက်ရောက်နိုင်ပါသည်။
-   ဆွေးနွေးလိုသော အကြောင်းအရာအသစ်များ အဆိုပြုရန် သို့မဟုတ် ယခင်အစည်းအဝေးများ၏ မှတ်တမ်းများကို ပြန်လည်သုံးသပ်ရန် `this document <https://docs.google.com/document/d/1818AoYucI2z82awL_-8sAA5pMCV_g_wXCJiM6SQmhSQ/edit?usp=sharing>`_ ကို ကြည့်ပါ။
+   ဆွေးနွေးရန် အကြောင်းအရာအသစ်များ အဆိုပြုခြင်း သို့မဟုတ် ယခင်အစည်းအဝေးများ၏ မှတ်တမ်းများကို ကြည့်ရှုခြင်းအတွက် `ဤစာတမ်း <https://docs.google.com/document/d/1818AoYucI2z82awL_-8sAA5pMCV_g_wXCJiM6SQmhSQ/edit?usp=sharing>`_ ကို ကြည့်ပါ။
 
 ပရောဂျက်များ
    အလုပ်များကို ခြေရာခံရန် GitHub `projects under ros-control organization <https://github.com/orgs/ros-controls/projects>`_ ကို အသုံးပြုပါသည်။
@@ -87,7 +87,7 @@ Bug report နှင့် feature request များ
    လည်ပတ်မှုစနစ် (operating system), ROS distribution စသည်တို့နှင့် သက်ဆိုင်သော အချက်အလက်များ ပေးပါ။
 
 အထွေထွေ ဆွေးနွေးမှုများ
-   ကျေးဇူးပြု၍ `ROS Discourse`_ ကို အသုံးပြုပါ။
+   `ROS Discourse`_ ကို အသုံးပြုပါ။
 
 
 .. _ros2_control: https://github.com/ros-controls/ros2_control
@@ -125,4 +125,4 @@ Bug report နှင့် feature request များ
 .. |date| date::
 .. |time| date:: %H:%M
 
-|date| ရက်နေ့တွင် |time| GMT အချိန်အတွင်း build လုပ်ထားသည်
+|date| ရက်နေ့တွင် |time| GMT အချိန်၌ တည်ဆောက်ထားသည်

@@ -1,90 +1,90 @@
-Developers Guide
+တီထွင်သူများ လမ်းညွှန်
 ================
 
-This package can be built "normally" in a colcon workspace on any compatible system.
-However, this package includes two self-contained workflows that enable developers to work in a completely isolated system environment.
-This ensures consistency with the supported workflows, and obviates the need to install any specific ROS, apt, or pip dependencies locally.
+ဤပက်ကေ့ဂျ်ကို လိုက်လျောညီထွေသော မည်သည့်စနစ်တွင်မဆို colcon workspace အဖြစ် "ပုံမှန်" တည်ဆောက်နိုင်သည်။
+သို့သော် ဤပက်ကေ့ဂျ်တွင် တီထွင်သူများကို လုံးဝခွဲထားသော စနစ်ပတ်ဝန်းကျင်တွင် အလုပ်လုပ်နိုင်စေသော ကိုယ့်အကြောင်းကိုယ်ပြည့်စုံ workflow နှစ်ခု ပါရှိသည်။
+၎င်းသည် အထောက်အပံ့ပြု workflow များနှင့် တသမတ်တည်းဖြစ်စေရန် အာမခံပြီး၊ သီးခြား ROS၊ apt သို့မဟုတ် pip dependency များကို စက်တွင်းတွင် ထည့်သွင်းရန် မလိုအပ်တော့ပေ။
 
-Pixi Development Workflow
+Pixi တီထွင်ရေးလုပ်ငန်းစဉ်
 --------------------------
 
-A `pixi <https://pixi.sh/latest/installation/>`_ and `robostack <https://robostack.github.io>`_ workflow is also provided.
-The workflow uses the `pixi-build-ros <https://prefix-dev.github.io/pixi-build-backends/backends/pixi-build-ros/>`_ backend, and installs
-all dependencies (including ROS) in an isolated virtual environment.
-The workflow is currently only compatible with Jazzy.
+`pixi <https://pixi.sh/latest/installation/>`_ နှင့် `robostack <https://robostack.github.io>`_ လုပ်ငန်းစဉ်ကိုလည်း ပံ့ပိုးထားသည်။
+လုပ်ငန်းစဉ်သည် `pixi-build-ros <https://prefix-dev.github.io/pixi-build-backends/backends/pixi-build-ros/>`_ backend ကို အသုံးပြုပြီး
+dependency အားလုံး (ROS အပါအဝင်) ကို ခွဲထားသော virtual environment တွင် ထည့်သွင်းသည်။
+လုပ်ငန်းစဉ်သည် လက်ရှိတွင် Jazzy နှင့်သာ တွဲဖက်လုပ်ဆောင်နိုင်သည်။
 
-To run, ensure pixi is installed.
-Then from the repo root:
+လုပ်ဆောင်ရန် pixi ကို ထည့်သွင်းထားကြောင်း အတည်ပြုပါ။
+ထို့နောက် repository root မှ:
 
 .. code-block:: bash
 
-   # Install the environment
+   # ပတ်ဝန်းကျင်ကို ထည့်သွင်းခြင်း
    pixi install --frozen
 
-   # Setup the build environment
+   # build ပတ်ဝန်းကျင်ကို ပြင်ဆင်ခြင်း
    pixi run setup-colcon
 
-   # Build the package
+   # ပက်ကေ့ဂျ်ကို တည်ဆောက်ခြင်း
    pixi run build
 
-   # Run tests
+   # စမ်းသပ်မှုများကို လုပ်ဆောင်ခြင်း
    pixi run test
 
-pixi also provides an interactive shell that sources the installed package environment.
+pixi သည် ထည့်သွင်းထားသော ပက်ကေ့ဂျ်ပတ်ဝန်းကျင်ကို source လုပ်သော interactive shell ကိုလည်း ပံ့ပိုးသည်။
 
 .. code-block:: bash
 
-   # Launch an interactive shell environment and run things as usual
+   # Interactive shell ပတ်ဝန်းကျင်ကို စတင်ပြီး ပုံမှန်အတိုင်း လုပ်ဆောင်ခြင်း
    pixi shell
 
-   # Build things as normal
+   # ပုံမှန်အတိုင်း တည်ဆောက်ခြင်း
    colcon build
 
-   # And source and launch the test application
+   # ထို့နောက် environment ကို source လုပ်ပြီး စမ်းသပ် application ကို စတင်ခြင်း
    source install/setup.bash
    ros2 launch mujoco_ros2_control_demos demo.launch.py
 
-For more information on pixi and ROS refer to the documentation or this excellent
+pixi နှင့် ROS အကြောင်း အသေးစိတ်သိလိုပါက documentation သို့မဟုတ် အောက်ပါ
 `blog post <https://jafarabdi.github.io/2025/08/23/ros2-pixi-dev/>`_.
 
-Docker Development Workflow
+Docker တီထွင်ရေးလုပ်ငန်းစဉ်
 ----------------------------
 
-This project includes a ``docker-compose.yml`` and ``docker/Dockerfile`` for development and testing in an isolated environment.
+ဤပရောဂျက်တွင် ခွဲထားသော ပတ်ဝန်းကျင်အတွင်း တီထွင်ရေးနှင့် စမ်းသပ်ရေးအတွက် ``docker-compose.yml`` နှင့် ``docker/Dockerfile`` ပါဝင်သည်။
 
 .. note::
 
-   You may need to give docker access to xhost with ``xhost +local:docker`` to ensure the container has access to the host UI.
+container သည် host UI ကို အသုံးပြုနိုင်စေရန် docker ကို ``xhost +local:docker`` ဖြင့် xhost အသုံးပြုခွင့်ပေးရန် လိုအပ်နိုင်သည်။
 
 .. code-block:: bash
 
    docker compose build
 
-The service can be started with:
+service ကို အောက်ပါကွပ်မျက်နှာများဖြင့် စတင်နိုင်သည်:
 
 .. code-block:: bash
 
-   # Start the service in one shell (or start detached)
+   # shell တစ်ခုတွင် service ကို စတင်ခြင်း (သို့မဟုတ် detached အနေဖြင့် စတင်ခြင်း)
    docker compose up
 
-   # Connect to it in another
+   # အခြား shell မှ ဆက်သွယ်ခြင်း
    docker compose exec dev bash
 
-This will launch a container with the source code mounted in a colcon workspace.
-From there the source can be modified, built, tested, or otherwise used as normal.
-For example, launch the included test scene with:
+၎င်းသည် source code ကို colcon workspace တွင် mount လုပ်ထားသော container ကို စတင်ပေးမည်။
+၎င်းနေရာမှ source ကို ပြင်ဆင်၊ တည်ဆောက်၊ စမ်းသပ် သို့မဟုတ် ပုံမှန်အတိုင်း အသုံးပြုနိုင်သည်။
+ဥပမာ ပါဝင်သော စမ်းသပ် scene ကို အောက်ပါကဲ့သို့ စတင်နိုင်သည်:
 
 .. code-block:: bash
 
-   # Evaluate using the included mujoco simulate application
+   # ပါဝင်သော mujoco simulate application ဖြင့် စမ်းသပ်ခြင်း
    /opt/ros/${ROS_DISTRO}/opt/mujoco_vendor/bin/simulate ${ROS_WS}/src/mujoco_ros2_control/mujoco_ros2_control_demos/demo_resources/scene.xml
 
-   # Or launch the test ROS control interface
+   # သို့မဟုတ် စမ်းသပ် ROS control interface ကို စတင်ခြင်း
    ros2 launch mujoco_ros2_control_demos demo.launch.py
 
 .. note::
 
-   Rendering contexts in containers can be tricky.
+container များအတွင်း rendering context များသည် ရှုပ်ထွေးနိုင်သည်။
 
-Users may need to tweak the compose file to support their specific host OS or GPUs.
-For more information refer to the comments in the compose file.
+အသုံးပြုသူ၏ host OS သို့မဟုတ် GPU ကို ပံ့ပိုးရန် compose file ကို ပြင်ဆင်ရန် လိုအပ်နိုင်သည်။
+အသေးစိတ်အတွက် compose file ရှိ မှတ်ချက်များကို ကြည့်ပါ။

@@ -1,6 +1,6 @@
 .. _roscon2024_workshop:
 
-ROSCon 2024 Workshop
+ROSCon 2024 လက်တွေ့သင်တန်း
 ====================
 
 **နေရာ - Room 200**
@@ -40,7 +40,7 @@ Workshop မတိုင်မီ ကျွန်ုပ်တို့အသု�
 
    docker pull bmagyar/roscon2024_workshop
 
-လူများ (People)
+လူများ
 ------
 
 ဤလက်တွေ့သင်တန်းကို ပံ့ပိုးပေးသူများ-

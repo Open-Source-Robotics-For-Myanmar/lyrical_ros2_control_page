@@ -2,7 +2,7 @@
 
 .. _async_updates:
 
-Support for Asynchronous Updates
+Asynchronous Updates အတွက် ပံ့ပိုးမှု
 ================================
 
 .. toctree::

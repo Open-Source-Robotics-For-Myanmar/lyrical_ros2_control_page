@@ -2,13 +2,12 @@
 
 .. _supported_distributions:
 
-Supported ROS 2 Distributions
-=============================
+ပံ့ပိုးထားသော ROS 2 Distribution များ
+=====================================
 
-Zenbedded is built from a single ``master`` branch. Host packages and firmware are
-versioned together, so the ROS 2 distribution only affects the host side; the Zephyr
-side is pinned by the development image (Zephyr v4.4.2 and the ``zenbedded``
-zenoh-pico fork).
+Zenbedded ကို ``master`` branch တစ်ခုတည်းမှ build လုပ်သည်။ Host package နှင့် firmware ကို
+တစ်ခုတည်းအဖြစ် version သတ်မှတ်ထားသောကြောင့် ROS 2 distribution သည် host ဘက်ကိုသာ သက်ရောက်သည်။
+Zephyr ဘက်ကို development image (Zephyr v4.4.2 နှင့် ``zenbedded`` zenoh-pico fork) ဖြင့် ပိတ်ထားသည်။
 
 .. list-table::
    :header-rows: 1
@@ -18,53 +17,52 @@ zenoh-pico fork).
      - Branch
      - Host (ROS 2)
      - Firmware (Zephyr)
-     - Status
+     - အခြေအနေ
    * - **Lyrical**
      - ``master``
-     - CI: binary build against ``main`` and ``testing``
-     - CI: ``native_sim`` run, ESP32-S3 build
-     - **Supported**
+     - CI: ``main`` နှင့် ``testing`` ကို binary build လုပ်သည်
+     - CI: ``native_sim`` run၊ ESP32-S3 build
+     - **ပံ့ပိုးထားသည်**
    * - **Jazzy**
      - ``master``
-     - Source build only
-     - Source build only
-     - **Not validated**
+     - Source build သာ
+     - Source build သာ
+     - **အတည်ပြုမထားရသေး**
    * - Humble and older
      - --
-     - Not built
-     - Not built
-     - **Unsupported**
+     - Build မလုပ်ထား
+     - Build မလုပ်ထား
+     - **မပံ့ပိုးထား**
 
-Support levels
---------------
+ပံ့ပိုးမှုအဆင့်များ
+-----------------
 
-**Supported**
-   Covered by CI and exercised end-to-end. Regressions are treated as bugs.
+**ပံ့ပိုးထားသည်**
+   CI ဖြင့် လွှမ်းခြုံပြီး အစအဆုံး စမ်းသပ်ထားသည်။ ပြန်လည်သွားလာမှုကို ချို့ယွင်းချက်အဖြစ် မှတ်သည်။
 
-**Not validated**
-   Builds from the same sources, but no CI lane exists yet and the combination has
-   not been validated end-to-end. CI coverage for Jazzy is planned for
-   after the first release.
+**အတည်ပြုမထားရသေး**
+   မူလ source တူတူမှ build လုပ်နိုင်သော်လည်း CI lane မရှိသေးပြီး ပေါင်းစပ်အသုံးပြုမှုကို
+   အစအဆုံး အတည်ပြုမထားရသေးပါ။ Jazzy အတွက် CI လွှမ်းခြုံမှုကို ပထမ release ပြီးနောက် စီစဉ်ထားသည်။
 
-**Unsupported**
-   Not built or tested. Pull requests that add support are welcome, but no support
-   is implied.
+**မပံ့ပိုးထား**
+   Build သို့မဟုတ် စမ်းသပ်မှု မရှိပါ။ ပံ့ပိုးမှုထည့်သည့် pull request ကို ကြိုဆိုသော်လည်း
+   ပံ့ပိုးမည်ဟု အာမမခံပါ။
 
 
 Lyrical
 -------
 
-The validated target.
+အတည်ပြုထားသော ပစ်မှတ်ဖြစ်သည်။
 
-- Host: binary build against the Lyrical ``main`` and ``testing`` repositories,
-  plus the pre-commit job.
-- Firmware: twister builds the demos and tests for
+- Host: Lyrical ``main`` နှင့် ``testing`` repository များကို binary build လုပ်ပြီး
+  pre-commit job ပါဝင်သည်။
+- Firmware: twister က demo နှင့် test များကို
   ``esp32s3_devkitc/esp32s3/procpu`` and runs the pytest suites on
   ``native_sim/native/64``.
-- Development image: ``ros:lyrical-ros-base`` with ``ros2_control``,
+- Development image: ``ros:lyrical-ros-base`` တွင် ``ros2_control``,
   ``rmw_zenoh_cpp``, Zephyr, and zenoh-pico.
 
-Build from source:
+Source မှ build လုပ်ခြင်း:
 
 .. code-block:: bash
 
@@ -80,10 +78,10 @@ Build from source:
 Jazzy
 -----
 
-Not validated. The host packages use ``ros2_control`` interfaces that are present in
-Jazzy, so a source build is expected to work; it is not covered by CI, and no
-end-to-end run is part of the test matrix. The firmware side is unaffected. Set
-``ROS_DISTRO`` to the distribution you are building for (``jazzy`` here):
+အတည်ပြုမထားရသေးပါ။ Host package များသည် Jazzy တွင်လည်း ရှိသော ``ros2_control`` interface
+များကို အသုံးပြုသဖြင့် source build အောင်မြင်မည်ဟု ခန့်မှန်းနိုင်သော်လည်း CI ဖြင့် လွှမ်းခြုံမထားပါ။
+အစအဆုံး run သည် test matrix တွင် မပါဝင်သေးပါ။ Firmware ဘက်ကို မသက်ရောက်ပါ။
+Build လုပ်မည့် distribution အတွက် ``ROS_DISTRO`` ကို သတ်မှတ်ပါ (ဒီတွင် ``jazzy``)။
 
 .. code-block:: bash
 
@@ -96,17 +94,16 @@ end-to-end run is part of the test matrix. The firmware side is unaffected. Set
    colcon build --packages-select zenbedded_hardware_interface zenbedded_transport
    source install/setup.bash
 
-The Docker development image is Lyrical-based. For Jazzy, build the host packages
-natively or derive an image from ``ros:jazzy-ros-base`` with the packages listed in
-:ref:`docker_userdoc`.
+Docker development image အား Lyrical အခြေခံထားသည်။ Jazzy အတွက် host package များကို
+native အဖြစ် build လုပ်နိုင်သည်၊ သို့မဟုတ် :ref:`docker_userdoc` တွင် ဖော်ပြထားသော package များပါရှိသည့်
+``ros:jazzy-ros-base`` မှ image တစ်ခု ထုတ်ယူနိုင်သည်။
 
 
-Firmware on any distro
-----------------------
+မည်သည့် distro တွင်မဆို firmware
+--------------------------------
 
-The Zephyr workspace is independent of the host distribution. Use the development
-container, which pins Zephyr v4.4.2, the Zephyr SDK, and the zenoh-pico fork, then
-build the application:
+Zephyr workspace သည် host distribution အပေါ် မမှီခိုပါ။ Zephyr v4.4.2၊ Zephyr SDK
+နှင့် zenoh-pico fork ကို ပိတ်ထားသော development container ကို အသုံးပြု၍ application ကို build လုပ်ပါ။
 
 .. code-block:: bash
 
@@ -114,19 +111,18 @@ build the application:
    west build -p always -b esp32s3_devkitc/esp32s3/procpu
    west flash
 
-See :ref:`docker_userdoc` for the workspace layout.
+Workspace ဖွဲ့စည်းပုံအတွက် :ref:`docker_userdoc` ကို ကြည့်ပါ။
 
 
-Adding a distribution
----------------------
+Distribution ထပ်ထည့်ခြင်း
+-------------------------
 
-To promote a distribution from *not validated* to *supported*:
+Distribution ကို *အတည်ပြုမထားရသေး* မှ *ပံ့ပိုးထားသည်* အဖြစ် တိုးမြှင့်ရန်။
 
-1. Add the distribution to the binary build matrix (see
+1. Distribution ကို binary build matrix တွင် ထည့်ပါ (ကြည့်ရန်
    ``.github/workflows/lyrical-binary-build.yml``) and add a pre-commit lane.
-2. Add an end-to-end run on the distribution, or document the manual test that was
-   performed.
-3. Update the table above and the matrix in ``README.md``.
-4. Add a note here describing any distribution-specific limitation.
+2. Distribution တွင် end-to-end run ထည့်ပါ သို့မဟုတ် လက်ဖြင့် စမ်းသပ်ခဲ့သည့်အချက်ကို မှတ်တမ်းတင်ပါ။
+3. အထက်ပါ table နှင့် ``README.md`` ရှိ matrix ကို ပြင်ဆင်ပါ။
+4. Distribution အလိုက် ကန့်သတ်ချက်ရှိပါက ဤနေရာတွင် မှတ်ချက် ထည့်ပါ။
 
-Keep the firmware column unchanged unless the Zephyr or zenoh-pico pins change.
+Zephyr သို့မဟုတ် zenoh-pico pin ပြောင်းလဲမည် မဟုတ်ပါက firmware column ကို မပြောင်းပါနှင့်။

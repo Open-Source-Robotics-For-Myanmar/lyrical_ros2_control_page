@@ -2,48 +2,47 @@
 
 .. _asynchronous_components:
 
-Running Hardware Components Asynchronously
+Hardware Component များကို Asynchronously လည်ပတ်ခြင်း
 ============================================
 
-The ``ros2_control`` framework allows to run hardware components asynchronously. This is useful when some of the hardware components need to run in a separate thread or executor. For example, a sensor takes longer to read data that affects the periodicity of the  ``controller_manager`` control loop. In this case, the sensor can be run in a separate thread or executor to avoid blocking the control loop.
+``ros2_control`` framework သည် hardware component များကို asynchronously လည်ပတ်ခွင့်ပေးသည်။ Hardware component အချို့ကို thread သို့မဟုတ် executor မတူပြီး လည်ပတ်ရန် လိုအပ်သည့်အခါ အသုံးဝင်သည်။ ဥပမာ sensor တစ်ခုက ဒေတာဖတ်ရန် အချိန်ကြာသဖြင့် ``controller_manager`` control loop တို့၏ periodicity ကို ထိခိုက်စေနိုင်သည်။ ထိုအခြေအနေတွင် control loop ကို မပိတ်ဆို့စေရန် sensor ကို thread သို့မဟုတ် executor မတူသို့ ရွှေ့၍ လည်ပတ်နိုင်သည်။
 
 Parameters
 -----------
 
-The following parameters can be set in the ``ros2_control`` hardware configuration to run the hardware component asynchronously:
+Hardware component ကို asynchronously လည်ပတ်ရန် ``ros2_control`` hardware configuration တွင် အောက်ပါ parameter များကို သတ်မှတ်နိုင်သည်။
 
-* ``is_async``: (optional) If set to ``true``, the hardware component will run asynchronously. Default is ``false``.
+* ``is_async``: (optional) ``true`` သတ်မှတ်ပါက hardware component ကို asynchronously လည်ပတ်မည်။ Default တန်ဖိုးသည် ``false`` ဖြစ်သည်။
 
-Under the ``ros2_control`` tag, a ``properties`` tag can be added to specify the following parameters of the asynchronous hardware component:
+``ros2_control`` tag အောက်တွင် asynchronous hardware component ၏ အောက်ပါ parameter များကို သတ်မှတ်ရန် ``properties`` tag ကို ထည့်နိုင်သည်။
 
-* ``thread_priority``: (optional) The priority of the thread that runs the hardware component. The priority is an integer value between 0 and 99. The default value is 50.
-* ``affinity``: (optional) The CPU affinity of the thread that runs the hardware component. The affinity is a list of CPU core IDs. The default value is an empty list, which means that the thread can run on any CPU core.
-* ``scheduling_policy``: (optional) The scheduling policy of the thread that runs the hardware component. The scheduling policy can be one of the following values:
+* ``thread_priority``: (optional) Hardware component ကို လည်ပတ်သည့် thread の priority။ တန်ဖိုးသည် 0 မှ 99 အတွင်းရှိ integer ဖြစ်သည်။ Default တန်ဖိုးသည် 50 ဖြစ်သည်။
+* ``affinity``: (optional) Hardware component ကို လည်ပတ်သည့် thread の CPU affinity။ တန်ဖိုးသည် CPU core ID စာရင်းဖြစ်သည်။ Default တန်ဖိုးသည် empty list ဖြစ်ပြီး thread ကို မည်သည့် CPU core တွင်မဆို လည်ပတ်နိုင်သည်။
+* ``scheduling_policy``: (optional) Hardware component ကို လည်ပတ်သည့် thread の scheduling policy။ အောက်ပါတန်ဖိုးများအနက် တစ်ခုဖြစ်သည်။
 
-  * ``synchronized`` (default): The thread will run synchronized with the main controller_manager thread. The controller_manager is responsible for triggering the read and write calls of the hardware component.
-  * ``detached``: The thread will run independently of the main controller_manager thread. The hardware component will manage its own timing for triggering the read and write calls.
-  * ``self_paced``: The thread will run independently of the main controller_manager thread. The blocking ``read()`` of the hardware component sets the timing, e.g., a ``read()`` that waits for the next message from the robot.
+  * ``synchronized`` (default): Thread ကို main controller_manager thread နှင့် synchronized လည်ပတ်စေသည်။ Hardware component の read/write call များကို trigger လုပ်ရန် controller_manager က တာဝန်ယူသည်။
+  * ``detached``: Thread ကို main controller_manager thread မှ လွတ်လပ်စွာ လည်ပတ်စေသည်။ Hardware component သည် read/write call များကို trigger လုပ်မည့် timing ကို ကိုယ်တိုင်စီမံသည်။
+  * ``self_paced``: Thread ကို main controller_manager thread မှ လွတ်လပ်စွာ လည်ပတ်စေသည်။ Hardware component の blocking ``read()`` က timing ကို သတ်မှတ်သည်။ ဥပမာ robot မှ နောက် message ကို စောင့်သည့် ``read()`` ဖြစ်သည်။
 
-* ``print_warnings``: (optional) If set to ``true``, a warning will be printed if the thread is not able to meet its timing requirements. Default is ``true``.
-
-.. note::
-  The thread priority is only used when the hardware component is run asynchronously.
-  When the hardware component is run asynchronously, it uses the FIFO scheduling policy.
+* ``print_warnings``: (optional) ``true`` သတ်မှတ်ပါက thread သည် timing လိုအပ်ချက်ကို မပြည့်မီပါက warning ကို print လုပ်မည်။ Default တန်ဖိုးသည် ``true`` ဖြစ်သည်။
 
 .. note::
-  For asynchronous components, the ``read_cycle/periodicity`` and ``write_cycle/periodicity`` statistics and
-  diagnostics are measured from the cycles actually executed by the async thread, not from how often the
-  ``controller_manager`` triggers the component. If the async ``read`` + ``write`` cycle overruns its period,
-  the reported periodicity drops accordingly (e.g. a component with ``rw_rate="2000"`` that overruns every cycle
-  reports ~1 kHz).
+  Thread priority ကို hardware component ကို asynchronously လည်ပတ်သည့်အခါတွင်သာ အသုံးပြုသည်။
+  Hardware component ကို asynchronously လည်ပတ်သည့်အခါ FIFO scheduling policy ကို အသုံးပြုသည်။
 
-Examples
+.. note::
+  Asynchronous component များအတွက် ``read_cycle/periodicity`` နှင့် ``write_cycle/periodicity`` statistic နှင့်
+  diagnostic များကို async thread က အမှန်တကယ် လုပ်ဆောင်သည့် cycle မှ တိုင်းတာခြင်းဖြစ်ပြီး
+  ``controller_manager`` က component ကို trigger လုပ်သည့်နှုန်းမှ တိုင်းတာခြင်းမဟုတ်ပါ။ Async ``read`` + ``write`` cycle သည် ၎င်း၏ period ထက် ကျော်လွန်ပါက
+  အစီရင်ခံသော periodicity သည် အသင့်အတင့် ကျဆင်းမည် (ဥပမာ cycle တိုင်း overruns ဖြစ်သည့် ``rw_rate="2000"`` component တစ်ခုသည် ~1 kHz ဖြင့် အစီရင်ခံသည်)။
+
+ဥပမာများ
 ---------
 
-The following examples show how to use the different hardware interface types synchronously and asynchronously with ``ros2_control`` URDF.
-They can be combined together within the different hardware component types (system, actuator, sensor) (:ref:`see detailed documentation <overview_hardware_components>`) as follows
+အောက်ပါဥပမာများတွင် hardware interface အမျိုးအစားမတူများကို ``ros2_control`` URDF ဖြင့် synchronously နှင့် asynchronously အသုံးပြုပုံကို ပြထားသည်။
+၎င်းတို့ကို hardware component အမျိုးအစား (system, actuator, sensor) များတွင် ပေါင်းစပ်အသုံးပြုနိုင်သည် (:ref:`အသေးစိတ်စာတမ်း <overview_hardware_components>` အတိုင်း)။
 
-For a RRBot with multimodal gripper and external sensor:
+Multimodal gripper နှင့် external sensor ပါသော RRBot:
 
 .. code-block:: xml
 
@@ -113,8 +112,8 @@ For a RRBot with multimodal gripper and external sensor:
     </gpio>
   </ros2_control>
 
-In the above example, the following components are defined:
+အထက်ဖော်ပြပါဥပမာတွင် အောက်ပါ component များကို သတ်မှတ်ထားသည်။
 
-* A system hardware component named ``RRBotSystemMutipleGPIOs`` with two joints and a GPIO component that runs synchronously.
-* An actuator hardware component named ``MultimodalGripper`` with a joint that runs asynchronously with a thread priority of 30.
-* A sensor hardware component named ``RRBotForceTorqueSensor2D`` with two sensors and a GPIO component that runs asynchronously with the default thread priority of 50.
+* အဆစ်နှစ်ခုနှင့် GPIO component ပါသည့် synchronously လည်ပတ်သော ``RRBotSystemMutipleGPIOs`` အမည်ရှိ system hardware component။
+* Thread priority 30 ဖြင့် asynchronously လည်ပတ်သော joint ပါသည့် ``MultimodalGripper`` အမည်ရှိ actuator hardware component။
+* Default thread priority 50 ဖြင့် asynchronously လည်ပတ်သော sensor နှစ်ခုနှင့် GPIO component ပါသည့် ``RRBotForceTorqueSensor2D`` အမည်ရှိ sensor hardware component။

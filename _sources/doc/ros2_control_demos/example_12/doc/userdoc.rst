@@ -2,21 +2,21 @@
 
 .. _ros2_control_demos_example_12_userdoc:
 
-Example 12: Controller chaining with RRBot
+ဥပမာ ၁၂: RRBot ဖြင့် Controller chaining
 ===========================================
 
-The example shows how to write a simple chainable controller, and how to integrate it properly to have a functional controller chaining.
+ဤဥပမာသည် ရိုးရှင်းသော chainable controller ရေးသားနည်းနှင့် လုပ်ဆောင်နိုင်သော controller chaining ဖန်တီးရန် ပေါင်းစည်းနည်းကို ပြသသည်။
 
-For *example_12*, we will use RRBot, or ''Revolute-Revolute Manipulator Robot'', is a simple 3-linkage, 2-joint arm to demonstrate the controller chaining functionality in ROS2 control.
+*example_12* အတွက် controller chaining လုပ်ဆောင်ချက်ကို ပြသရန် ၃-linkage၊ ၂-joint လက်မောင်းဖြစ်သော RRBot (''Revolute-Revolute Manipulator Robot'') ကို အသုံးပြုမည်။
 
-For *example_12*, a simple chainable ros2_controller has been implemented that takes a vector of interfaces as an input and simple forwards them without any changes. Such a controller is simple known as a ``passthrough_controller``.
+*example_12* အတွက် interface vector ကို input အဖြစ်ယူကာ ပြောင်းလဲမှုမရှိပဲ ထပ်ဆင့်ထုတ်ပေးသော ရိုးရှင်းသော chainable ros2_controller ကို အကောင်အထည်ဖော်ထားသည်။ ထိုကဲ့သို့ controller ကို ရိုးရှင်းစွာ ``passthrough_controller`` ဟု ခေါ်သည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *RRBot* descriptions are working properly use following launch commands
+1. *RRBot* ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်ကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
@@ -24,22 +24,22 @@ Tutorial steps
 
    .. image:: rrbot.png
     :width: 400
-    :alt: Revolute-Revolute Manipulator Robot
+    :alt: လှည့်ပတ်အဆစ်နှစ်ခုပါဝင်သည့် လက်မောင်းစက်ရုပ်
 
-   The ``joint_state_publisher_gui`` provides a GUI to change the configuration for *RRbot*. It is immediately displayed in *RViz*.
+   ``joint_state_publisher_gui`` က *RRBot* configuration ပြောင်းရန် GUI ပေးသည်။ *RViz* တွင် ချက်ချင်းပြသသည်။
 
 
-2. To start *RRBot* with the hardware interface, open a terminal, source your ROS2-workspace and execute its launch file with
+2. hardware interface ဖြင့် *RRBot* ကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_12 rrbot.launch.py
 
-   The launch file loads and starts the robot hardware, controllers and opens RViz. In starting terminal you will see a lot of output from the hardware implementation showing its internal states. It uses an identical hardware interface as already discussed with *example_1*, see its docs on details on the hardware interface.
+   launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်ကာ RViz ကို ဖွင့်သည်။ စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာ ရှိမည်။ *example_1* တွင် ပြောခဲ့သည့်အတိုင်း တူညီသော hardware interface ကို အသုံးပြုသည်။
 
-   If you can see two orange and one yellow rectangle in in RViz everything has started properly. Still, to be sure, let’s introspect the control system before moving RRBot.
+   RViz တွင် လိမ္မော်ရောင်စတုဂံနှစ်ခုနှင့် အဝါရောင်စတုဂံတစ်ခု မြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။ သေချာစေရန် RRBot မရွေ့မီ control system ကို စစ်ဆေးပါ။
 
-3. Check if controllers are running by
+3. controller များ လုပ်ဆောင်နေကြောင်း အောက်ပါအတိုင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -51,13 +51,13 @@ Tutorial steps
     joint2_position_controller[passthrough_controller/PassthroughController] active
     joint1_position_controller[passthrough_controller/PassthroughController] active
 
-4. Check if the hardware interface loaded properly, by opening another terminal and executing
+4. terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_hardware_interfaces
 
-   The output should be something like this:
+   output က အောက်ပါအတိုင်း ဖြစ်မည်-
 
    .. code-block:: shell
 
@@ -70,33 +70,33 @@ Tutorial steps
           joint1/position
           joint2/position
 
-   At this stage the reference interfaces of controllers are listed under ``command_interfaces`` when ``ros2 control list_hardware_interfaces`` command is executed.
+   ဤအဆင့်တွင် ``ros2 control list_hardware_interfaces`` ကို လုပ်ဆောင်သောအခါ controller များ၏ reference interface များကို ``command_interfaces`` အောက်တွင် စာရင်းပြထားသည်။
 
-   * Marker ``[available]`` by command interfaces means that the hardware interfaces are available and are ready to command.
+   * command interface ရှိ ``[available]`` marker က hardware interface အသုံးပြုနိုင်ပြီး command ပို့ရန် အသင့်ဖြစ်ကြောင်း ဖော်ပြသည်။
 
-   * Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   * command interface ရှိ ``[claimed]`` marker က controller တွင် *RRBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-   * Marker ``[unavailable]`` by command interfaces means that the hardware interfaces are unavailable and cannot be commanded. For instance, when there is an error in reading or writing an actuator module, it's interfaces are automatically become unavailable.
+   * command interface ရှိ ``[unavailable]`` marker က hardware interface အသုံးမပြုနိုင်၍ command မပို့နိုင်ကြောင်း ဖော်ပြသည်။ ဥပမာ actuator module ဖတ်ခြင်း သို့မဟုတ် ရေးခြင်း၌ အမှားတစ်ခုရှိပါက ယင်း၏ interface များသည် အလိုအလျောက် unavailable ဖြစ်သွားသည်။
 
-   * Marker ``[unclaimed]`` by command interfaces means that the reference interfaces of ``joint1_position_controller`` and ``joint2_position_controller`` are not yet in chained mode. However, their reference interfaces are available to be chained, as the controllers are active.
+   * command interface ရှိ ``[unclaimed]`` marker က ``joint1_position_controller`` နှင့် ``joint2_position_controller`` ရှိ reference interface များ chain mode မဝင်သေးကြောင်း ဖော်ပြသည်။ controller များ active ဖြစ်နေသဖြင့် ယင်းတို့၏ reference interface များကို chain လုပ်နိုင်သည်။
 
    .. note::
 
-    In case of chained controllers, the command interfaces appear to be ``unavailable`` and ``unclaimed``, even though the controllers whose exposed reference interfaces are active, because these command interfaces become ``available`` only in chained mode i.e., when an another controller makes use of these command interface. In non-chained mode, it is expected for the chained controller to use references from subscribers, hence they are marked as ``unavailable``.
+    chain controller များတွင် exposed reference interface ပါသော controller များ active ဖြစ်နေသော်လည်း command interface များသည် ``unavailable`` နှင့် ``unclaimed`` ဖြစ်သည်။ အဘယ်ကြောင့်ဆိုသော် ထို interface များသည် chained mode (အခြား controller က ထို interface ကို အသုံးပြုသောအခါ) တွင်သာ ``available`` ဖြစ်သောကြောင့်ဖြစ်သည်။ non-chained mode တွင် chain controller က subscriber များထံမှ reference များကို အသုံးပြုရမည်ဖြစ်၍ ``unavailable`` အဖြစ် သတ်မှတ်သည်။
 
-5. To start the complete controller chain, open a terminal, source your ROS2-workspace and execute its launch file with
+5. controller chain အပြည့်အစုံကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_12 launch_chained_controllers.launch.py
 
-   This launch file starts the ``position_controller`` that uses the reference interfaces of both ``joint1_position_controller`` and ``joint2_position_controller`` and streamlines into one, and then the ``forward_position_controller`` uses the reference interfaces of the ``position_controller`` to command the *RRBot* joints.
+   ဤ launch file က ``joint1_position_controller`` နှင့် ``joint2_position_controller`` နှစ်ခုလုံး၏ reference interface များကို အသုံးပြုပြီး တစ်ခုတည်းသို့ စုစည်းသော ``position_controller`` ကို စတင်သည်။ ထို့နောက် ``forward_position_controller`` က ``position_controller`` ရှိ reference interface များကို အသုံးပြုပြီး *RRBot* joint များကို ထိန်းချုပ်သည်။
 
    .. note::
 
-    The second level ``position_controller`` is only added for demonstration purposes, however, a new chainable controller can be configured to directly command the reference interfaces of both ``joint1_position_controller`` and ``joint2_position_controller``.
+    ဒုတိယအဆင့် ``position_controller`` ကို demo အတွက်သာ ထည့်ထားခြင်းဖြစ်သည်။ သို့သော် chainable controller အသစ်ကို configure လုပ်၍ ``joint1_position_controller`` နှင့် ``joint2_position_controller`` နှစ်ခုလုံး၏ reference interface များကို တိုက်ရိုက်ထိန်းချုပ်နိုင်သည်။
 
-6. Check if the new controllers are running by
+6. controller အသစ်များ လုပ်ဆောင်နေကြောင်း အောက်ပါအတိုင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -110,13 +110,13 @@ Tutorial steps
     position_controller [passthrough_controller/PassthroughController] active
     forward_position_controller[forward_command_controller/ForwardCommandController] active
 
-7. Now check if the interfaces are loaded  properly, by opening another terminal and executing
+7. terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ interface များ ကောင်းစွာဖွင့်တင်ထားကြောင်း ယခု စစ်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_hardware_interfaces
 
-   The output should be something like this:
+   output က အောက်ပါအတိုင်း ဖြစ်မည်-
 
    .. code-block:: shell
 
@@ -131,9 +131,9 @@ Tutorial steps
           joint1/position
           joint2/position
 
-   At this stage the reference interfaces of all the controllers are listed under ``command_interfaces`` should be ``available`` and ``claimed`` when ``ros2 control list_hardware_interfaces`` command is executed.  Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   ဤအဆင့်တွင် controller အားလုံး၏ reference interface များကို ``ros2 control list_hardware_interfaces`` လုပ်ဆောင်လျှင် ``command_interfaces`` အောက်တွင် ``available`` နှင့် ``claimed`` အဖြစ် စာရင်းပြရမည်။ command interface ရှိ ``[claimed]`` marker က controller တွင် *RRBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-8. If you get output from above you can send commands to *Forward Command Controller*:
+8. အထက်ပါ output ရပါက *Forward Command Controller* သို့ command ပို့နိုင်သည်-
 
    .. code-block:: shell
 
@@ -141,8 +141,8 @@ Tutorial steps
     - 0.5
     - 0.5"
 
-   You should now see orange and yellow blocks moving in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started, e.g.
+   *RViz* တွင် လိမ္မော်နှင့် အဝါရောင်အကွက်များ ရွေ့လျားနေသည်ကို မြင်ရမည်။
+   ထို့ပြင် launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည် (ဥပမာ)-
 
    .. code-block:: shell
 
@@ -150,33 +150,33 @@ Tutorial steps
     [ros2_control_node-1]   0.50 for joint 'joint1'
     [ros2_control_node-1]   0.50 for joint 'joint2'
 
-   If you echo the ``/joint_states`` topic you should now get similar values, namely the simulated states of the robot
+   ``/joint_states`` topic ကို echo လုပ်ပါက စက်ရုပ်၏ simulated state များဖြစ်သော အလားတူတန်ဖိုးများကို ရရှိမည်-
 
    .. code-block:: shell
 
     ros2 topic echo /joint_states
 
-   This clearly shows that the controller chaining is functional, as the commands sent to the ``forward_position_controller`` are passed through properly and then it is reflected in the hardware interfaces of the *RRBot*.
+   ``forward_position_controller`` သို့ ပို့သော command များကို ကောင်းစွာထပ်ဆင့်ပေးပို့ပြီး *RRBot* hardware interface တွင် ပြန်လည်ဖော်ပြသဖြင့် controller chaining က အလုပ်လုပ်နေကြောင်း ရှင်းလင်းစွာ ပြသည်။
 
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 -------------------------
 
-- Launch files:
+- Launch ဖိုင်များ:
 
-  + Hardware: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/bringup/launch/rrbot.launch.py>`__
-  + Controllers: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/bringup/launch/launch_chained_controllers.launch.py>`__
-- ROS2 Controller: `passthrough_controller.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/controllers/src/passthrough_controller.cpp>`__
-- Controllers yaml: `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/bringup/config/rrbot_chained_controllers.yaml>`__
-- URDF file: `rrbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/description/urdf/rrbot.urdf.xacro>`__
+  + Hardware အတွက်: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/bringup/launch/rrbot.launch.py>`__
+  + Controller အတွက်: `rrbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/bringup/launch/launch_chained_controllers.launch.py>`__
+- ROS 2 Controller: `passthrough_controller.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/controllers/src/passthrough_controller.cpp>`__
+- Controller များ၏ YAML ဖိုင်: `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/bringup/config/rrbot_chained_controllers.yaml>`__
+- URDF ဖိုင်: `rrbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/description/urdf/rrbot.urdf.xacro>`__
 
-  + Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  + ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   + ``ros2_control`` tag: `rrbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/description/ros2_control/rrbot.ros2_control.xacro>`__
-- RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
-- Hardware interface plugin: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/hardware/rrbot.cpp>`__
+- RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
+- ဟာ့ဒ်ဝဲ interface plugin: `rrbot.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_12/hardware/rrbot.cpp>`__
 
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 - ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
 - ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

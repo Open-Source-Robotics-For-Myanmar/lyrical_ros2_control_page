@@ -4,14 +4,14 @@
 
 Battery State Broadcaster
 --------------------------------
-The *Battery State Broadcaster* publishes battery status information as ``sensor_msgs/msg/BatteryState`` messages.
+*Battery State Broadcaster* သည် ဘက်ထရီအခြေအနေအချက်အလက်ကို ``sensor_msgs/msg/BatteryState`` messages အဖြစ် publish လုပ်သည်။
 
-It reads battery-related state interfaces from one or more batteries and exposes them in a standard ROS 2 message format. This allows easy integration with monitoring tools, logging systems, and higher-level decision-making nodes.
+၎င်းသည် ဘက်ထရီတစ်လုံး သို့မဟုတ် တစ်လုံးထက်ပိုသော ဘက်ထရီများမှ ဘက်ထရီဆိုင်ရာ state interfaces ကို ဖတ်ပြီး စံ ROS 2 message ပုံစံဖြင့် ထုတ်ဖော်သည်။ ထို့ကြောင့် monitoring tools၊ logging systems နှင့် အဆင့်မြင့် decision-making nodes များနှင့် လွယ်ကူစွာ ပေါင်းစပ်အသုံးပြုနိုင်သည်။
 
 Interfaces
 ^^^^^^^^^^^
 
-The broadcaster can read the following state interfaces from each configured battery:
+configured battery တစ်လုံးစီမှ broadcaster က အောက်ပါ state interfaces များကို ဖတ်နိုင်သည်-
 
 - ``battery_voltage`` *(mandatory)* (double)
 - ``battery_temperature`` *(optional)* (double)
@@ -25,13 +25,13 @@ The broadcaster can read the following state interfaces from each configured bat
 Published Topics
 ^^^^^^^^^^^^^^^^^^
 
-The broadcaster publishes two topics:
+broadcaster သည် topics နှစ်ခုကို publish လုပ်သည်-
 
 - ``~/raw_battery_states`` (``control_msgs/msg/BatteryStateArray``)
-  Publishes **per-battery state messages**, containing the raw values for each configured battery.
+  configured battery တစ်လုံးစီ၏ raw values များပါဝင်သော **ဘက်ထရီတစ်လုံးစီ၏ state messages** ကို publish လုပ်သည်။
 
 - ``~/battery_state`` (``sensor_msgs/msg/BatteryState``)
-  Publishes a **single aggregated battery message** representing the combined status across all batteries.
+  ဘက်ထရီအားလုံး၏ ပေါင်းစပ်အခြေအနေနှင့်ကိုယ်စားပြုသော **အဆင့်မူပေါင်းစည်း ဘက်ထရီ message တစ်ခု** ကို publish လုပ်သည်။
 
 .. list-table::
    :header-rows: 1
@@ -40,59 +40,59 @@ The broadcaster publishes two topics:
      - ``battery_state``
      - ``raw_battery_states``
    * - ``header.frame_id``
-     - Empty
-     - Battery name
+     - အလွတ်
+     - ဘက်ထရီအမည်
    * - ``voltage``
-     - Mean across all batteries
-     - From battery's ``battery_voltage`` interface *(mandatory)* (NaN if unmeasured)
+     - ဘက်ထရီအားလုံး၏ ပျမ်းမျှ
+     - ဘက်ထရီ၏ ``battery_voltage`` interface မှ *(mandatory)* (မတိုင်းတာထားပါက NaN)
    * - ``temperature``
-     - Mean across batteries reporting temperature
-     - From battery's ``battery_temperature`` interface if enabled, otherwise nan.
+     - အပူချိန်အချက်ပြသော ဘက်ထရီများ၏ ပျမ်းမျှ
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_temperature`` interface မှ၊ မဟုတ်ပါက nan။
    * - ``current``
-     - Mean across batteries reporting current
-     - From battery's ``battery_current`` interface if enabled, otherwise nan.
+     - လျှပ်စီးအားအချက်ပြသော ဘက်ထရီများ၏ ပျမ်းမျှ
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_current`` interface မှ၊ မဟုတ်ပါက nan။
    * - ``charge``
-     - Sum across batteries reporting charge
-     - From battery's ``battery_charge`` interface if enabled, otherwise nan.
+     - အားသွင်းမှုပမာဏအချက်ပြသော ဘက်ထရီများ၏ ပေါင်းလဒ်
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_charge`` interface မှ၊ မဟုတ်ပါက nan။
    * - ``capacity``
-     - Sum across all batteries
-     - From battery's ``capacity`` parameter if provided, otherwise nan.
+     - ဘက်ထရီအားလုံး၏ ပေါင်းလဒ်
+     - ပေးထားပါက ဘက်ထရီ၏ ``capacity`` parameter မှ၊ မဟုတ်ပါက nan။
    * - ``design_capacity``
-     - Sum across all batteries
-     - From battery's ``design_capacity`` parameter if provided, otherwise nan.
+     - ဘက်ထရီအားလုံး၏ ပေါင်းလဒ်
+     - ပေးထားပါက ဘက်ထရီ၏ ``design_capacity`` parameter မှ၊ မဟုတ်ပါက nan။
    * - ``percentage``
-     - Mean across batteries reporting/calculating percentage
-     - From battery's ``battery_percentage`` interface if enabled, otherwise calculated from battery's ``minimum_voltage`` and ``maximum_voltage`` parameters.
+     - ရာခိုင်နှုန်းအချက်ပြ/တွက်ချက်သော ဘက်ထရီများ၏ ပျမ်းမျှ
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_percentage`` interface မှ၊ မဟုတ်ပါက ``minimum_voltage`` နှင့် ``maximum_voltage`` parameters မှ တွက်ချက်သည်။
    * - ``power_supply_status``
-     - Highest reported enum value
-     - From battery's ``battery_power_supply_status`` interface if enabled, otherwise 0 (unknown).
+     - အမြင့်ဆုံးဖော်ပြထားသော enum value
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_power_supply_status`` interface မှ၊ မဟုတ်ပါက 0 (unknown)။
    * - ``power_supply_health``
-     - Highest reported enum value
-     - From battery's ``battery_power_supply_health`` interface if enabled, otherwise 0 (unknown).
+     - အမြင့်ဆုံးဖော်ပြထားသော enum value
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_power_supply_health`` interface မှ၊ မဟုတ်ပါက 0 (unknown)။
    * - ``power_supply_technology``
-     - Reported as-is if same across all batteries, otherwise set to *Unknown*
-     - From battery's ``power_supply_technology`` parameter if provided, otherwise 0 (unknown).
+     - ဘက်ထရီအားလုံးတူညီပါက ဖော်ပြထားသည့်အတိုင်း၊ မဟုတ်ပါက *Unknown* သတ်မှတ်သည်
+     - ပေးထားပါက ဘက်ထရီ၏ ``power_supply_technology`` parameter မှ၊ မဟုတ်ပါက 0 (unknown)။
    * - ``present``
      - True
-     - From battery's ``battery_present`` interface if enabled, otherwise true if the battery voltage value is valid (not NaN and not 0.0).
+     - enable ထားပါက ဘက်ထရီ၏ ``battery_present`` interface မှ၊ မဟုတ်ပါက battery voltage value မှန်ကန်လျှင် (NaN မဟုတ်၊ 0.0 မဟုတ်) true။
    * - ``cell_voltage``
-     - Empty
-     - Empty
+     - အလွတ်
+     - အလွတ်
    * - ``cell_temperature``
-     - Empty
-     - Empty
+     - အလွတ်
+     - အလွတ်
    * - ``location``
-     - All battery locations appended
-     - From battery's ``location`` parameter if provided, otherwise empty.
+     - ဘက်ထရီတည်နေရာအားလုံးကို ဆက်ပေါင်းထားသည်
+     - ပေးထားပါက ဘက်ထရီ၏ ``location`` parameter မှ၊ မဟုတ်ပါက အလွတ်။
    * - ``serial_number``
-     - All battery serial numbers appended
-     - From battery's ``serial_number`` parameter if provided, otherwise empty.
+     - ဘက်ထရီ serial number အားလုံးကို ဆက်ပေါင်းထားသည်
+     - ပေးထားပါက ဘက်ထရီ၏ ``serial_number`` parameter မှ၊ မဟုတ်ပါက အလွတ်။
 
 
 Parameters
 ^^^^^^^^^^^
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to manage parameters.
-The parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/battery_state_broadcaster/src/battery_state_broadcaster_parameters.yaml>`_ contains the full list and descriptions.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
+parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/battery_state_broadcaster/src/battery_state_broadcaster_parameters.yaml>`_ တွင် parameter အပြည့်အစုံနှင့် ဖော်ပြချက်များ ပါဝင်သည်။
 
 List of parameters
 =========================
@@ -101,7 +101,7 @@ List of parameters
 Example Parameter File
 =========================
 
-An example parameter file for this controller is available in the `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/battery_state_broadcaster/test/battery_state_broadcaster_params.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/battery_state_broadcaster/test/battery_state_broadcaster_params.yaml>`_ တွင် ရရှိနိုင်သည်-
 
 .. literalinclude:: ../test/battery_state_broadcaster_params.yaml
    :language: yaml
@@ -109,13 +109,13 @@ An example parameter file for this controller is available in the `test director
 Migration for ``ipa320/ros_battery_monitoring`` users
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If you were previously using the ``battery_state_broadcaster`` from the ``ipa320/ros_battery_monitoring package``, you can switch directly to this package. The configuration style using ``sensor_name`` is still supported for backward compatibility, but it may be removed in a future release.
+ယခင်က ``ipa320/ros_battery_monitoring package`` မှ ``battery_state_broadcaster`` ကို အသုံးပြုခဲ့ပါက ဤ package သို့ တိုက်ရိုက်ပြောင်းနိုင်သည်။ နောက်ပြန် compatibility အတွက် ``sensor_name`` ဖြင့် configuration ပုံစံကို ဆက်လက်ထောက်ပံ့သော်လည်း အနာဂတ် release တွင် ဖျက်ပစ်နိုင်သည်။
 
-To adapt your setup to the new ``battery_state_broadcaster`` configuration:
+setup ကို new ``battery_state_broadcaster`` configuration နှင့် လိုက်လျောညီထွေဖြစ်စေရန်-
 
-1. Update your hardware interface name from ``voltage`` → ``battery_voltage``.
+1. hardware interface name ကို ``voltage`` မှ ``battery_voltage`` သို့ ပြင်ပါ။
 
-2. Convert your controller parameters from
+2. controller parameters ကို အောက်ပါပုံစံမှ
 
   .. code-block:: yaml
 
@@ -126,7 +126,7 @@ To adapt your setup to the new ``battery_state_broadcaster`` configuration:
         # https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/BatteryState.msg
         power_supply_technology: 2
 
-  to:
+  အောက်ပါပုံစံသို့ ပြောင်းပါ-
 
   .. code-block:: yaml
 
@@ -139,6 +139,6 @@ To adapt your setup to the new ``battery_state_broadcaster`` configuration:
 
 **Notes**:
 
-- Parameters must provide **either** sensor_name **or** batteries.
-- If both are empty → the broadcaster will fail to configure.
-- If both are set → the broadcaster will throw an error.
+- Parameters တွင် sensor_name **သို့မဟုတ်** batteries ကို တစ်မျိုးတစ်မျိုး ထည့်ရမည်။
+- နှစ်မျိုးလုံး အလွတ်ဖြစ်ပါက broadcaster က configure လုပ်ရာတွင် မအောင်မြင်မည်။
+- နှစ်မျိုးလုံး သတ်မှတ်ထားပါက broadcaster က error ပြမည်။

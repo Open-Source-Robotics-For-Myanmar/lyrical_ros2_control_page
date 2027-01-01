@@ -5,23 +5,23 @@
 Admittance Controller
 ======================
 
-Admittance controller enables you do zero-force control from a force measured on your TCP.
-The controller implements ``ChainedControllerInterface``, so it is possible to add another controllers in front of it, e.g., ``JointTrajectoryController``.
+Admittance controller က TCP တွင်တိုင်းတာသော force မှ zero-force control ပြုလုပ်နိုင်စေသည်။
+controller သည် ``ChainedControllerInterface`` ကို အကောင်အထည်ဖော်ထားသောကြောင့် ၎င်း၏ရှေ့တွင် controller အခြားတစ်ခု (ဥပမာ ``JointTrajectoryController``) ကို ထည့်နိုင်သည်။
 
-The controller requires an external kinematics plugin to function. The `kinematics_interface <https://github.com/ros-controls/kinematics_interface>`_ repository provides an interface and an implementation that the admittance controller can use.
+controller အလုပ်လုပ်ရန် external kinematics plugin လိုအပ်သည်။ `kinematics_interface <https://github.com/ros-controls/kinematics_interface>`_ repository တွင် admittance controller အသုံးပြုနိုင်သော interface နှင့် implementation ပါဝင်သည်။
 
 
-ROS 2 interface of the controller
+controller の ROS 2 interface
 ---------------------------------
 
 Parameters
 ^^^^^^^^^^^
 
-The admittance controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/admittance_controller/src/admittance_controller_parameters.yaml>`_ contains descriptions for all the parameters used by the controller.
+admittance controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/admittance_controller/src/admittance_controller_parameters.yaml>`_ တွင် controller အသုံးပြုသော parameters များ၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
 .. generate_parameter_library_details:: ../src/admittance_controller_parameters.yaml
 
-An example parameter file for this controller can be found in `the test folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/admittance_controller/test/test_params.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test ဖိုင်တွဲ <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/admittance_controller/test/test_params.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/test_params.yaml
    :language: yaml
@@ -30,13 +30,13 @@ Topics
 ^^^^^^^
 
 ~/joint_references (input topic) [trajectory_msgs::msg::JointTrajectoryPoint]
-  Target joint commands when controller is not in chained mode.
+  controller သည် chained mode မဟုတ်သည့်အခါ ပစ်မှတ် joint commands။
 
 ~/wrench_reference (input topic) [geometry_msgs::msg::WrenchStamped]
-  Target wrench offset (WrenchStamped has to be in the frame of the FT-sensor).
+  ပစ်မှတ် wrench offset (WrenchStamped သည် FT-sensor အဖွဲ့ frame တွင် ရှိရမည်)။
 
 ~/status (output topic) [control_msgs::msg::AdmittanceControllerState]
-  Topic publishing internal states.
+  အတွင်းပိုင်း states ကို publish လုပ်သော topic။
 
 
 ros2_control interfaces
@@ -44,21 +44,21 @@ ros2_control interfaces
 
 References
 ^^^^^^^^^^^
-The controller has ``position`` and ``velocity`` reference interfaces exported in the format:
+controller တွင် ``position`` နှင့် ``velocity`` reference interfaces များကို အောက်ပါပုံစံဖြင့် export လုပ်ထားသည်-
 ``<controller_name>/<joint_name>/[position|velocity]``
 
 
 States
 ^^^^^^^
-The state interfaces are defined with ``joints`` and ``state_interfaces`` parameters as follows: ``<joint>/<state_interface>``.
-Supported state interfaces are ``position``, ``velocity``, and ``acceleration`` as defined in the `hardware_interface/hardware_interface_type_values.hpp <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp>`_.
-If some interface is not provided, the last commanded interface will be used for calculation.
+state interfaces များကို ``joints`` နှင့် ``state_interfaces`` parameters ဖြင့် အောက်ပါပုံစံဖြင့် သတ်မှတ်သည်- ``<joint>/<state_interface>``။
+ထောက်ပံ့သော state interfaces များမှာ `hardware_interface/hardware_interface_type_values.hpp <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp>`_ တွင် သတ်မှတ်ထားသည့် ``position``, ``velocity`` နှင့် ``acceleration`` ဖြစ်သည်။
+တချို့ interface ကို မပေးပါက နောက်ဆုံး command လုပ်ထားသော interface ကို တွက်ချက်မှုတွင် အသုံးပြုမည်။
 
-For handling TCP wrenches `*Force Torque Sensor* semantic component  (from package *controller_interface*) <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/controller_interface/include/semantic_components/force_torque_sensor.hpp>`_ is used.
-The interfaces have prefix ``ft_sensor.name``, building the interfaces: ``<sensor_name>/[force.x|force.y|force.z|torque.x|torque.y|torque.z]``.
+TCP wrenches စီမံရန် `*Force Torque Sensor* semantic component (``controller_interface`` package မှ) <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/controller_interface/include/semantic_components/force_torque_sensor.hpp>`_ ကို အသုံးပြုသည်။
+interfaces များ၏ prefix မှာ ``ft_sensor.name`` ဖြစ်ပြီး interfaces များကို ``<sensor_name>/[force.x|force.y|force.z|torque.x|torque.y|torque.z]`` အဖြစ် ဖွဲ့စည်းသည်။
 
 
 Commands
 ^^^^^^^^^
-The command interfaces are defined with ``joints`` and ``command_interfaces`` parameters as follows: ``<joint>/<command_interface>``.
-Supported command interfaces are ``position``, ``velocity``, and ``acceleration`` as defined in the `hardware_interface/hardware_interface_type_values.hpp <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp>`_.
+command interfaces များကို ``joints`` နှင့် ``command_interfaces`` parameters ဖြင့် အောက်ပါပုံစံဖြင့် သတ်မှတ်သည်- ``<joint>/<command_interface>``။
+ထောက်ပံ့သော command interfaces များမှာ `hardware_interface/hardware_interface_type_values.hpp <https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp>`_ တွင် သတ်မှတ်ထားသည့် ``position``, ``velocity`` နှင့် ``acceleration`` ဖြစ်သည်။

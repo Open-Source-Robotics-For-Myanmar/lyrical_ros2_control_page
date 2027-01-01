@@ -4,8 +4,8 @@ Hardware Interface Configuration
 Plugin
 ------
 
-The MuJoCo hardware interface is shipped as a ``ros2_control`` plugin.
-Specify it in your URDF and point to a valid MJCF on launch:
+MuJoCo hardware interface ကို ``ros2_control`` plugin အဖြစ် ပါဝင်ပေးထားသည်။
+၎င်းကို URDF တွင် သတ်မှတ်ပြီး launch 時 တရားဝင် MJCF ကို ညွှန်ပါ:
 
 .. code-block:: xml
 
@@ -58,23 +58,23 @@ Specify it in your URDF and point to a valid MJCF on launch:
      </hardware>
    ...
 
-Overriding parameters with ROS parameters
+ROS parameter များဖြင့် parameter ကို override လုပ်ခြင်း
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following ``<hardware><param>`` entries can also be set as a ROS parameter of the same name on the simulator node,
-``mujoco_ros2_control_node``.
-A ROS parameter takes precedence over the URDF value, so the URDF does not need to change per run.
+အောက်ပါ ``<hardware><param>`` entry များကို simulator node ဖြစ်သော
+``mujoco_ros2_control_node`` တွင် အမည်တူ ROS parameter အဖြစ်လည်း သတ်မှတ်နိုင်သည်။
+ROS parameter က URDF တန်ဖိုးထက် ဦးစားပေးသောကြောင့် run တစ်ခုချင်းစီတွင် URDF ကို ပြောင်းရန် မလိုအပ်ပါ။
 
 .. list-table::
    :header-rows: 1
    :widths: 35 15 50
 
    * - Parameter
-     - Type
-     - Default when unset
+     - အမျိုးအစား
+     - သတ်မှတ်မထားပါက မူလ
    * - ``mujoco_model``
      - string
-     - none (``mujoco_model_topic`` is used instead)
+     - မရှိ (အစား ``mujoco_model_topic`` အသုံးပြု)
    * - ``mujoco_model_topic``
      - string
      - ``/mujoco_robot_description``
@@ -86,16 +86,16 @@ A ROS parameter takes precedence over the URDF value, so the URDF does not need 
      - ``derivative_on_error``
    * - ``sim_speed_factor``
      - double
-     - ``-1`` (use the rate requested from the App window)
+     - ``-1`` (App window က တောင်းဆိုထားသော rate ကို အသုံးပြု)
    * - ``initial_keyframe``
      - string
-     - empty (no keyframe)
+     - ဗလာ (keyframe မရှိ)
    * - ``override_start_position_file``
      - string
-     - empty (not used)
+     - ဗလာ (မအသုံးပြု)
    * - ``camera_tracked_body``
      - string
-     - empty (default free camera)
+     - ဗလာ (မူလ free camera)
    * - ``odom_free_joint_name``
      - string
      - ``floating_base_joint``
@@ -103,7 +103,7 @@ A ROS parameter takes precedence over the URDF value, so the URDF does not need 
      - string
      - ``/simulator/floating_base_state``
 
-Either put it in the parameters file passed to ``ros2_control_node``:
+၎င်းကို ``ros2_control_node`` သို့ ပေးပို့သော parameters ဖိုင်တွင် ထည့်နိုင်သည်:
 
 .. code-block:: yaml
 
@@ -112,7 +112,7 @@ Either put it in the parameters file passed to ``ros2_control_node``:
        headless: true
        sim_speed_factor: 2.0
 
-or pass it on the command line:
+သို့မဟုတ် command line မှ ပေးနိုင်သည်:
 
 .. code-block:: bash
 
@@ -120,18 +120,18 @@ or pass it on the command line:
 
 .. note::
 
-   Only the parameters in the table above can be overridden. ``pids_config_file`` is read from the URDF only, because it
-   is used to create the node that holds the ROS parameters. Per-joint, per-sensor and per-actuator ``<param>`` entries
-   (for example ``mujoco_type`` or ``mujoco_sensor_name``) are URDF-only.
-   ROS parameters are read once while the hardware is initialised, so they cannot be changed at runtime.
+   အထက်ပါ ဇယားရှိ parameter များကိုသာ override လုပ်နိုင်သည်။ ``pids_config_file`` ကို URDF မှသာ ဖတ်သည်။
+   ၤင်းက ROS parameter ကို သိမ်းဆည်းသော node ကို ဖန်တီးရန် အသုံးပြုသောကြောင့်ဖြစ်သည်။ joint၊ sensor နှင့် actuator တစ်ခုစီရှိ
+   ``<param>`` entry များ (ဥပမာ ``mujoco_type`` သို့မဟုတ် ``mujoco_sensor_name``) က URDF-only ဖြစ်သည်။
+   hardware initialize လုပ်စဉ် ROS parameter ကို တစ်ကြိမ်သာ ဖတ်သဖြင့် runtime တွင် ပြောင်းလဲ၍ မရပါ။
 
-Due to compatibility requirements, a slightly modified ``ros2_control`` node is required.
-It is the same executable and accepts the same parameters as the upstream node:
+compatibility လိုအပ်ချက်များကြောင့် အနည်းငယ် ပြင်ဆင်ထားသော ``ros2_control`` node လိုအပ်သည်။
+၎င်းသည် upstream node နှင့် executable တစ်မျိုးတည်းဖြစ်ပြီး parameter အတူတူကို လက်ခံသည်:
 
 .. code-block:: python
 
    control_node = Node(
-       # Use the node from this package
+       # ဤပက်ကေ့ဂျ်ရှိ node ကို အသုံးပြုခြင်း
        package="mujoco_ros2_control",
        executable="ros2_control_node",
        output="both",
@@ -143,29 +143,29 @@ It is the same executable and accepts the same parameters as the upstream node:
 
 .. note::
 
-   The custom node can be removed after the next ``ros2_control`` upstream release, which will include
-   the required changes.
+လိုအပ်သော ပြောင်းလဲမှုများ ပါဝင်မည့် နောက်တစ်ကြိမ် ``ros2_control`` upstream release အပြီးတွင်
+custom node ကို ဖယ်ရှားနိုင်သည်။
 
-Joints
+Joint များ
 ------
 
-Joints in the ``ros2_control`` interface are mapped to actuators defined in the MJCF, either directly or as transmission interfaces.
-If a joint is listed in a ``<transmission>`` and also has an MJCF actuator driving a joint of the same name, the transmission is applied to both commands and states.
-For example, a ``SimpleTransmission`` with ``mechanical_reduction`` 2.0 drives the actuator to twice the joint command and reports half the actuator position as the joint state.
-A transmission actuator marked ``read_only="true"`` is one the transmission only reads, for instance a coupling input commanded through another transmission.
-Claiming the transmission's joints does not change the control mode of a read-only actuator (requires a ``ros2_control`` version with ``ActuatorInfo::read_only``, not available on Humble).
-The system supports different joint control modes based on the actuator type and available command interfaces.
+``ros2_control`` interface ရှိ joint များကို MJCF တွင် သတ်မှတ်ထားသော actuator များသို့ တိုက်ရိုက် သို့မဟုတ် transmission interface အဖြစ် mapping လုပ်သည်။
+joint တစ်ခုကို ``<transmission>`` တွင် ဖော်ပြထားပြီး အမည်တူ joint ကို မောင်းနှင်သော MJCF actuator ပါရှိပါက transmission ကို command နှင့် state နှစ်ခုလုံးတွင် အသုံးပြုသည်။
+ဥပမာ ``mechanical_reduction`` 2.0 ပါသော ``SimpleTransmission`` က actuator ကို joint command ထက် နှစ်ဆ မောင်းနှင်ပြီး actuator position ထက် ခြမ်းကို joint state အဖြစ် ဖော်ပြသည်။
+``read_only="true"`` ဟု သတ်မှတ်ထားသော transmission actuator ဆိုသည်မှာ transmission က ဖတ်ရုံသာဖြစ်ပြီး အခြား transmission မှ အမိန့်ပေးထားသော coupling input ကဲ့သို့ ဖြစ်သည်။
+transmission joint ကို ရယူခြင်းက read-only actuator ၏ control mode ကို ပြောင်းလဲမည် မဟုတ်ပါ (Humble တွင် မရနိုင်သော ``ActuatorInfo::read_only`` ပါဝင်သော ``ros2_control`` ဗားရှင်း လိုအပ်)။
+စနစ်သည် actuator အမျိုးအစားနှင့် ရရှိနိုင်သော command interface များအပေါ် မူတည်၍ မတူညီသော joint control mode များကို အထောက်အပံ့ပြုသည်။
 
-MuJoCo's PD-level ``ctrl`` input is used for direct position, velocity, or effort control.
-For velocity, motor, or custom actuators, a position or velocity PID is created if specified using ROS parameters.
-Incompatible actuator-interface combinations trigger an error at startup.
+MuJoCo ၏ PD-level ``ctrl`` input ကို position၊ velocity သို့မဟုတ် effort ကို တိုက်ရိုက် ထိန်းချုပ်ရန် အသုံးပြုသည်။
+velocity၊ motor သို့မဟုတ် စိတ်ကြိုက် actuator များအတွက် ROS parameter ဖြင့် သတ်မှတ်ပါက position သို့မဟုတ် velocity PID ဖန်တီးသည်။
+မလိုက်လျောညီထွေသော actuator-interface ပေါင်းစပ်မှုများက startup တွင် error ဖြစ်စေသည်။
 
-Refer to MuJoCo's `actuation model <https://mujoco.readthedocs.io/en/stable/computation/index.html#geactuation>`_ for more information.
+အသေးစိတ်အတွက် MuJoCo ၏ `actuation model <https://mujoco.readthedocs.io/en/stable/computation/index.html#geactuation>`_ ကို ကြည့်ပါ။
 
-Only one type of MuJoCo actuator per-joint can be controllable at a time, and the type **cannot** be switched at runtime.
-However, the active command interface can be switched dynamically, allowing control to shift between position, velocity, or effort as supported by the actuator type.
+joint တစ်ခုအတွက် MuJoCo actuator အမျိုးအစားတစ်မျိုးတည်းကိုသာ တစ်ကြိမ်တွင် ထိန်းချုပ်နိုင်ပြီး ၎င်းအမျိုးအစားကို runtime တွင် **မပြောင်းနိုင်**ပါ။
+သို့သော် active command interface ကို dynamic အဖြစ် ပြောင်းနိုင်သည်။ actuator အမျိုးအစားက အထောက်အပံ့ပြုသည့် position၊ velocity သို့မဟုတ် effort အကြား ထိန်းချုပ်မှုပြောင်းနိုင်သည်။
 
-For example, a position-controlled joint in MJCF:
+ဥပမာ MJCF ရှိ position ထိန်းချုပ် joint:
 
 .. code-block:: xml
 
@@ -173,7 +173,7 @@ For example, a position-controlled joint in MJCF:
      <position joint="joint1" name="joint1" kp="25000" dampratio="1.0" ctrlrange="0.0 2.0"/>
    </actuator>
 
-Maps to the following ``ros2_control`` hardware interface:
+အောက်ပါ ``ros2_control`` hardware interface သို့ mapping လုပ်သည်:
 
 .. code-block:: xml
 
@@ -187,7 +187,7 @@ Maps to the following ``ros2_control`` hardware interface:
      <state_interface name="effort"/>
    </joint>
 
-**Supported modes between MuJoCo actuators and ros2_control command interfaces:**
+**MuJoCo actuator နှင့် ros2_control command interface များအကြား အထောက်အပံ့ပြု mode များ:**
 
 .. list-table::
    :header-rows: 1
@@ -199,37 +199,37 @@ Maps to the following ``ros2_control`` hardware interface:
      - MuJoCo ``intvelocity``
      - MuJoCo ``motor``, ``general``, etc.
    * - **position**
-     - Native support
-     - Supported using PIDs
-     - Supported using PIDs
-     - Supported using PIDs
+     - အလိုအလျောက်အထောက်အပံ့
+     - PID ဖြင့် အထောက်အပံ့
+     - PID ဖြင့် အထောက်အပံ့
+     - PID ဖြင့် အထောက်အပံ့
    * - **velocity**
-     - Not supported
-     - Native support
-     - Native support
-     - Supported using PIDs
+     - အထောက်အပံ့မရှိ
+     - အလိုအလျောက်အထောက်အပံ့
+     - အလိုအလျောက်အထောက်အပံ့
+     - PID ဖြင့် အထောက်အပံ့
    * - **effort**
-     - Not supported
-     - Not supported
-     - Not supported
-     - Native support
+     - အထောက်အပံ့မရှိ
+     - အထောက်အပံ့မရှိ
+     - အထောက်အပံ့မရှိ
+     - အလိုအလျောက်အထောက်အပံ့
 
-MuJoCo's ``intvelocity`` actuator integrates its ``ctrl`` input into an internal position setpoint. The input itself has
-velocity semantics, so it maps natively to a ros2_control ``velocity`` command interface without changing the actuator's
-integrated-velocity dynamics.
+MuJoCo ရှိ ``intvelocity`` actuator က ၎င်း၏ ``ctrl`` input ကို internal position setpoint အဖြစ် ပေါင်းစည်းသည်။
+input ကိုယ်တိုင်တွင် velocity အနက်အဓိပ္ပါယ်ရှိသောကြောင့် actuator ၏ integrated-velocity dynamics မပြောင်းဘဲ
+ros2_control ``velocity`` command interface သို့ အလိုအလျောက် mapping လုပ်သည်။
 
 .. note::
 
-   The ``torque`` and ``force`` command/state interfaces are semantically equivalent to ``effort`` and map to the same underlying data in the sim.
+``torque`` နှင့် ``force`` command/state interface များသည် အနက်အဓိပ္ပါယ်အရ ``effort`` နှင့် ညီမျှပြီး sim အတွင်း အခြေခံ data တစ်မျိုးတည်းသို့ mapping လုပ်သည်။
 
 .. _joint_state_noise:
 
 Joint State Noise
 ~~~~~~~~~~~~~~~~~
 
-The MJCF standard has no attribute for joint-level noise, so each exported state interface takes its
-standard deviation directly as a ``ros2_control`` joint parameter: ``position_noise_stddev``, ``velocity_noise_stddev``,
-and ``effort_noise_stddev``. Each defaults to ``0`` (disabled) and is independent — set only the ones you need:
+MJCF စံနှုန်းတွင် joint-level noise အတွက် attribute မရှိသောကြောင့် ထုတ်ယူသည့် state interface တစ်ခုစီက standard deviation ကို
+``ros2_control`` joint parameter အဖြစ် တိုက်ရိုက်ယူသည်။ ၎င်းတို့မှာ ``position_noise_stddev``, ``velocity_noise_stddev``
+နှင့် ``effort_noise_stddev`` ဖြစ်သည်။ တစ်ခုစီ၏ မူလတန်ဖိုးသည် ``0`` (ပိတ်ထား) ဖြစ်ပြီး လွတ်လပ်စွာ သတ်မှတ်သည်။ လိုအပ်သောတန်ဖိုးများကိုသာ သတ်မှတ်ပါ:
 
 .. code-block:: xml
 
@@ -241,35 +241,35 @@ and ``effort_noise_stddev``. Each defaults to ``0`` (disabled) and is independen
      <param name="position_noise_stddev">0.001</param>
      <param name="velocity_noise_stddev">0.01</param>
      <param name="effort_noise_stddev">0.5</param>
-     <!-- "gaussian" (default) or "uniform", shared by all three fields above -->
+     <!-- အထက်ပါ field သုံးခုလုံးအတွက် သုံးသော "gaussian" (မူလ) သို့မဟုတ် "uniform" -->
      <param name="noise_distribution">gaussian</param>
    </joint>
 
-As with :ref:`sensor noise <sensor_noise>`, noise is applied on every ``read()`` using its own RNG per
-``ros2_control`` joint (seeded from ``std::random_device``; there is no seed parameter), and
-``noise_distribution`` chooses the shape (``uniform`` draws from ``[-stddev*sqrt(3), stddev*sqrt(3)]``, so its
-true standard deviation still matches the configured value). It only perturbs the exported
-``HW_IF_POSITION``/``HW_IF_VELOCITY``/``HW_IF_EFFORT`` state read by controllers and broadcasters — MuJoCo's own
-``qpos``/``qvel``/``qfrc_actuator`` are never written to directly.
+:ref:`sensor noise <sensor_noise>` ကဲ့သို့ပင် noise ကို ``read()`` တစ်ကြိမ်စီတွင် ၎င်းနှင့်သက်ဆိုင်သော RNG ဖြင့်
+``ros2_control`` joint တစ်ခုစီအတွက် အသုံးပြုသည် (``std::random_device`` မှ seed ထုတ်သည်။ seed parameter မရှိ)။
+``noise_distribution`` က ပုံစံကို သတ်မှတ်သည် (``uniform`` က ``[-stddev*sqrt(3), stddev*sqrt(3)]`` မှ
+ဆွဲယူသည်။ ၎င်း၏ တကယ့် standard deviation က သတ်မှတ်တန်ဖိုးနှင့် တူညီနေမည်)။ controller နှင့် broadcaster များက
+ဖတ်သော ထုတ်ယူထားသည့် ``HW_IF_POSITION``/``HW_IF_VELOCITY``/``HW_IF_EFFORT`` state ကိုသာ perturb လုပ်သည်။
+MuJoCo ကိုယ်ပိုင် ``qpos``/``qvel``/``qfrc_actuator`` များကို တိုက်ရိုက် မရေးပါ။
 
 .. note::
 
-   ``position_noise_stddev`` and ``velocity_noise_stddev`` affect the built-in mujoco_ros2_control position/velocity
-   PIDs if they are used - the noisy values get fed into those controllers, so the resulting control value is affected
-   in that case. ``effort_noise_stddev`` does not affect anything about the mujoco side of the simulation directly, but
-   shows up on ros2_control state interfaces.
+   ``position_noise_stddev`` နှင့် ``velocity_noise_stddev`` က built-in mujoco_ros2_control position/velocity
+   PID များကို အသုံးပြုပါက ထိခိုက်သည်။ noise ပါသော တန်ဖိုးများကို ထို controller များထဲသို့ ပေးပို့သောကြောင့်
+   ရလာသော control တန်ဖိုးကို ထိခိုက်စေသည်။ ``effort_noise_stddev`` က MuJoCo စမ်းသပ်ဘက်ကို တိုက်ရိုက် မထိခိုက်စေသော်လည်း
+   ros2_control state interface တွင် ပေါ်လာသည်။
 
 .. _plugin_actuators:
 
-Plugin Actuators
+Plugin Actuator များ
 ~~~~~~~~~~~~~~~~
 
-Actuators driven by a `MuJoCo actuator plugin <https://mujoco.readthedocs.io/en/stable/programming/extension.html>`_ are detected automatically.
-In these instances, the plugin owns the control loop, so the hardware interface does not apply its own PIDs or infer a control mode from the actuator's gain and bias parameters.
-Instead, whichever command interface is declared in the ``ros2_control`` joint is written directly to the actuator's ``ctrl`` input.
-It is entirely up to the plugin to know what to do with the control input.
+`MuJoCo actuator plugin <https://mujoco.readthedocs.io/en/stable/programming/extension.html>`_ ဖြင့် မောင်းနှင်သော actuator များကို အလိုအလျောက် ရှာဖွေသည်။
+ဤအခြေအနေတွင် plugin က control loop ကို ပိုင်ဆိုင်သည်။ hardware interface က မိမိ PIDs ကို မသက်ရောက်စေပါ၊ actuator ၏ gain နှင့် bias parameter များမှ control mode ကို မခန့်မှန်းပါ။
+အစား ``ros2_control`` joint တွင် ကြေညာထားသော command interface မည်သည်ကို actuator の ``ctrl`` input သို့ တိုက်ရိုက် ရေးသည်။
+control input ကို မည်သို့လုပ်မည်ကို plugin ကသာ ဆုံးဖြတ်သည်။
 
-For instance,
+ဥပမာ,
 
 .. code-block:: xml
 
@@ -285,19 +285,19 @@ For instance,
      <state_interface name="velocity"/>
    </joint>
 
-Note that a MuJoCo actuator has a single ``ctrl`` input, and there is no mechanism to inform a plugin that a command mode has changed.
-For this reason a joint driven by a plugin actuator must declare exactly one command interface; declaring more fails initialization with an error.
-Users should understand the limitations and handle their own plugin implementations accordingly.
+MuJoCo actuator တစ်ခုတွင် ``ctrl`` input တစ်ခုသာ ရှိပြီး command mode ပြောင်းသွားကြောင်း plugin သို့ အသိမပေးနိုင်သော mechanism မရှိပါ။
+ဤအတွက် plugin actuator ဖြင့် မောင်းနှင်သော joint က တိကျစွာ command interface တစ်ခုသာ ကြေညာရမည်။ အများကြီးကြေညာပါက initialization 時 error ဖြစ်မည်။
+အသုံးပြုသူများက ကန့်သတ်ချက်များကို နားလည်ပြီး မိမိ plugin implementation ကို သင့်တော်သလို ထိန်းချုပ်သင့်သည်။
 
-Grippers and Mimic Joints
+Gripper နှင့် Mimic Joint များ
 --------------------------
 
-Many robot grippers include mimic joints, where a single actuator drives the state of multiple joints.
-In the current implementation, drivers require a motor-type actuator for joint control and state information.
-Tendons and other non-standard joint types in an MJCF are not directly controllable through the drivers.
+robot gripper များစွာတွင် actuator တစ်ခုက joint အများအပြား၏ အခြေအနေကို မောင်းနှင်သော mimic joint ပါဝင်သည်။
+လက်ရှိ implementation တွင် driver များက joint control နှင့် state အချက်အလက်အတွက် motor-type actuator လိုအပ်သည်။
+MJCF ရှိ tendon နှင့် အခြား စံမဟုတ်သော joint အမျိုးအစားများကို driver မှ တိုက်ရိုက် ထိန်းချုပ်၍ မရပါ။
 
-For parallel jaw mechanisms and similar mimic joints, we recommend combining tendon actuators with an equality constraint.
-For example, from the test robot:
+parallel jaw mechanism နှင့် အလားတူ mimic joint များအတွက် tendon actuator ကို equality constraint နှင့် ပေါင်းစပ်ရန် အကြံပြုပါသည်။
+ဥပမာ စမ်းသပ် robot မှ:
 
 .. code-block:: xml
 
@@ -314,21 +314,21 @@ For example, from the test robot:
      <joint joint1="gripper_left_finger_joint" joint2="gripper_right_finger_joint" polycoef="0 -1 0 0 0" solimp="0.95 0.99 0.001" solref="0.005 1"/>
    </equality>
 
-The tendon name matches the controllable joint in the ``ros2_control`` configuration.
-The drivers expose control and state for that single joint, while the simulation enforces the mimic constraint internally.
+tendon name က ``ros2_control`` configuration ရှိ ထိန်းချုပ်နိုင်သော joint နာမည်နှင့် တူညီသည်။
+driver များက ၎င်း joint တစ်ခုတည်း၏ control နှင့် state ကို ထုတ်ပေးပြီး simulation က mimic constraint ကို internal ဖြင့် ကျင့်သုံးသည်။
 
-Sensors
+Sensor များ
 -------
 
-The hardware interface supports force-torque sensors (FTS), inertial measurement units (IMUs), pose sensors, and magnetometers.
-MuJoCo does not model complete FTS and IMUs natively, so we combine supported MJCF sensor constructs to map to a single ``ros2_control`` sensor.
+hardware interface က force-torque sensor (FTS)、 inertial measurement unit (IMU)、 pose sensor နှင့် magnetometer ကို အထောက်အပံ့ပြုသည်။
+MuJoCo က ပြည့်စုံသော FTS နှင့် IMU ကို native မော်ဒယ်မလုပ်သောကြောင့် အထောက်အပံ့ပြု MJCF sensor construct များကို ပေါင်း၍ တစ်ခုတည်းသော ``ros2_control`` sensor သို့ mapping လုပ်သည်။
 
-Force-Torque Sensors
+Force-Torque Sensor များ
 ~~~~~~~~~~~~~~~~~~~~
 
-Model ``force`` and ``torque`` sensors separately in the MJCF, suffixed with ``_force`` and ``_torque``.
-Each optionally takes a ``noise`` attribute (standard deviation, in N / N*m) to add zero-mean Gaussian noise
-to its readings, see :ref:`Sensor Noise <sensor_noise>` below:
+MJCF တွင် ``force`` နှင့် ``torque`` sensor များကို သီးခြား မော်ဒယ်ပြုလုပ်ပြီး နောက်ဆက် ``_force`` နှင့် ``_torque`` ဖြင့် သတ်မှတ်ပါ။
+တစ်ခုစီတွင် ရက်ရောက်စွာ မဟုတ်သော ``noise`` attribute (standard deviation၊ N / N*m ဖြင့်) ကို ဖော်ပြ၍ ဆက်ဖတ်ချက်များထဲသို့
+zero-mean Gaussian noise ထည့်နိုင်သည်။ အောက်ရှိ :ref:`Sensor Noise <sensor_noise>` ကို ကြည့်ပါ:
 
 .. code-block:: xml
 
@@ -337,15 +337,15 @@ to its readings, see :ref:`Sensor Noise <sensor_noise>` below:
      <torque name="fts_sensor_torque" site="ft_frame" noise="0.0"/>
    </sensor>
 
-Map them to a single ``ros2_control`` sensor:
+၎င်းတို့ကို တစ်ခုတည်းသော ``ros2_control`` sensor သို့ mapping လုပ်ပါ:
 
 .. code-block:: xml
 
    <sensor name="fts_sensor">
      <param name="mujoco_type">fts</param>
-     <!-- mujoco_sensor_name does not need to match the ros2_control sensor name -->
+     <!-- mujoco_sensor_name က ros2_control sensor name နှင့် မတူလည်း ရ -->
      <param name="mujoco_sensor_name">fts_sensor</param>
-     <!-- Defaults: _force and _torque -->
+     <!-- မူလ: _force နှင့် _torque -->
      <param name="force_mjcf_suffix">_force</param>
      <param name="torque_mjcf_suffix">_torque</param>
      <state_interface name="force.x"/>
@@ -359,9 +359,9 @@ Map them to a single ``ros2_control`` sensor:
 IMU
 ~~~
 
-Simulate a ``framequat``, ``gyro``, and ``accelerometer`` as a single IMU. Each optionally takes a ``noise``
-attribute (standard deviation) to add zero-mean Gaussian noise to its readings, see
-:ref:`Sensor Noise <sensor_noise>` below:
+``framequat``၊ ``gyro`` နှင့် ``accelerometer`` ကို တစ်ခုတည်းသော IMU အဖြစ် simulation လုပ်ပါ။ တစ်ခုစီတွင်
+ဆက်ဖတ်ချက်များထဲသို့ zero-mean Gaussian noise ထည့်ရန် optional ``noise`` attribute (standard deviation) ကို သတ်မှတ်နိုင်သည်။
+အောက်ရှိ :ref:`Sensor Noise <sensor_noise>` ကို ကြည့်ပါ:
 
 .. code-block:: xml
 
@@ -371,15 +371,15 @@ attribute (standard deviation) to add zero-mean Gaussian noise to its readings, 
      <accelerometer name="imu_sensor_accel" site="imu_sensor" noise="0.0"/>
    </sensor>
 
-Map to the corresponding ``ros2_control`` sensor:
+သက်ဆိုင်ရာ ``ros2_control`` sensor သို့ mapping လုပ်ပါ:
 
 .. code-block:: xml
 
    <sensor name="imu_sensor">
      <param name="mujoco_type">imu</param>
-     <!-- mujoco_sensor_name does not need to match the ros2_control sensor name -->
+     <!-- mujoco_sensor_name က ros2_control sensor name နှင့် မတူလည်း ရ -->
      <param name="mujoco_sensor_name">imu_sensor</param>
-     <!-- Defaults: _quat, _gyro, _accel -->
+     <!-- မူလ: _quat, _gyro, _accel -->
      <param name="orientation_mjcf_suffix">_quat</param>
      <param name="angular_velocity_mjcf_suffix">_gyro</param>
      <param name="linear_acceleration_mjcf_suffix">_accel</param>
@@ -395,13 +395,13 @@ Map to the corresponding ``ros2_control`` sensor:
      <state_interface name="linear_acceleration.z"/>
    </sensor>
 
-These sensor state interfaces work out of the box with the standard ROS 2 broadcasters.
+ဤ sensor state interface များသည် စံ ROS 2 broadcaster များဖြင့် အသင့်လျှောက် အလုပ်လုပ်သည်။
 
 Magnetometer
 ~~~~~~~~~~~~
 
-Model a MuJoCo ``magnetometer`` sensor in the MJCF. It optionally takes a ``noise`` attribute (standard
-deviation) to add zero-mean Gaussian noise to its readings, see :ref:`Sensor Noise <sensor_noise>` below:
+MJCF တွင် MuJoCo ``magnetometer`` sensor ကို မော်ဒယ်ပြုပါ။ ဆက်ဖတ်ချက်များထဲသို့ zero-mean Gaussian noise
+ထည့်ရန် optional ``noise`` attribute (standard deviation) ကို သတ်မှတ်နိုင်သည်။ အောက်ရှိ :ref:`Sensor Noise <sensor_noise>` ကို ကြည့်ပါ:
 
 .. code-block:: xml
 
@@ -409,13 +409,13 @@ deviation) to add zero-mean Gaussian noise to its readings, see :ref:`Sensor Noi
      <magnetometer name="magnetometer_sensor" site="imu_sensor" noise="0.0"/>
    </sensor>
 
-Map it to the corresponding ``ros2_control`` sensor:
+သက်ဆိုင်ရာ ``ros2_control`` sensor သို့ mapping လုပ်ပါ:
 
 .. code-block:: xml
 
    <sensor name="magnetometer_sensor">
      <param name="mujoco_type">magnetometer</param>
-     <!-- mujoco_sensor_name does not need to match the ros2_control sensor name -->
+     <!-- mujoco_sensor_name က ros2_control sensor name နှင့် မတူလည်း ရ -->
      <param name="mujoco_sensor_name">magnetometer_sensor</param>
      <state_interface name="magnetic_field.x"/>
      <state_interface name="magnetic_field.y"/>
@@ -427,10 +427,10 @@ Map it to the corresponding ``ros2_control`` sensor:
 Sensor Noise
 ~~~~~~~~~~~~
 
-Every MJCF sensor element used above (``force``, ``torque``, ``framequat``, ``gyro``, ``accelerometer``,
-``framepos``, ``magnetometer``) accepts MuJoCo's native ``noise`` attribute: the standard deviation, in the
-sensor's native units, of the noise added to its reading. It defaults to ``0`` (no noise). Noise magnitude is
-entirely driven by the MJCF, e.g.:
+အထက်တွင် အသုံးပြုသော MJCF sensor element တစ်ခုချင်းစီ (``force``, ``torque``, ``framequat``, ``gyro``, ``accelerometer``,
+``framepos``, ``magnetometer``) က MuJoCo native ``noise`` attribute ကို လက်ခံသည်။ ၎င်းသည် ဆက်ဖတ်ချက်ထဲသို့
+ပေါင်းထည့်သော noise ၏ standard deviation ကို sensor native unit ဖြင့် ဖော်ပြသည်။ မူလ ``0`` (noise မရှိ) ဖြစ်သည်။
+noise အားသည် MJCF ဖြင့်သာ ဆုံးဖြတ်သည်။ ဥပမာ:
 
 .. code-block:: xml
 
@@ -441,157 +441,159 @@ entirely driven by the MJCF, e.g.:
 
 .. note::
 
-   MuJoCo compiles ``noise`` into ``mjModel::sensor_noise`` but does not apply it itself (``mj_step`` leaves
-   ``sensordata`` noise-free) — it's normally left for tools like the ``simulate`` GUI to apply for display.
-   This hardware interface applies it on every ``read()``, using its own RNG per ``ros2_control`` sensor
-   (seeded from ``std::random_device``, so the noise sequence differs between runs; there is no seed
-   parameter).
+   MuJoCo က ``noise`` ကို ``mjModel::sensor_noise`` ထဲသို့ compile လုပ်သော်လည်း မိမိကိုယ်တိုင် မသက်ရောက်စေပါ။
+   (``mj_step`` က ``sensordata`` ကို noise-free ထားသည်)။ ယေဘုယျအားဖြင့် ``simulate`` GUI ကဲ့သို့ tool များက
+   မြင်ရစေရန် အသုံးပြုသည်။ ဤ hardware interface က ``read()`` တစ်ကြိမ်စီတွင် ၎င်း၏ RNG ကို
+   ``ros2_control`` sensor တစ်ခုစီအတွက် အသုံးပြု၍ သက်ရောက်စေသည် (``std::random_device`` မှ seed ထုတ်သဖြင့်
+   run တစ်ခုစီတွင် noise sequence မတူနိုင်သည်။ seed parameter မရှိပါ)။
 
-MJCF has no concept of noise *shape* though — ``noise`` only ever means "standard deviation of zero-mean
-noise". Choose the shape with the ``ros2_control`` ``noise_distribution`` parameter, applying to every field
-of that sensor:
+MJCF တွင် noise *ပုံစံ* သတ်မှတ်မှု မရှိပါ။ ``noise`` ဆိုသည်မှာ "zero-mean noise ၏ standard deviation" ကိုသာ
+ဆိုလိုသည်။ ထို sensor ရှိ field တစ်ခုစီတွင် အသုံးပြုသော ``ros2_control`` ``noise_distribution`` parameter ဖြင့်
+ပုံစံကို ရွေးချယ်ပါ:
 
 .. code-block:: xml
 
    <sensor name="fts_sensor">
      <param name="mujoco_type">fts</param>
      <param name="mujoco_sensor_name">fts_sensor</param>
-     <!-- "gaussian" (default) or "uniform" -->
+     <!-- "gaussian" (မူလ) သို့မဟုတ် "uniform" -->
      <param name="noise_distribution">gaussian</param>
      ...
    </sensor>
 
-``uniform`` draws from ``[-stddev*sqrt(3), stddev*sqrt(3)]``, so its actual standard deviation still matches
-the configured MJCF ``noise`` value — switching distributions doesn't change the noise magnitude, only its
-shape (bounded vs. unbounded tails).
+``uniform`` က ``[-stddev*sqrt(3), stddev*sqrt(3)]`` မှ ဆွဲယူသောကြောင့် တကယ့် standard deviation က သတ်မှတ်ထားသော
+MJCF ``noise`` တန်ဖိုးနှင့် တူညီနေမည်။ distribution ပြောင်းခြင်းသည် noise အားကို မပြောင်းစေဘဲ ပုံစံ
+(bounded နှင့် unbounded tail) ကိုသာ ပြောင်းသည်။
 
-For an IMU, the configured ``noise`` values are also surfaced as the diagonal of that field's (previously
-always-zero) covariance state interfaces (e.g. ``orientation_covariance.0``), for controllers that consume a
-covariance estimate.
+IMU အတွက် သတ်မှတ်ထားသော ``noise`` တန်ဖိုးများကို covariance estimate အသုံးပြုသော controller များအတွက်
+(ယခင်က အမြဲသုညဖြစ်သော) ထို field covariance state interface (ဥပမာ ``orientation_covariance.0``) ၏
+diagonal အဖြစ်လည်း ထုတ်ပေးသည်။
 
 Sensor update rate
 ~~~~~~~~~~~~~~~~~~
 
-By default every sensor (FTS, IMU, pose, magnetometer) is refreshed on every ``read()``, i.e. at the
-controller manager rate. Set the ``ros2_control`` ``update_rate`` parameter (Hz) to emulate a slower sensor:
-the state interfaces are then only refreshed once per ``1/update_rate`` seconds of simulation time, and hold
-their last value (noise included) in between.
+မူလအနေဖြင့် sensor တိုင်း (FTS, IMU、pose、magnetometer) ကို ``read()`` တစ်ကြိမ်စီ (အများအားဖြင့် controller manager rate) တွင် refresh လုပ်သည်။
+နှေးသော sensor ကို simulation လုပ်ရန် ``ros2_control`` ``update_rate`` parameter (Hz) ကို သတ်မှတ်ပါ။
+state interface များကို simulation time စက္ကန့် ``1/update_rate`` တစ်ကြိမ်သာ refresh လုပ်ပြီး
+ကြားကာလတွင် နောက်ဆုံးတန်ဖိုး (noise ပါဝင်) ကို ဆက်သိမ်းထားသည်။
 
-This exists because real sensors are often limited by their own sampling rate or communication bandwidth
-(e.g. an IMU or force/torque sensor streaming over a slow bus). When the control loop runs faster than such
-a sensor, the controller keeps seeing the same reading for several cycles. Setting ``update_rate`` to the
-real sensor's rate reproduces this in simulation, so controllers are tested against stale data as they would
-be on hardware.
+၎င်းက တကယ့် sensor များသည် မိမိ sampling rate သို့မဟုတ် communication bandwidth အားဖြင့်
+(ဥပမာ နှေးသော bus ပေါ်တွင် stream လုပ်သော IMU သို့မဟုတ် force/torque sensor) ကန့်သတ်လျက်ရှိသောကြောင့်ဖြစ်သည်။
+control loop က sensor ထက် ပိုမြန်ပါက controller က ဆက်ဖတ်ချက်တူကို စက်ဝန်းများစွာ မြင်ရမည်။
+သကဲ့သို့ simulation တွင် ပြန်ဖန်တီးရန် ``update_rate`` ကို တကယ့် sensor rate သို့ သတ်မှတ်ပါ။
+hardware ပေါ်ကဲ့သို့ stale data ကို controller က စမ်းသပ်ရမည်။
 
 .. code-block:: xml
 
    <sensor name="imu_sensor">
      <param name="mujoco_type">imu</param>
-     <!-- Refreshed at 20 Hz: with a 200 Hz controller manager the value changes every 10 cycles -->
+     <!-- 20 Hz တွင် refresh: 200 Hz controller manager ပါက တန်ဖိုးသည် စက်ဝန်း 10 ခုတိုင်း ပြောင်းမည် -->
      <param name="update_rate">20</param>
      ...
    </sensor>
 
-Rates that don't divide the controller manager rate keep their average frequency (e.g. 30 Hz at 200 Hz
-alternates between 6 and 7 cycle holds). A missing, non-numeric or non-positive ``update_rate`` falls back to
-the MJCF sensor's ``interval`` (see below), or to refreshing on every ``read()`` if that is unset too; invalid
-values also log a warning.
+controller manager rate ကို မခွဲနိုင်သော rate များသည် ပျမ်းမျှကြိမ်နှုန်းကို ထိန်းထားသည် (ဥပမာ 200 Hz တွင် 30 Hz က
+စက်ဝန်း 6 ခုနှင့် 7 ခု hold အကြား ပြောင်းသည်)။ ``update_rate`` မရှိခြင်း၊ numeric မဟုတ်ခြင်း သို့မဟုတ်
+positive မဟုတ်ခြင်းက MJCF sensor の ``interval`` သို့ (အောက်ကိုကြည့်) ပြန်လည်သုံးသည်။ ၎င်းလည်း မသတ်မှတ်ထားပါက
+``read()`` တစ်ကြိမ်စီ refresh လုပ်သည်။ မမှန်သောတန်ဖိုးများသည် warning log မှတ်တမ်းတင်မည်။
 
-**Relation to the MJCF** ``interval`` **attribute.** MuJoCo >= 3.12 lets an MJCF sensor declare its own
-sampling period (``interval``, in seconds). When a ``ros2_control`` sensor has no ``update_rate``, the largest
-``interval`` among its underlying MJCF sensors (e.g. an IMU's ``_quat``/``_gyro``/``_accel``) is used as its
-refresh period, so the rate can be configured in either place:
+**MJCF** ``interval`` **attribute နှင့် ဆက်နွယ်မှု။** MuJoCo >= 3.12 က MJCF sensor သည် မိမိ sampling period
+(``interval``၊ စက္ကန့်ဖြင့်) ကို ကြေညာနိုင်သည်။ ``ros2_control`` sensor တွင် ``update_rate`` မရှိပါက
+အခြေခံ MJCF sensor များ (ဥပမာ IMU の ``_quat``/``_gyro``/``_accel``) အကြား အကြီးဆုံး ``interval`` ကို
+refresh period အဖြစ် အသုံးပြုသည်။ ထို့ကြောင့် နှစ်နေရာတွင်မဆို rate ကို configuration ပြုနိုင်သည်:
 
 .. code-block:: xml
 
-   <!-- MJCF: refreshed every 0.05 s (20 Hz) without any ros2_control parameter -->
+   <!-- MJCF: ros2_control parameter မပါဘဲ 0.05 s တစ်ကြိမ် (20 Hz) refresh -->
    <magnetometer name="magnetometer" site="imu_site" noise="0.01" interval="0.05"/>
 
-An explicit ``update_rate`` takes precedence over ``interval``. ``update_rate`` is still needed on top of what
-MuJoCo does with ``interval`` alone because:
+ရှင်းလင်းသတ်မှတ်ထားသော ``update_rate`` က ``interval`` ထက် ဦးစားပေးသည်။ MuJoCo က ``interval`` တစ်ခုတည်းဖြင့်
+လုပ်ပုံလုပ်နည်းတွင် အပေါ်မှ အဖို့ ``update_rate`` လိုအပ်သေးသည်။ အကြောင်း:
 
-- MuJoCo only holds a sensor's value between intervals if it also has a history buffer (``nsample`` > 0);
-  ``interval`` on its own is silently ignored and the value changes on every step.
-- MuJoCo never applies ``noise`` itself; this interface adds it on ``read()``. Only the ``update_rate`` gate
-  holds the noisy value too, otherwise fresh noise would be drawn every control cycle.
+- MuJoCo က history buffer (``nsample`` > 0) ရှိမှသာ interval ကြားက sensor တန်ဖိုးကို ဆက်ထိန်းသည်။
+  ``interval`` တစ်ခုတည်းကို သင်ချပ်ပျက်တကယ် မသိမ်းဘဲ step တစ်ခုစီတွင် တန်ဖိုးပြောင်းသည်။
+- MuJoCo က မိမိကိုယ်တိုင် ``noise`` မသက်ရောက်စေပါ။ ဤ interface က ``read()`` တွင် ထည့်သည်။
+  ``update_rate`` gate သာ noise ပါသောတန်ဖိုးကို ဆက်ထိန်းသည်။ မပါပါက control cycle တစ်ခုစီတွင် noise အသစ်ထုတ်မည်။
 
-What ``interval`` adds is skipping the sensor's computation between samples, and a value that is held
-consistently for every consumer of ``mjData::sensordata`` (plugins, the simulate UI), not only for the
-``ros2_control`` state interfaces. If ``nsample`` is set as well, MuJoCo samples on its own schedule, which
-may be out of phase with this interface's, adding up to one period of extra latency.
+``interval`` က ပေးသောအရာမှာ sampling ကြားတွင် sensor computation ကို ကျော်သွားခြင်းနှင့်
+``ros2_control`` state interface တစ်ခုတည်းမဟုတ်ဘဲ ``mjData::sensordata`` consumer အားလုံး
+(plugin၊ simulate UI) အတွက် တန်ဖိုးကို တသမတ်တည်း ထိန်းထားခြင်းဖြစ်သည်။ ``nsample`` ကိုလည်း
+သတ်မှတ်ထားပါက MuJoCo က မိမိ schedule ဖြင့် sampling လုပ်ပြီး ဤ interface ၏ schedule နှင့်
+phase မတူနိုင်သဖြင့် latency အပိုဆောင်း period တစ်ခုအထိ ပေါင်းနိုင်သည်။
 
 .. warning::
 
-   Cameras and lidar sensors are no longer supported in the base interface, they are now provided as ``mujoco_ros2_control_plugins``.
-   Refer to the :ref:`CameraPlugin <camera_plugin>` and :ref:`RangefinderLidarPlugin <rangefinder_lidar_plugin>` for more information.
+   Camera နှင့် lidar sensor များကို base interface တွင် မအထောက်အပံ့ပြုပဲ
+   ``mujoco_ros2_control_plugins`` အဖြစ် ပေးသည်။ အသေးစိတ်အတွက်
+   :ref:`CameraPlugin <camera_plugin>` နှင့် :ref:`RangefinderLidarPlugin <rangefinder_lidar_plugin>` ကို ကြည့်ပါ။
 
 .. _simulation_topics_and_services:
 
-Simulation Topics and Services
+Simulation Topic နှင့် Service များ
 ================================
 
-Topics
+Topic များ
 ------
 
 ``/mujoco_actuators_states`` (``sensor_msgs/msg/JointState``)
-   Provides information on all internal MuJoCo joints, regardless of whether their interfaces are exposed via ``ros2_control``.
+   ၎င်းတို့၏ interface ကို ``ros2_control`` မှ ထုတ်ပြန်ထားမထားမခွဲဘဲ internal MuJoCo joint အားလုံး၏ အချက်အလက်ကို ပေးသည်။
 
 ``/clock`` (``rosgraph_msgs/msg/Clock``)
-   Contains the internal physics clock tracked by each MuJoCo simulation step.
+   MuJoCo simulation step တစ်ခုစီမှ ခြေရာခံထားသော internal physics clock ပါဝင်သည်။
 
-Services
+Service များ
 --------
 
 ``~/set_pause`` (``mujoco_ros2_control_msgs/srv/SetPause``)
-   Pauses or resumes the simulation.
+   simulation ကို ရပ်တန့် သို့မဟုတ် ပြန်လည်စတင်သည်။
 
-   - Set ``paused`` to ``true`` to pause, or ``false`` to resume.
-   - Returns immediately with no blocking. Returns ``success = true`` even if already in the requested state.
-   - When resuming, the physics loop automatically re-syncs its wall-clock reference so no catch-up steps are executed.
+   - ရပ်တန့်ရန် ``paused`` ကို ``true``၊ ပြန်စရန် ``false`` သတ်မှတ်ပါ။
+   - blocking မရှိဘဲ ချက်ချင်း ပြန်ပေးသည်။ တောင်းဆိုထားသော အခြေအနေတွင် ရှိပြီးသားဖြစ်လည်း ``success = true`` ပြန်ပေးသည်။
+   - ပြန်စတင်သည့်အခါ physics loop က wall-clock reference ကို အလိုအလျောက် ပြန်တည့်အောင် sync လုပ်ပြီး catch-up step မများ လုပ်မည်မဟုတ်ပါ။
 
    .. code-block:: bash
 
-      # Pause the simulation
+      # simulation ကို ရပ်တန့်ခြင်း
       ros2 service call /ros2_control_node/set_pause mujoco_ros2_control_msgs/srv/SetPause "{paused: true}"
 
-      # Resume the simulation
+      # simulation ကို ပြန်စခြင်း
       ros2 service call /ros2_control_node/set_pause mujoco_ros2_control_msgs/srv/SetPause "{paused: false}"
 
 ``~/reset_world`` (``mujoco_ros2_control_msgs/srv/ResetWorld``)
-   Resets the simulation state, optionally applying per-joint state overrides on top of the restored state.
+   simulation state ကို reset လုပ်ပြီး restore လုပ်ထားသော state အပေါ် joint တစ်ခုစီ၏ state override ကို ရွေးချယ်ကောင်း ပြုလုပ်သည်။
 
-   - If the optional ``keyframe`` string field is empty, the simulation is restored to the state captured at startup (initial joint positions, velocities, and control values).
-   - If a ``keyframe`` name is provided, that named keyframe from the MJCF is applied instead.
-   - ``state_overrides`` (``mujoco_ros2_control_msgs/SimulationState``): optional overrides applied on top of the
-     restored state — ``joint_states`` for single-DOF (hinge/slide) joints keyed by MuJoCo joint name, and
-     ``free_joints`` for free joints keyed by the name of the body each one drives.
-     The split follows the representation: ``joint_states`` carries raw scalar joint coordinates, while
-     ``free_joints`` carries a frame-relative Cartesian pose and twist. Ball and other multi-DOF joints fit
-     neither and are not supported.
-   - In ``joint_states``, ``position`` and ``velocity`` must each be empty or the same length as ``name``, so a given
-     field is set for every listed joint or for none of them; an empty array leaves that field at its reset value.
-     ``effort`` is not supported and must be empty.
-   - In ``free_joints``, entries behave exactly like the ``~/set_free_joint_state`` service (see below), except that any
-     ``pose``/``twist`` ``frame_id`` is resolved against body poses *after* the reset and *after* any ``joint_states``
-     overrides have been written. An object can therefore be placed relative to where another body ends up, rather than
-     where it was before the reset.
-   - Returns ``success`` and a human-readable ``message``.
+   - မလိုအပ်သော ``keyframe`` string field ဗလာဖြစ်ပါက startup 時 ဖမ်းယူထားသော state (joint position၊ velocity နှင့် control value များ) သို့ ပြန် restore လုပ်သည်။
+   - ``keyframe`` name ပေးပါက MJCF ရှိ သတ်မှတ်နာမည် keyframe ကို အသုံးပြုသည်။
+   - ``state_overrides`` (``mujoco_ros2_control_msgs/SimulationState``): restore လုပ်ထားသော state အပေါ် ရွေးချယ်နိုင်သော override —
+     MuJoCo joint name ဖြင့် key လုပ်ထားသော single-DOF (hinge/slide) joint အတွက် ``joint_states``၊
+     ၎င်းမောင်းနှင်သော body name ဖြင့် key လုပ်ထားသော free joint အတွက် ``free_joints``။
+     ခွဲပုံက representation ကိုလိုက်သည်။ ``joint_states`` က raw scalar joint coordinate ကို သိမ်းပြီး
+     ``free_joints`` က frame-relative Cartesian pose နှင့် twist ကို သိမ်းသည်။ Ball နှင့် အခြား multi-DOF joint များက
+     နှစ်မျိုးစလုံးမညီသဖြင့် အထောက်အပံ့မရှိပါ။
+   - ``joint_states`` တွင် ``position`` နှင့် ``velocity`` တစ်ခုစီသည် ဗလာဖြစ်ရမည် သို့မဟုတ် ``name`` နှင့် အရှည်တူရမည်။
+     ၤင်းဖြင့် field တစ်ခုကို ဖော်ပြထားသော joint အားလုံး သို့မဟုတ် တစ်ခုမျှ မသတ်မှတ်နိုင်သည်။
+     ဗလာ array က ၎င်း field ကို reset တန်ဖိုးအတိုင်း ထားမည်။ ``effort`` ကို အထောက်အပံ့မပြုပဲ ဗလာဖြစ်ရမည်။
+   - ``free_joints`` တွင် entry များသည် အောက်ပါ ``~/set_free_joint_state`` service တို့အတိုင်း အတိအကျ လုပ်ဆောင်သည်။
+     ကွာခြားချက်မှာ reset ပြီးနောက်နှင့် ``joint_states`` override ရေးပြီးနောက်တွင်သာ
+     ``pose``/``twist`` ``frame_id`` ကို body pose များနှင့် resolve လုပ်သည်။
+     ၤင်းကြောင့် reset မတိုင်မီ အရာရှိရာအစား reset ပြီးနောက် အခြား body တည်နေရာနှင့် ဆက်စပ်၍ အရာတစ်ခုကို တည်နေရာချနိုင်သည်။
+   - ``success`` နှင့် လူဖတ်နိုင်သော ``message`` ပြန်ပေးသည်။
 
    .. note::
 
-      There is no standalone service for setting a single-DOF joint; unlike free-joint bodies, articulated joints are
-      usually actuated, so writing one has to re-sync the hardware interface's command interfaces and reset its PIDs.
-      That reconciliation only happens as part of a reset, which is why the capability lives here.
+      single-DOF joint သတ်မှတ်ရန် သီးခြား service မရှိပါ။ free-joint body များနှင့် မတူဘဲ articulated joint များကို
+      actuator ဖြင့် မောင်းနှင်လေ့ရှိသောကြောင့် ၎င်းကို ရေးရာတွင် hardware interface の command interface ကို ပြန် sync လုပ်ပြီး
+      PID များကို reset လုပ်ရမည်။ ထို reconciliation ကို reset အတွင်းသာ လုပ်သောကြောင့် ၤင်း capability ကို ဤနေရာတွင် ထားသည်။
 
    .. code-block:: bash
 
-      # Reset to startup state
+      # startup state သို့ reset
       ros2 service call /ros2_control_node/reset_world mujoco_ros2_control_msgs/srv/ResetWorld "{}"
 
-      # Reset to a named MJCF keyframe
+      # နာမည်တပ် MJCF keyframe သို့ reset
       ros2 service call /ros2_control_node/reset_world mujoco_ros2_control_msgs/srv/ResetWorld "{keyframe: 'home'}"
 
-      # Reset to a keyframe, but with the cabinet door open and "box_1" placed on the table
+      # keyframe သို့ reset၊ cabinet door ကို ဖွင့်ပြီး "box_1" ကို စားပွဲပေါ်တွင် ထားခြင်း
       ros2 service call /ros2_control_node/reset_world mujoco_ros2_control_msgs/srv/ResetWorld \
         "{keyframe: 'home',
           state_overrides: {
@@ -604,76 +606,72 @@ Services
 
    .. important::
 
-      If controllers are active during the service call, the robot may reset to the initial state and then immediately
-      snap back to its previous commanded position. Deactivate any active joint controllers before calling this service.
-      This applies equally to ``state_overrides.joint_states`` targeting controlled joints: the hardware interface re-syncs
-      its command interfaces to the overridden positions as part of the reset, but an active controller may still
-      command the joints elsewhere on its next update.
+      service call ကာလတွင် controller များ active ဖြစ်ပါက robot က မူလအခြေအနေသို့ reset ပြီး
+      ချက်ချင်း ယခင်အမိန့်ပေးထားသော တည်နေရာသို့ ပြန်ရောက်နိုင်သည်။ ၤင်း service မခေါ်မီ active joint controller များကို deactivate လုပ်ပါ။
+      ထိန်းချုပ်ထားသော joint ကို ဦးတည်သော ``state_overrides.joint_states`` တွင်လည်း အလားတူဖြစ်သည်။
+      hardware interface က reset အစိတ်အပိုင်းအဖြစ် command interface ကို override position သို့ ပြန် sync လုပ်သော်လည်း
+      active controller က နောက် update တွင် joint များကို အခြားတည်နေရာသို့ အမိန့်ပေးနိုင်သေးသည်။
 
 ``~/step_simulation`` (``mujoco_ros2_control_msgs/srv/StepSimulation``)
-   Advances the paused simulation by an exact number of physics steps and blocks until all steps have completed.
+   ရပ်ထားသော simulation ကို physics step အရေအတွက်တိကျစွာ တိုး၍ step အားလုံး ပြီးဆုံးသည်အထိ block လုပ်သည်။
 
-   - ``steps`` (``uint32``): number of physics steps to execute. Must be ≥ 1.
-   - Blocks until all requested steps finish, the simulation diverges, or a timeout is reached.
-   - Returns ``success`` and a human-readable ``message``.
-   - **The simulation must be paused** before calling this service. Returns ``success = false`` immediately if the simulation is running.
-   - Timeout: whichever is larger — 30 s, or 10 ms × ``steps``.
+   - ``steps`` (``uint32``): လုပ်ဆောင်မည့် physics step အရေအတွက်။ ≥ 1 ဖြစ်ရမည်။
+   - တောင်းဆိုထားသော step အားလုံးပြီးဆုံးသည်၊ simulation diverge ဖြစ်သည် သို့မဟုတ် timeout ရောက်သည်အထိ block လုပ်သည်။
+   - ``success`` နှင့် လူဖတ်နိုင်သော ``message`` ပြန်ပေးသည်။
+   - ဤ service မခေါ်မီ **simulation ကို ရပ်ထားရမည်**။ simulation လုပ်ဆောင်နေပါက ``success = false`` ချက်ချင်း ပြန်ပေးသည်။
+   - Timeout: ပိုကြီးသောတန်ဖိုး — 30 s သို့မဟုတ် 10 ms × ``steps``။
 
    .. code-block:: bash
 
-      # Step the simulation forward by 100 physics steps
+      # simulation ကို physics step 100 ဆင့် တိုးခြင်း
       ros2 service call /ros2_control_node/step_simulation mujoco_ros2_control_msgs/srv/StepSimulation "{steps: 100}"
 
 ``~/set_free_joint_state`` (``mujoco_ros2_control_msgs/srv/SetFreeJointState``)
-   Directly sets the pose and velocity of one or more MuJoCo free-joint objects (e.g. manipulable
-   props) in a single call, each identified by the name of the body its free joint drives. Useful
-   for teleporting or resetting object poses.
+   MuJoCo free-joint object (ဥပမာ manipulable prop) တစ်ခု သို့မဟုတ် အများ၏ pose နှင့် velocity ကို
+   call တစ်ကြိမ်တည်းတွင် တိုက်ရိုက် သတ်မှတ်သည်။ တစ်ခုစီကို ၎င်း free joint က မောင်းနှင်သော body name ဖြင့် သတ်မှတ်သည်။
+   object pose ကို teleport သို့မဟုတ် reset လုပ်ရာတွင် အသုံးဝင်သည်။
 
-   - ``free_joints`` (``mujoco_ros2_control_msgs/FreeJointState[]``): list of free-joint
-     bodies to set. Each entry has:
+   - ``free_joints`` (``mujoco_ros2_control_msgs/FreeJointState[]``): သတ်မှတ်မည့် free-joint
+     body စာရင်း။ entry တစ်ခုစီတွင်:
 
-     - ``name`` (``string``): name of the MuJoCo body driven by the target free joint.
-     - ``pose`` (``geometry_msgs/PoseStamped``): desired pose. An unset ``orientation``
-       defaults to identity. ``pose.header.frame_id`` selects the reference frame: empty
-       (default) means the world frame; set to the name of another MuJoCo body to compose
-       ``pose.pose`` onto that body's current world pose, letting you place an object relative
-       to a link instead of computing its world pose yourself. ``pose.header.stamp`` is not
-       used.
-     - ``twist`` (``geometry_msgs/TwistStamped``): desired velocity. Left at its default
-       (all-zero), the object comes to rest at the new pose. ``twist.header.frame_id`` selects
-       the reference frame the same way as ``pose.header.frame_id``, but **independently**: if
-       set, ``twist.twist`` is rotated into the world frame using that body's current world
-       orientation (the reference body's own velocity is not added). ``twist.header.stamp`` is
-       not used.
+     - ``name`` (``string``): target free joint က မောင်းနှင်သော MuJoCo body name။
+     - ``pose`` (``geometry_msgs/PoseStamped``): လိုချင်သော pose။ သတ်မှတ်မထားသော ``orientation`` က
+       identity ဖြစ်သည်။ ``pose.header.frame_id`` က reference frame ကို ရွေးသည်။ ဗလာ (မူလ) ဆိုလျှင်
+       world frame ဖြစ်သည်။ အခြား MuJoCo body name သတ်မှတ်ပါက ၎င်း body の လက်ရှိ world pose ပေါ်တွင်
+       ``pose.pose`` ကို ပေါင်းစပ်ပြီး object ကို link နှင့် ဆက်စပ်၍ တည်နေရာချနိုင်သည်။
+       သင့်ကိုယ်တိုင် world pose မတွက်ဘဲ ထားနိုင်သည်။ ``pose.header.stamp`` ကို မအသုံးပြုပါ။
+     - ``twist`` (``geometry_msgs/TwistStamped``): လိုချင်သော velocity။ မူလ (တန်ဖိုးအားလုံး zero)
+       ထားပါက object သည် pose အသစ်တွင် ရပ်သွားမည်။ ``twist.header.frame_id`` က
+       ``pose.header.frame_id`` အတိုင်း reference frame ကို ရွေးသော်လည်း **လွတ်လပ်စွာ** ဖြစ်သည်။
+       သတ်မှတ်ပါက ထို body の လက်ရှိ world orientation ဖြင့် ``twist.twist`` ကို world frame သို့ လှည့်သည်။
+       reference body の မိမိ velocity ကို မပေါင်းပါ။ ``twist.header.stamp`` ကို မအသုံးပြုပါ။
 
-   - ``pose`` and ``twist`` are resolved **independently** -- they may reference different
-     bodies, or one may be world-frame while the other is relative.
-   - Application is **atomic across the whole list**: every entry is validated (body exists, is
-     driven by a free joint, and any ``pose``/``twist`` ``frame_id`` names a known body) before
-     anything is written. Returns ``success = false`` (with no data modified for *any* entry) if
-     a single entry is invalid; ``message`` identifies the offending entry by index and body
-     name.
-   - If the same body name appears more than once in the list, entries are applied in order, so
-     the last one wins.
-   - To *observe* the current state of every free-joint object, see the ``FreeJointPlugin`` in
-     ``mujoco_ros2_control_plugins`` (published on its ``free_joint_states`` topic).
+   - ``pose`` နှင့် ``twist`` ကို **လွတ်လပ်စွာ** resolve လုပ်သည်။ ၎င်းတို့သည် မတူညီသော body ကို
+     ညွှန်နိုင်သည်၊ သို့မဟုတ် တစ်ခု world-frame ဖြစ်ပြီး အခြားတစ်ခု relative ဖြစ်နိုင်သည်။
+   - အသုံးချမှုသည် **စာရင်းတစ်ခုလုံးအတွက် atomic** ဖြစ်သည်။ မရေးမီ entry တစ်ခုစီကို
+     (body ရှိမရှိ၊ free joint ဖြင့် မောင်းနှင်ထားမရှိ၊ ``pose``/``twist`` ``frame_id`` က သိသော body ကို
+     ညွှန်မရှိ) စစ်ဆေးသည်။ entry တစ်ခု ပျက်ကွက်ပါက *entry အားလုံးအတွက်* data မပြောင်းဘဲ
+     ``success = false`` ပြန်ပေးသည်။ ``message`` က မမှန်သော entry ကို index နှင့် body name ဖြင့် ဖော်ပြမည်။
+   - စာရင်းတွင် body name တစ်မျိုးစီ ထပ်တလဲလဲရှိပါက entry များကို အစဉ်လိုက် အသုံးချသည်။ နောက်ဆုံး entry က အနိုင်ရသည်။
+   - free-joint object တစ်ခုချင်းစီ၏ လက်ရှိ state ကို *ကြည့်ရန်* ``mujoco_ros2_control_plugins`` ရှိ
+     ``FreeJointPlugin`` ကို ကြည့်ပါ (၎င်း၏ ``free_joint_states`` topic တွင် publish လုပ်သည်)။
 
    .. code-block:: bash
 
-      # Teleport "box_1" to (x=0, y=0, z=1) with identity orientation, at rest
+      # "box_1" ကို identity orientation ဖြင့် (x=0, y=0, z=1) သို့ teleport လုပ်ပြီး အနားယူအောင်
       ros2 service call /ros2_control_node/set_free_joint_state \
         mujoco_ros2_control_msgs/srv/SetFreeJointState \
         "{free_joints: [{name: 'box_1', pose: {pose: {position: {x: 0.0, y: 0.0, z: 1.0}}}}]}"
 
-      # Place "box_1" 10 cm above the "gripper_link" body, in that link's frame, while giving
-      # it a world-frame velocity
+      # "box_1" ကို "gripper_link" body အထက် 10 cm၊ link frame အတွင်း တည်နေရာချပြီး
+      # world-frame velocity ပေးခြင်း
       ros2 service call /ros2_control_node/set_free_joint_state \
         mujoco_ros2_control_msgs/srv/SetFreeJointState \
         "{free_joints: [{name: 'box_1',
                          pose: {header: {frame_id: 'gripper_link'}, pose: {position: {z: 0.1}}},
                          twist: {twist: {linear: {x: 0.2}}}}]}"
 
-      # Teleport both "box_1" and "box_2" in a single, atomic call
+      # "box_1" နှင့် "box_2" ကို atomic call တစ်ခုတည်းတွင် teleport
       ros2 service call /ros2_control_node/set_free_joint_state \
         mujoco_ros2_control_msgs/srv/SetFreeJointState \
         "{free_joints: [
@@ -684,45 +682,46 @@ Services
 Debugging
 =========
 
-The simulator provides several mechanisms for pausing execution and advancing it in a controlled, step-by-step fashion.
-This is useful for inspecting robot state, verifying controller output, or reproducing intermittent issues.
+simulator က လုပ်ဆောင်မှုကို ရပ်တန့်ပြီး controlled step-by-step အနေဖြင့် တိုးတက်စေရန် နည်းလမ်းများစွာ ပေးသည်။
+robot state စစ်ဆေးခြင်း၊ controller output အတည်ပြုခြင်း သို့မဟုတ် အခါခါဖြစ်သော ပြဿနာပြန်ဖန်တီးခြင်းတွင် အသုံးဝင်သည်။
 
-Pausing the Simulation
+Simulation ကို ရပ်တန့်ခြင်း
 ----------------------
 
-Click the **Pause** button in the MuJoCo Simulate window (or press **Space**) to pause the physics loop.
-When paused, the simulation clock stops advancing and no physics steps are executed until explicitly requested.
+MuJoCo Simulate ဝင်းဒိုးရှိ **Pause** ခလုတ်ကို နှိပ် (သို့မဟုတ် **Space** နှိပ်)၍ physics loop ကို ရပ်တန့်ပါ။
+ရပ်တန့်ထားပါက simulation clock ရပ်သွားပြီး တိတိကျကျ တောင်းဆိုမှသာ physics step များကို လုပ်မည်။
 
-Single-Stepping via the Keyboard
+ကီးဘုတ်ဖြင့် တစ်ဆင့်ချင်း Step လုပ်ခြင်း
 ---------------------------------
 
-While the simulation window is focused and the simulation is **paused**, press the **right arrow key** (``→``) to
-advance the simulation by exactly one physics step.
-Holding the key down advances the simulation continuously one step at a time, allowing slow frame-by-frame inspection.
+simulation ဝင်းဒိုးကို focus လုပ်ထားပြီး **ရပ်တန့်** နေစဉ် **right arrow key** (``→``) ကို နှိပ်၍
+simulation ကို physics step တစ်ခုတိတိ တိုးပါ။
+key ကို ဖိထားပါက simulation ကို တစ်ကြိမ်တည်း step တစ်ခုစီဖြင့် ဆက်လက်တိုး၍ frame-by-frame အနှေးစစ်ဆေးနိုင်သည်။
 
-The status overlay in the top-right corner of the simulation window shows the current state (``Running`` / ``Paused``)
-and the total number of physics steps executed.
+simulation ဝင်းဒိုး၏ အပေါ်ညာဘက်ရှိ status overlay က လက်ရှိအခြေအနေ (``Running`` / ``Paused``)
+နှင့် လုပ်ဆောင်ပြီးသော physics step အရေအတွက်ကို ပြသည်။
 
-Single-Stepping via ROS 2 Service
+ROS 2 Service ဖြင့် တစ်ဆင့်ချင်း Step လုပ်ခြင်း
 -----------------------------------
 
-The ``~/step_simulation`` service allows programmatic step-by-step control from the command line or from test/debug scripts.
-This is particularly useful for automated testing scenarios where a reproducible sequence of physics steps is needed.
+``~/step_simulation`` service က command line သို့မဟုတ် test/debug script များမှ
+programmatic step-by-step ထိန်းချုပ်မှုကို ပေးသည်။ reproducible physics step အစဉ်လိုအပ်သော
+automated testing scenario များတွင် အထူးအသုံးဝင်သည်။
 
 .. code-block:: bash
 
-   # Pause the simulation first (from the UI or via the set_pause service), then:
+   # UI သို့မဟုတ် set_pause service မှ simulation ကို ဦးစွာ ရပ်တန့်ပြီး၊ ထို့နောက်:
 
-   # Advance by a single physics step
+   # physics step တစ်ခု တိုးခြင်း
    ros2 service call /ros2_control_node/step_simulation mujoco_ros2_control_msgs/srv/StepSimulation "{steps: 1}"
 
-   # Advance by 500 steps (blocks until complete)
+   # step 500 တိုးခြင်း (ပြီးဆုံးသည်အထိ block)
    ros2 service call /ros2_control_node/step_simulation mujoco_ros2_control_msgs/srv/StepSimulation "{steps: 500}"
 
-The service call blocks until all requested steps have been executed, the simulation diverges, or a timeout is reached.
-This makes it safe to pipeline service calls sequentially without additional synchronisation (send a command → step N times → read state → repeat).
+service call က တောင်းဆိုထားသော step အားလုံး လုပ်ဆောင်ပြီး၊ simulation diverge ဖြစ်ပြီး သို့မဟုတ် timeout ရောက်သည်အထိ block လုပ်သည်။
+စဉ်ဆက်မပြတ် service call များကို အပို sync မလိုဘဲ pipeline လုပ်နိုင်စေသည် (command ပို့ → N ကြိမ် step → state ဖတ် → ပြန်လုပ်)။
 
 .. note::
 
-   ``~/step_simulation`` requires the simulation to be **paused**. Calling it while the simulation is running
-   returns ``success: false`` immediately without executing any steps.
+   ``~/step_simulation`` က simulation ကို **ရပ်တန့်** ထားရန် လိုအပ်သည်။ simulation လုပ်ဆောင်နေစဉ် ခေါ်ပါက
+   step မလုပ်ဘဲ ``success: false`` ကို ချက်ချင်း ပြန်ပေးသည်။

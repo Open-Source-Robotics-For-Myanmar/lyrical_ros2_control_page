@@ -5,20 +5,20 @@
 ackermann_steering_controller
 =============================
 
-This controller implements the kinematics with two axes and four wheels, where the wheels on one axis are fixed (traction/drive) wheels, and the wheels on the other axis are steerable.
+ဤ controller သည် axis နှစ်ခုနှင့် ဘီးလေးလုံးပါသော kinematics ကို အကောင်အထည်ဖော်သည်။ axis တစ်ခုရှိ ဘီးများသည် fixed (traction/drive) ဘီးများဖြစ်ပြီး အခြား axis ရှိ ဘီးများသည် လှည့်နိုင်သည်။
 
-The controller expects to have two commanding joints for traction, one for each fixed wheel and two commanding joints for steering, one for each wheel.
+controller တွင် traction အတွက် fixed wheel တစ်လုံးစီအတွက် commanding joint နှစ်ခု၊ steering အတွက် wheel တစ်လုံးစီအတွက် commanding joint နှစ်ခု ပါရမည်။
 
-For more details on controller's execution and interfaces check the :ref:`Steering Controller Library <steering_controllers_library_userdoc>`.
+controller အလုပ်လည်ပတ်မှုနှင့် interfaces အကြောင်း အသေးစိတ်အတွက် :ref:`Steering Controller Library <steering_controllers_library_userdoc>` ကို ကြည့်ပါ။
 
 
 Parameters
 ,,,,,,,,,,,
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
-For an exemplary parameterization see the ``test`` folder of the controller's package.
+parameterization နမူနာအတွက် controller ပါကေ့၏ ``test`` ဖိုင်တွဲကို ကြည့်ပါ။
 
-Additionally to the parameters of the :ref:`Steering Controller Library <doc/ros2_controllers/steering_controllers_library/doc/userdoc:parameters>`, this controller adds the following parameters:
+:ref:`Steering Controller Library <doc/ros2_controllers/steering_controllers_library/doc/userdoc:parameters>` parameters များအပြင် ဤ controller သည် အောက်ပါ parameters များကိုလည်း ထပ်မံပေးသည်-
 
 .. generate_parameter_library_details:: ../src/ackermann_steering_controller.yaml

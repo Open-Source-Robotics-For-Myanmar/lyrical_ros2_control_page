@@ -76,7 +76,7 @@ ros-controls PMC ၏ အစိတ်အပိုင်းမဟုတ်သေ�
      - `ahcorde <https://github.com/ahcorde>`_
      - CET (UTC+1)/CEST (UTC+2)
    * - Julia Jia
-     - Independent
+     - လွတ်လပ်သူ
      - `Juliaj <https://github.com/Juliaj>`_
      - PST (UTC-8)/PDT (UTC-7)
    * - Nathan Dunkelberger
@@ -96,15 +96,15 @@ ros-controls PMC ၏ အစိတ်အပိုင်းမဟုတ်သေ�
      - `eholum-nasa <https://github.com/eholum-nasa>`_
      - EST (UTC-5)/EDT (UTC-4)
    * - Eneji Peacemaker Ohieku
-     - Independent
+     - လွတ်လပ်သူ
      - `EnejiOhieku <https://github.com/EnejiOhieku>`_
      - WAT (UTC+1)
    * - Kamalkant Thangaraju
-     - Independent
+     - လွတ်လပ်သူ
      - `kamal2730 <https://github.com/kamal2730>`_
      - IST (UTC+5:30)
    * - Shahazad Abdulla
-     - Independent
+     - လွတ်လပ်သူ
      - `ShahazadAbdulla <https://github.com/ShahazadAbdulla>`_
      - IST (UTC+5:30)
    * - Krzysztof Pochwała
@@ -177,8 +177,8 @@ ros2_control ပက်ကေ့ချ်များသည် ဤရက်စွ
 
 ROS distro တစ်ခုအတွက် ဤတည်ငြိမ်သော ထုတ်ဝေမှုကို ယခုမှစ၍ **stable ros2_control release** ဟု ခေါ်မည်ဖြစ်ပြီး အချိန်မီ `ROS discourse <https://discourse.openrobotics.org/c/ros-controls/ros-controls-announce-news/107>`__ တွင် ကြေညာမည် ဖြစ်ပါသည်။
 
-Versioning
-~~~~~~~~~~
+ဗားရှင်းသတ်မှတ်ခြင်း
+~~~~~~~~~~~~~~~~~~~~
 
 ကျွန်ုပ်တို့သည် ``semver`` ၏ အပေါ်တွင် ROS အတွက် သီးသန့်စည်းမျဉ်းများကို အသုံးပြုမည်ဖြစ်ပြီး ros-controls အတွက် သီးသန့်စည်းမျဉ်းအချို့ကိုလည်း လိုက်နာပါမည်-
 

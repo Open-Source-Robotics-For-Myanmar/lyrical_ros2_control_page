@@ -4,24 +4,24 @@
 
 Chained Filter Controller
 --------------------------------
-This controller wraps around ``filter_chain`` library from the `filters <https://index.ros.org/p/filters/#humble>`__ package. It allows to chain multiple filters together, where the output of one filter is the input of the next one. The controller can be used to apply a sequence of filters to a single interface, the same filter chain to multiple interfaces, or different filter chains to different interfaces.
+ဤ controller သည် `filters <https://index.ros.org/p/filters/#humble>`__ package မှ ``filter_chain`` library ကို ထုပ်ပိုးထားသည်။ filter တစ်ခု၏ output ကို နောက် filter တစ်ခု၏ input အဖြစ် အသုံးပြု၍ filter များစွာကို တစ်ဆင့်တစ်ဆင့် ချိတ်ဆက်နိုင်သည်။ controller ကို interface တစ်ခုတည်းအတွက် filter စီးရီးတစ်ခု၊ interface များစွာအတွက် filter chain အတူတူ၊ သို့မဟုတ် interface များအတွက် filter chain မတူမတူ အသုံးပြုနိုင်သည်။
 
 
 Parameters
 ^^^^^^^^^^^
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/chained_filter_controller/src/chained_filter_parameters.yaml>`_ contains descriptions for all the parameters used by the controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/chained_filter_controller/src/chained_filter_parameters.yaml>`_ တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
 
-Full list of parameters:
+Parameters အပြည့်အစုံ-
 
 .. generate_parameter_library_details:: ../src/chained_filter_parameters.yaml
 
-An example parameter file for this controller can be found in `the test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/chained_filter_controller/test/config/test_chained_filter.yaml>`_ for a single interface:
+interface တစ်ခုအတွက် ဤ controller 的 နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/chained_filter_controller/test/config/test_chained_filter.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/config/test_chained_filter.yaml
    :language: yaml
 
-or for `multiple interfaces <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/chained_filter_controller/test/config/test_multiple_chained_filter.yaml>`_:
+`multiple interfaces <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/chained_filter_controller/test/config/test_multiple_chained_filter.yaml>`_ အတွက်-
 
 .. literalinclude:: ../test/config/test_multiple_chained_filter.yaml
    :language: yaml

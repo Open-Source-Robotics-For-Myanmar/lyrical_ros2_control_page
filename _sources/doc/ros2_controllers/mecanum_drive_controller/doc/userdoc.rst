@@ -5,23 +5,23 @@
 mecanum_drive_controller
 =========================
 
-Library with shared functionalities for mobile robot controllers with mecanum drive (four mecanum wheels).
-The library implements generic odometry and update methods and defines the main interfaces.
+Mecanum drive (mecanum wheel လေးလုံး) ပါသော mobile robot controllers အတွက် မျှဝေထားသော functionalities ပါသည့် library။
+library သည် generic odometry နှင့် update methods ကို အကောင်အထည်ဖော်ပြီး အဓိက interfaces များကို သတ်မှတ်သည်။
 
 Execution logic of the controller
 ----------------------------------
 
-The controller uses velocity input, i.e., stamped Twist messages where linear ``x``, ``y``, and angular ``z`` components are used.
-Values in other components are ignored.
-In the chain mode, the controller provides three reference interfaces, one for linear velocity and one for steering angle position.
-Other relevant features are:
+controller သည် linear ``x``၊ ``y`` နှင့် angular ``z`` components အသုံးပြုသော stamped Twist messages ကို velocity input အဖြစ်ယူသည်။
+အခြား components の values များကို လျစ်လျူရှုသည်။
+chain mode တွင် controller သည် reference interfaces သုံးခု ပေးသည်- linear velocity နှင့် steering angle position။
+အခြားသက်ဆိုင်သော features များမှာ-
 
-  - odometry publishing as Odometry and TF message;
-  - input command timeout based on a parameter.
+  - Odometry နှင့် TF message အဖြစ် odometry publishing
+  - parameter အပေါ်မူတည်သော input command timeout
 
-Note about odometry calculation:
-In the DiffDRiveController, the velocity is filtered out, but we prefer to return it raw and let the user perform post-processing at will.
-We prefer this way of doing so as filtering introduces delay (which makes it difficult to interpret and compare behavior curves).
+Odometry တွက်ချက်မှုဆိုင်ရာ မှတ်ချက်-
+DiffDRiveController တွင် velocity ကို filter လုပ်သော်လည်း မ filter ထားသော raw values ကို ပြန်ပေးပြီး အသုံးပြုသူက post-processing လုပ်စေခြင်းကို ပိုနှစ်သက်သည်။
+filter လုပ်လျှင် delay ဖြစ်ပေါ်ပြီး behavior curves များကို အဓိပ္ပါယ်ဖော်ထုတ်/နှိုင်းယှဉ်ရန် ခက်ခဲစေသောကြောင့် ဤနည်းကို ပိုရွေးချယ်သည်။
 
 
 Description of controller's interfaces
@@ -29,7 +29,7 @@ Description of controller's interfaces
 
 References (from a preceding controller)
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-When controller is in chained mode, it exposes the following references which can be commanded by the preceding controller:
+controller သည် chained mode တွင် ရှိသည့်အခါ ယခင် controller မှ command လုပ်နိုင်သော အောက်ပါ references များကို ထုတ်ဖော်သည်-
 
 - ``<controller_name>/linear/x/velocity``, in m/s
 - ``<controller_name>/linear/y/velocity``, in m/s
@@ -50,7 +50,7 @@ States
 
 Subscribers
 ,,,,,,,,,,,,
-Used when the controller is not in chained mode (``in_chained_mode == false``).
+controller သည် chained mode မဟုတ်သည့်အခါ အသုံးပြုသည် (``in_chained_mode == false``)။
 
 - ``<controller_name>/reference``  [``geometry_msgs/msg/TwistStamped``]
 
@@ -63,17 +63,17 @@ Publishers
 Services
 ,,,,,,,,,,,
 ~/set_odometry [control_msgs::srv::SetOdometry]
-  This service can be used to set the current odometry of the robot to desired values.
+  ဤ service ကို အသုံးပြု၍ robot の လက်ရှိ odometry ကို လိုချင်သော values သတ်မှတ်နိုင်သည်။
 
 Parameters
 ,,,,,,,,,,,
 
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/mecanum_drive_controller/src/mecanum_drive_controller.yaml>`_ contains descriptions for all the parameters used by the controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/mecanum_drive_controller/src/mecanum_drive_controller.yaml>`_ တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
 .. generate_parameter_library_details:: ../src/mecanum_drive_controller.yaml
 
-An example parameter file for this controller can be found in `the test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/mecanum_drive_controller/test/mecanum_drive_controller_params.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/mecanum_drive_controller/test/mecanum_drive_controller_params.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/mecanum_drive_controller_params.yaml
    :language: yaml

@@ -2,47 +2,47 @@
 
 .. _mobile_robot_kinematics:
 
-Wheeled Mobile Robot Kinematics
+ဘီးတပ် Mobile Robot Kinematics
 --------------------------------------------------------------
 
 .. _siciliano: https://link.springer.com/book/10.1007/978-1-84628-642-1
 .. _modern_robotics: http://modernrobotics.org/
 
-This page introduces the kinematics of different wheeled mobile robots. For further reference see `Siciliano et.al - Robotics: Modelling, Planning and Control <siciliano_>`_ and `Kevin M. Lynch and Frank C. Park - Modern Robotics: Mechanics, Planning, And Control <modern_robotics_>`_.
+ဤစာမျက်နှာတွင် ဘီးတပ် mobile robots မျိုးစုံ၏ kinematics ကို မိတ်ဆက်ထားသည်။ နောက်ထပ်အခြေခံအတွက် `Siciliano et.al - Robotics: Modelling, Planning and Control <siciliano_>`_ နှင့် `Kevin M. Lynch and Frank C. Park - Modern Robotics: Mechanics, Planning, And Control <modern_robotics_>`_ ကို ကြည့်ပါ။
 
-Wheeled mobile robots can be classified in two categories:
+ဘီးတပ် mobile robots များကို အမျိုးအစားနှစ်မျိုးဖြင့် ခွဲခြားနိုင်သည်-
 
 Omnidirectional robots
-  which can move instantaneously in any direction in the plane, and
+  မျဉ်းပြင်ပေါ်တွင် မည်သည့် direction သို့မဆို ချက်ချင်းရွေ့နိုင်သော robots
 
 Nonholonomic robots
-  which cannot move instantaneously in any direction in the plane.
+  မျဉ်းပြင်ပေါ်တွင် မည်သည့် direction သို့မဆို ချက်ချင်းမရွေ့နိုင်သော robots
 
-The forward integration of the kinematic model using the encoders of the wheel actuators — is referred to as **odometric localization** or **passive localization** or **dead reckoning**. We will call it just **odometry**.
+Wheel actuators の encoders အသုံးပြု၍ kinematic model ကို forward integration လုပ်ခြင်းကို **odometric localization**၊ **passive localization** သို့မဟုတ် **dead reckoning** ဟုခေါ်သည်။ ဤနေရာတွင် **odometry** ဟုသာ ခေါ်မည်။
 
-Omnidirectional Wheeled Mobile Robots
+Omnidirectional ဘီးတပ် Mobile Robots
 .....................................
 
 Omnidirectional Drive Robots using Omni Wheels
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
-The below explains the kinematics of omnidirectional drive robots using 3 or more omni wheels.
-It follows the coordinate conventions defined in `ROS REP 103 <https://reps.openrobotics.org/rep-0103/>`__.
+အောက်ပါအရာသည် omni wheels သုံးလုံး သို့မဟုတ် ပိုများအသုံးပြုသော omnidirectional drive robots の kinematics ကို ရှင်းပြသည်။
+`ROS REP 103 <https://reps.openrobotics.org/rep-0103/>`__ 内သတ်မှတ်ထားသော coordinate conventions ကို လိုက်နာသည်။
 
 .. image:: images/omni_wheel_omnidirectional_drive.svg
    :width: 550
    :align: center
    :alt: Omnidirectional Drive Robot using Omni Wheels
 
-* :math:`x_b,y_b` is the robot's body-frame coordinate system, located at the contact point of the wheel on the ground.
-* :math:`x_w,y_w` is the world coordinate system.
-* :math:`v_{b,x},` is the robot's linear velocity on the x-axis.
-* :math:`v_{b,y}` is the robot's linear velocity on the y-axis.
-* :math:`\omega_{b,z}` is the robot's angular velocity on the z-axis.
-* :math:`R` is the robot's radius / the distance between the robot's center and the wheels.
-* Red arrows on the wheel :math:`i` signify the positive direction of their rotation :math:`\omega_i`
-* :math:`\gamma` is the angular offset of the first wheel from :math:`x_b`.
-* :math:`\theta` is the angle between each wheel which can be calculated using the below equation where :math:`n` is the number of wheels.
+* :math:`x_b,y_b` သည် မြေပြင်上 wheel の contact point တွင်ရှိသော robot の body-frame coordinate system ဖြစ်သည်။
+* :math:`x_w,y_w` သည် world coordinate system ဖြစ်သည်။
+* :math:`v_{b,x},` သည် robot の x-axis 上 linear velocity ဖြစ်သည်။
+* :math:`v_{b,y}` သည် robot の y-axis 上 linear velocity ဖြစ်သည်။
+* :math:`\omega_{b,z}` သည် robot の z-axis 上 angular velocity ဖြစ်သည်။
+* :math:`R` သည် robot の radius / robot の အလယ်နှင့် wheels အကြားအကွာအဝေးဖြစ်သည်။
+* Wheel :math:`i` 上 အနီရောင် arrow များသည် ၎င်း၏ rotation :math:`\omega_i` の positive direction ကို ဖော်ပြသည်။
+* :math:`\gamma` သည် ပထမ wheel の :math:`x_b` နှင့် ကွာဝေးသော angular offset ဖြစ်သည်။
+* :math:`\theta` သည် wheel တစ်လုံးစီအကြား angle ဖြစ်ပြီး wheel အရေအတွက် :math:`n` ဖြင့် အောက်ပါ equation မှ တွက်နိုင်သည်။
 
 .. math::
 
@@ -50,7 +50,7 @@ It follows the coordinate conventions defined in `ROS REP 103 <https://reps.open
 
 **Inverse Kinematics**
 
-The necessary angular velocity of the wheels to achieve a desired body twist can be calculated using the below matrix:
+လိုချင်သော body twist ကို ရရှိရန် wheel の necessary angular velocity ကို အောက်ပါ matrix ဖြင့် တွက်နိုင်သည်-
 
 .. math::
 
@@ -82,15 +82,15 @@ The necessary angular velocity of the wheels to achieve a desired body twist can
     \omega_{b,z}\\
   \end{bmatrix}
 
-Here :math:`\omega_1,\ldots,\omega_n` are the angular velocities of the wheels and :math:`r` is the radius of the wheels.
-These equations can be written in algebraic form for any wheel :math:`i` like this:
+ဒီတွင် :math:`\omega_1,\ldots,\omega_n` သည် wheels の angular velocities၊ :math:`r` သည် wheel radius ဖြစ်သည်။
+ဤ equations များကို wheel :math:`i` တစ်ခုအတွက် algebraic ပုံစံဖြင့် အောက်ပါအတိုင်း ရေးနိုင်သည်-
 
 .. math::
   \omega_i = \frac{\sin((i-1)\theta + \gamma) v_{b,x} - \cos((i-1)\theta + \gamma) v_{b,y} - R \omega_{b,z}}{r}
 
 **Forward Kinematics**
 
-The body twist of the robot can be obtained from the wheel velocities by using the pseudoinverse of matrix :math:`A`.
+Robot の body twist ကို matrix :math:`A` の pseudoinverse အသုံးပြု၍ wheel velocities မှ ရယူနိုင်သည်။
 
 .. math::
 
@@ -114,22 +114,22 @@ The body twist of the robot can be obtained from the wheel velocities by using t
 Swerve Drive Robots
 ,,,,,,,,,,,,,,,,,,,
 
-The below explains the kinematics of omnidirectional drive robots using four swerve modules, each with independently controlled steering and driving motors. It follows the coordinate conventions defined in `REP-103 <https://reps.openrobotics.org/rep-0103/>`__.
+အောက်ပါအရာသည် steering နှင့် driving motors သီးခြားထိန်းချုပ်နိုင်သော swerve modules လေးလုံးပါ omnidirectional drive robots の kinematics ကို ရှင်းပြသည်။ `REP-103 <https://reps.openrobotics.org/rep-0103/>`__ 内 coordinate conventions ကို လိုက်နာသည်။
 
 .. image:: images/swerve_drive.svg
    :align: center
    :alt: Swerve Drive Robot
 
-* :math:`x_b, y_b` is the robot's body-frame coordinate system, located at the geometric center of the robot.
-* :math:`x_w, y_w` is the world coordinate system.
-* :math:`v_{b,x}` is the robot's linear velocity on the x-axis.
-* :math:`v_{b,y}` is the robot's linear velocity on the y-axis.
-* :math:`\omega_{b,z}` is the robot's angular velocity on the z-axis.
-* :math:`l` is the wheelbase (distance between front and rear wheels).
-* :math:`w` is the track width (distance between left and right wheels).
-* Red arrows on wheel :math:`i` signify the direction of the wheel's velocity :math:`v_i`.
+* :math:`x_b, y_b` သည် robot の geometric center တွင်ရှိသော body-frame coordinate system ဖြစ်သည်။
+* :math:`x_w, y_w` သည် world coordinate system ဖြစ်သည်။
+* :math:`v_{b,x}` သည် robot の x-axis 上 linear velocity ဖြစ်သည်။
+* :math:`v_{b,y}` သည် robot の y-axis 上 linear velocity ဖြစ်သည်။
+* :math:`\omega_{b,z}` သည် robot の z-axis 上 angular velocity ဖြစ်သည်။
+* :math:`l` သည် wheelbase (front/rear wheels အကြားအကွာအဝေး) ဖြစ်သည်။
+* :math:`w` သည် track width (left/right wheels အကြားအကွာအဝေး) ဖြစ်သည်။
+* Wheel :math:`i` 上 အနီရောင် arrow များသည် wheel の velocity :math:`v_i` direction ကို ဖော်ပြသည်။
 
-Each swerve module :math:`i`, for :math:`i = 0, 1, 2, 3` (typically front-left, front-right, back-left, back-right) is located at :math:`(l_{i,x}, l_{i,y})` relative to the center, typically:
+Swerve module :math:`i` တစ်ခုစီ (ပုံမှန်အားဖြင့် front-left, front-right, back-left, back-right) は အလယ်မှ :math:`(l_{i,x}, l_{i,y})` တွင်ရှိသည်-
 
 * Front-left: :math:`(l/2, w/2)`
 * Front-right: :math:`(l/2, -w/2)`
@@ -138,7 +138,7 @@ Each swerve module :math:`i`, for :math:`i = 0, 1, 2, 3` (typically front-left, 
 
 **Inverse Kinematics**
 
-For each module :math:`i` at position :math:`(l_{i,x}, l_{i,y})`, the velocity vector is:
+position :math:`(l_{i,x}, l_{i,y})` ရှိ module :math:`i` တစ်ခု၏ velocity vector သည်-
 
 .. math::
 
@@ -152,7 +152,7 @@ For each module :math:`i` at position :math:`(l_{i,x}, l_{i,y})`, the velocity v
    v_{b,y} + \omega_{b,z} l_{i,x}
    \end{bmatrix}
 
-The wheel velocity :math:`v_i` and steering angle :math:`\phi_i` are:
+Wheel velocity :math:`v_i` နှင့် steering angle :math:`\phi_i` များသည်-
 
 .. math::
 
@@ -165,13 +165,13 @@ The wheel velocity :math:`v_i` and steering angle :math:`\phi_i` are:
 
 **Odometry**
 
-The body twist of the robot is computed from the wheel velocities :math:`v_i` and steering angles :math:`\phi_i`. Each module’s velocity components in the body frame are:
+Robot の body twist ကို wheel velocities :math:`v_i` နှင့် steering angles :math:`\phi_i` မှ တွက်သည်။ module တစ်ခုစီ၏ body frame 内 velocity components များသည်-
 
 .. math::
 
   v_{i,x} = v_i \cos(\phi_i), \quad v_{i,y} = v_i \sin(\phi_i)
 
-The chassis velocities are calculated as:
+Chassis velocities များကို အောက်ပါအတိုင်း တွက်သည်-
 
 .. math::
 
@@ -183,7 +183,7 @@ The chassis velocities are calculated as:
 
 
 
-Odometry updates the robot’s pose (:math:`x`, :math:`y`, :math:`\theta`) in the global frame using the computed chassis velocities. The global velocities are:
+Odometry သည် တွက်ထားသော chassis velocities အသုံးပြု၍ global frame 内 robot の pose (:math:`x`, :math:`y`, :math:`\theta`) ကို update လုပ်သည်။ Global velocities များသည်-
 
 .. math::
 
@@ -194,25 +194,25 @@ Odometry updates the robot’s pose (:math:`x`, :math:`y`, :math:`\theta`) in th
    v_{y,\text{global}} = v_{b,x} \sin(\theta) + v_{b,y} \cos(\theta)
 
 
-Nonholonomic Wheeled Mobile Robots
+Nonholonomic ဘီးတပ် Mobile Robots
 .....................................
 
 Unicycle model
 ,,,,,,,,,,,,,,,,
 
-To define the coordinate systems (`ROS coordinate frame conventions <https://reps.openrobotics.org/rep-0103/#coordinate-frame-conventions>`__, the coordinate systems follow the right-hand rule), consider the following simple unicycle model
+Coordinate systems ကို သတ်မှတ်ရန် (`ROS coordinate frame conventions <https://reps.openrobotics.org/rep-0103/#coordinate-frame-conventions>`__၊ coordinate systems များသည် right-hand rule လိုက်သည်) အောက်ပါ ရိုးရှင်းသော unicycle model ကို စဉ်းစားပါ-
 
 .. image:: images/unicycle.svg
    :width: 550
    :align: center
    :alt: Unicycle
 
-* :math:`x_b,y_b` is the robot's body-frame coordinate system, located at the contact point of the wheel on the ground.
-* :math:`x_w,y_w` is the world coordinate system.
-* :math:`x,y` are the robot's Cartesian coordinates in the world coordinate system.
-* :math:`\theta` is the robot's heading angle, i.e. the orientation of the robot's :math:`x_b`-axis w.r.t. the world's :math:`x_w`-axis.
+* :math:`x_b,y_b` သည် မြေပြင်上 wheel の contact point တွင်ရှိသော robot の body-frame coordinate system ဖြစ်သည်။
+* :math:`x_w,y_w` သည် world coordinate system ဖြစ်သည်။
+* :math:`x,y` သည် world coordinate system 内 robot の Cartesian coordinates ဖြစ်သည်။
+* :math:`\theta` သည် robot の heading angle၊ ဆိုလိုသည်မှာ world の :math:`x_w`-axis နှင့်နှိုင်းစဉ် robot の :math:`x_b`-axis の orientation ဖြစ်သည်။
 
-In the following, we want to command the robot with a desired body twist
+အောက်တွင် robot ကို desired body twist ဖြင့် command လုပ်လိုသည်-
 
 .. math::
 
@@ -221,44 +221,43 @@ In the following, we want to command the robot with a desired body twist
                   \vec{v}_{b}
                 \end{bmatrix},
 
-where :math:`\vec{v}_{b}` is the linear velocity of the robot in its body-frame, and :math:`\vec\omega_{b}` is the angular velocity of the robot in its body-frame. As we consider steering robots on a flat surface, it is sufficient to give
+ဒီတွင် :math:`\vec{v}_{b}` သည် body-frame 内 robot の linear velocity၊ :math:`\vec\omega_{b}` သည် body-frame 内 robot の angular velocity ဖြစ်သည်။ မြေပြင်အပြား上 steering robots ကို စဉ်းစားသောကြောင့် အောက်ပါ input နှစ်ခုကို ပေးရန် လုံလောက်သည်-
 
-* :math:`v_{b,x}`, i.e. the linear velocity of the robot in direction of the :math:`x_b` axis.
-* :math:`\omega_{b,z}`, i.e. the angular velocity of the robot about the :math:`x_z` axis.
+* :math:`v_{b,x}`၊ ဆိုလိုသည်မှာ :math:`x_b` axis direction 内 robot の linear velocity
+* :math:`\omega_{b,z}`၊ ဆိုလိုသည်မှာ :math:`x_z` axis 周囲 robot の angular velocity
 
-as desired system inputs. The forward kinematics of the unicycle can be calculated with
+desired system inputs အဖြစ်။ Unicycle の forward kinematics ကို အောက်ပါအတိုင်း တွက်နိုင်သည်-
 
 .. math::
   \dot{x} &= v_{b,x} \cos(\theta) \\
   \dot{y} &= v_{b,x} \sin(\theta) \\
   \dot{\theta} &= \omega_{b,z}
 
-We will formulate the inverse kinematics to calculate the desired commands for the robot (wheel speed or steering) from the given body twist.
+ပေးထားသော body twist မှ robot の desired commands (wheel speed သို့မဟုတ် steering) တွက်ရန် inverse kinematics ကို ဖွဲ့စည်းမည်။
 
 Differential Drive Robot
 ,,,,,,,,,,,,,,,,,,,,,,,,
 
-Citing `Siciliano et.al - Robotics: Modelling, Planning and Control <siciliano_>`_:
+`Siciliano et.al - Robotics: Modelling, Planning and Control <siciliano_>`_ မှ ကိုးကား:
 
 .. code-block:: text
 
-  A unicycle in the strict sense (i.e., a vehicle equipped with a single wheel)
-  is a robot with a serious problem of balance in static conditions. However,
-  there exist vehicles that are kinematically equivalent to a unicycle but more
-  stable from a mechanical viewpoint.
+  အတိအကျ unicycle (တစ်လုံးတည်း wheel ပါသော ယာဉ်) သည် static အခြေအနေတွင်
+  မျှတမှုပြဿနာကြီးရှိသော robot ဖြစ်သည်။ သို့သော် kinematically unicycle နှင့်
+  တူညီပြီး mechanical အရ ပိုတည်ငြိမ်သော ယာဉ်များလည်း ရှိသည်။
 
-One of these vehicles is the differential drive robot, which has two wheels, each of which is driven independently.
+ယင်းယာဉ်အမျိုးအစားတစ်ခုမှာ wheel နှစ်လုံးကို တစ်ခုစီ သီးခြား drive လုပ်သော differential drive robot ဖြစ်သည်။
 
 .. image:: images/diff_drive.svg
    :width: 550
    :align: center
    :alt: Differential drive robot
 
-* :math:`w` is the wheel track (the distance between the wheels).
+* :math:`w` သည် wheel track (wheel နှစ်လုံးအကြားအကွာအဝေး) ဖြစ်သည်။
 
 **Forward Kinematics**
 
-The forward kinematics of the differential drive model can be calculated from the unicycle model above using
+Differential drive model の forward kinematics ကို အထက်ရှိ unicycle model မှ အောက်ပါအတိုင်း တွက်နိုင်သည်-
 
 .. math::
   v_{b,x} &= \frac{v_{right} + v_{left}}{2} \\
@@ -266,7 +265,7 @@ The forward kinematics of the differential drive model can be calculated from th
 
 **Inverse Kinematics**
 
-The necessary wheel speeds to achieve a desired body twist can be calculated with:
+လိုချင်သော body twist ကို ရရှိရန် necessary wheel speeds ကို အောက်ပါအတိုင်း တွက်နိုင်သည်-
 
 .. math::
 
@@ -276,32 +275,32 @@ The necessary wheel speeds to achieve a desired body twist can be calculated wit
 
 **Odometry**
 
-We can use the forward kinematics equations above to calculate the robot's odometry directly from the encoder readings.
+အထက်ရှိ forward kinematics equations များဖြင့် encoder readings မှ robot の odometry ကို တိုက်ရိုက် တွက်နိုင်သည်။
 
 Car-Like (Bicycle) Model
 ,,,,,,,,,,,,,,,,,,,,,,,,
 
-The following picture shows a car-like robot with two wheels, where the front wheel is steerable. This model is also known as the bicycle model.
+အောက်ပါပုံသည် front wheel ကို steering လုပ်နိုင်သော wheel နှစ်လုံးပါ car-like robot ကို ပြသည်။ ဤ model ကို bicycle model ဟုလည်း ခေါ်သည်။
 
 .. image:: images/car_like_robot.svg
    :width: 550
    :align: center
    :alt: Car-like robot
 
-* :math:`\phi` is the steering angle of the front wheel, counted positive in direction of rotation around :math:`x_z`-axis.
-* :math:`v_{rear}, v_{front}` is the velocity of the rear and front wheel.
-* :math:`l` is the wheelbase.
+* :math:`\phi` သည် front wheel の steering angle ဖြစ်ပြီး :math:`x_z`-axis 周囲 rotation direction 内 positive ဖြစ်သည်။
+* :math:`v_{rear}, v_{front}` သည် rear နှင့် front wheel の velocity ဖြစ်သည်။
+* :math:`l` သည် wheelbase ဖြစ်သည်။
 
-We assume that the wheels are rolling without slipping. This means that the velocity of the contact point of the wheel with the ground is zero and the wheel's velocity points in the direction perpendicular to the wheel's axis. The **Instantaneous Center of Rotation** (ICR), i.e. the center of the circle around which the robot rotates, is located at the intersection of the lines that are perpendicular to the wheels' axes and pass through the contact points of the wheels with the ground.
+wheel များသည် မလျှောဘဲ တိတိ ရွေ့သည်ဟု ယူဆသည်။ ဆိုလိုသည်မှာ wheel の မြေပြင်နှင့်ထိသော point の velocity သုညဖြစ်ပြီး wheel の velocity は wheel axis に perpendicular direction ကို ညွှန်သည်။ **Instantaneous Center of Rotation** (ICR)၊ ဆိုလိုသည်မှာ robot လှည့်သော circle の အလယ်သည် wheel axes に perpendicular ဖြစ်ပြီး wheel の မြေပြင်ဆက်သွယ် point များဖြတ်သော lines の intersection တွင် ရှိသည်။
 
-As a consequence of the no-slip condition, the velocity of the two wheels must satisfy the following constraint:
+No-slip condition のအရ wheel နှစ်လုံး၏ velocity は အောက်ပါ constraint ကို လိုက်နာရမည်-
 
 .. math::
   v_{rear} = v_{front} \cos(\phi)
 
 **Forward Kinematics**
 
-The forward kinematics of the car-like model can be calculated with
+Car-like model の forward kinematics ကို အောက်ပါအတိုင်း တွက်နိုင်သည်-
 
 .. math::
   \dot{x} &= v_{b,x} \cos(\theta) \\
@@ -311,28 +310,28 @@ The forward kinematics of the car-like model can be calculated with
 
 **Inverse Kinematics**
 
-The steering angle is one command input of the robot:
+Steering angle သည် robot の command input တစ်ခုဖြစ်သည်-
 
 .. math::
   \phi = \arctan\left(\frac{l w_{b,z}}{v_{b,x}} \right)
 
 
-For the rear-wheel drive, the velocity of the rear wheel is the second input of the robot:
+Rear-wheel drive အတွက် rear wheel の velocity သည် robot の ဒုတိယ input ဖြစ်သည်-
 
 .. math::
   v_{rear} = v_{b,x}
 
 
-For the front-wheel drive, the velocity of the front wheel is the second input of the robot:
+Front-wheel drive အတွက် front wheel の velocity သည် robot の ဒုတိယ input ဖြစ်သည်-
 
 .. math::
   v_{front} = \frac{v_{b,x}}{\cos(\phi)}
 
 **Odometry**
 
-We have to distinguish between two cases: Encoders on the rear wheel or on the front wheel.
+အခြေအနေနှစ်မျိုး ခွဲခြားရမည်- rear wheel 上 encoder သို့မဟုတ် front wheel 上 encoder။
 
-For the rear wheel case:
+Rear wheel အခြေအနေအတွက်-
 
 .. math::
   \dot{x} &= v_{rear} \cos(\theta) \\
@@ -340,7 +339,7 @@ For the rear wheel case:
   \dot{\theta} &= \frac{v_{rear}}{l} \tan(\phi)
 
 
-For the front wheel case:
+Front wheel အခြေအနေအတွက်-
 
 .. math::
   \dot{x} &= v_{front} \cos(\theta) \cos(\phi)\\
@@ -351,27 +350,27 @@ For the front wheel case:
 Double-Traction Axle
 ,,,,,,,,,,,,,,,,,,,,,
 
-The following image shows a car-like robot with three wheels, with two independent traction wheels at the rear.
+အောက်ပါပုံသည် rear တွင် သီးခြား traction wheels နှစ်လုံးပါသော wheel သုံးလုံး car-like robot ကို ပြသည်။
 
 .. image:: images/double_traction.svg
    :width: 550
    :align: center
-   :alt: A car-like robot with two traction wheels at the rear
+   :alt: Rear တွင် traction wheels နှစ်လုံးပါသော car-like robot
 
-* :math:`w_r` is the wheel track of the rear axle.
+* :math:`w_r` သည် rear axle の wheel track ဖြစ်သည်။
 
 **Forward Kinematics**
 
-The forward kinematics is the same as the car-like model above.
+Forward kinematics သည် အထက်ရှိ car-like model နှင့် အတူတူဖြစ်သည်။
 
 **Inverse Kinematics**
 
-The turning radius of the robot is
+Robot の turning radius သည်-
 
 .. math::
   R_b = \frac{l}{\tan(\phi)}
 
-Then the velocity of the rear wheels must satisfy these conditions to avoid skidding
+Skidding မဖြစ်စေရန် rear wheels の velocity များသည် အောက်ပါအခြေအနေများကို လိုက်နာရမည်-
 
 .. math::
   v_{rear,left} &= v_{b,x}\frac{R_b - w_r/2}{R_b}\\
@@ -379,13 +378,13 @@ Then the velocity of the rear wheels must satisfy these conditions to avoid skid
 
 **Odometry**
 
-The calculation of :math:`v_{b,x}` from two encoder measurements of the traction axle is overdetermined.
-If there is no slip and the encoders are ideal,
+Traction axle の encoder measurements နှစ်ခုမှ :math:`v_{b,x}` တွက်ချက်ခြင်းသည် overdetermined ဖြစ်သည်။
+Slip မရှိဘဲ encoders သည် ideal ဖြစ်ပါက-
 
 .. math::
    v_{b,x} = v_{rear,left} \frac{R_b}{R_b - w_r/2} =  v_{rear,right} \frac{R_b}{R_b + w_r/2}
 
-holds. But to get a more robust solution, we take the average of both , i.e.,
+ဖြစ်သည်။ သို့သော် ပိုခိုင်မာသော solution ရရန် နှစ်ခုလုံး၏ ပျမ်းမျှကိုယူသည်-
 
 .. math::
    v_{b,x} = 0.5 \left(v_{rear,left} \frac{R_b}{R_b - w_r/2} + v_{rear,right} \frac{R_b}{R_b + w_r/2}\right).
@@ -394,33 +393,33 @@ holds. But to get a more robust solution, we take the average of both , i.e.,
 Ackermann Steering
 ,,,,,,,,,,,,,,,,,,,,,
 
-The following image shows a four-wheeled robot with two independent steering wheels in the front.
+အောက်ပါပုံသည် front 内 steering wheels နှစ်လုံး သီးခြားပါသော wheel လေးလုံး robot ကို ပြသည်။
 
 .. image:: images/ackermann_steering.svg
    :width: 550
    :align: center
-   :alt: A car-like robot with two steering wheels at the front
+   :alt: Front တွင် steering wheels နှစ်လုံးပါသော car-like robot
 
-* :math:`w_f` is the wheel track of the front axle, measured between the two kingpins.
+* :math:`w_f` သည် kingpins နှစ်ခုအကြား တိုင်းတာသော front axle の wheel track ဖြစ်သည်။
 
-To prevent the front wheels from slipping, the steering angle of the front wheels cannot be equal.
-This is the so-called **Ackermann steering**.
+Front wheels လျှောမသွားစေရန် steering angles များ တူညီ၍မရပါ။
+ဒါကို **Ackermann steering** ဟုခေါ်သည်။
 
 .. note::
-  Ackermann steering can also be achieved by a `mechanical linkage between the two front wheels <https://en.wikipedia.org/wiki/Ackermann_steering_geometry>`__.  In this case the robot has only one steering input, and the steering angle of the two front wheels is mechanically coupled. The inverse kinematics of the robot will then be the same as in the car-like model above.
+  Ackermann steering ကို `front wheels နှစ်လုံးအကြား mechanical linkage <https://en.wikipedia.org/wiki/Ackermann_steering_geometry>`__ ဖြင့်လည်း ရရှိနိုင်သည်။ ဤကိစ္စတွင် robot に steering input တစ်ခုသာရှိပြီး front wheels の steering angles ကို mechanically coupled လုပ်သည်။ inverse kinematics သည် အထက်ရှိ car-like model နှင့် အတူတူဖြစ်သည်။
 
 **Forward Kinematics**
 
-The forward kinematics is the same as for the car-like model above.
+Forward kinematics သည် အထက်ရှိ car-like model နှင့် အတူတူဖြစ်သည်။
 
 **Inverse Kinematics**
 
-The turning radius of the robot is
+Robot の turning radius သည်-
 
 .. math::
   R_b = \frac{l}{\tan(\phi)}
 
-Then the steering angles of the front wheels must satisfy these conditions to avoid skidding
+Skidding မဖြစ်စေရန် front wheels の steering angles များသည် အောက်ပါအခြေအနေကို လိုက်နာရမည်-
 
 .. math::
   \phi_{left} &= \arctan\left(\frac{l}{R_b - w_f/2}\right) = \arctan\left(\frac{2l\sin(\phi)}{2l\cos(\phi) - w_f\sin(\phi)}\right)\\
@@ -428,28 +427,28 @@ Then the steering angles of the front wheels must satisfy these conditions to av
 
 **Odometry**
 
-The calculation of :math:`\phi` from two angle measurements of the steering axle is overdetermined.
-If there is no slip and the measurements are ideal,
+Steering axle の angle measurements နှစ်ခုမှ :math:`\phi` တွက်ခြင်းသည် overdetermined ဖြစ်သည်။
+Slip မရှိဘဲ measurements ideal ဖြစ်ပါက-
 
 .. math::
     \phi = \arctan\left(\frac{l\tan(\phi_{left})}{l + w_f/2 \tan(\phi_{left})}\right) = \arctan\left(\frac{l\tan(\phi_{right})}{l - w_f/2 \tan(\phi_{right})}\right)
 
-holds. But to get a more robust solution, we take the average of both , i.e.,
+ဖြစ်သည်။ ပိုခိုင်မာသော solution ရရန် နှစ်ခုလုံး၏ ပျမ်းမျှကိုယူသည်-
 
 .. math::
     \phi = 0.5 \left(\arctan\left(\frac{l\tan(\phi_{left})}{l + w_f/2 \tan(\phi_{left})}\right) + \arctan\left(\frac{l\tan(\phi_{right})}{l - w_f/2 \tan(\phi_{right})}\right)\right).
 
-Ackermann Steering with Traction
+Traction ပါသော Ackermann Steering
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
-The following image shows a four-wheeled car-like robot with two independent steering wheels at the front, which are also driven independently.
+အောက်ပါပုံသည် front တွင် steering wheels နှစ်လုံး သီးခြား steering/l drive လုပ်နိုင်သော wheel လေးလုံး car-like robot ကို ပြသည်။
 
 .. image:: images/ackermann_steering_traction.svg
    :width: 550
    :align: center
-   :alt: A car-like robot with two steering wheels at the front, which are also independently driven.
+   :alt: Front တွင် သီးခြား steering နှင့် drive လုပ်နိုင်သော wheels နှစ်လုံးပါသော car-like robot
 
-* :math:`d_{kp}` is the distance from the kingpin to the contact point of the front wheel with the ground.
+* :math:`d_{kp}` သည် kingpin မှ front wheel の မြေပြင်အဆက် point အထိအကွာအဝေးဖြစ်သည်။
 
 **Forward Kinematics**
 
@@ -457,35 +456,35 @@ The forward kinematics is the same as the car-like model above.
 
 **Inverse Kinematics**
 
-To avoid slipping of the front wheels, the velocity of the front wheels cannot be equal and
+Front wheels မလျှောစေရန် front wheels の velocity များ တူညီ၍မရပါ၊
 
 .. math::
   \frac{v_{front,left}}{R_{left}} = \frac{v_{front,right}}{R_{right}} = \frac{v_{b,x}}{R_b}
 
-with turning radius of the robot and the left/right front wheel
+robot の turning radius နှင့် left/right front wheel များအတွက်-
 
 .. math::
   R_b       &= \frac{l}{\tan(\phi)} \\
   R_{left}  &= \frac{l-d_{kp}\sin(\phi_{left})}{\sin(\phi_{left})}\\
   R_{right} &= \frac{l+d_{kp}\sin(\phi_{right})}{\sin(\phi_{right})}.
 
-This results in the following inverse kinematics equations
+၎င်းသည် အောက်ပါ inverse kinematics equations ဖြစ်စေသည်-
 
 .. math::
   v_{front,left} &= \frac{v_{b,x}(l-d_{kp}\sin(\phi_{left}))}{R_b\sin(\phi_{left})}\\
   v_{front,right} &= \frac{v_{b,x}(l+d_{kp}\sin(\phi_{right}))}{R_b\sin(\phi_{right})}
 
-with the steering angles of the front wheels from the Ackermann steering equations above.
+front wheels の steering angles များကို အထက်ရှိ Ackermann steering equations မှယူသည်။
 
 **Odometry**
 
-The calculation of :math:`v_{b,x}` from two encoder measurements of the traction axle is again overdetermined.
-If there is no slip and the encoders are ideal,
+Traction axle の encoder measurements နှစ်ခုမှ :math:`v_{b,x}` တွက်ချက်ခြင်းသည် ထပ်မံ overdetermined ဖြစ်သည်။
+Slip မရှိဘဲ encoders ideal ဖြစ်ပါက-
 
 .. math::
    v_{b,x} = v_{front,left} \frac{R_b\sin(\phi_{left})}{l-d_{kp}\sin(\phi_{left})} =  v_{front,right} \frac{R_b\sin(\phi_{right})}{l+d_{kp}\sin(\phi_{right})}
 
-holds. But to get a more robust solution, we take the average of both , i.e.,
+ဖြစ်သည်။ ပိုခိုင်မာသော solution ရရန် နှစ်ခုလုံး၏ ပျမ်းမျှကိုယူသည်-
 
 .. math::
    v_{b,x} = 0.5 \left( v_{front,left} \frac{R_b\sin(\phi_{left})}{l-d_{kp}\sin(\phi_{left})} +  v_{front,right} \frac{R_b\sin(\phi_{right})}{l+d_{kp}\sin(\phi_{right})}\right).

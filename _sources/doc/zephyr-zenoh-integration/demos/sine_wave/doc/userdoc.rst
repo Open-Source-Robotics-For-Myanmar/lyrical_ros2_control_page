@@ -1,10 +1,13 @@
 ========================
-Zenbedded Sine Wave Demo
-========================
+Zenbedded Sine လှိုင်း Demo
+==========================
 
-A complete end-to-end demo demonstrating both **Tier 1** (native ROS 2 CDR serialization) and **Tier 2** (high-throughput packed numeric schema for ``ros2_control``) using Zenbedded on Zephyr RTOS.
+Zephyr RTOS တွင် Zenbedded အသုံးပြု၍ **Tier 1** (native ROS 2 CDR serialization) နှင့်
+**Tier 2** (``ros2_control`` အတွက် အမြန် throughput packed numeric schema) နှစ်မျိုးစလုံးကို ပြသသည့်
+အစအဆုံး end-to-end demo ဖြစ်သည်။
 
-The firmware generates a sinusoidal wave signal (``position = amplitude * sin(2 * pi * f * t)``) and dynamically accepts commands to adjust the wave amplitude in real time.
+Firmware သည် sinusoidal လှိုင်း signal (``position = amplitude * sin(2 * pi * f * t)``) ကို ဖန်တီးပြီး
+real-time တွင် လှိုင်း amplitude ကို ချိန်ညှိရန် command များကို လက်ခံသည်။
 
 .. code-block:: text
 
@@ -15,37 +18,37 @@ The firmware generates a sinusoidal wave signal (``position = amplitude * sin(2 
     │ - sine_wave_tier2 (No-CDR POD)  │                       │ • zenbedded_hardware_interface (ros2_control)│
     └─────────────────────────────────┘                       └──────────────────────────────────────────────┘
 
-Architecture Variants
+ဖွဲ့စည်းပုံ ပုံစံများ
 ---------------------
 
 - **Tier 1 (``sine_wave_tier1``)**:
-  - Implements standard ROS 2 messages using ``JointStateCodec`` (``sensor_msgs/msg/JointState``) and ``JointCommandCodec`` (``control_msgs/msg/JointCommand``).
-  - Directly compatible with standard ROS 2 nodes, CLI commands (``ros2 topic echo``), and ``rqt_plot`` without requiring a custom hardware interface on the host PC.
-  - Paired with the host-side ``sine_wave_tier1`` C++ commander node (50 Hz).
+  - ``JointStateCodec`` (``sensor_msgs/msg/JointState``) နှင့် ``JointCommandCodec`` (``control_msgs/msg/JointCommand``) ဖြင့် စံ ROS 2 message များကို ထည့်သွင်းသည်။
+  - Host PC တွင် custom hardware interface မလိုဘဲ စံ ROS 2 node၊ CLI command (``ros2 topic echo``) နှင့် ``rqt_plot`` နှင့် တိုက်ရိုက် သဟဇာတဖြစ်သည်။
+  - Host-side ``sine_wave_tier1`` C++ commander node (50 Hz) နှင့် တွဲသုံးသည်။
 
 - **Tier 2 (``sine_wave_tier2``)**:
-  - Uses zero-copy packed numeric C structs generated from ``interface_schema.yaml``.
-  - Interfaces directly with ``zenbedded_hardware_interface`` for seamless ``ros2_control`` integration.
-  - Paired with the host-side ``sine_wave_tier2`` (``SineWaveTier2Controller``) controller plugin (50 Hz).
+  - ``interface_schema.yaml`` မှ ထုတ်လုပ်သော zero-copy packed numeric C struct အသုံးပြုသည်။
+  - ချောမွေ့သော ``ros2_control`` ပေါင်းစည်းမှုအတွက် ``zenbedded_hardware_interface`` နှင့် တိုက်ရိုက် ဆက်သွယ်သည်။
+  - Host-side ``sine_wave_tier2`` (``SineWaveTier2Controller``) controller plugin (50 Hz) နှင့် တွဲသုံးသည်။
 
-Hardware Support
-----------------
+Hardware ပံ့ပိုးမှု
+-----------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 35 35
 
-   * - Board
-     - Target Qualifier
-     - Supported Transports
+   * - ဘုတ်ချပ်
+     - ပစ်မှတ် အမျိုးအစား
+     - ပံ့ပိုးသော Transport
    * - **ESP32-S3 DevKitC**
      - ``esp32s3_devkitc/esp32s3/procpu``
-     - USB CDC ECM (``-S cdc-ecm``), Wi-Fi (``-S wifi``), or Dual Transport (``-S cdc-ecm -S wifi``)
+     - USB CDC ECM (``-S cdc-ecm``), Wi-Fi (``-S wifi``) သို့မဟုတ် Dual Transport (``-S cdc-ecm -S wifi``)
 
-Prerequisites & Zenoh Router
+လိုအပ်ချက်များ & Zenoh Router
 ----------------------------
 
-Start the Zenoh router on your Host PC:
+Host PC တွင် Zenoh router ကို စတင်ပါ:
 
 .. code-block:: bash
 
@@ -56,64 +59,64 @@ Start the Zenoh router on your Host PC:
 
 .. note::
 
-    Every host terminal that runs ROS 2 commands for this demo (router, launch files,
-    ``ros2 topic`` CLI) needs ``export RMW_IMPLEMENTATION=rmw_zenoh_cpp``. Add it to your
-    ``~/.bashrc`` to make it permanent.
+    ဤ demo အတွက် ROS 2 command လုပ်သော host terminal တိုင်း (router၊ launch file،
+    ``ros2 topic`` CLI) တွင် ``export RMW_IMPLEMENTATION=rmw_zenoh_cpp`` လိုအပ်သည်။
+    အမြဲသုံးရန် ၎င်းကို ``~/.bashrc`` တွင် ထည့်ပါ။
 
-Configure Firmware Target Locator
----------------------------------
+Firmware Target Locator ကို ပြင်ဆင်ခြင်း
+----------------------------------------
 
-The firmware defaults to ``127.0.0.1:7447`` in ``prj.conf``.
+Firmware ၏ မူလတန်ဖိုးသည် ``prj.conf`` တွင် ``127.0.0.1:7447`` ဖြစ်သည်။
 
-- **USB CDC ECM**: Uses static peer IP ``192.0.2.1:7447`` automatically when the USB carrier is active.
-- **Wi-Fi**: Requires your host PC's IP address on the local network (find via ``ip addr`` on Linux or ``ipconfig`` on Windows).
+- **USB CDC ECM**: USB carrier စတင်သည့်အခါ static peer IP ``192.0.2.1:7447`` ကို အလိုအလျောက် အသုံးပြုသည်။
+- **Wi-Fi**: Local network တွင် host PC ၏ IP address လိုအပ်သည် (Linux တွင် ``ip addr``၊ Windows တွင် ``ipconfig`` ဖြင့် ရှာပါ)။
 
-To avoid committing personal network IPs to version control, supply the host IP via an ``extra.conf`` file:
+ကွန်ယက် IP ကို version control တွင် မထည့်ရန် host IP ကို ``extra.conf`` file မှ ပေးပါ။
 
 .. code-block:: ini
 
     CONFIG_ZENBEDDED_ZENOH_LOCATOR="127.0.0.1:7447"
 
-And pass ``-- -DEXTRA_CONF_FILE=extra.conf`` when building. *(Alternatively, edit prj.conf directly during local testing)*.
+Build လုပ်ရာတွင် ``-- -DEXTRA_CONF_FILE=extra.conf`` ကို ထည့်ပေးပါ။ *(နောက်တစ်နည်းမှာ local testing အတွင်း prj.conf ကို တိုက်ရိုက် ပြင်နိုင်သည်)*။
 
-Building and Flashing Firmware
-------------------------------
+Firmware ကို Build နှင့် Flash လုပ်ခြင်း
+--------------------------------------
 
-For ESP32-S3 DevKitC, run these commands from the root of the ``zenbedded`` repository
-(the demo paths are relative to it):
+ESP32-S3 DevKitC အတွက် အောက်ပါ command များကို ``zenbedded`` repository ၏ root မှ လုပ်ဆောင်ပါ
+(demo path များကို ၎င်းနှင့် ဆက်စပ်ထားသည်)။
 
 .. code-block:: bash
 
-    # Option A: Wired USB CDC ECM (Ethernet over USB)
+    # နည်းလမ်း A: ကြိုးတပ် USB CDC ECM (USB ပေါ် Ethernet)
     west build -b esp32s3_devkitc/esp32s3/procpu demos/sine_wave/sine_wave_tier1 -p always -S cdc-ecm
     west flash
 
-    # Option B: Wireless Wi-Fi
+    # နည်းလမ်း B: ကြိုးမဲ့ Wi-Fi
     west build -b esp32s3_devkitc/esp32s3/procpu demos/sine_wave/sine_wave_tier1 -p always -S wifi -- -DEXTRA_CONF_FILE=extra.conf
     west flash
 
-    # Option C: Concurrent Dual Transport (USB CDC ECM prioritized + Wi-Fi fallback)
+    # နည်းလမ်း C: Dual Transport တပြိုင်နက် (USB CDC ECM ဦးစားပေး + Wi-Fi fallback)
     west build -b esp32s3_devkitc/esp32s3/procpu demos/sine_wave/sine_wave_tier1 -p always -S cdc-ecm -S wifi -- -DEXTRA_CONF_FILE=extra.conf
     west flash
 
-For Tier 2, replace ``sine_wave_tier1`` with ``sine_wave_tier2`` in the build commands above.
+Tier 2 အတွက် အထက်ပါ build command ရှိ ``sine_wave_tier1`` ကို ``sine_wave_tier2`` ဖြင့် ပြောင်းပါ။
 
-Wi-Fi Configuration (Wi-Fi Builds Only)
----------------------------------------
+Wi-Fi Configure လုပ်ခြင်း (Wi-Fi Build များသာ)
+-----------------------------------------------
 
-Open a serial monitor (e.g., ``tio /dev/ttyACM1``) and add your Wi-Fi credentials:
+Serial monitor (ဥပမာ ``tio /dev/ttyACM1``) ဖွင့်ပြီး Wi-Fi credential ထည့်ပါ။
 
 .. code-block:: text
 
     wifi cred add -s "<MY_WIFI_SSID>" -k 1 -p "<MY_WIFI_PASSWORD>"
     wifi cred auto_connect
 
-Credentials persist in NVS across power cycles.
+Credential များသည် power cycle ကျော်လွန်၍လည်း NVS တွင် ရှိနေမည်။
 
-Running the Host Controller & Visualization
--------------------------------------------
+Host Controller နှင့် Visualization လည်ပတ်ခြင်း
+------------------------------------------------
 
-Build the ROS 2 workspace:
+ROS 2 workspace ကို build လုပ်ပါ:
 
 .. code-block:: bash
 
@@ -121,134 +124,134 @@ Build the ROS 2 workspace:
     colcon build --packages-select zenbedded_sine_wave zenbedded_hardware_interface
     source install/setup.bash
 
-Tier 1 Execution (ROS 2 CDR)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Tier 1 လုပ်ဆောင်မှု (ROS 2 CDR)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Launch the Tier 1 commander and live visualization:
+Tier 1 commander နှင့် live visualization ကို launch လုပ်ပါ:
 
 .. code-block:: bash
 
     ros2 launch zenbedded_sine_wave sine_wave.launch.py tier:=1
 
-This launches:
+၎င်းသည် အောက်ပါအရာများကို launch လုပ်သည်။
 
-1. ``sine_wave_tier1`` (C++ commander publishing ``control_msgs/msg/JointCommand`` at 50 Hz).
-2. ``rqt_plot`` automatically graphing:
-   - ``/zenbedded/sine_wave/state/position[0]`` (firmware sine wave)
-   - ``/zenbedded/sine_wave/cmd/values[0]`` (commanded amplitude)
+1. ``sine_wave_tier1`` (50 Hz ဖြင့် ``control_msgs/msg/JointCommand`` publish လုပ်သော C++ commander)။
+2. အလိုအလျောက် graph ဖော်သည့် ``rqt_plot``:
+   - ``/zenbedded/sine_wave/state/position[0]`` (firmware sine လှိုင်း)
+   - ``/zenbedded/sine_wave/cmd/values[0]`` (command လုပ်ထားသော amplitude)
 
-Tier 2 Execution (ros2_control)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Tier 2 လုပ်ဆောင်မှု (ros2_control)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Launch the Tier 2 ``ros2_control`` stack and introspection plot:
+Tier 2 ``ros2_control`` stack နှင့် introspection plot ကို launch လုပ်ပါ:
 
 .. code-block:: bash
 
     ros2 launch zenbedded_sine_wave sine_wave.launch.py tier:=2
 
-This launches:
+၎င်းသည် အောက်ပါအရာများကို launch လုပ်သည်။
 
-1. ``robot_state_publisher`` and ``ros2_control_node`` (with ``ZenbeddedHardware`` interface).
-2. ``joint_state_broadcaster`` and ``sine_wave_tier2`` (50 Hz controller plugin).
-3. ``rqt_plot`` targeting exclusively the introspection signals:
+1. (``ZenbeddedHardware`` interface ပါသော) ``robot_state_publisher`` နှင့် ``ros2_control_node``။
+2. ``joint_state_broadcaster`` နှင့် ``sine_wave_tier2`` (50 Hz controller plugin)။
+3. Introspection signal များကိုသာ ပစ်မှတ်ထားသော ``rqt_plot``:
    - ``/controller_manager/introspection_data/values/values[4]`` (``state_interface.sine_wave/position``)
    - ``/controller_manager/introspection_data/values/values[5]`` (``command_interface.sine_wave/amplitude``)
-   *(Note: indices 0–3 are reserved by ``pal_statistics`` for async publisher diagnostic counters).*
+   *(မှတ်ချက်: index 0–3 ကို async publisher diagnostic counter အတွက် ``pal_statistics`` က သီးသန့်ထားရှိသည်)။*
 
-Launch Arguments
-~~~~~~~~~~~~~~~~
+Launch Argument များ
+~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
    :widths: 25 35 40
 
    * - Argument
-     - Default
-     - Description
+     - မူလတန်ဖိုး
+     - ဖော်ပြချက်
    * - ``tier``
      - ``1``
-     - Architecture tier: ``'1'`` for ROS 2 CDR topics, ``'2'`` for ``ros2_control`` hardware interface
+     - Architecture tier: ROS 2 CDR topic အတွက် ``'1'``၊ ``ros2_control`` hardware interface အတွက် ``'2'``
    * - ``use_rqt_plot``
      - ``true``
-     - Launch ``rqt_plot`` GUI (``false`` for headless / terminal-only execution)
+     - ``rqt_plot`` GUI ကို စတင်သည် (headless / terminal-only execution အတွက် ``false``)
    * - ``introspection_topic``
      - ``/controller_manager/introspection_data/values``
-     - Base introspection topic for Tier 2 ``rqt_plot``
+     - Tier 2 ``rqt_plot`` အတွက် အခြေခံ introspection topic
 
-Convenience Launch Aliases
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+အဆင်ပြေစေသော Launch Alias များ
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can also use dedicated shorthand launch files:
+Dedicated shorthand launch file များကိုလည်း အသုံးပြုနိုင်သည်။
 
 .. code-block:: bash
 
-    # Run Tier 1
+    # Tier 1 လည်ပတ်ရန်
     ros2 launch zenbedded_sine_wave sine_wave_tier1.launch.py
 
-    # Run Tier 2
+    # Tier 2 လည်ပတ်ရန်
     ros2 launch zenbedded_sine_wave sine_wave_tier2.launch.py
 
-Manual Testing & CLI Inspection
--------------------------------
+လက်ဖြင့် စမ်းသပ်ခြင်း & CLI စစ်ဆေးခြင်း
+---------------------------------------
 
-Echo published state in real-time:
+Publish လုပ်ထားသော state ကို real-time echo လုပ်ပါ။
 
 .. code-block:: bash
 
     ros2 topic echo /zenbedded/sine_wave/state
 
-Publish a manual amplitude command (Tier 1):
+လက်ဖြင့် amplitude command publish လုပ်ပါ (Tier 1):
 
 .. code-block:: bash
 
     ros2 topic pub -1 /zenbedded/sine_wave/cmd control_msgs/msg/JointCommand "{header: {frame_id: 'sine_wave'}, joint_names: ['sine_wave'], interface_name: 'amplitude', values: [12.5]}"
 
-Host Time Synchronization (Chrony Setup)
-----------------------------------------
+Host Time Synchronization (Chrony တပ်ဆင်ခြင်း)
+----------------------------------------------
 
-In Tier 1, the microcontroller publishes standard ``sensor_msgs/msg/JointState`` messages
-with timestamps embedded in ``header.stamp``. For ROS 2 tools such as ``rqt_plot`` to
-graph state and command topics simultaneously on the same timeline without a time-axis
-offset, the microcontroller clock must be synchronized with the host Unix epoch clock.
+Tier 1 တွင် microcontroller သည် timestamp ကို ``header.stamp`` တွင် ထည့်သွင်းထားသော
+စံ ``sensor_msgs/msg/JointState`` message များကို publish လုပ်သည်။
+Time-axis offset မရှိဘဲ state နှင့် command topic တို့ကို တစ်ပြိုင်နက် chart ပုံဖော်ရန်
+``rqt_plot`` ကဲ့သို့ ROS 2 tool များအတွက် microcontroller clock ကို host Unix epoch clock နှင့် sync လုပ်ရမည်။
 
-The firmware uses Zephyr's SNTP client on boot to extract the host IP address directly
-from the active transport locator (e.g. ``192.0.2.1`` over USB CDC ECM or the host Wi-Fi IP)
-and updates POSIX ``CLOCK_REALTIME``.
+Firmware သည် boot တွင် Zephyr ၏ SNTP client အသုံးပြုပြီး လက်ရှိ transport locator
+(ဥပမာ USB CDC ECM ပေါ်ရှိ ``192.0.2.1`` သို့မဟုတ် host Wi-Fi IP) မှ host IP address ကို ရယူကာ
+POSIX ``CLOCK_REALTIME`` ကို ပြင်ဆင်သည်။
 
-Configure Chrony on the Host
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Host တွင် Chrony ကို Configure လုပ်ခြင်း
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Install Chrony on your host laptop:
+1. Host laptop တွင် Chrony ကို ထည့်သွင်းပါ။
 
    .. code-block:: bash
 
        sudo apt install chrony
 
-2. Allow NTP client requests from the USB CDC subnet and local network by adding the
-   following lines to ``/etc/chrony/chrony.conf``:
+2. အောက်ပါစာကြောင်းများကို ``/etc/chrony/chrony.conf`` တွင် ထည့်၍ USB CDC subnet
+   နှင့် local network မှ NTP client တောင်းဆိုချက်များကို ခွင့်ပြုပါ။
 
    .. code-block:: text
 
-       # Allow NTP queries from USB CDC ECM subnet
+       # USB CDC ECM subnet မှ NTP query ကို ခွင့်ပြုပါ
        allow 192.0.2.0/24
 
-       # Allow queries from local LAN / Wi-Fi subnet
+       # Local LAN / Wi-Fi subnet မှ query ကို ခွင့်ပြုပါ
        allow 127.0.0.1
 
-       # Serve local time even when disconnected from internet upstream
+       # Internet upstream ချိတ်ဆက်မထားချိန်တွင်လည်း local time ကို ပေးပါ
        local stratum 10
 
-   Replace ``127.0.0.1`` with your Wi-Fi subnet (shown by ``ip addr``) so the ESP32 can
-   reach the NTP server.
+   ESP32 က NTP server သို့ ချိတ်ဆက်နိုင်ရန် ``127.0.0.1`` ကို
+   (``ip addr`` ဖြင့် တွေ့မြင်ရသည့်) သင့် Wi-Fi subnet ဖြင့် အစားထိုးပါ။
 
-3. Ensure Chrony runs persistently in the background as a systemd service:
+3. Chrony ကို systemd service အဖြစ် နောက်ခံတွင် အမြဲလည်ပတ်စေပါ။
 
    .. code-block:: bash
 
        sudo systemctl enable --now chrony
        sudo systemctl restart chrony
 
-4. Verify Chrony is active and serving time:
+4. Chrony လည်ပတ်နေပြီး time ပေးနေကြောင်း စစ်ဆေးပါ။
 
    .. code-block:: bash
 

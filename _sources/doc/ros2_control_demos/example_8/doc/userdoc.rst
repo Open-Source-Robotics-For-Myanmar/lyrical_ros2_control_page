@@ -3,22 +3,22 @@
 .. _ros2_control_demos_example_8_userdoc:
 
 ********************************************************************************
-Example 8: Industrial Robots with an exposed transmission interface
+ဥပမာ ၈: transmission interface ထုတ်ဖော်ထားသော စက်မှုစက်ရုပ်များ
 ********************************************************************************
 
-*RRBot*, or ''Revolute-Revolute Manipulator Robot'', is a simple 3-linkage, 2-joint arm that we will use to demonstrate various features.
+*RRBot* (''Revolute-Revolute Manipulator Robot'') သည် လုပ်ဆောင်ချက်အမျိုးမျိုးကို ပြသရန် အသုံးပြုမည့် ၃-linkage၊ ၂-joint ရှိသော ရိုးရှင်းသော လက်မောင်းဖြစ်သည်။
 
-In this example, both joints use an exposed transmission interface:
+ဤဥပမာတွင် joint နှစ်ခုစလုံးသည် ထုတ်ဖော်ထားသော transmission interface ကို အသုံးပြုသည်-
 
-  * The communication is done using proprietary API to communicate with the robot control box.
-  * Data for all joints is exchanged at once.
+  * စက်ရုပ် control box နှင့် ဆက်သွယ်ရန် proprietary API ကို အသုံးပြုသည်။
+  * joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *RRBot* descriptions are working properly use following launch commands
+1. *RRBot* ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်ကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
@@ -26,24 +26,24 @@ Tutorial steps
 
    .. note::
 
-    Getting the following output in terminal is OK: ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``.
-    This happens because ``joint_state_publisher_gui`` node need some time to start.
-    The ``joint_state_publisher_gui`` provides a GUI to change the configuration for rrbot. It is immediately displayed in *RViz*.
+    Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``။
+    ၎င်းသည် ``joint_state_publisher_gui`` node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။
+    ``joint_state_publisher_gui`` က RRBot configuration ပြောင်းနိုင်သော GUI ပေးသည်။ *RViz* တွင် ချက်ချင်းပြသသည်။
 
-2. To start *RRBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+2. *RRBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_8 rrbot_transmissions_system_position_only.launch.py
 
-   The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-   In starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-   This is only of exemplary purposes and should be avoided as much as possible in a hardware interface implementation.
+   launch file က စက်ရုပ် hardware၊ controller များကို ဖွင့်တင်ပြီး စတင်ကာ *RViz* ကို ဖွင့်သည်။
+   စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာရှိမည်။
+   ၎င်းသည် demo သက်သက်သာဖြစ်ပြီး hardware interface implementation တွင် လျော့ပါးအောင် ရှောင်သင့်သည်။
 
-   If you can see two orange and one yellow rectangle in in *RViz* everything has started properly.
-   Still, to be sure, let's introspect the control system before moving *RRBot*.
+   *RViz* တွင် လိမ္မော်ရောင်စတုဂံနှစ်ခုနှင့် အဝါရောင်စတုဂံတစ်ခု မြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
+   သေချာစေရန် *RRBot* မရွေ့မီ control system ကို စစ်ဆေးပါ။
 
-3. Check if the hardware interface loaded properly, by opening another terminal and executing
+3. terminal အသစ်ဖွင့်ပြီး hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ရန် အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
@@ -58,9 +58,9 @@ Tutorial steps
           joint1/position
           joint2/position
 
-   Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   command interface ရှိ ``[claimed]`` marker က controller တွင် *RRBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-4. Check if controllers are running by
+4. controller များ လုပ်ဆောင်နေကြောင်း အောက်ပါအတိုင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -71,9 +71,9 @@ Tutorial steps
     joint_state_broadcaster[joint_state_broadcaster/JointStateBroadcaster] active
     forward_position_controller[forward_command_controller/ForwardCommandController] active
 
-5. If you get output from above you can send commands to *Forward Command Controller*, either:
+5. အထက်ပါ output ရပါက *Forward Command Controller* သို့ command ပို့နိုင်သည်။ နည်းလမ်းမှာ-
 
-   a. Manually using ROS 2 CLI interface:
+   a. ROS 2 CLI interface ကို ကိုယ်တိုင်အသုံးပြုခြင်း-
 
    .. code-block:: shell
 
@@ -81,14 +81,14 @@ Tutorial steps
     - 0.5
     - 0.5"
 
-   B. Or you can start a demo node which sends two goals every 5 seconds in a loop
+   B. သို့မဟုတ် ၅ စက္ကန့်တိုင်း goal နှစ်ခုကို ထပ်ခါတလဲလဲ ပို့ပေးသည့် demo node ကို စတင်နိုင်သည်။
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_8 test_forward_position_controller.launch.py
 
-   You should now see orange and yellow blocks moving in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started, e.g.
+   ယခု *RViz* တွင် လိမ္မော်ရောင်နှင့် အဝါရောင်တုံးများ ရွေ့လျားနေသည်ကို တွေ့ရမည်။
+   ထို့အပြင် launch file စတင်ထားသော terminal တွင် state များ ပြောင်းလဲနေသည်ကိုလည်း အောက်ပါဥပမာအတိုင်း တွေ့ရမည်-
 
    .. code-block:: shell
 
@@ -100,22 +100,22 @@ Tutorial steps
     [ros2_control_node-1]   joint2: 0.166196 <-- transmission2(R=4) <-- actuator2: 0.664784
 
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `rrbot_transmissions_system_position_only.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/bringup/launch/rrbot_transmissions_system_position_only.launch.py>`__
-* Controllers yaml: `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/bringup/config/rrbot_controllers.yaml>`__
-* URDF file: `rrbot_transmissions_system_position_only.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/description/urdf/rrbot_transmissions_system_position_only.urdf.xacro>`__
+* Launch ဖိုင်: `rrbot_transmissions_system_position_only.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/bringup/launch/rrbot_transmissions_system_position_only.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `rrbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/bringup/config/rrbot_controllers.yaml>`__
+* URDF ဖိုင်: `rrbot_transmissions_system_position_only.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/description/urdf/rrbot_transmissions_system_position_only.urdf.xacro>`__
 
-  * Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   * ``ros2_control`` tag: `rrbot_transmissions_system_position_only.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/description/ros2_control/rrbot_transmissions_system_position_only.ros2_control.xacro>`__
 
-* RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/rviz/rrbot.rviz>`__
 
-* Hardware interface plugin: `rrbot_transmissions_system_position_only.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/hardware/rrbot_transmissions_system_position_only.cpp>`__
+* ဟာ့ဒ်ဝဲ interface plugin: `rrbot_transmissions_system_position_only.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_8/hardware/rrbot_transmissions_system_position_only.cpp>`__
 
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
 * ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

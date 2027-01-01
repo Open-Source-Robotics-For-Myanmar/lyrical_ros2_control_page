@@ -1,43 +1,42 @@
 :github_url: https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/hardware_interface/doc/lifecycle_of_a_hardware_component.rst
 
-Lifecycle of a Hardware Component
+Hardware Component တစ်ခု၏ Lifecycle
 ---------------------------------
-Methods return values have type
+Method များ၏ ပြန်လည်ပေးမည့်တန်ဖိုး၏ အမျိုးအစားသည်
 ``rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn`` with the following
-meaning:
+အနက်အဓိပ္ပါယ်:
 
-* ``CallbackReturn::SUCCESS`` method execution was successful.
-* ``CallbackReturn::FAILURE`` method execution has failed and the lifecycle transition is unsuccessful.
-* ``CallbackReturn::ERROR`` critical error has happened that should be managed in
-  ``on_error`` method.
+* ``CallbackReturn::SUCCESS``: method execution အောင်မြင်သည်။
+* ``CallbackReturn::FAILURE``: method execution မအောင်မြင်၍ lifecycle transition မအောင်မြင်သည်။
+* ``CallbackReturn::ERROR``: အရေးကြီးသော error ဖြစ်ပွားပြီး ``on_error`` method တွင် ကိုင်တွယ်ရမည်။
 
-The hardware transitions to the following state after each method:
+Hardware သည် method တစ်ခုစီနောက် အောက်ပါ state များသို့ transition ပြောင်းလဲသည်။
 
 * **UNCONFIGURED** (``on_init``, ``on_cleanup``):
 
-  Hardware is only initialized, but communication is not started and no interfaces are imported into ``ResourceManager``.
+  Hardware ကို initialize လုပ်ထားသော်လည်း communication စတင်မထားသေးဘဲ interface များကို ``ResourceManager`` ထဲသို့ မထည့်သွင်းရသေးပါ။
 
 * **INACTIVE** (``on_configure``, ``on_deactivate``):
 
-  Communication with the hardware is established and hardware component is configured.
-  States can be read, but command interfaces (System and Actuator only) are not available.
+  Hardware နှင့် communication ကို တည်ဆောက်ပြီး hardware component ကို configure လုပ်ထားသည်။
+  State များကို ဖတ်နိုင်သော်လည်း (System နှင့် Actuator တို့တွင်သာ) command interface များကို မရနိုင်သေးပါ။
 
-  As of now, it is left to the hardware component implementation to continue using the command received from the ``CommandInterfaces`` or to skip them completely.
+  လက်ရှိအချိန်တွင် ``CommandInterfaces`` မှ လက်ခံရရှိသော command ကို ဆက်လက်အသုံးပြုမည်လား၊ လုံးဝကျော်သွားမည်လားကို hardware component implementation အား ရွေးချယ်ခွင့်ပေးထားသည်။
 
   .. note::
 
-    We plan to implement safety-critical interfaces, see this `PR in the roadmap <https://github.com/ros-controls/roadmap/pull/51/files>`__. But currently, all command interfaces are available and will be written, see this `issue <https://github.com/ros-controls/ros2_control/issues/931>`__ describing the situation.
+    ကျွန်ုပ်တို့သည် safety-critical interface များကို ထည့်သွင်းရန် စီစဉ်ထားပြီး `roadmap ရှိ PR <https://github.com/ros-controls/roadmap/pull/51/files>`__ ကို ကြည့်ပါ။ သို့သော် လက်ရှိတွင် command interface အားလုံးရရှိပြီး write လုပ်မည်ဖြစ်ကြောင်း အခြေအနေကို ဖော်ပြထားသည့် `issue <https://github.com/ros-controls/ros2_control/issues/931>`__ ကို ကြည့်နိုင်သည်။
 
 * **FINALIZED** (``on_shutdown``):
 
-  Hardware interface is ready for unloading/destruction.
-  Allocated memory is cleaned up.
+  Hardware interface သည် unload/destruction အတွက် အသင့်ဖြစ်သည်။
+  Allocate လုပ်ထားသော memory ကို သန့်ရှင်းပေးသည်။
 
 * **ACTIVE** (``on_activate``):
 
-  States can be read.
+  State များကို ဖတ်နိုင်သည်။
 
   System and Actuator only:
 
-    Power circuits of hardware are active and hardware can be moved, e.g., brakes are disengaged.
-    Command interfaces are available and the commands should be sent to the hardware
+    Hardware ရှိ power circuit များကို ဖွင့်ထားသောကြောင့် hardware ကို ရွှေ့နိုင်သည်၊ ဥပမာ brake များကို ဖြုတ်ထားသည်။
+    Command interface များရရှိပြီး command များကို hardware သို့ ပို့ရမည်။

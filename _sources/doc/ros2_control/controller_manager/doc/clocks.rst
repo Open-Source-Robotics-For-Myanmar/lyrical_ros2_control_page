@@ -2,15 +2,15 @@
 
 .. _clocks:
 
-Different Clocks used by Controller Manager
+Controller Manager အသုံးပြုသော Clock များကွာခြားမှု
 ===========================================
 
-The controller manager internally uses the following two different clocks for a non-simulation setup:
+simulation မဟုတ်သော setup အတွက် controller manager သည် အောက်ပါ clock နှစ်မျိုးကို internally အသုံးပြုသည်။
 
-- ``RCL_ROS_TIME``: This clock is used mostly in the non-realtime loops.
-- ``RCL_STEADY_TIME``: This clock is used mostly in the realtime loops for the ``read``, ``update``, and ``write`` loops. However, when the controller manager is used in a simulation environment, the ``RCL_ROS_TIME`` clock is used for triggering the ``read``, ``update``, and ``write`` loops.
+- ``RCL_ROS_TIME``: ဤ clock ကို non-realtime loop များတွင် အများအားဖြင့် အသုံးပြုသည်။
+- ``RCL_STEADY_TIME``: ဤ clock ကို ``read``, ``update`` နှင့် ``write`` loop တို့၏ realtime loop များတွင် အများအားဖြင့် အသုံးပြုသည်။ သို့သော် controller manager ကို simulation environment တွင် အသုံးပြုသည့်အခါ ``read``, ``update`` နှင့် ``write`` loop တို့ကို trigger လုပ်ရန် ``RCL_ROS_TIME`` clock ကို အသုံးပြုသည်။
 
-The ``time`` argument in the ``read`` and ``write`` methods of the hardware components is of type ``RCL_STEADY_TIME``, as most of the hardware expects the time to be monotonic and not affected by the system time changes. However, the ``time`` argument in the ``update`` method of the controller is of type ``RCL_ROS_TIME`` as the controller is the one that interacts with other nodes or topics to receive the commands or publish the state. This ``time`` argument can be used by the controllers to validate the received commands or to publish the state at the correct timestamp.
-The ``period`` argument in the ``read``, ``update`` and ``write`` methods is calculated using the trigger clock of type ``RCL_STEADY_TIME`` so it is always monotonic.
+hardware component များ၏ ``read`` နှင့် ``write`` method များရှိ ``time`` argument အမျိုးအစားသည် ``RCL_STEADY_TIME`` ဖြစ်သည်။ Hardware အများစုသည် အချိန်ကို monotonic ဖြစ်ပြီး system time ပြောင်းလဲမှုများကြောင့် မပြောင်းလဲစေလိုသောကြောင့်ဖြစ်သည်။ သို့သော် controller ရှိ ``update`` method ၏ ``time`` argument အမျိုးအစားသည် ``RCL_ROS_TIME`` ဖြစ်သည်။ Controller ကပင် command များကိုလက်ခံရန် သို့မဟုတ် state ကို publish လုပ်ရန် node သို့မဟုတ် topic များနှင့် ဆက်သွယ်သောကြောင့်ဖြစ်သည်။ Controller များသည် လက်ခံရရှိသော command များကို အတည်ပြုရန် သို့မဟုတ် state ကို မှန်ကန်သော timestamp ဖြင့် publish လုပ်ရန် ဤ ``time`` argument ကို အသုံးပြုနိုင်သည်။
+``read``, ``update`` နှင့် ``write`` method များရှိ ``period`` argument ကို trigger clock အမျိုးအစား ``RCL_STEADY_TIME`` ဖြင့် တွက်ချက်သောကြောင့် အမြဲ monotonic ဖြစ်သည်။
 
-The reason behind using different clocks is to avoid the issues related to the effect of system time changes in the realtime loops. The ``ros2_control_node`` now also detects the overruns caused by the system time changes and longer execution times of the controllers and hardware components. The controller manager will print a warning message if the controller or hardware component misses the update cycle due to the system time changes or longer execution times.
+clock မတူညီစွာအသုံးပြုခြင်း၏ အကြောင်းမှာ realtime loop များတွင် system time ပြောင်းလဲမှု၏ အကျိုးသက်ရောက်မှုဆိုင်ရာ ပြဿနာများကို ရှောင်ရှားရန်ဖြစ်သည်။ ``ros2_control_node`` သည် system time ပြောင်းလဲမှုများနှင့် controller/hardware component တို့၏ execution time ပိုရှည်ခြင်းကြောင့် ဖြစ်ပေါ်သော overrun များကိုလည်း ယခုတွင် သိရှိပေးသည်။ System time ပြောင်းလဲမှု သို့မဟုတ် execution time ပိုရှည်ခြင်းကြောင့် controller သို့မဟုတ် hardware component က update cycle ကို မမှီလိုက်ပါက controller manager သည် warning message ကို print လုပ်မည်။

@@ -4,18 +4,18 @@
 
 Hardware Components
 -------------------
-Hardware components represent abstraction of physical hardware in ros2_control framework.
-There are three types of hardware Actuator, Sensor and System.
-For details on each type check :ref:`overview_hardware_components` description.
+Hardware components များသည် ros2_control framework တွင် physical hardware တို့၏ abstraction ကို ဖော်ပြသည်။
+Hardware အမျိုးအစား သုံးမျိုးမှာ Actuator, Sensor နှင့် System ဖြစ်သည်။
+အမျိုးအစားတစ်ခုစီ၏ အသေးစိတ်ကို :ref:`overview_hardware_components` ဖော်ပြချက်တွင် ကြည့်ပါ။
 
 .. toctree::
    :titlesonly:
 
-   Hardware Interface Types <hardware_interface_types_userdoc>
-   Writing a Hardware Component <writing_new_hardware_component>
-   Different Update Rates <different_update_rates_userdoc>
+   Hardware Interface အမျိုးအစားများ <hardware_interface_types_userdoc>
+   Hardware Component ရေးသားခြင်း <writing_new_hardware_component>
+   Update Rate များကွာခြားခြင်း <different_update_rates_userdoc>
    Asynchronous Execution <asynchronous_components>
    Semantic Components <semantic_components>
    Mock Components <mock_components_userdoc>
-   Lifecycle of a Hardware Component <lifecycle_of_a_hardware_component>
-   Handling of Errors During read() and write() Calls <handling_errors_during_read_write>
+   Hardware Component တစ်ခု၏ Lifecycle <lifecycle_of_a_hardware_component>
+   read() နှင့် write() Call များအတွင်း Error ကို ကိုင်တွယ်ခြင်း <handling_errors_during_read_write>

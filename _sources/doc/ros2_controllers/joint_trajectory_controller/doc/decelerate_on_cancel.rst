@@ -2,31 +2,31 @@
 
 .. _joint_trajectory_controller_decelerate_on_cancel:
 
-Decelerate on cancel
+Cancel 時 decelerate လုပ်ခြင်း
 ====================
 
-By default, when a trajectory is canceled or preempted, the controller immediately holds the current position.
-This can cause problems for hardware that is moving at high velocity, as the abrupt stop may trigger faults or cause excessive wear.
+default အားဖြင့် trajectory ကို cancel သို့မဟုတ် preempt လုပ်သည့်အခါ controller သည် လက်ရှိ position ကို ချက်ချင်း hold လုပ်သည်။
+high velocity ဖြင့် ရွေ့နေသော hardware အတွက် abrupt stop သည် faults ဖြစ်ပေါ်စေနိုင်ပြီး ဝတ်ဆိုးစွာ wear ဖြစ်နိုင်သည်။
 
-When the ``decelerate_on_cancel`` feature is enabled, the controller instead generates a smooth stop trajectory that decelerates each joint to zero velocity using a constant deceleration profile before holding position.
+``decelerate_on_cancel`` feature enable ဖြစ်ပါက controller သည် constant deceleration profile အသုံးပြု၍ joint တစ်ခုစီကို zero velocity သို့ decelerate လုပ်ပြီး position hold မတိုင်မီ smooth stop trajectory ထုတ်ပေးသည်။
 
 .. image:: decelerate_hold_position.png
-   :alt: Default behavior: immediate hold position on cancel
+   :alt: Default behavior: cancel 時 position ကို ချက်ချင်း hold
 
-*Default behavior: the controller instantly sets the command position to the current position when a trajectory is canceled, causing an abrupt stop.*
+*Default behavior: trajectory ကို cancel လုပ်သည့်အခါ controller က command position ကို လက်ရှိ position သို့ ချက်ချင်းသတ်မှတ်ပြီး abrupt stop ဖြစ်စေသည်။*
 
 .. image:: decelerate_to_stop.png
-   :alt: Decelerate to stop behavior on cancel
+   :alt: Cancel 時 decelerate လုပ်၍ stop
 
-*With decelerate on cancel enabled: the controller generates a ramped stop trajectory that smoothly decelerates each joint before holding position.*
+*decelerate on cancel enable ဖြစ်ပါက controller က joint တစ်ခုစီကို smoothly decelerate ပြီး position hold မတိုင်မီ ramped stop trajectory ထုတ်ပေးသည်။*
 
-How it works
+အလုပ်လုပ်ပုံ
 ------------
 
-When a trajectory is canceled or preempted and ``decelerate_on_cancel`` is enabled, the controller:
+trajectory ကို cancel သို့မဟုတ် preempt လုပ်ပြီး ``decelerate_on_cancel`` enable ဖြစ်ပါက controller က-
 
-1. Takes each joint's starting position and velocity from the last command when the controller has a position command interface, and otherwise, as for fault stops, from the measured state.
-2. Computes the stopping distance and time for each joint using its configured ``max_deceleration_on_cancel`` value:
+1. controller တွင် position command interface ရှိပါက joint တစ်ခုစီ၏ starting position နှင့် velocity ကို နောက်ဆုံး command မှယူပြီး မဟုတ်ပါက fault stop ကဲ့သို့ measured state မှယူသည်။
+2. configure လုပ်ထားသော ``max_deceleration_on_cancel`` အသုံးပြု၍ joint တစ်ခုစီ၏ stopping distance နှင့် time ကို တွက်သည်-
 
    .. math::
 
@@ -36,25 +36,25 @@ When a trajectory is canceled or preempted and ``decelerate_on_cancel`` is enabl
 
       d_{stop} = \frac{v \cdot t_{stop}}{2}
 
-   where :math:`v` is the current velocity and :math:`a_{max}` is the configured maximum deceleration.
+   ဒီတွင် :math:`v` သည် လက်ရှိ velocity၊ :math:`a_{max}` သည် configure လုပ်ထားသော maximum deceleration ဖြစ်သည်။
 
-3. Generates a trajectory with intermediate waypoints that linearly ramp velocity to zero over the computed stopping time.
-4. Appends a final hold-position point at the computed stop position.
+3. တွက်ထားသော stopping time 内 velocity ကို သုညသို့ linear ramp လုပ်သော intermediate waypoints ပါ trajectory ကို ထုတ်သည်။
+4. တွက်ထားသော stop position တွင် final hold-position point ကို ပေါင်းထည့်သည်။
 
-Each joint decelerates independently based on its own ``max_deceleration_on_cancel`` value, but the trajectory is synchronized so all joints finish at the same time (the slowest joint's stop time).
+joint တစ်ခုစီသည် မိမိ၏ ``max_deceleration_on_cancel`` အပေါ်မူတည်၍ သီးခြား decelerate သော်လည်း trajectory ကို synchronize လုပ်ထားသောကြောင့် joints အားလုံးတစ်ပြိုင်နက် ပြီးဆုံးသည် (အနှေးဆုံး joint の stop time)။
 
-The ramp ignores speed scaling: it starts from the joints' actual velocity and decelerates at ``max_deceleration_on_cancel`` in wall-clock time.
+ramp သည် speed scaling ကို လျစ်လျူရှုသည်- joints の လက်ရှိ velocity မှစပြီး wall-clock time 内 ``max_deceleration_on_cancel`` ဖြင့် decelerate လုပ်သည်။
 
-Requirements
+လိုအပ်ချက်များ
 ------------
 
-* The hardware must provide a ``velocity`` state interface for all joints in the controller. If velocity state feedback is not available, the controller falls back to the default hold-position behavior.
-* Each joint must have a valid (greater than zero) ``max_deceleration_on_cancel`` value. Joints with a value of ``0.0`` cause the controller to fall back to hold-position behavior.
+* hardware သည် controller 内 joints အားလုံးအတွက် ``velocity`` state interface ပေးရမည်။ velocity state feedback မရပါက controller သည် default hold-position behavior သို့ ပြန်သွားသည်။
+* joint တစ်ခုစီတွင် သုညထက်ကြီးသော valid ``max_deceleration_on_cancel`` value ရှိရမည်။ value ``0.0`` ဖြစ်သော joints တွင် controller သည် hold-position သို့ ပြန်သွားသည်။
 
 Configuration
 -------------
 
-Enable the feature by setting ``constraints.decelerate_on_cancel`` to ``true`` and providing a ``max_deceleration_on_cancel`` value (in rad/s^2 or m/s^2) for each joint under ``constraints.<joint_name>``:
+feature ကို enable လုပ်ရန် ``constraints.decelerate_on_cancel=true`` သတ်မှတ်ပြီး joint တစ်ခုစီအတွက် ``constraints.<joint_name>`` အောက်တွင် ``max_deceleration_on_cancel`` value (rad/s^2 သို့မဟုတ် m/s^2) ပေးပါ-
 
 .. code-block:: yaml
 
@@ -78,8 +78,8 @@ Enable the feature by setting ``constraints.decelerate_on_cancel`` to ``true`` a
 
 .. note::
 
-   Both ``decelerate_on_cancel`` and ``max_deceleration_on_cancel`` are read-only parameters. They can only be set at controller configuration time and cannot be changed at runtime.
+   ``decelerate_on_cancel`` နှင့် ``max_deceleration_on_cancel`` နှစ်ခုလုံး read-only parameters ဖြစ်သည်။ controller configure လုပ်သည့်အချိန်တွင်သာ သတ်မှတ်နိုင်ပြီး runtime 内ပြောင်း၍မရပါ။
 
 .. note::
 
-   Choose ``max_deceleration_on_cancel`` values that are within the physical limits of your hardware. Values that are too high may still cause faults, while values that are too low will result in longer stopping distances.
+   hardware の physical limits 内ရှိ ``max_deceleration_on_cancel`` values များကို ရွေးပါ။ များလွန်းပါက faults ဖြစ်နိုင်ပြီး နည်းလွန်းပါက stopping distance ပိုရှည်နိုင်သည်။

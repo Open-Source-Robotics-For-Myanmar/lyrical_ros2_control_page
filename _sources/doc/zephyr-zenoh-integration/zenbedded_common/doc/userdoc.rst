@@ -5,72 +5,72 @@
 zenbedded_common
 ================
 
-Common network bringup, USB CDC ECM device stack, and multi-transport connectivity
-utilities for Zenbedded applications.
+Zenbedded application များအတွက် common network bringup၊ USB CDC ECM device stack
+နှင့် multi-transport connectivity utility များဖြစ်သည်။
 
-Contents
---------
+ပါဝင်ချက်များ
+------------
 
-- **Unified Network Initialization**: Simple ``init_network()`` call supporting standalone
-  USB CDC ECM, standalone Wi-Fi STA, and resilient dual-transport operation.
-- **Native USB Device Stack Next (USBD)**: Zero-copy USB CDC ECM Ethernet emulation with
-  built-in DHCPv4 server leasing an IP to the host PC for plug-and-play operation.
-- **Wi-Fi Station Management**: Automated connection via Zephyr credentials storage (NVS),
-  automatic DHCPv4 client startup, and modem power management.
-- **Transport Redirection Helper**: Dynamic locator adaptation via ``get_usb_peer_locator()``
-  to automatically direct Zenoh traffic over USB when attached, with seamless fallback to Wi-Fi.
+- **Unified Network Initialization**: Standalone USB CDC ECM၊ standalone Wi-Fi STA
+  နှင့် resilient dual-transport operation ကို ပံ့ပိုးသော ရိုးရှင်းသည့် ``init_network()`` call။
+- **Native USB Device Stack Next (USBD)**: Plug-and-play အတွက် host PC သို့ IP လွှဲပေးသည့်
+  built-in DHCPv4 server ပါဝင်သော zero-copy USB CDC ECM Ethernet emulation။
+- **Wi-Fi Station Management**: Zephyr credential storage (NVS) မှတစ်ဆင့် အလိုအလျောက် ချိတ်ဆက်ခြင်း၊
+  DHCPv4 client ကို အလိုအလျောက် စတင်ခြင်းနှင့် modem power management။
+- **Transport Redirection Helper**: USB ချိတ်ထားစဉ် Zenoh traffic ကို USB ပေါ်သို့
+  အလိုအလျောက် လမ်းညွှန်ပြီး Wi-Fi သို့ ချောမွေ့စွာ ပြောင်းလဲနိုင်ရန် ``get_usb_peer_locator()`` ဖြင့် dynamic locator adaptation။
 
-Transport Architecture & Priority
----------------------------------
+Transport Architecture နှင့် ဦးစားပေးမှု
+----------------------------------------
 
-When both transports are enabled (``CONFIG_ZENBEDDED_COMMON_USB_CDC=y`` and
+Transport နှစ်မျိုးစလုံးကို ဖွင့်ထားချိန် (``CONFIG_ZENBEDDED_COMMON_USB_CDC=y`` နှင့်
 ``CONFIG_ZENBEDDED_COMMON_WIFI=y``):
 
-1. **USB CDC ECM Priority**: The USB device controller is initialized and enabled first.
-   If a host cable is connected, the Ethernet carrier comes up within 500 ms and static IP /
-   DHCPv4 server are configured immediately.
-2. **Fast Carrier Check**: If the USB cable is disconnected, the driver detects that the carrier
-   is down within 2 seconds and skips waiting, falling back immediately to Wi-Fi.
-3. **Wi-Fi Fallback**: Wi-Fi station connects to the stored SSID in NVS, starts DHCPv4 discovery,
-   and acquires an IPv4 address.
-4. **Resilience**: ``init_network()`` succeeds if either transport becomes ready.
+1. **USB CDC ECM Priority**: USB device controller ကို အရင် initialize နှင့် enable လုပ်သည်။
+   Host cable ချိတ်ထားပါက Ethernet carrier ကို 500 ms အတွင်း စတင်ပြီး static IP /
+   DHCPv4 server ကို ချက်ချင်း configure လုပ်သည်။
+2. **Fast Carrier Check**: USB cable ဖြုတ်လျှင် driver က 2 seconds အတွင်း carrier မရှိကြောင်း ရှာဖွေပြီး
+   စောင့်ဆိုင်းမထားဘဲ Wi-Fi သို့ ချက်ချင်း ပြောင်းသည်။
+3. **Wi-Fi Fallback**: Wi-Fi station က NVS တွင် သိမ်းထားသော SSID သို့ ချိတ်ဆက်ပြီး DHCPv4 discovery ကို စတင်ကာ
+   IPv4 address ရယူသည်။
+4. **Resilience**: Transport တစ်ခုခု အသင့်ဖြစ်ပါက ``init_network()`` အောင်မြင်သည်။
 
-Kconfig Options
----------------
+Kconfig ရွေးချယ်စရာများ
+------------------------
 
 .. list-table::
    :widths: 35 15 50
    :header-rows: 1
 
    * - Kconfig Symbol
-     - Default
-     - Description
+     - မူလတန်ဖိုး
+     - ဖော်ပြချက်
    * - ``CONFIG_ZENBEDDED_COMMON``
      - ``y``
-     - Enable common Zenbedded utilities.
+     - Common Zenbedded utility များကို enable လုပ်သည်။
    * - ``CONFIG_ZENBEDDED_COMMON_USB_CDC``
      - ``n``
-     - Enable USB CDC ECM Ethernet emulation interface.
+     - USB CDC ECM Ethernet emulation interface ကို enable လုပ်သည်။
    * - ``CONFIG_ZENBEDDED_COMMON_WIFI``
      - ``n``
-     - Enable 802.11 Wi-Fi station interface using stored credentials.
+     - သိမ်းထားသော credential ဖြင့် 802.11 Wi-Fi station interface ကို enable လုပ်သည်။
    * - ``CONFIG_ZENBEDDED_USB_CDC_STATIC_IP``
      - ``y``
-     - Assign deterministic static IP (``192.0.2.2``) to device USB interface.
+     - Device USB interface သို့ ကိန်းသေအဖြစ် static IP (``192.0.2.2``) ပေးသည်။
    * - ``CONFIG_ZENBEDDED_USB_CDC_DHCPV4_SERVER``
      - ``y``
-     - Run embedded DHCPv4 server to lease ``192.0.2.1`` to the host PC.
+     - Host PC သို့ ``192.0.2.1`` လွှဲပေးရန် embedded DHCPv4 server ကို လည်ပတ်စေသည်။
 
-Usage
------
+အသုံးပြုနည်း
+-------------
 
-Include the header:
+Header ကို include လုပ်ပါ:
 
 .. code-block:: cpp
 
    #include <zenbedded_common/network.hpp>
 
-Bring up network connectivity in ``main()``:
+``main()`` တွင် network ချိတ်ဆက်မှုကို စတင်ပါ:
 
 .. code-block:: cpp
 
@@ -79,7 +79,7 @@ Bring up network connectivity in ``main()``:
        return err;
    }
 
-Inspect readiness and select locator:
+အသင့်ဖြစ်မှုကို စစ်ဆေးပြီး locator ကို ရွေးပါ:
 
 .. code-block:: cpp
 

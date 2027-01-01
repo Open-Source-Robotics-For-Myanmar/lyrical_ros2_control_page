@@ -4,25 +4,25 @@
 
 State Interfaces Broadcaster
 --------------------------------
-The State Interfaces Broadcaster publishes the state of specified hardware interfaces of double data type.
-The broadcaster publishes two topics:
+State Interfaces Broadcaster သည် double data type ပါသော သတ်မှတ်ထား hardware interfaces の state ကို publish လုပ်သည်။
+broadcaster သည် topics နှစ်ခုကို publish လုပ်သည်-
 
-- ``/state_interfaces_broadcaster/names``: Publishes the names of the hardware interfaces being monitored with a message type of ``control_msgs/msg/Keys``.
-- ``/state_interfaces_broadcaster/values``: Publishes the current state values of the specified hardware interfaces with a message type of ``control_msgs/msg/Float64Values``.
+- ``/state_interfaces_broadcaster/names``: စောင့်ကြည့်သော hardware interfaces の အမည်များကို ``control_msgs/msg/Keys`` message type ဖြင့် publish လုပ်သည်။
+- ``/state_interfaces_broadcaster/values``: သတ်မှတ် hardware interfaces の လက်ရှိ state values ကို ``control_msgs/msg/Float64Values`` message type ဖြင့် publish လုပ်သည်။
 
 Parameters
 ^^^^^^^^^^^
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/state_interfaces_broadcaster/src/state_interfaces_broadcaster_parameters.yaml>`_ contains descriptions for all the parameters used by the controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/state_interfaces_broadcaster/src/state_interfaces_broadcaster_parameters.yaml>`_ တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
-List of parameters
+Parameters စာရင်း
 =========================
 .. generate_parameter_library_details:: ../src/state_interfaces_broadcaster_parameters.yaml
 
 
-An example parameter file
+နမူနာ parameter file
 =========================
 
-An example parameter file for this controller can be found in `the test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/state_interfaces_broadcaster/test/test_state_interfaces_broadcaster_params.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/state_interfaces_broadcaster/test/test_state_interfaces_broadcaster_params.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/test_state_interfaces_broadcaster_params.yaml
    :language: yaml

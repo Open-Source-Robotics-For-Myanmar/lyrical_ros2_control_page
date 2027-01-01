@@ -1,6 +1,6 @@
 .. _roscon2025_workshop:
 
-ROSCon 2025 Workshop
+ROSCon 2025 လက်တွေ့သင်တန်း
 =======================
 
 
@@ -44,12 +44,12 @@ Copy & paste အတွက် အကောင်းဆုံးအတွေ့အ
 
   git clone https://github.com/ros-controls/roscon2025_control_workshop
 
-Slides
+တင်ဆက်မှုဆလိုက်များ
 ------
 
-:download:`Slides - ros2_control: Fun with Robot Drivers <presentations/ROSCon2025-Workshop_Fun_with_Robot_Drivers.pdf>`
+:download:`တင်ဆက်မှုဆလိုက်များ - ros2_control: ရိုဘော့ Driver များဖြင့် ပျော်ရွှင်ခြင်း <presentations/ROSCon2025-Workshop_Fun_with_Robot_Drivers.pdf>`
 
-လူများ (People)
+လူများ
 ------
 
 ဤလက်တွေ့သင်တန်းကို ပံ့ပိုးပေးသူများ-

@@ -2,17 +2,17 @@
 
 .. _demos_userdoc:
 
-Demos
-=====
+Demo များ
+=========
 
 .. warning::
 
-   This package is **work in progress**.
+   ဤ package သည် **လက်ရှိ တိုးတက်ဖွံ့ဖြိုးဆဲ** ဖြစ်သည်။
 
-The ``demos/`` directory contains runnable applications demonstrating the Zenbedded integration tiers.
+``demos/`` directory တွင် Zenbedded ပေါင်းစည်းမှုအဆင့်များကို ပြသသည့် လည်ပတ်နိုင်သော application များ ပါဝင်သည်။
 
 .. toctree::
    :titlesonly:
 
-   Inverted Pendulum <../inverted_pendulum/doc/userdoc.rst>
-   Sine Wave <../sine_wave/doc/userdoc.rst>
+   ပြောင်းပြန် Pendulum <../inverted_pendulum/doc/userdoc.rst>
+   Sine လှိုင်း <../sine_wave/doc/userdoc.rst>

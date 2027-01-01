@@ -5,22 +5,22 @@
 omni_wheel_drive_controller
 =================================
 
-Controller for mobile robots with omnidirectional drive.
+Omnidirectional drive ပါရှိသော mobile robots အတွက် controller။
 
-Supports using three or more omni wheels spaced at an equal angle from each other in a circular formation.
-To better understand this, have a look at :ref:`mobile_robot_kinematics`.
+စက်ဝိုင်းပုံစံဖြင့် အကွာဝေးတစ်မျိုးတည်းရှိ omni wheels သုံးလုံး သို့မဟုတ် ပိုများကို ထောက်ပံ့သည်။
+ပိုမိုနားလည်ရန် :ref:`mobile_robot_kinematics` ကို ကြည့်ပါ။
 
-The controller uses velocity input, i.e., stamped Twist messages where linear ``x``, ``y``, and angular ``z`` components are used.
-Values in other components are ignored.
+controller သည် linear ``x``၊ ``y`` နှင့် angular ``z`` components အသုံးပြုသော stamped Twist messages ကို velocity input အဖြစ်ယူသည်။
+အခြား components の values များကို လျစ်လျူရှုသည်။
 
-Odometry is computed from hardware feedback and published.
+hardware feedback မှ odometry ကို တွက်ချက်ပြီး publish လုပ်သည်။
 
 Other features
 --------------
 
-   + Realtime-safe implementation.
+   + Realtime-safe implementation
    + Odometry publishing
-   + Automatic stop after command time-out
+   + command timeout ပြီးနောက် အလိုအလျောက် stop
 
 Description of controller's interfaces
 --------------------------------------
@@ -28,23 +28,23 @@ Description of controller's interfaces
 References (from a preceding controller)
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
-When controller is in chained mode, it exposes the following references which can be commanded by the preceding controller:
+controller သည် chained mode 内ရှိသည့်အခါ ယခင် controller မှ command လုပ်နိုင်သော အောက်ပါ references များကို ထုတ်ဖော်သည်-
 
 - ``<controller_name>/linear/x/velocity`` double, in m/s
 - ``<controller_name>/linear/y/velocity`` double, in m/s
 - ``<controller_name>/angular/z/velocity`` double, in rad/s
 
-Together, these represent the body twist (which in unchained-mode would be obtained from ~/cmd_vel).
+နှစ်မျိုးစလုံး ပေါင်းလျှင် body twist ကို ကိုယ်စားပြုသည် (unchained mode တွင် ၎င်းကို ~/cmd_vel မှ ရရှိမည်)။
 
 State interfaces
 ,,,,,,,,,,,,,,,,
 
-As feedback interface type the joints' position (``hardware_interface::HW_IF_POSITION``) or velocity (``hardware_interface::HW_IF_VELOCITY``, if parameter ``position_feedback=false``) are used.
+feedback interface အမျိုးအစားအဖြစ် joints များ၏ position (``hardware_interface::HW_IF_POSITION``) သို့မဟုတ် velocity (``position_feedback=false`` ဖြစ်လျှင် ``hardware_interface::HW_IF_VELOCITY``) ကို အသုံးပြုသည်။
 
 Command interfaces
 ,,,,,,,,,,,,,,,,,,,,,,
 
-Joints' velocity (``hardware_interface::HW_IF_VELOCITY``) are used.
+joints の velocity (``hardware_interface::HW_IF_VELOCITY``) ကို အသုံးပြုသည်။
 
 
 ROS 2 Interfaces
@@ -54,29 +54,29 @@ Subscribers
 ,,,,,,,,,,,
 
 ~/cmd_vel [geometry_msgs/msg/TwistStamped]
-  Velocity command for the controller. The controller extracts the x and y component of the linear velocity and the z component of the angular velocity. Velocities on other components are ignored.
+  controller အတွက် velocity command။ controller သည် linear velocity の x နှင့် y components နှင့် angular velocity の z component ကို ရယူသည်။ အခြား components の velocities များကို လျစ်လျူရှုသည်။
 
 Publishers
 ,,,,,,,,,,
 ~/odom [nav_msgs::msg::Odometry]
-  This represents an estimate of the robot's position and velocity in free space.
+  ဤသည်ကို free space 内ရှိ robot の position နှင့် velocity の estimate အဖြစ် သတ်မှတ်သည်။
 
 /tf [tf2_msgs::msg::TFMessage]
-  tf tree. Published only if ``enable_odom_tf=true``
+  tf tree။ ``enable_odom_tf=true`` ဖြစ်လျှင်သာ publish လုပ်သည်။
 
 Services
 ,,,,,,,,,,,
 ~/set_odometry [control_msgs::srv::SetOdometry]
-  This service can be used to set the current odometry of the robot to desired values.
+  ဤ service ကို အသုံးပြု၍ robot の လက်ရှိ odometry ကို လိုချင်သော values သတ်မှတ်နိုင်သည်။
 
 Parameters
 ,,,,,,,,,,
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters. The parameter `definition file located in the src folder <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/omni_wheel_drive_controller/src/omni_wheel_drive_controller_parameters.yaml>`_ contains descriptions for all the parameters used by the controller.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။ ``src`` ဖိုင်တွဲရှိ parameter `definition file <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/omni_wheel_drive_controller/src/omni_wheel_drive_controller_parameters.yaml>`_ တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
 
 .. generate_parameter_library_details:: ../src/omni_wheel_drive_controller_parameters.yaml
 
-An example parameter file for this controller can be found in `the test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/omni_wheel_drive_controller/test/config/test_omni_wheel_drive_controller.yaml>`_:
+ဤ controller အတွက် နမူနာ parameter file ကို `test directory <https://github.com/ros-controls/ros2_controllers/blob/{REPOS_FILE_BRANCH}/omni_wheel_drive_controller/test/config/test_omni_wheel_drive_controller.yaml>`_ တွင် ရှာတွေ့နိုင်သည်-
 
 .. literalinclude:: ../test/config/test_omni_wheel_drive_controller.yaml
    :language: yaml

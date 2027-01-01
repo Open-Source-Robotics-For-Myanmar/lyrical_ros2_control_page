@@ -6,63 +6,63 @@
 CarlikeBot
 ************
 
-*CarlikeBot* is a simple mobile base using bicycle model with 4 wheels.
+*CarlikeBot* သည် လက်မ ၄ ချပ်ပါသော bicycle model ကို အသုံးပြုသည့် ရိုးရှင်းသော mobile base ဖြစ်သည်။
 
-This example shows how to use the bicycle steering controller, which is a sub-design of the steering controller library.
+ဤဥပမာသည် steering controller library အတွင်းရှိ sub-design ဖြစ်သော bicycle steering controller ကို မည်သို့ အသုံးပြုမည်ကို ပြသသည်။
 
-Even though the robot has 4 wheels with front steering, the vehicle dynamics of this robot is similar to a bicycle. There is a virtual front wheel joint that is used to control the steering angle of the front wheels and the front wheels on the robot mimic the steering angle of the virtual front wheel joint. Similarly the rear wheels are controlled by a virtual rear wheel joint.
+စက်ရုပ်တွင် ရှေ့ steering ပါသော wheel ၄ ချပ်ရှိသော်လည်း ယင်း၏ vehicle dynamicsသည် bicycle နှင့် ဆင်တူသည်။ ရှေ့ wheel များ၏ steering angle ကို ထိန်းချုပ်ရန် အသုံးပြုသည့် virtual front wheel joint တစ်ခုရှိသည်။ စက်ရုပ်ပေါ်ရှိ ရှေ့ wheel များက virtual front wheel joint၏ steering angle ကို တုပသည်။ အလားတူ rear wheel များကို virtual rear wheel joint ဖြင့် ထိန်းချုပ်သည်။
 
-This example shows how to use the bicycle steering controller to control a carlike robot with 4 wheels but only 2 joints that can be controlled, one for steering and one for driving.
+ဤဥပမာသည် wheel ၄ ချပ်ရှိသော်လည်း steering နှင့် driving အတွက် ထိန်းချုပ်နိုင်သော joint ၂ ခုသာရှိသော carlike စက်ရုပ်ကို bicycle steering controller ဖြင့် မည်သို့ထိန်းချုပ်မည်ကို ပြသသည်။
 
-* The communication is done using proprietary API to communicate with the robot control box.
-* Data for all joints is exchanged at once.
+* ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။
+* joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။
 
-The *CarlikeBot* URDF files can be found in ``ros2_control_demo_description/carlikebot/urdf`` folder.
+*CarlikeBot* URDF ဖိုင်များကို ``ros2_control_demo_description/carlikebot/urdf`` ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *CarlikeBot* description is working properly use following launch commands
+1. *CarlikeBot* ဖော်ပြချက် ကောင်းစွာလုပ်ဆောင်နေကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_11 view_robot.launch.py
 
    .. warning::
-    Getting the following output in terminal is OK: ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``.
-    This happens because ``joint_state_publisher_gui`` node needs some time to start.
+    Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``။
+    ၎င်းသည် ``joint_state_publisher_gui`` node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။
 
    .. image:: carlikebot.png
     :width: 400
-    :alt: Carlike Mobile Robot
+    :alt: ကားပုံစံ မိုဘိုင်းစက်ရုပ်
 
-2. To start *CarlikeBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+2. *CarlikeBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_11 carlikebot.launch.py remap_odometry_tf:=true
 
-   The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-   In the starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-   This excessive printing is only added for demonstration. In general, printing to the terminal should be avoided as much as possible in a hardware interface implementation.
+   launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်ကာ *RViz* ကို ဖွင့်သည်။
+   စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာရှိမည်။
+   ထိုထုတ်ယူမှုများကို demo အတွက်သာ ထည့်ထားခြင်းဖြစ်သည်။ hardware interface implementation တွင် terminal သို့ ထုတ်ယူခြင်းကို အတတ်နိုင်ဆုံး ရှောင်သင့်သည်။
 
-   If you can see an orange box with four wheels in *RViz* everything has started properly.
+   *RViz* တွင် wheel လေးလုံးပါသော လိမ္မော်ရောင်အိမ်ရာမြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
 
    .. note::
 
-    For robots being fixed to the world frame, like the RRbot examples of this repository, the ``robot_state_publisher`` subscribes to the ``/joint_states`` topic and creates the TF tree. For mobile robots, we need a node publishing the TF tree including the pose of the robot in the world coordinate systems. The most simple one is the odometry calculated by the ``bicycle_steering_controller``.
+    ဤ repository ရှိ RRBot ဥပမာများကဲ့သို့ world frame တွင် တည်ငြိမ်ထားသော စက်ရုပ်များအတွက် ``robot_state_publisher`` က ``/joint_states`` topic ကို subscribe လုပ်ပြီး TF tree ကို ဖန်တီးသည်။ Mobile စက်ရုပ်များအတွက် world coordinate system အတွင်း စက်ရုပ် pose ပါဝင်သော TF tree ကို ထုတ်ပြန်သည့် node လိုအပ်သည်။ ရိုးရှင်းဆုံးနည်းမှာ ``bicycle_steering_controller`` ဖြင့် တွက်ချက်သော odometry ဖြစ်သည်။
 
-   By default, the controller publishes the odometry of the robot to the ``~/tf_odometry`` topic. The ``remap_odometry_tf`` argument is used to remap the odometry TF to the ``/tf`` topic. If you set this argument to ``false`` (or not set it at all) the TF tree will not be updated with the odometry data.
+   မူလအနေဖြင့် controller က စက်ရုပ် odometry ကို ``~/tf_odometry`` topic သို့ ထုတ်ပြန်သည်။ ``remap_odometry_tf`` argument ဖြင့် odometry TF ကို ``/tf`` topic သို့ remap လုပ်သည်။ ဤ argument ကို ``false`` သတ်မှတ်ပါက (သို့မဟုတ် မသတ်မှတ်ပါက) odometry data ဖြင့် TF tree ကို update မလုပ်ပါ။
 
-3. Now, let's introspect the control system before moving *CarlikeBot*. Check if the hardware interface loaded properly, by opening another terminal and executing
+3. *CarlikeBot* မရွေ့မီ control system ကို စစ်ဆေးကြပါစို့။ terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_hardware_interfaces
 
-   You should get
+   အောက်ပါအတိုင်း ရမည်-
 
    .. code-block:: shell
 
@@ -76,22 +76,22 @@ Tutorial steps
          virtual_rear_wheel_joint/position
          virtual_rear_wheel_joint/velocity
 
-   The ``[claimed]`` marker on command interfaces means that a controller has access to command *CarlikeBot*.
+   command interface ရှိ ``[claimed]`` marker က controller တွင် *CarlikeBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-4. Check if controllers are running
+4. controller များ လုပ်ဆောင်နေကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_controllers
 
-   You should get
+   အောက်ပါအတိုင်း ရမည်-
 
    .. code-block:: shell
 
     joint_state_broadcaster[joint_state_broadcaster/JointStateBroadcaster] active
     bicycle_steering_controller[bicycle_steering_controller/BicycleSteeringController] active
 
-5. If everything is fine, now you can send a command to *bicycle_steering_controller* using ROS 2 CLI:
+5. အားလုံးပုံမှန်ပါက ROS 2 CLI ဖြင့် *bicycle_steering_controller* သို့ command ပို့နိုင်သည်-
 
    .. code-block:: shell
 
@@ -107,8 +107,8 @@ Tutorial steps
           y: 0.0
           z: 0.1"
 
-   You should now see an orange box circling in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started.
+   *RViz* တွင် လိမ္မော်ရောင်အိမ်ရာ အဝိုင်းပတ်ရွေ့နေသည်ကို မြင်ရမည်။
+   ထို့ပြင် launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည်။
 
    .. code-block:: shell
 
@@ -116,22 +116,22 @@ Tutorial steps
       [ros2_control_node-1]   position: 0.03 for joint 'virtual_front_wheel_joint'
       [ros2_control_node-1]   velocity: 20.00 for joint 'virtual_rear_wheel_joint'
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `carlikebot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/bringup/launch/carlikebot.launch.py>`__
-* Controllers yaml: `carlikebot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/bringup/config/carlikebot_controllers.yaml>`__
-* URDF file: `carlikebot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/description/urdf/carlikebot.urdf.xacro>`__
+* Launch ဖိုင်: `carlikebot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/bringup/launch/carlikebot.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `carlikebot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/bringup/config/carlikebot_controllers.yaml>`__
+* URDF ဖိုင်: `carlikebot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/description/urdf/carlikebot.urdf.xacro>`__
 
-  * Description: `carlikebot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/carlikebot/urdf/carlikebot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `carlikebot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/carlikebot/urdf/carlikebot_description.urdf.xacro>`__
   * ``ros2_control`` tag: `carlikebot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/description/ros2_control/carlikebot.ros2_control.xacro>`__
 
-* RViz configuration: `carlikebot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/carlikebot/rviz/carlikebot.rviz>`__
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `carlikebot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/carlikebot/rviz/carlikebot.rviz>`__
 
-* Hardware interface plugin: `carlikebot_system.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/hardware/carlikebot_system.cpp>`__
+* ဟာ့ဒ်ဝဲ interface plugin: `carlikebot_system.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_11/hardware/carlikebot_system.cpp>`__
 
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`

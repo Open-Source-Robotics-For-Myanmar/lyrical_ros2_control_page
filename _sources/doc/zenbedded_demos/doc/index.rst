@@ -2,15 +2,15 @@
 
 .. _zenbedded_demos:
 
-Zenbedded Demos
-===============
+Zenbedded Demo များ
+===================
 
-Demo applications for `Zenbedded <https://github.com/ros-controls/zenbedded>`_, showing Zephyr-based microcontrollers as first-class ``ros2_control`` hardware communicating over Zenoh.
+`Zenbedded <https://github.com/ros-controls/zenbedded>`_ အတွက် demo application များဖြစ်ပြီး Zephyr အသုံးပြုသော microcontroller များကို Zenoh ဖြင့် ဆက်သွယ်သည့် ပထမတန်းစား ``ros2_control`` hardware အဖြစ် ပြသသည်။
 
-Demos
-*****
+Demo များ
+*********
 
 .. toctree::
    :titlesonly:
 
-   Example 1: Servo Joint <../example_1/doc/userdoc.rst>
+   နမူနာ ၁: Servo Joint <../example_1/doc/userdoc.rst>

@@ -2,18 +2,18 @@
 
 .. _different_update_rates_userdoc:
 
-Different update rates for Hardware Components
+Hardware Components များ၏ Update Rate များကွာခြားခြင်း
 ===============================================================================
 
-The ``ros2_control`` framework allows to run different hardware components at different update rates. This is useful when some of the hardware components needs to run at a different frequency than the traditional control loop frequency which is same as the one of the ``controller_manager``. It is very typical to have different components with different frequencies in a robotic system with different sensors or different components using different communication protocols.
-This is useful when you have a hardware component that needs to run at a higher rate than the rest of the components. For example, you might have a sensor that needs to be read at 1000Hz, while the rest of the components can run at 500Hz, given that the control loop frequency of the ``controller_manager`` is higher than 1000Hz. The read/write rate can be defined easily by adding the parameter ``rw_rate`` to the ``ros2_control`` tag of the hardware component.
+``ros2_control`` framework သည် hardware component များကို update rate မတူညီစွာ လုပ်ဆောင်ခွင့်ပေးသည်။ Hardware component အချို့ကို ရိုးရာ control loop frequency (``controller_manager`` နှင့်တူ) ထက် မတူသော frequency ဖြင့် လုပ်ဆောင်ရသည့်အခါ အသုံးဝင်သည်။ Communication protocol မျိုးစုံ သို့မဟုတ် sensor မျိုးစုံရှိသော robotic system တစ်ခုတွင် component များ၏ frequency မတူခြင်းသည် သာမာန်ဖြစ်သည်။
+Hardware component တစ်ခုကို အခြား component များထက် ပိုမြန်သော rate ဖြင့် လုပ်ဆောင်ရန် လိုအပ်သည့်အခါ အသုံးဝင်သည်။ ဥပမာအားဖြင့် sensor ကို 1000Hz ဖြင့် ဖတ်ရန် လိုပြီး အခြား component များကို 500Hz ဖြင့် လုပ်ဆောင်နိုင်သည်။ ထိုအခါ ``controller_manager`` ၏ control loop frequency သည် 1000Hz ထက်ပိုမြင့်ရမည်။ Hardware component ရှိ ``ros2_control`` tag တွင် ``rw_rate`` parameter ကို ထည့်ခြင်းဖြင့် read/write rate ကို လွယ်ကူစွာ သတ်မှတ်နိုင်သည်။
 
-Examples
+ဥပမာများ
 *****************************
-The following examples show how to use the different hardware interface types with different update frequencies in a ``ros2_control`` URDF.
-They can be combined together within the different hardware component types (system, actuator, sensor) (:ref:`see detailed documentation <overview_hardware_components>`) as follows
+အောက်ပါဥပမာများတွင် ``ros2_control`` URDF မှာ hardware interface အမျိုးအစားမတူများကို update frequency မတူစွာ အသုံးပြုပုံကို ပြထားသည်။
+၎င်းတို့ကို hardware component အမျိုးအစား (system, actuator, sensor) များတွင် ပေါင်းစပ်အသုံးပြုနိုင်သည် (:ref:`အသေးစိတ်စာတမ်း <overview_hardware_components>` အတိုင်း)။
 
-For a RRBot with Multimodal gripper and external sensor running at different rates:
+Multimodal gripper နှင့် external sensor ပါသော RRBot ကို rate မတူစွာ လည်ပတ်ခြင်း:
 
 .. code-block:: xml
 
@@ -84,7 +84,7 @@ For a RRBot with Multimodal gripper and external sensor running at different rat
     </gpio>
   </ros2_control>
 
-In the above example, the system hardware component that controls the joints of the RRBot is running at 500 Hz, the multimodal gripper is running at 200 Hz and the force torque sensor is running at 250 Hz.
+အထက်ဖော်ပြပါဥပမာတွင် RRBot အဆစ်များကို ထိန်းချုပ်သော system hardware component ကို 500 Hz ဖြင့်၊ multimodal gripper ကို 200 Hz ဖြင့်၊ force torque sensor ကို 250 Hz ဖြင့် လည်ပတ်ထားသည်။
 
 .. note::
-  In the above example, the ``rw_rate`` parameter is set to 500 Hz, 200 Hz and 250 Hz for the system, actuator and sensor hardware components respectively. This parameter is optional and if not set, the default value of 0 will be used which means that the hardware component will run at the same rate as the ``controller_manager``. However, if the specified rate is higher than the ``controller_manager`` rate, the hardware component will then run at the rate of the ``controller_manager``.
+  အထက်ဖော်ပြပါဥပမာတွင် system, actuator နှင့် sensor hardware component တို့အတွက် ``rw_rate`` parameter ကို 500 Hz, 200 Hz နှင့် 250 Hz ဖြင့် သတ်မှတ်ထားသည်။ ဤ parameter မှာ optional ဖြစ်ပြီး မသတ်မှတ်ပါက default value 0 ကို အသုံးပြုမည်။ ၎င်းအဓိပ္ပါယ်မှာ hardware component သည် ``controller_manager`` နှင့်အတူတူသော rate ဖြင့် လည်ပတ်မည်ဖြစ်သည်။ သို့သော် သတ်မှတ်ထားသော rate က ``controller_manager`` rate ထက်မြင့်ပါက hardware component သည် ``controller_manager`` rate ဖြင့် လည်ပတ်မည်။

@@ -1,12 +1,12 @@
-Demos and Tutorials
+Demos နှင့် Tutorials
 ===================
 
-The ``mujoco_ros2_control_demos`` package provides ready-to-run tutorials that demonstrate how to use MuJoCo with ``ros2_control``.
-Each tutorial builds on the previous one and introduces a new concept.
+``mujoco_ros2_control_demos`` ပက်ကေ့ဂျ်တွင် MuJoCo ကို ``ros2_control`` နှင့် အသုံးပြုပုံကို ပြသသော အသင့်လျှောက်နိုင်သော tutorial များ ပါဝင်သည်။
+tutorial တစ်ခုစီသည် ယခင် tutorial အပေါ် အခြေခံပြီး concept အသစ်ကို မိတ်ဆက်သည်။
 
 .. note::
 
-   All tutorials support a ``headless:=true`` argument to run without the MuJoCo visualiser window:
+tutorial အားလုံးတွင် MuJoCo visualizer ဝင်းဒိုးမပါဘဲ လုပ်ဆောင်ရန် ``headless:=true`` argument ကို အသုံးပြုနိုင်သည်:
 
    .. code-block:: bash
 
@@ -14,126 +14,125 @@ Each tutorial builds on the previous one and introduces a new concept.
 
 .. tip::
 
-   Inside the MuJoCo viewer, UI panels can be toggled with :kbd:`Tab` or :kbd:`Shift+Tab`.
-   All standard MuJoCo keyboard shortcuts are available; press :kbd:`F1` for a short reference.
+MuJoCo viewer အတွင်း UI panel များကို :kbd:`Tab` သို့မဟုတ် :kbd:`Shift+Tab` ဖြင့် ဖွင့်ပိတ်နိုင်သည်။
+စံ MuJoCo ကီးဘုတ်အတိုကောက်အားလုံး ရရှိနိုင်သည်။ အတိုချုံးအညွှန်းအတွက် :kbd:`F1` ကို နှိပ်ပါ။
 
 
-Tutorial 1: Basic Robot
+Tutorial 1: အခြေခံ Robot
 -----------------------
 
-The simplest setup — launches a two-link arm with position controllers using a pre-defined MJCF model.
+အလွယ်ဆုံး ပြင်ဆင်မှုမှာ ကြိုတင်သတ်မှတ်ထားသော MJCF မော်ဒယ်ဖြင့် position controller များပါသော link နှစ်ခုတပ် arm ကို စတင်ခြင်းဖြစ်သည်။
 
 .. code-block:: bash
 
    ros2 launch mujoco_ros2_control_demos 01_basic_robot.launch.py
 
-**Key concepts:** Pre-defined MJCF loading, basic ``ros2_control`` integration, position control.
+**အဓိကအကြောင်းအရာများ:** ကြိုတင်သတ်မှတ် MJCF loading၊ အခြေခံ ``ros2_control`` ပေါင်းစည်းမှု၊ position ထိန်းချုပ်မှု။
 
-**Resources:** ``demo_resources/scenes/scene.xml``, ``demo_resources/robot/test_robot.xml``
+**အရင်းအမြစ်များ:** ``demo_resources/scenes/scene.xml``, ``demo_resources/robot/test_robot.xml``
 
 
-Tutorial 2: MJCF Generation at Runtime
+Tutorial 2: Runtime တွင် MJCF ဖန်တီးခြင်း
 ---------------------------------------
 
-Demonstrates generating MJCF models from URDF at runtime using the conversion script.
+ပြောင်းလဲမှု script ကို အသုံးပြု၍ runtime တွင် URDF မှ MJCF မော်ဒယ်များ ဖန်တီးပုံကို ပြသသည်။
 
 .. code-block:: bash
 
-   # Using external input files
+   # ပြင်ပ input ဖိုင်များ အသုံးပြုခြင်း
    ros2 launch mujoco_ros2_control_demos 02_mjcf_generation.launch.py
 
-   # Using mujoco_inputs embedded in the URDF
+   # URDF ထဲတွင် embed လုပ်ထားသော mujoco_inputs အသုံးပြုခြင်း
    ros2 launch mujoco_ros2_control_demos 02_mjcf_generation.launch.py use_urdf_inputs:=true
 
-**Key concepts:** Runtime URDF→MJCF conversion, ``<mujoco_inputs>`` tags, external input files.
+**အဓိကအကြောင်းအရာများ:** Runtime URDF→MJCF ပြောင်းလဲမှု၊ ``<mujoco_inputs>`` tag များ၊ ပြင်ပ input ဖိုင်များ။
 
-**Resources:** ``demo_resources/mjcf_generation/test_inputs.xml``, ``demo_resources/scenes/scene_info.xml``
+**အရင်းအမြစ်များ:** ``demo_resources/mjcf_generation/test_inputs.xml``, ``demo_resources/scenes/scene_info.xml``
 
-See :doc:`../../mujoco_ros2_control/docs/tools` for full documentation of the URDF-to-MJCF conversion tool.
+URDF မှ MJCF ပြောင်းလဲသည့် tool အတွက် အသေးစိတ် documentation ကို :doc:`../../mujoco_ros2_control/docs/tools` တွင် ကြည့်ပါ။
 
 
-Tutorial 3: PID Control
+Tutorial 3: PID ထိန်းချုပ်မှု
 ------------------------
 
-Demonstrates PID controllers with motor actuators for velocity/effort control modes.
+velocity/effort control mode များအတွက် motor actuator တပ်ဆင်ထားသော PID controller များကို ပြသသည်။
 
 .. code-block:: bash
 
    ros2 launch mujoco_ros2_control_demos 03_pid_control.launch.py
 
-**Key concepts:** PID gain configuration, motor actuators, velocity/effort control.
+**အဓိကအကြောင်းအရာများ:** PID gain configuration၊ motor actuator များ၊ velocity/effort ထိန်းချုပ်မှု။
 
-**Resources:** ``demo_resources/pid_control/test_robot_pid.xml``, ``config/mujoco_pid.yaml``
+**အရင်းအမြစ်များ:** ``demo_resources/pid_control/test_robot_pid.xml``, ``config/mujoco_pid.yaml``
 
-Refer to :doc:`../../mujoco_ros2_control/docs/hardware_interface` for the full set of hardware-interface
-parameters, including ``pids_config_file``.
+hardware-interface parameter အားလုံး၊ ``pids_config_file`` အပါအဝင်၊ ကို :doc:`../../mujoco_ros2_control/docs/hardware_interface` တွင် ကြည့်ပါ။
 
 
-Tutorial 4: Transmissions
+Tutorial 4: Transmission များ
 --------------------------
 
-Demonstrates ``ros2_control`` transmissions with mechanical reduction ratios.
+mechanical reduction ratio ပါသော ``ros2_control`` transmission များကို ပြသသည်။
 
 .. code-block:: bash
 
    ros2 launch mujoco_ros2_control_demos 04_transmissions.launch.py
 
-**Key concepts:** ``DifferentialTransmission`` interface, mechanical reduction, actuator-to-joint mapping.
+**အဓိကအကြောင်းအရာများ:** ``DifferentialTransmission`` interface၊ mechanical reduction၊ actuator မှ joint သို့ mapping။
 
-**Resources:** ``demo_resources/robot/test_robot.urdf`` with ``use_transmissions:=true``
+**အရင်းအမြစ်များ:** ``use_transmissions:=true`` ဖြင့် ``demo_resources/robot/test_robot.urdf``
 
 
 Tutorial 5: Base Velocity Plugin
 ---------------------------------
 
-Demonstrates driving a mobile/floating-base robot with ``BaseVelocityPlugin``: a free-floating,
-wheeled chassis (MJCF ``<freejoint>``) carrying a 1-DOF arm, driven from a ``cmd_vel`` topic via a
-hard velocity override applied directly to the chassis's free-joint ``qvel`` every cycle. The
-wheels and ground have zero friction, which is now largely cosmetic -- propulsion no longer goes
-through wheel-ground contact at all, so it does not depend on friction either way.
+``BaseVelocityPlugin`` ဖြင့် mobile/floating-base robot ကို မောင်းနှင်ပုံကို ပြသသည်။ 1-DOF arm ပါသော free-floating
+wheeled chassis (MJCF ``<freejoint>``) ကို စက်ဝန်းတစ်ခုစီတွင် chassis free-joint ``qvel`` သို့ တိုက်ရိုက်
+hard velocity override အဖြစ် အသုံးပြု၍ ``cmd_vel`` topic မှ မောင်းနှင်သည်။
+wheel နှင့် ground friction သုညဖြစ်ရာ propulsion အတွက် wheel-ground contact ကို လုံးဝ မသုံးတော့ဘဲ
+friction အပေါ် မူတည်တော့သည်။
 
 .. warning::
 
-   Because the override is kinematic, it outranks the contact solver: the wall in the scene will
-   **not** stop the base -- it will push through or climb it rather than being stopped by contact,
-   since the commanded velocity is reasserted every cycle regardless of collisions. This is the
-   trade-off for exact, disturbance-immune velocity tracking; see the ``BaseVelocityPlugin``
-   documentation for details.
+   override က kinematic ဖြစ်သောကြောင့် ၎င်းသည် contact solver ထက် ပိုမိုဦးစားပေးသည်။ scene ရှိ
+   wall သည် base ကို **မတားနိုင်**—collision မရှိသလို တုံ့ပြန်နိုင်သည်။ contact ဖြင့် မရပ်ဘဲ
+   ၎င်းကို တွန်းဖယ် သို့မဟုတ် တက်မည်။ collision ရှိမရှိတိုင်း commanded velocity ကို စက်ဝန်းတစ်ခုစီတွင်
+   ပြန်သတ်မှတ်သည်။ ၎င်းသည် တိကျပြီး disturbance-immune velocity tracking အတွက် trade-off ဖြစ်သည်။
+   အသေးစိတ်ကို ``BaseVelocityPlugin`` documentation တွင် ကြည့်ပါ။
 
 .. code-block:: bash
 
    ros2 launch mujoco_ros2_control_demos 05_base_velocity_plugin.launch.py
 
-   # In another terminal, drive the base:
+   # အခြား terminal တွင် base ကို မောင်းနှင်ရန်:
    ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}, angular: {z: 0.2}}" --rate 10
 
-**Disturbance immunity**: swinging the mounted arm creates a reaction force/torque on the base
-through the joint, unrelated to ground friction, since it acts directly between the two bodies.
-Because ``BaseVelocityPlugin`` overrides the base's driven DOFs directly rather than servoing
-against them, this reaction has *no* effect on the base's velocity at all -- not approximately,
-exactly none -- so with no ``cmd_vel`` active the base stays exactly in place while the arm moves.
-The arm's joint is range-limited to a back-and-forth sweep rather than a continuous spin:
+**Disturbance ခုခံနိုင်မှု**: တပ်ဆင်ထားသော arm ကို လှုပ်ရှားခြင်းက ground friction နှင့် မဆိုင်ဘဲ
+joint တစ်ဆင့် တဆင့် base သို့ reaction force/torque ကို ဖန်တီးသည်။
+``BaseVelocityPlugin`` က base ကို servoing မလုပ်ဘဲ driven DOF များကို တိုက်ရိုက် override လုပ်သောကြောင့်
+ဤ reaction သည် base အရှိန်အပေါ် *လုံးဝ သက်ရောက်မှုမရှိပါ*—ခန့်မှန်းချေမဟုတ်ဘဲ တိကျစွာ မရှိပါ။
+၎င်းကြောင့် ``cmd_vel`` မရှိလျှင် arm ရွှေ့နေစဉ် base တည်နေရာတွင် တိကျစွာ ရှိနေမည်။
+arm joint ကို continuous spin မဟုတ်ဘဲ back-and-forth sweep အဖြစ် range ချုပ်ထားသည်:
 
 .. code-block:: bash
 
    ros2 topic pub /arm_position_controller/commands std_msgs/msg/Float64MultiArray "data: [0.7]"
    ros2 topic pub /arm_position_controller/commands std_msgs/msg/Float64MultiArray "data: [-0.7]"
 
-**Key concepts:** ``BaseVelocityPlugin`` free-joint velocity override, driving a MJCF
-``<freejoint>`` body, immunity to reaction forces from a moving mounted joint, floating-base
-odometry (``odom_free_joint_name``).
+**အဓိကအကြောင်းအရာများ:** ``BaseVelocityPlugin`` free-joint velocity override၊ MJCF
+``<freejoint>`` body ကို မောင်းနှင်ခြင်း၊ ရွှေ့နေသော တပ်ဆင် joint ထံမှ reaction force ခုခံနိုင်မှု၊ floating-base
+odometry (``odom_free_joint_name``)။
 
-**Resources:** ``demo_resources/scenes/scene_mobile_base.xml``, ``demo_resources/mobile_base/mobile_base.xml``,
+**အရင်းအမြစ်များ:** ``demo_resources/scenes/scene_mobile_base.xml``, ``demo_resources/mobile_base/mobile_base.xml``,
 ``demo_resources/mobile_base/mobile_base.urdf``, ``config/mujoco_ros2_control_plugins_base_velocity.yaml``
 
-See :doc:`../../mujoco_ros2_control_plugins/doc/plugins` for the full list of ``BaseVelocityPlugin`` parameters.
+``BaseVelocityPlugin`` parameter အပြည့်အစုံကို :doc:`../../mujoco_ros2_control_plugins/doc/plugins` တွင် ကြည့်ပါ။
 
 
-Combined Demo
+ပေါင်းစပ် Demo
 -------------
 
-The ``demo.launch.py`` file combines multiple features and is retained for backwards compatibility and
-integration testing:
+``demo.launch.py`` ဖိုင်သည် အင်္ဂါရပ်များစွာကို ပေါင်းစပ်ထားပြီး နောက်ထပ် compatibility နှင့်
+integration testing အတွက် ဆက်လက်သိမ်းထားသည်:
 
 .. code-block:: bash
 
@@ -143,24 +142,24 @@ integration testing:
    ros2 launch mujoco_ros2_control_demos demo.launch.py test_transmissions:=true
 
 
-Controlling the Robot
+Robot ကို ထိန်းချုပ်ခြင်း
 ---------------------
 
-Once any tutorial is running you can send commands and inspect state with standard ROS 2 CLI tools:
+tutorial တစ်ခုမဆို လုပ်ဆောင်နေသည့်အခါ စံ ROS 2 CLI tool များဖြင့် command ပို့ပြီး state ကို စစ်ဆေးနိုင်သည်:
 
 .. code-block:: bash
 
-   # Set joint positions (joint1, joint2)
+   # joint positions ကို သတ်မှတ်ခြင်း (joint1, joint2)
    ros2 topic pub /position_controller/commands std_msgs/msg/Float64MultiArray "data: [0.5, -0.5]"
 
-   # Control the gripper
+   # gripper ကို ထိန်းချုပ်ခြင်း
    ros2 topic pub /gripper_controller/commands std_msgs/msg/Float64MultiArray "data: [-0.02]"
 
-   # Monitor joint states
+   # joint state များကို စောင့်ကြည့်ခြင်း
    ros2 topic echo /joint_states
 
 
-Package Structure
+Package ဖွဲ့စည်းပုံ
 -----------------
 
 .. code-block:: text

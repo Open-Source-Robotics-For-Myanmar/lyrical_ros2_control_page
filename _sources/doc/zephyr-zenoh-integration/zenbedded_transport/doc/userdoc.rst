@@ -5,33 +5,33 @@
 zenbedded_transport
 ===================
 
-Shared MicroCDR wire-format serialization for ``JointState`` / ``JointCommand``
-payloads, so the ROS 2 host can unpack MCU publications directly (e.g. via
-``topic_based_hardware_interface``).
+ROS 2 host မှ MCU publication များကို တိုက်ရိုက် ဖွင့်ထုတ်နိုင်ရန်
+``JointState`` / ``JointCommand`` payload အတွက် မျှဝေသုံးစွဲသော MicroCDR wire-format serialization
+(ဥပမာ — ``topic_based_hardware_interface`` မှတဆင့်) ဖြစ်သည်။
 
 .. warning::
 
-   This package is **work in progress**.
+   ဤ package သည် **လက်ရှိ တိုးတက်ဖွံ့ဖြိုးဆဲ** ဖြစ်သည်။
 
 
-Contents
---------
+ပါဝင်ချက်များ
+------------
 
-Implemented:
+ထည့်သွင်းပြီး:
 
-- **Serialization**: MicroCDR-style ``JointState`` and ``JointCommand``
-  serialization via the ``zcdr_*`` API in ``serialization.h``, shared by the
-  C (Zephyr) and C++ (ROS 2) builds.
+- **Serialization**: C (Zephyr) နှင့် C++ (ROS 2) build နှစ်မျိုးတွင် မျှဝေသုံးသော
+  ``serialization.h`` ရှိ ``zcdr_*`` API မှတဆင့် MicroCDR ပုံစံ
+  ``JointState`` နှင့် ``JointCommand`` serialization။
 
 
-Usage
------
+အသုံးပြုနည်း
+--------------
 
-The ``zcdr_*`` API in ``serialization.h`` covers the CDR payload lifecycle:
+``serialization.h`` ရှိ ``zcdr_*`` API သည် CDR payload လုပ်ငန်းစဉ်ကို လွှမ်းခြုံထားသည်။
 
-- ``zcdr_init_joint_state`` / ``zcdr_init_joint_command`` lay out the static
-  CDR buffer and precompute the field offsets.
-- ``zcdr_serialize_joint_state`` / ``zcdr_serialize_joint_command`` fill the
-  buffer with a ``JointState`` / ``JointCommand`` payload.
-- ``zcdr_deserialize_joint_state`` / ``zcdr_deserialize_joint_command`` unpack
-  a CDR buffer back into primitive arrays.
+- ``zcdr_init_joint_state`` / ``zcdr_init_joint_command`` တို့သည် static
+  CDR buffer ကို ဖန်တီးပြီး field offset များကို ကြိုတင်တွက်ချက်သည်။
+- ``zcdr_serialize_joint_state`` / ``zcdr_serialize_joint_command`` တို့သည်
+  buffer ကို ``JointState`` / ``JointCommand`` payload ဖြင့် ဖြည့်သည်။
+- ``zcdr_deserialize_joint_state`` / ``zcdr_deserialize_joint_command`` တို့သည်
+  CDR buffer ကို primitive array များအဖြစ် ပြန်ဖွင့်သည်။

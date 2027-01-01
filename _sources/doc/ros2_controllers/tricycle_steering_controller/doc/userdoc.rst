@@ -5,23 +5,23 @@
 tricycle_steering_controller
 =============================
 
-This controller implements the kinematics with two axes and three wheels.
+ဤ controller သည် axis နှစ်ခုနှင့် ဘီးသုံးလုံးပါသော kinematics ကို အကောင်အထည်ဖော်သည်။
 
-Two possible configurations are supported:
-1. Dual-Traction: Two wheels on an axis are fixed (traction/drive), and the wheel on the other axis is steerable. The controller expects to have two commanding joints for traction, one for each fixed wheel and one commanding joint for steering.
-2. Single-Traction: A single traction wheel, which is also steerable. The controller expects a single command joint for traction and one commanding joint for steering.
+configuration နှစ်မျိုးကို ထောက်ပံ့သည်-
+1. Dual-Traction: axis တစ်ခုရှိ wheel နှစ်လုံးသည် fixed (traction/drive) ဖြစ်ပြီး အခြား axis の wheel ကို လှည့်နိုင်သည်။ controller တွင် fixed wheel တစ်လုံးစီအတွက် commanding joint နှစ်ခုနှင့် steering အတွက် commanding joint တစ်ခု ပါရမည်။
+2. Single-Traction: လှည့်နိုင်သော traction wheel တစ်လုံးတည်းဖြစ်သည်။ controller တွင် traction အတွက် command joint တစ်ခုနှင့် steering အတွက် commanding joint တစ်ခု ပါရမည်။
 
 
-For more details on controller's execution and interfaces check the :ref:`Steering Controller Library <steering_controllers_library_userdoc>`.
+controller အလုပ်လည်ပတ်မှုနှင့် interfaces အကြောင်း အသေးစိတ်အတွက် :ref:`Steering Controller Library <steering_controllers_library_userdoc>` ကို ကြည့်ပါ။
 
 
 Parameters
 ,,,,,,,,,,,
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
-For an exemplary parameterization see the ``test`` folder of the controller's package.
+parameterization နမူနာအတွက် controller ပါကေ့၏ ``test`` ဖိုင်တွဲကို ကြည့်ပါ။
 
-Additionally to the parameters of the :ref:`Steering Controller Library <doc/ros2_controllers/steering_controllers_library/doc/userdoc:parameters>`, this controller adds the following parameters:
+:ref:`Steering Controller Library <doc/ros2_controllers/steering_controllers_library/doc/userdoc:parameters>` parameters များအပြင် ဤ controller သည် အောက်ပါ parameters များကိုလည်း ထပ်မံပေးသည်-
 
 .. generate_parameter_library_details:: ../src/tricycle_steering_controller.yaml

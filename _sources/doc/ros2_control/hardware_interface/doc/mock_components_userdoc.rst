@@ -4,32 +4,32 @@
 
 Mock Components
 ----------------
-Mock components are trivial "simulations" of the hardware components, i.e., System, Sensor, and Actuator.
-They provide ideal behavior by mirroring commands to their states.
-The corresponding hardware interface can be added instead of real hardware for offline testing of ros2_control framework.
-The main advantage is that you can test all the "piping" inside the framework without having access to the hardware.
-This means that you can test your controllers, broadcaster, launch files, and even integrations with, e.g., MoveIt.
-The main intention is to reduce debugging time on the physical hardware and boost your development.
+Mock component များသည် Hardware Component တစ်မျိုး၊ ဆိုလိုသည်မှာ System, Sensor နှင့် Actuator တို့၏ ရိုးရှင်းသော "simulation" များဖြစ်သည်။
+Command များကို state များသို့ mirror လုပ်ခြင်းဖြင့် ideal behavior ကို ပေးသည်။
+ros2_control framework ကို offline စမ်းသပ်ရန်အတွက် အမှန် hardware အစား သက်ဆိုင်ရာ hardware interface ကို ထည့်သွင်းနိုင်သည်။
+အဓိကအားသာချက်မှာ hardware မလိုဘဲ framework အတွင်းရှိ "piping" အားလုံးကို စမ်းသပ်နိုင်ခြင်းဖြစ်သည်။
+ဆိုလိုသည်မှာ controller, broadcaster, launch file နှင့် MoveIt ကဲ့သို့ integration များကိုပါ စမ်းသပ်နိုင်သည်။
+ရည်ရွယ်ချက်မှာ physical hardware တွင် debugging အချိန်ကို လျှော့ပြီး development ကို မြန်ဆန်စေရန်ဖြစ်သည်။
 
 
 Generic System
 ^^^^^^^^^^^^^^
-The component implements ``hardware_interface::SystemInterface`` supporting command and state interfaces.
-For more information about hardware components check :ref:`detailed documentation <overview_hardware_components>`.
+Component က command နှင့် state interface များကို ပံ့ပိုးသည့် ``hardware_interface::SystemInterface`` ကို implement လုပ်သည်။
+Hardware component ပိုမိုသိလိုပါက :ref:`အသေးစိတ်စာတမ်း <overview_hardware_components>` ကို ကြည့်ပါ။
 
-Features:
+ဝိသေသများ:
 
-  - support for mimic joints, which is parsed from the URDF (see the `URDF wiki <http://wiki.ros.org/urdf/XML/joint>`__)
-  - mirroring commands to states with and without offset
-  - fake command interfaces for setting sensor data from an external node (combined with a :ref:`forward controller <forward_command_controller_userdoc>`)
-  - fake gpio interfaces for setting sensor data from an external node (combined with a :ref:`forward controller <forward_command_controller_userdoc>`)
-  - async operation (see :ref:`asynchronous components <asynchronous_components>`). With the ``self_paced`` scheduling policy, ``read()`` waits one period of ``rw_rate``, the same as a real hardware with a blocking ``read()``.
+  - URDF မှ parse လုပ်ထားသော mimic joint ကို ပံ့ပိုးသည် (`URDF wiki <http://wiki.ros.org/urdf/XML/joint>`__ ကို ကြည့်ပါ)
+  - Offset ပါနှင့် မပါ command များကို state များသို့ mirror လုပ်ခြင်း
+  - External node မှ sensor data သတ်မှတ်ရန် fake command interface (:ref:`forward controller <forward_command_controller_userdoc>` နှင့်ပေါင်း၍)
+  - External node မှ sensor data သတ်မှတ်ရန် fake GPIO interface (:ref:`forward controller <forward_command_controller_userdoc>` နှင့်ပေါင်း၍)
+  - Async operation (:ref:`asynchronous component <asynchronous_components>` ကို ကြည့်ပါ)။ ``self_paced`` scheduling policy ဖြင့် ``read()`` သည် blocking ``read()`` ရှိ real hardware တစ်ခုကဲ့သို့ ``rw_rate`` တစ် period ကို စောင့်သည်။
 
 
 Parameters
 ,,,,,,,,,,
 
-A full example including all optional parameters (with default values):
+Default တန်ဖိုးပါဝင်သည့် optional parameter အားလုံးပါဝင်သော full example:
 
 .. code-block:: xml
 
@@ -68,40 +68,40 @@ A full example including all optional parameters (with default values):
     </gpio>
   </ros2_control>
 
-See :ref:`example_2 <ros2_control_demos_example_2_userdoc>` for an example using ``calculate_dynamics`` or :ref:`example_10 <ros2_control_demos_example_10_userdoc>` for using in combination with GPIO interfaces.
+``calculate_dynamics`` အသုံးပြုသည့် ဥပမာကို :ref:`example_2 <ros2_control_demos_example_2_userdoc>` တွင်၊ GPIO interface နှင့်ပေါင်းအသုံးပြုခြင်းကို :ref:`example_10 <ros2_control_demos_example_10_userdoc>` တွင် ကြည့်ပါ။
 
 Component Parameters
 ####################
 
 calculate_dynamics (optional; boolean; default: false)
-  Calculation of states from commands by using Euler-forward integration or finite differences.
+  Euler-forward integration သို့မဟုတ် finite difference အသုံးပြု၍ command မှ state များကို တွက်ချက်ခြင်း။
 
 custom_interface_with_following_offset (optional; string; default: "")
-  Mapping of offsetted commands to a custom interface (see ``position_state_following_offset``).
+  Offset ပါသော command များကို custom interface သို့ mapping လုပ်ခြင်း (``position_state_following_offset`` ကို ကြည့်ပါ)။
 
 disable_commands (optional; boolean; default: false)
-  Disables mirroring commands to states.
-  This option is helpful to simulate an erroneous connection to the hardware when nothing breaks, but suddenly there is no feedback from a hardware interface.
-  Or it can help you to test your setup when the hardware is running without feedback, i.e., in open loop configuration.
+  Command များကို state များသို့ mirror လုပ်ခြင်းကို ပိတ်သည်။
+  Hardware connection မပျက်သော်လည်း hardware interface မှ feedback မရှိသွားသည့်အခါ error ပြနေခြင်းကို simulation လုပ်ရန် အသုံးဝင်သည်။
+  Open loop configuration ကဲ့သို့ feedback မပါဘဲ hardware လည်ပတ်နေသည့် setup ကို စမ်းသပ်ရာတွင်လည်း အသုံးဝင်သည်။
 
 mock_gpio_commands (optional; boolean; default: false)
-  Creates fake command interfaces for faking GPIO states with an external command.
-  Those interfaces are usually used by a :ref:`forward controller <forward_command_controller_userdoc>` to provide access from ROS-world.
+  External command ဖြင့် GPIO state ကို fake လုပ်ရန် fake command interface များကို ဖန်တီးသည်။
+  ထို interface များကို ROS-world မှ access ရရှိရန် :ref:`forward controller <forward_command_controller_userdoc>` က အများအားဖြင့် အသုံးပြုသည်။
 
 mock_sensor_commands (optional; boolean; default: false)
-  Creates fake command interfaces for faking sensor measurements with an external command.
-  Those interfaces are usually used by a :ref:`forward controller <forward_command_controller_userdoc>` to provide access from ROS-world.
+  External command ဖြင့် sensor measurement ကို fake လုပ်ရန် fake command interface များကို ဖန်တီးသည်။
+  ထို interface များကို ROS-world မှ access ရရှိရန် :ref:`forward controller <forward_command_controller_userdoc>` က အများအားဖြင့် အသုံးပြုသည်။
 
 position_state_following_offset (optional; double; default: 0.0)
-  Following offset added to the state values when commands are mirrored to states.
-  If ``custom_interface_with_following_offset`` is empty, the offset is applied to the ``position`` state interface.
-  If a custom interface is set, the ``position`` state value + offset is applied to that interface.
+  Command များကို state များသို့ mirror လုပ်သည့်အခါ state တန်ဖိုးများသို့ ထပ်ထည့်မည့် following offset။
+  ``custom_interface_with_following_offset`` မရှိပါက offset ကို ``position`` state interface တွင် အသုံးပြုသည်။
+  Custom interface သတ်မှတ်ထားပါက ``position`` state တန်ဖိုး + offset ကို ထို interface တွင် အသုံးပြုသည်။
 
-Per-Interface Parameters
+Interface တစ်ခုစီ၏ Parameters
 ########################
 
 initial_value (optional; double)
-  Initial value of certain state interface directly after startup. Example:
+  Startup ပြီးချက်ချင်းတွင် state interface အချို့၏ initial value။ ဥပမာ:
 
   .. code-block:: xml
 
@@ -109,8 +109,7 @@ initial_value (optional; double)
        <param name="initial_value">3.45</param>
      </state_interface>
 
-  If unset, the initial value is set to 0.0 for state interfaces of joints in ``configure`` lifecycle transition.
+  မသတ်မှတ်ပါက ``configure`` lifecycle transition အတွင်း joint の state interface များ၏ initial value ကို 0.0 သတ်မှတ်သည်။
 
-  Note: This parameter is shared with the gz_ros2_control plugins for
-  joint interfaces. For Mock components it is also possible to set initial
-  values for gpio or sensor state interfaces.
+  မှတ်ချက်: ဤ parameter ကို joint interface အတွက် gz_ros2_control plugin များနှင့် မျှဝေထားသည်။
+  Mock component များတွင် gpio သို့မဟုတ် sensor state interface များ၏ initial value ကိုလည်း သတ်မှတ်နိုင်သည်။

@@ -1,41 +1,41 @@
 :github_url: https://github.com/ros-controls/ros2_control/blob/{REPOS_FILE_BRANCH}/doc/introspection.rst
 
-Introspection of the ros2_control setup
+ros2_control setup အတွက် Introspection
 ***************************************
 
-With the integration of the ``pal_statistics`` package, the ``controller_manager`` node publishes the registered variables within the same process to the ``~/introspection_data`` topics.
-By default, all ``State`` and ``Command`` interfaces in the ``controller_manager`` are registered when they are added, and are unregistered when they are removed from the ``ResourceManager``.
-The state of the all the registered entities are published at the end of every ``update`` cycle of the ``controller_manager``. For instance, In a complete synchronous ros2_control setup (with synchronous controllers and hardware components), this data in the ``Command`` interface is the command used by the hardware components to command the hardware.
+``pal_statistics`` package ကို ပေါင်းစပ်ထားသောကြောင့် ``controller_manager`` node သည် process တစ်ခုအတွင်းရှိ register လုပ်ထားသော variable များကို ``~/introspection_data`` topic များသို့ publish လုပ်သည်။
+Default အားဖြင့် ``controller_manager`` ထဲရှိ ``State`` နှင့် ``Command`` interface အားလုံးကို ထည့်သည့်အခါ register လုပ်ပြီး ``ResourceManager`` မှ ဖယ်ရှားသည့်အခါ unregister လုပ်သည်။
+Register လုပ်ထားသော entity အားလုံး၏ state ကို ``controller_manager`` の ``update`` cycle တိုင်း၏ အဆုံးတွင် publish လုပ်သည်။ ဥပမာအားဖြင့် synchronous controller/hardware component ပါသော စုံလင်သည့် synchronous ros2_control setup တွင် ``Command`` interface の data သည် hardware component များက hardware ကို command လုပ်ရန် အသုံးပြုသော command ဖြစ်သည်။
 
-All the registered variables are published over 3 topics: ``~/introspection_data/full``, ``~/introspection_data/names``, and ``~/introspection_data/values``.
-- The ``~/introspection_data/full`` topic publishes the full introspection data along with names and values in a single message. This can be useful to track or view variables and information from command line.
-- The ``~/introspection_data/names`` topic publishes the names of the registered variables. This topic contains the names of the variables registered. This is only published every time a variables is registered and unregistered.
-- The ``~/introspection_data/values`` topic publishes the values of the registered variables. This topic contains the values of the variables registered.
+Register လုပ်ထားသော variable အားလုံးကို topic သုံးခုဖြင့် publish လုပ်သည်။ ``~/introspection_data/full``, ``~/introspection_data/names`` နှင့် ``~/introspection_data/values`` ဖြစ်သည်။
+- ``~/introspection_data/full`` topic သည် full introspection data နှင့် name/value များကို message တစ်ခုထဲတွင် publish လုပ်သည်။ Command line မှ variable နှင့် အချက်အလက်များကို စောင့်ကြည့်ရန် အသုံးဝင်သည်။
+- ``~/introspection_data/names`` topic သည် register လုပ်ထားသော variable 名များကို publish လုပ်သည်။ Variable ကို register/unregister လုပ်သည့်အချိန်တိုင်းသာ publish လုပ်သည်။
+- ``~/introspection_data/values`` topic သည် register လုပ်ထားသော variable တန်ဖိုးများကို publish လုပ်သည်။
 
-The topics ``~/introspection_data/full`` and ``~/introspection_data/values`` are published on every update cycle asynchronously, provided that there is at least one subscriber to these topics (see :ref:`disabling_introspection` to turn this off).
+Subscriber အနည်းဆုံးတစ်ခုရှိပါက ``~/introspection_data/full`` နှင့် ``~/introspection_data/values`` topic များကို update cycle တိုင်းတွင် asynchronously publish လုပ်သည် (ပိတ်ရန် :ref:`disabling_introspection` ကို ကြည့်ပါ)။
 
-The topic ``~/introspection_data/full`` can be used to integrate with your custom visualization tools or to track the variables from the command line. The topic ``~/introspection_data/names`` and ``~/introspection_data/values`` are to be used for visualization tools like `PlotJuggler <https://github.com/PlotJuggler/PlotJuggler>`_ or `RQT plot <http://wiki.ros.org/rqt_plot>`_ to visualize the data.
+``~/introspection_data/full`` topic ကို custom visualization tool ပေါင်းစပ်ရန် သို့မဟုတ် command line မှ variable များကို စောင့်ကြည့်ရန် အသုံးပြုနိုင်သည်။ ``~/introspection_data/names`` နှင့် ``~/introspection_data/values`` topic များကို data visualization အတွက် `PlotJuggler <https://github.com/PlotJuggler/PlotJuggler>`_ သို့မဟုတ် `RQT plot <http://wiki.ros.org/rqt_plot>`_ ကဲ့သို့ tool များတွင် အသုံးပြုသည်။
 
 .. note::
-  If you have a high frequency of data, it is recommended to use the ``~/introspection_data/names`` and ``~/introspection_data/values`` topic. So, that the data transferred and stored is minimized.
+  Data frequency မြင့်ပါက ``~/introspection_data/names`` နှင့် ``~/introspection_data/values`` topic ကို အသုံးပြုရန် အကြံပြုသည်။ ထို့ကြောင့် လွှဲပြောင်းပြီး သိမ်းဆည်းရမည့် data အရေအတွက်ကို လျှော့နိုင်သည်။
 
 .. _monitoring_and_tuning:
 
-Along with the above introspection data, the ``controller_manager`` also publishes the statistics of the execution time and periodicity of the read and write cycles of the hardware components and the update cycle of the controllers. This is done by registering the statistics of these variables and publishing them on the ``~/statistics`` topic, a summary is also published to the ``/diagnostics`` topic.
+အထက်ဖော်ပြပါ introspection data အပြင် ``controller_manager`` သည် hardware component များ၏ read/write cycle execution time နှင့် periodicity တို့နှင့် controller များ၏ update cycle statistic များကိုလည်း publish လုပ်သည်။ ၎င်း variable statistic များကို register လုပ်ပြီး ``~/statistics`` topic တွင် publish လုပ်ပြီး အကျဉ်းချုပ်ကို ``/diagnostics`` topic တွင်လည်း publish လုပ်သည်။
 
-All the registered variables are published over 3 topics: ``~/statistics/full``, ``~/statistics/names``, and ``~/statistics/values``.
-- The ``~/statistics/full`` topic publishes the full introspection data along with names and values in a single message. This can be useful to track or view variables and information from command line.
-- The ``~/statistics/names`` topic publishes the names of the registered variables. This topic contains the names of the variables registered. This is only published every time a variables is registered and unregistered.
-- The ``~/statistics/values`` topic publishes the values of the registered variables. This topic contains the values of the variables registered.
+Register လုပ်ထားသော variable အားလုံးကို topic သုံးခုဖြင့် publish လုပ်သည်။ ``~/statistics/full``, ``~/statistics/names`` နှင့် ``~/statistics/values`` ဖြစ်သည်။
+- ``~/statistics/full`` topic သည် full introspection data နှင့် name/value များကို message တစ်ခုထဲတွင် publish လုပ်သည်။ Command line မှ variable နှင့် အချက်အလက်များကို စောင့်ကြည့်ရန် အသုံးဝင်သည်။
+- ``~/statistics/names`` topic သည် register လုပ်ထားသော variable 名များကို publish လုပ်သည်။ Variable ကို register/unregister လုပ်သည့်အချိန်တိုင်းသာ publish လုပ်သည်။
+- ``~/statistics/values`` topic သည် register လုပ်ထားသော variable တန်ဖိုးများကို publish လုပ်သည်။
 
-This topic is mainly used to introspect the behaviour of the realtime loops. This is very crucial for hardware that needs to meet strict deadlines and also to understand which component of the ecosystem is consuming more time in the realtime loop.
+ဤ topic ကို realtime loop の behavior ကို introspect လုပ်ရန် အဓိက အသုံးပြုသည်။ Deadline တင်းကျပ်စွာ မဖြည့်မရှောင်ပြုရသော hardware အတွက် အလွန်အရေးကြီးပြီး ecosystem အတွင်း မည်သည့် component က realtime loop တွင် အချိန်ပိုယူနေသည်ကို သိရှိရန်လည်း အသုံးဝင်သည်။
 
 .. _disabling_introspection:
 
-Disabling the publishing
+Publishing ကို ပိတ်ခြင်း
 =========================
 
-Copying the registered values in every cycle takes time in the realtime loop, and each publisher thread uses some CPU even without subscribers. On small targets, turn off what you don't need with the ``controller_manager`` parameters ``publish_introspection_data`` and ``publish_statistics``. Both are ``true`` by default and can only be set at startup.
+Cycle တိုင်းတွင် register လုပ်ထားသော တန်ဖိုးများကို ကူးယူခြင်းသည် realtime loop တွင် အချိန်ယူပြီး publisher thread တစ်ခုစီသည် subscriber မရှိသော်လည်း CPU အနည်းငယ် အသုံးပြုသည်။ Resource ကန့်သတ်ထားသော target များတွင် မလိုသောအရာကို ``controller_manager`` parameter ``publish_introspection_data`` နှင့် ``publish_statistics`` ဖြင့် ပိတ်နိုင်သည်။ ၎င်းနှစ်ခုစလုံး၏ default တန်ဖိုးသည် ``true`` ဖြစ်ပြီး startup တွင်သာ သတ်မှတ်နိုင်သည်။
 
 .. code-block:: yaml
 
@@ -44,26 +44,26 @@ Copying the registered values in every cycle takes time in the realtime loop, an
       publish_introspection_data: false  # ~/introspection_data topics
       publish_statistics: false          # ~/statistics topics
 
-The topics are still advertised, but nothing is published on them. The ``/diagnostics`` topic is not affected.
+Topic များသည် ထုတ်ပြန်ထားဆဲဖြစ်သော်လည်း မည်သည့် data ကိုမျှ publish မလုပ်ပါ။ ``/diagnostics`` topic ကို မထိခိုက်စေပါ။
 
-How to introspect internal variables of controllers and hardware components
+Controller နှင့် Hardware Component の Internal Variable များကို Introspect လုပ်နည်း
 ============================================================================
 
-Any member variable of a controller or hardware component can be registered for the introspection. It is very important that the lifetime of this variable exists as long as the controller or hardware component is available.
+Controller သို့မဟုတ် hardware component の member variable မည်သည့်တစ်ခုကိုမဆို introspection အတွက် register လုပ်နိုင်သည်။ Controller သို့မဟုတ် hardware component အသုံးပြုနိုင်သရွေ့ variable の lifetime လည်း ရှိနေရမည်မှာ အလွန်အရေးကြီးသည်။
 
 .. note::
-  If a variable's lifetime is not properly managed, it may be attempted to read, which in the worst case scenario will cause a segmentation fault.
+  Variable の lifetime ကို မမှန်ကန်စွာ စီမံပါက ဖတ်ရန် ကြိုးစားချိန်တွင် အဆိုးဆုံးအခြေအနေနှင့် segmentation fault ဖြစ်နိုင်သည်။
 
-How to register a variable for introspection
+Variable ကို Introspection အတွက် Register လုပ်နည်း
 ---------------------------------------------
 
-1. Include the necessary headers in the controller or hardware component header file.
+1. Controller သို့မဟုတ် hardware component header file တွင် လိုအပ်သော header များကို include လုပ်ပါ။
 
    .. code-block:: cpp
 
      #include <hardware_interface/introspection.hpp>
 
-2. Register the variable in the configure method of the controller or hardware component.
+2. Controller သို့မဟုတ် hardware component の configure method တွင် variable ကို register လုပ်ပါ။
 
    .. code-block:: cpp
 
@@ -77,41 +77,41 @@ How to register a variable for introspection
        ...
      }
 
-3. By default, the introspection of all the registered variables of the controllers and the hardware components is only activated, when they are active and it is deactivated when the controller or hardware component is deactivated.
+3. Default အားဖြင့် controller/hardware component の register လုပ်ထားသော variable အားလုံး၏ introspection ကို active ဖြစ်သည့်အခါသာ ဖွင့်ပြီး controller/hardware component ကို deactivate လုပ်သည့်အခါ ပိတ်သည်။
 
    .. note::
       If you want to keep the introspection active even when the controller or hardware component is not active, you can do that by calling ``this->enable_introspection(true)`` in the ``on_configure`` and ``on_deactivate`` method of the controller or hardware component after registering the variables.
 
-Types of entities that can be introspected
+Introspect လုပ်နိုင်သော Entity အမျိုးအစားများ
 -------------------------------------------
 
-- Any variable that can be cast to a double is suitable for registration.
-- A function that returns a value that can be cast to a double is also suitable for registration.
-- Variables of complex structures can be registered by having defined introspection for their every internal variable.
-- Introspection of custom types can be done by defining a `custom introspection function <https://github.com/pal-robotics/pal_statistics/blob/humble-devel/pal_statistics/include/pal_statistics/registration_utils.hpp>`_.
+- double သို့ cast လုပ်နိုင်သော variable မည်သည့်တစ်ခုမဆို register လုပ်ရန် သင့်တော်သည်။
+- double သို့ cast လုပ်နိုင်သော တန်ဖိုးကို ပြန်လည်ပေးသော function လည်း register လုပ်ရန် သင့်တော်သည်။
+- စာရင်းအင်းပုံစံရှိ variable များကို ၎င်းတို့၏ internal variable တိုင်းအတွက် introspection သတ်မှတ်ထားခြင်းဖြင့် register လုပ်နိုင်သည်။
+- Custom type の introspection ကို `custom introspection function <https://github.com/pal-robotics/pal_statistics/blob/humble-devel/pal_statistics/include/pal_statistics/registration_utils.hpp>`_ သတ်မှတ်ခြင်းဖြင့် လုပ်နိုင်သည်။
 
   .. note::
-    Registering the variables for introspection is not real-time safe. It is recommended to register the variables in the ``on_configure`` method only.
+    Variable များကို introspection အတွက် register လုပ်ခြင်းသည် real-time safe မဟုတ်ပါ။ Variable များကို ``on_configure`` method တွင်သာ register လုပ်ရန် အကြံပြုသည်။
 
 
 Data Visualization
 *******************
 
-Data can be visualized with any tools that display ROS topics, but we recommend `PlotJuggler <https://github.com/PlotJuggler/PlotJuggler>`_ for viewing high resolution live data, or data in bags.
+ROS topic များကို ပြသနိုင်သော tool မည်သည့်တစ်ခုမဆိုဖြင့် data ကို visualization လုပ်နိုင်သည်။ ထို့ကြားတွင် high-resolution live data သို့မဟုတ် bag data ကိုကြည့်ရန် `PlotJuggler <https://github.com/PlotJuggler/PlotJuggler>`_ ကို အကြံပြုသည်။
 
-1. Open ``PlotJuggler`` by running ``ros2 run plotjuggler plotjuggler`` from the command line.
+1. Command line မှ ``ros2 run plotjuggler plotjuggler`` လုပ်၍ ``PlotJuggler`` ကို ဖွင့်ပါ။
 
    .. image:: images/plotjuggler.png
       :alt: PlotJuggler
 
-2. Visualize the data by importing from the ros2bag file or subscribing to the ROS2 topics live with the ``ROS2 Topic Subscriber`` option under ``Streaming`` header.
+2. ros2bag file မှ import လုပ်ခြင်း သို့မဟုတ် ``Streaming`` header အောက်ရှိ ``ROS2 Topic Subscriber`` option ဖြင့် ROS2 topic ကို live subscribe လုပ်ခြင်းဖြင့် data ကို visualize လုပ်ပါ။
 
-3. Choose the topics ``~/introspection_data/names`` and ``~/introspection_data/values`` from the popup window.
+3. Popup window မှ topic ``~/introspection_data/names`` နှင့် ``~/introspection_data/values`` ကို ရွေးပါ။
 
    .. image:: images/plotjuggler_select_topics.png
       :alt: PlotJuggler Select Topics
 
-4. Then, select the variables that are of your interest and drag them to the plot.
+4. ထို့နောက် စိတ်ဝင်စားသော variable များကို ရွေးပြီး plot ထဲသို့ drag လုပ်ပါ။
 
    .. image:: images/plotjuggler_visualizing_data.png
       :alt: PlotJuggler Visualizing Data

@@ -5,21 +5,21 @@
 bicycle_steering_controller
 =============================
 
-This controller implements the kinematics with two axes and two wheels, where the wheel on one axis is fixed (traction/drive), and the wheel on the other axis is steerable.
+ဤ controller သည် axis နှစ်ခုနှင့် ဘီးနှစ်လုံးပါသော kinematics ကို အကောင်အထည်ဖော်သည်။ axis တစ်ခုရှိ ဘီးသည် fixed (traction/drive) ဘီးဖြစ်ပြီး အခြား axis ရှိ ဘီးသည် လှည့်နိုင်သည်။
 
-The controller expects to have one commanding joint for traction, and one commanding joint for steering.
-If your Ackermann steering vehicle uses differentials on axes, then you should probably use this controller since you can command only one traction velocity and steering angle for virtual wheels in the middle of the axes.
+controller တွင် traction အတွက် commanding joint တစ်ခုနှင့် steering အတွက် commanding joint တစ်ခု ပါရမည်။
+သင့် Ackermann steering ယာဉ်၏ axes များတွင် differentials အသုံးပြုလျှင် axis အလယ်ရှိ virtual wheels အတွက် traction velocity တစ်ခုနှင့် steering angle တစ်ခုသာ command လုပ်နိုင်သောကြောင့် ဤ controller ကို အသုံးပြုသင့်သည်။
 
-For more details on controller's execution and interfaces check the :ref:`Steering Controller Library <steering_controllers_library_userdoc>`.
+controller အလုပ်လည်ပတ်မှုနှင့် interfaces အကြောင်း အသေးစိတ်အတွက် :ref:`Steering Controller Library <steering_controllers_library_userdoc>` ကို ကြည့်ပါ။
 
 
 Parameters
 ,,,,,,,,,,,
 
-This controller uses the `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ to handle its parameters.
+ဤ controller သည် parameters များကို စီမံရန် `generate_parameter_library <https://github.com/PickNikRobotics/generate_parameter_library>`_ ကို အသုံးပြုသည်။
 
-For an exemplary parameterization see the ``test`` folder of the controller's package.
+parameterization နမူနာအတွက် controller ပါကေ့၏ ``test`` ဖိုင်တွဲကို ကြည့်ပါ။
 
-Additionally to the parameters of the :ref:`Steering Controller Library <doc/ros2_controllers/steering_controllers_library/doc/userdoc:parameters>`, this controller adds the following parameters:
+:ref:`Steering Controller Library <doc/ros2_controllers/steering_controllers_library/doc/userdoc:parameters>` parameters များအပြင် ဤ controller သည် အောက်ပါ parameters များကိုလည်း ထပ်မံပေးသည်-
 
 .. generate_parameter_library_details:: ../src/bicycle_steering_controller.yaml

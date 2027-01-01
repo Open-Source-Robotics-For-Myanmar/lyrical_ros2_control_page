@@ -3,42 +3,42 @@
 .. _ros2_control_demos_example_16_userdoc:
 
 ********************************
-DiffBot with Chained Controllers
+Chain ချထားသော Controller များပါသော DiffBot
 ********************************
 
-This example shows how to create chained controllers using diff_drive_controller and pid_controllers to control a differential drive robot. It extends *example_2*. If you haven't already, you can find the instructions for *example_2* in :ref:`ros2_control_demos_example_2_userdoc`. It is recommended to follow the steps given in that tutorial first before proceeding with this one.
+diff_drive_controller နှင့် pid_controllers အသုံးပြု၍ differential drive စက်ရုပ်ကို ထိန်းချုပ်သော chain controller များ ဖန်တီးနည်းကို ဤဥပမာက ပြသသည်။ ၎င်းသည် *example_2* ကို တိုးချဲ့ထားခြင်းဖြစ်သည်။ မဖတ်ရသေးပါက *example_2* အတွက် ညွှန်ကြားချက်များကို :ref:`ros2_control_demos_example_2_userdoc` တွင် ရှာဖွေနိုင်သည်။ ဤဥပမာမစမီ ထိုသင်တန်းရှိ အဆင့်များကို အရင်လိုက်နာရန် အကြံပြုသည်။
 
-This example demonstrates controller chaining as described in :ref:`controller_chaining`. The control chain flows from the diff_drive_controller through two PID controllers to the DiffBot hardware. The diff_drive_controller converts desired robot twist into wheel velocity commands, which are then processed by the PID controllers to directly control the wheel velocities. Additionally, this example shows how to enable the feedforward mode for the PID controllers.
+ဤဥပမာသည် :ref:`controller_chaining` တွင် ဖော်ပြထားသည့် controller chaining ကို ပြသသည်။ Control chain က diff_drive_controller မှ PID controller နှစ်ခုကိုဖြတ်၍ DiffBot hardware သို့ စီးဆင်းသည်။ diff_drive_controller က လိုချင်သော စက်ရုပ် twist ကို wheel velocity command များသို့ ပြောင်းလဲပြီး PID controller များက wheel velocity များကို တိုက်ရိုက်ထိန်းချုပ်ရန် ထပ်ဆင့်လုပ်ဆောင်သည်။ ထို့ပြင် PID controller များအတွက် feedforward mode ကို မည်သို့ဖွင့်မည်ကိုလည်း ပြသသည်။
 
-Furthermore, this example shows how to use plotjuggler to visualize the controller states.
+ဤဥပမာသည် controller state များကို မြင်ယောင်ဖော်ရန် plotjuggler ကို မည်သို့အသုံးပြုမည်ကိုလည်း ပြသသည်။
 
-The *DiffBot* URDF files can be found in ``description/urdf`` folder.
+*DiffBot* URDF ဖိုင်များကို ``description/urdf`` ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To start *DiffBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+1. *DiffBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_16 diffbot.launch.py
 
-  The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-  In the starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-  This excessive printing is only added for demonstration. In general, printing to the terminal should be avoided as much as possible in a hardware interface implementation.
+  launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်ကာ *RViz* ကို ဖွင့်သည်။
+  စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာရှိမည်။
+  ထိုထုတ်ယူမှုများကို demo အတွက်သာ ထည့်ထားခြင်းဖြစ်သည်။ hardware interface implementation တွင် terminal သို့ ထုတ်ယူခြင်းကို အတတ်နိုင်ဆုံး ရှောင်သင့်သည်။
 
-  If you can see an orange box in *RViz* everything has started properly. Let's introspect the control system before moving *DiffBot*.
+  *RViz* တွင် လိမ္မော်ရောင်အိမ်ရာမြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။ *DiffBot* မရွေ့မီ control system ကို စစ်ဆေးကြပါစို့။
 
-2. Check controllers
+2. controller များကို စစ်ဆေးပါ-
 
   .. code-block:: shell
 
     ros2 control list_controllers
 
-  You should get
+  အောက်ပါအတိုင်း ရမည်-
 
   .. code-block:: shell
 
@@ -47,13 +47,13 @@ Tutorial steps
     pid_controller_right_wheel_joint pid_controller/PidController                   active
     pid_controller_left_wheel_joint  pid_controller/PidController                   active
 
-3. Check the hardware interface loaded by opening another terminal and executing
+3. terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface ကို စစ်ဆေးပါ-
 
   .. code-block:: shell
 
     ros2 control list_hardware_interfaces
 
-  You should get
+  အောက်ပါအတိုင်း ရမည်-
 
   .. code-block:: shell
 
@@ -73,17 +73,17 @@ Tutorial steps
       right_wheel_joint/velocity
 
 
-  The ``[claimed]`` marker on command interfaces means that a controller has access to command *DiffBot*. There are two ``[claimed]`` interfaces from pid_controller, one for left wheel and one for right wheel. These interfaces are referenced by diff_drive_controller. By referencing them, diff_drive_controller can send commands to these interfaces. If you see these, we've successfully chained the controllers.
+  command interface ရှိ ``[claimed]`` marker က controller တွင် *DiffBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။ pid_controller မှ left wheel နှင့် right wheel အတွက် ``[claimed]`` interface နှစ်ခုရှိသည်။ ထို interface များကို diff_drive_controller က ရည်ညွှန်းထားသည်။ ထို့ကြောင့် diff_drive_controller က ထို interface များသို့ command ပို့နိုင်သည်။ ထိုအရာများ မြင်ရပါက controller chaining အောင်မြင်သွားပြီဖြစ်သည်။
 
-  There are also two ``[unclaimed]`` interfaces from diff_drive_controller, one for angular velocity and one for linear velocity. These are provided by the diff_drive_controller because it is chainable. You can ignore them since we don't use them in this example.
+  diff_drive_controller မှ angular velocity နှင့် linear velocity အတွက် ``[unclaimed]`` interface နှစ်ခုလည်းရှိသည်။ chainable ဖြစ်သောကြောင့် diff_drive_controller က ထို interface များကို ပေးထားခြင်းဖြစ်သည်။ ဤဥပမာတွင် အသုံးမပြုသဖြင့် လျစ်လျူရှုနိုင်သည်။
 
-4. To see the pid_controller in action, let's subscribe to the controller_state topic, e.g. pid_controller_left_wheel_joint/controller_state topic.
+4. pid_controller လုပ်ဆောင်မှုကို ကြည့်ရန် controller_state topic ကို subscribe လုပ်ပါ၊ ဥပမာ pid_controller_left_wheel_joint/controller_state topic။
 
   .. code-block:: shell
 
     ros2 topic echo /pid_controller_left_wheel_joint/controller_state
 
-5. Now we are ready to send a command to move the robot. Send a command to *Diff Drive Controller* by opening another terminal and executing
+5. စက်ရုပ်ကို ရွေ့ရန် command ပို့ရန် အသင့်ဖြစ်ပြီ။ terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ *Diff Drive Controller* သို့ command ပို့ပါ-
 
   .. code-block:: shell
 
@@ -99,9 +99,9 @@ Tutorial steps
           y: 0.0
           z: 1.0"
 
-  You should now see robot is moving in circles in *RViz*.
+  *RViz* တွင် စက်ရုပ်သည် အဝိုင်းပတ်ရွေ့နေသည်ကို မြင်ရမည်။
 
-6. In the terminal where launch file is started, you should see the commands being sent to the wheels and how they are gradually stabilizing to the target velocity similar to following output.
+6. launch file စတင်ထားသော terminal တွင် wheel များသို့ ပေးပို့သော command များနှင့် ပန်းတိုင် velocity သို့ တဖြည်းဖြည်း တည်ငြိမ်သွားပုံကို အောက်ပါ output နှင့်အလားတူ မြင်ရမည်-
 
   .. code-block:: shell
 
@@ -119,7 +119,7 @@ Tutorial steps
     [ros2_control_node-1] 	command 52.27 for 'left_wheel_joint/velocity'!
 
 
-7. Let's go back to the terminal where we subscribed to the controller_state topic and see the changing states.
+7. controller_state topic ကို subscribe လုပ်ထားသော terminal သို့ ပြန်သွားပြီး ပြောင်းလဲနေသော state များကို ကြည့်ပါ။
 
   .. code-block:: shell
 
@@ -155,31 +155,31 @@ Tutorial steps
       output: 32.090205119481226
 
 
-Visualize the convergence of DiffBot's wheel velocities and commands
+DiffBot wheel velocity နှင့် command များ၏ convergence ကို မြင်ယောင်ဖော်ခြင်း
 ---------------------------------------------------------------------
 
-In the section below, we will use *plotjuggler* to observe the convergence of DiffBot's wheel velocities and commands from PID controllers.
+အောက်ပါအပိုင်းတွင် PID controller များမှ DiffBot wheel velocity နှင့် command များ၏ convergence ကို ကြည့်ရန် *plotjuggler* ကို အသုံးပြုမည်။
 
-*plotjuggler* is an open-source data visualization tool and widely embraced by ROS2 community. If you don't have it installed, you can find the instructions from `plotjuggler website <https://github.com/facontidavide/PlotJuggler>`__.
+*plotjuggler* သည် open-source data visualization tool ဖြစ်ပြီး ROS2 community မှ ကျယ်ပြန့်စွာ အသုံးပြုသည်။ ထည့်သွင်းထားခြင်းမရှိပါက `plotjuggler website <https://github.com/facontidavide/PlotJuggler>`__ တွင် ညွှန်ကြားချက်များ ရှာဖွေနိုင်သည်။
 
 
-Before we proceed, we stop all previous steps from terminal and start from the beginning.
+ရှေ့မဆက်မီ terminal မှ ယခင်အဆင့်များကို ရပ်ပြီး အစမှ ပြန်စပါ။
 
-1. To start *DiffBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+1. *DiffBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_16 diffbot.launch.py
 
-  Like before, if you can see an orange box in *RViz*, everything has started properly.
+  ယခင်အတိုင်း *RViz* တွင် လိမ္မော်ရောင်အိမ်ရာမြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
 
-2. To start the plotjuggler with a provided layout file(plotjuggler.xml), open another terminal and run following command.
+2. ပေးထားသော layout ဖိုင် (plotjuggler.xml) ဖြင့် plotjuggler ကို စတင်ရန် terminal အသစ်ဖွင့်ပြီး အောက်ပါ command ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 run plotjuggler plotjuggler --layout $(ros2 pkg prefix ros2_control_demo_example_16 --share)/config/plotjuggler.xml
 
-  After this, you will see a few dialogs popping up. For example:
+  ထို့နောက် dialog များအနည်းငယ် ပေါ်လာမည်။ ဥပမာ-
 
   .. code-block:: shell
 
@@ -187,36 +187,36 @@ Before we proceed, we stop all previous steps from terminal and start from the b
 
     ROS2 Topic Subscriber
 
-  Click 'Yes' for the first dialog and 'OK" to the following two dialogs, then you will see the plotjuggler window.
+  ပထမ dialog တွင် 'Yes' နှင့် နောက်တစ်ဆင့် dialog နှစ်ခုတွင် 'OK' ကိုနှိပ်ပါက plotjuggler window ပေါ်လာမည်။
 
-3. From the plotjuggler, you can see the controllers' states and commands being plotted, similar to following figure. From the figure, the DiffBot's wheel velocities and commands from PID controllers are converged to the target velocity fairly quickly.
+3. plotjuggler မှ controller state နှင့် command များကို အောက်ပါပုံနှင့်အလားတူ plot လုပ်ပြထားသည်ကို တွေ့ရမည်။ ပုံအရ DiffBot wheel velocity နှင့် PID controller command များသည် ပန်းတိုင် velocity သို့ အလွန်မြန်ဆန်စွာ convergence ဖြစ်သည်။
 
   .. image:: diffbot_velocities.png
     :width: 400
-    :alt: Plotjuggler visualization of DiffBot velocities and commands
+    :alt: DiffBot ၏ velocity နှင့် command များကို PlotJuggler ဖြင့် မြင်ယောင်ပြသထားပုံ
 
-4. Change the ``gains`` in the ``diffbot_chained_controllers.yaml`` file with some different values, repeat above steps and observe its effect to the pid_controller commands. For example, to change the ``feedforward_gain`` of the right wheel to 0.50, you can use the following command:
+4. ``diffbot_chained_controllers.yaml`` ဖိုင်ရှိ ``gains`` ကို တန်ဖိုးများပြောင်းပြီး အထက်ပါအဆင့်များကို ထပ်လုပ်ကာ pid_controller command များအပေါ် အကျိုးသက်ရောက်မှုကို ကြည့်ပါ။ ဥပမာ right wheel ရှိ ``feedforward_gain`` ကို 0.50 သို့ ပြောင်းရန် အောက်ပါ command ကို အသုံးပြုနိုင်သည်-
 
   .. code-block:: shell
 
     ros2 param set /pid_controller_right_wheel_joint gains.right_wheel_joint.feedforward_gain 0.50
 
 
-Files used for this demo
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `diffbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/bringup/launch/diffbot.launch.py>`__
-* Controllers yaml: `diffbot_chained_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/bringup/config/diffbot_chained_controllers.yaml>`__
-* URDF file: `diffbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/description/urdf/diffbot.urdf.xacro>`__
+* Launch ဖိုင်: `diffbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/bringup/launch/diffbot.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `diffbot_chained_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/bringup/config/diffbot_chained_controllers.yaml>`__
+* URDF ဖိုင်: `diffbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/description/urdf/diffbot.urdf.xacro>`__
 
-  * Description: `diffbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/urdf/diffbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `diffbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/urdf/diffbot_description.urdf.xacro>`__
   * ``ros2_control`` tag: `diffbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/description/ros2_control/diffbot.ros2_control.xacro>`__
 
-* RViz configuration: `diffbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/rviz/diffbot.rviz>`__
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `diffbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/rviz/diffbot.rviz>`__
 
-* Hardware interface plugin: `diffbot_system.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/hardware/diffbot_system.cpp>`__
+* ဟာ့ဒ်ဝဲ interface plugin: `diffbot_system.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_16/hardware/diffbot_system.cpp>`__
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`

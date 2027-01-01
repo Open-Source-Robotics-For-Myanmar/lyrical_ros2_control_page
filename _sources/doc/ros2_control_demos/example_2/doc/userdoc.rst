@@ -6,68 +6,68 @@
 DiffBot
 *********
 
-*DiffBot*, or ''Differential Mobile Robot'', is a simple mobile base with differential drive.
-The robot is basically a box moving according to differential drive kinematics.
+*DiffBot* (''Differential Mobile Robot'') သည် differential drive ပါသော ရိုးရှင်းသော mobile base ဖြစ်သည်။
+စက်ရုပ်သည် differential drive kinematics အတိုင်း ရွေ့လျားသော အိမ်ရာတစ်ခုပုံသဏ္ဍာန် ဖြစ်သည်။
 
-For *example_2*, the hardware interface plugin is implemented having only one interface.
+*example_2* အတွက် hardware interface plugin တွင် interface တစ်ခုသာ ပါဝင်အကောင်အထည်ဖော်ထားသည်။
 
-* The communication is done using proprietary API to communicate with the robot control box.
-* Data for all joints is exchanged at once.
+* ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။
+* joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။
 
-The *DiffBot* URDF files can be found in ``description/urdf`` folder.
+*DiffBot* URDF ဖိုင်များကို ``description/urdf`` ဖိုင်တွဲတွင် တွေ့နိုင်သည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-This demo shows also how you can use custom controller manager name and simplify your configuration. Besided that provides also ``.launch.xml`` version of the launch file to directly compare it with the ``.launch.py`` version.
+ဤ demo တွင် custom controller manager name အသုံးပြုပြီး configuration ကို ရိုးရှင်းစွာ မည်သို့လုပ်ရမည်ကိုလည်း ပြသသည်။ ထို့ပြင် ``.launch.py`` ဗားရှင်းနှင့် တိုက်ရိုက်နှိုင်းယှဉ်နိုင်ရန် launch file အတွက် ``.launch.xml`` ဗားရှင်းကိုလည်း ပေးထားသည်။
 
-You can rename the ``controller_manager`` node, e.g., when want to separate the hardware management on the same machine. Check the ``launch.py`` to see the name set to default name and ``launch.xml`` to see how to set a custom name.
+တူညီသော machine ပေါ်တွင် hardware စီမံခန့်ခွဲမှုကို ခွဲထုတ်လိုသည့်အခါ စသည်ဖြင့် ``controller_manager`` node ကို အမည်ပြောင်းနိုင်သည်။ default name သတ်မှတ်နည်းကို ``launch.py`` တွင်လည်းကောင်း၊ custom name သတ်မှတ်နည်းကို ``launch.xml`` တွင်လည်းကောင်း ကြည့်ပါ။
 
    .. code-block:: shell
 
     ros2 node list | grep diffbot
 
-   You should see the manager ``/my_diffbot_manager`` and the hardware node ``/diffbot`` (or similar, based on your URDF name).
+   manager ``/my_diffbot_manager`` နှင့် hardware node ``/diffbot`` (သို့မဟုတ် URDF name အပေါ်မူတည်၍ တူညီသောအမည်) ကို မြင်ရမည်။
 
-**Configuration Note**:
-The ``diffbot_controllers.yaml`` file demonstrates that you do not need to nest controller parameters under a ``controller_manager`` namespace. Since the spawner loads parameters directly for each controller, the YAML file can simply list the controllers at the root level. This makes the configuration more flexible and easier to reuse.
+**Configuration မှတ်ချက်**:
+``diffbot_controllers.yaml`` ဖိုင်သည် controller parameter များကို ``controller_manager`` namespace အောက်တွင် nest မလုပ်ရကြောင်း ပြသသည်။ spawner သည် controller တစ်ခုစီအတွက် parameter များကို တိုက်ရိုက်ဖွင့်တင်သဖြင့် YAML ဖိုင်တွင် controller များကို root level တွင် ရိုးရှင်းစွာ စာရင်းပြုနိုင်သည်။ ၎င်းက configuration ကို ပိုမိုပြောင်းလွယ်ပြင်လွယ်ပြီး ပြန်အသုံးပြုရပိုလွယ်စေသည်။
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *DiffBot* description is working properly use following launch commands
+1. *DiffBot* ဖော်ပြချက် ကောင်းစွာလုပ်ဆောင်နေကြောင်း စစ်ရန် အောက်ပါ launch command ကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_2 view_robot.launch.py
 
    .. warning::
-    Getting the following output in terminal is OK: ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``.
-    This happens because ``joint_state_publisher_gui`` node need some time to start.
+    Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``။
+    ၎င်းသည် ``joint_state_publisher_gui`` node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။
 
    .. image:: diffbot.png
     :width: 400
-    :alt: Differential Mobile Robot
+    :alt: Differential drive အသုံးပြုသော မိုဘိုင်းစက်ရုပ်
 
-2. To start *DiffBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+2. *DiffBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_2 diffbot.launch.py
 
-   The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-   In the starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-   This excessive printing is only added for demonstration. In general, printing to the terminal should be avoided as much as possible in a hardware interface implementation.
+   launch file က စက်ရုပ် hardware၊ controller များကို ဖွင့်တင်ပြီး စတင်ကာ *RViz* ကို ဖွင့်သည်။
+   စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာရှိမည်။
+   အပိုထုတ်ယူမှုကို demo အတွက်သာ ထည့်ထားခြင်းဖြစ်သည်။ hardware interface implementation တွင် terminal ထုတ်ယူခြင်းကို အတတ်နိုင်ဆုံး ရှောင်သင့်သည်။
 
-   If you can see an orange box in *RViz* everything has started properly.
-   Still, to be sure, let's introspect the control system before moving *DiffBot*.
+   *RViz* တွင် လိမ္မော်ရောင်အိမ်ရာမြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
+   သေချာစေရန် *DiffBot* မရွေ့မီ control system ကို စစ်ဆေးကြပါစို့။
 
-3. Check if the hardware interface loaded properly, by opening another terminal and executing
+3. terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_hardware_interfaces
 
-   You should get
+   အောက်ပါအတိုင်း ရမည်-
 
    .. code-block:: shell
 
@@ -80,24 +80,24 @@ Tutorial steps
           right_wheel_joint/position
           right_wheel_joint/velocity
 
-   The ``[claimed]`` marker on command interfaces means that a controller has access to command *DiffBot*.
+   command interface ရှိ ``[claimed]`` marker က controller တွင် *DiffBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-   Furthermore, we can see that the command interface is of type ``velocity``, which is typical for a differential drive robot.
+   ထို့ပြင် ယင်း command interface က differential drive စက်ရုပ်တွင် ပုံမှန်ဖြစ်သော ``velocity`` အမျိုးအစားဖြစ်ကြောင်း တွေ့ရသည်။
 
-4. Check if controllers are running
+4. controller များ လုပ်ဆောင်နေကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_controllers
 
-   You should get
+   အောက်ပါအတိုင်း ရမည်-
 
    .. code-block:: shell
 
     diffbot_base_controller[diff_drive_controller/DiffDriveController] active
     joint_state_broadcaster[joint_state_broadcaster/JointStateBroadcaster] active
 
-5. If everything is fine, now you can send a command to *Diff Drive Controller* using ROS 2 CLI interface:
+5. အားလုံးပုံမှန်ပါက ROS 2 CLI interface ဖြင့် *Diff Drive Controller* သို့ command ပို့နိုင်သည်-
 
    .. code-block:: shell
 
@@ -113,8 +113,8 @@ Tutorial steps
           y: 0.0
           z: 1.0"
 
-   You should now see an orange box circling in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started.
+   *RViz* တွင် လိမ္မော်ရောင်အိမ်ရာ အဝိုင်းပတ်ရွေ့နေသည်ကို မြင်ရမည်။
+   launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည်။
 
    .. code-block:: shell
 
@@ -122,13 +122,13 @@ Tutorial steps
     [ros2_control_node-1]   command 43.33 for 'left_wheel_joint'!
     [ros2_control_node-1]   command 50.00 for 'right_wheel_joint'!
 
-6. Let's introspect the ros2_control hardware component. Calling
+6. ros2_control hardware component ကို စစ်ဆေးကြပါစို့။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 control list_hardware_components
 
-  should give you
+  အောက်ပါအတိုင်း ရမည်-
 
   .. code-block:: shell
 
@@ -141,22 +141,19 @@ Tutorial steps
                     left_wheel_joint/velocity [available] [claimed]
                     right_wheel_joint/velocity [available] [claimed]
 
-  This shows that the custom hardware interface plugin is loaded and running. If you work on a real
-  robot and don't have a simulator running, it is often faster to use the ``mock_components/GenericSystem``
-  hardware component instead of writing a custom one. Stop the launch file and start it again with
-  an additional parameter
+  ၎င်းသည် custom hardware interface plugin ကို ဖွင့်တင်ပြီး လုပ်ဆောင်နေကြောင်း ပြသည်။ စက်ရုပ်အစစ်တစ်လုံးကို simulator မလုပ်ဆောင်ဘဲ အသုံးပြုသည့်အခါ custom hardware မရေးဘဲ ``mock_components/GenericSystem`` hardware component ကို အသုံးပြုခြင်းက များသောအားဖြင့် ပိုမြန်သည်။ launch file ကို ရပ်ပြီး parameter ထပ်တိုး၍ ထပ်မံစတင်ပါ-
 
   .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_2 diffbot.launch.py use_mock_hardware:=True
 
-  Calling
+  အောက်ပါတို့ကို လုပ်ဆောင်ပါ-
 
   .. code-block:: shell
 
     ros2 control list_hardware_components
 
-  now should give you
+  ယခု အောက်ပါအတိုင်း ရမည်-
 
   .. code-block:: shell
 
@@ -169,8 +166,7 @@ Tutorial steps
                 left_wheel_joint/velocity [available] [claimed]
                 right_wheel_joint/velocity [available] [claimed]
 
-  You see that a different plugin was loaded. Having a look into the `diffbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/ros2_control/diffbot.ros2_control.xacro>`__, one can find the
-  instructions to load this plugin together with the parameter ``calculate_dynamics``.
+  plugin တစ်မျိုးကို ဖွင့်တင်ထားသည်ကို တွေ့ရမည်။ `diffbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/ros2_control/diffbot.ros2_control.xacro>`__ တွင် plugin ကို ``calculate_dynamics`` parameter နှင့်အတူ ဖွင့်တင်နည်းကို ရှာဖွေနိုင်သည်။
 
   .. code-block:: xml
 
@@ -179,35 +175,33 @@ Tutorial steps
       <param name="calculate_dynamics">true</param>
     </hardware>
 
-  This enables the integration of the velocity commands to the position state interface, which can be
-  checked by means of ``ros2 topic echo /joint_states``: The position values are increasing over time if the robot is moving.
-  You now can test the setup with the commands from above, it should work identically as the custom hardware component plugin.
+  ၎င်းသည် velocity command များကို position state interface သို့ ပေါင်းစည်းခွင့်ပေးသည်။ စက်ရုပ်ရွေ့နေပါက position တန်ဖိုးများ အချိန်နှင့်အမျှ တိုးလာကြောင်း ``ros2 topic echo /joint_states`` ဖြင့် စစ်နိုင်သည်။
+  အထက်ပါ command များဖြင့် setup ကို ယခု စမ်းသပ်နိုင်ပြီး custom hardware component plugin နှင့် တူညီစွာ လုပ်ဆောင်မည်။
 
-  Another parameter of ``mock_components/GenericSystem`` is ``disable_commands``.
-  When set to ``true``, the hardware plugin stops mirroring commanded values to the state interfaces.
-  This simulates a disconnected driver scenario — commands are sent to the hardware successfully,
-  but no feedback signal is received back, as would happen with a broken encoder cable or a dropped network connection.
+  ``mock_components/GenericSystem`` ရှိ နောက် parameter တစ်ခုမှာ ``disable_commands`` ဖြစ်သည်။
+  ``true`` သတ်မှတ်ပါက hardware plugin က command တန်ဖိုးများကို state interface များသို့ mirror မလုပ်တော့ပါ။
+  ၎င်းသည် driver ချိတ်ဆက်မထားသော အခြေအနေကို simulation ပြုသည်—command ပို့နိုင်သော်လည်း encoder cable ကျိုးခြင်း သို့မဟုတ် network ပြတ်ခြင်းကဲ့သို့ feedback signal ပြန်မရပါ။
 
-  Stop the launch file and restart with an additional parameter:
+  launch file ကို ရပ်ပြီး parameter ထပ်တိုး၍ ပြန်စတင်ပါ-
 
   .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_2 diffbot.launch.py use_mock_hardware:=True disable_commands:=True
 
-  Send velocity commands as before. Then check joint states:
+  ယခင်အတိုင်း velocity command ပို့ပါ။ ထို့နောက် joint state များကို စစ်ပါ-
 
   .. code-block:: shell
 
     ros2 topic echo /joint_states
 
-  You will notice that the position and velocity values **do not change** over time, even though commands are actively being published.
-  This is confirmed by the warning in the controller manager terminal:
+  command များ active ဖြစ်စွာ ထုတ်ပြန်နေသော်လည်း position နှင့် velocity တန်ဖိုးများ အချိန်နှင့်အမျှ **ပြောင်းလဲမနေ**ကြောင်း တွေ့ရမည်။
+  controller manager terminal ရှိ warning ဖြင့် ၎င်းကို အတည်ပြုသည်-
 
   .. code-block:: shell
 
     [ros2_control_node-1] [WARN] [...] [controller_manager.hardware_component.system.DiffBot]: Command propagation is disabled - no values will be returned!
 
-  The relevant configuration in `diffbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/ros2_control/diffbot.ros2_control.xacro>`__ is:
+  ဆက်စပ် configuration ကို `diffbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/ros2_control/diffbot.ros2_control.xacro>`__ တွင် တွေ့ရသည်-
 
   .. code-block:: xml
 
@@ -217,24 +211,24 @@ Tutorial steps
       <param name="disable_commands">true</param>
     </hardware>
 
-  More information on mock_components can be found in the :ref:`ros2_control documentation <mock_components_userdoc>`.
+  mock_components အကြောင်း ပိုမိုသိလိုပါက :ref:`ros2_control documentation <mock_components_userdoc>` တွင် ကြည့်ပါ။
 
-Files used for this demos
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `diffbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/bringup/launch/diffbot.launch.py>`__
-* Controllers yaml: `diffbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/bringup/config/diffbot_controllers.yaml>`__
-* URDF file: `diffbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/urdf/diffbot.urdf.xacro>`__
+* Launch ဖိုင်: `diffbot.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/bringup/launch/diffbot.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `diffbot_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/bringup/config/diffbot_controllers.yaml>`__
+* URDF ဖိုင်: `diffbot.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/urdf/diffbot.urdf.xacro>`__
 
-  * Description: `diffbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/urdf/diffbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `diffbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/urdf/diffbot_description.urdf.xacro>`__
   * ``ros2_control`` tag: `diffbot.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/description/ros2_control/diffbot.ros2_control.xacro>`__
 
-* RViz configuration: `diffbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/rviz/diffbot.rviz>`__
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `diffbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/diffbot/rviz/diffbot.rviz>`__
 
-* Hardware interface plugin: `diffbot_system.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/hardware/diffbot_system.cpp>`__
+* ဟာ့ဒ်ဝဲ interface plugin: `diffbot_system.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_2/hardware/diffbot_system.cpp>`__
 
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`

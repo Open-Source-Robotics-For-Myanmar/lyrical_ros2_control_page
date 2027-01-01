@@ -2,7 +2,7 @@
 
 control_toolbox
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-This package contains several C++ classes and filter plugins useful in writing controllers.
+ဤပက်ကေ့ချ်တွင် controller များ ရေးသားရာတွင် အသုံးဝင်သည့် C++ class အချို့နှင့် filter plugin များ ပါဝင်သည်။
 
 .. include:: ../control_toolbox/doc/control_toolbox.md
    :parser: myst_parser.sphinx_

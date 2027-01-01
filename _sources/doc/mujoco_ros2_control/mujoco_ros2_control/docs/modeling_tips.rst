@@ -1,101 +1,100 @@
-Tips for Modeling Complex Geometries
+ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ
 =====================================
 
-General tips for modeling complex geometries in MuJoCo.
-These lessons learned are largely based on use cases explored within the NASA Johnson Space Center
+MuJoCo တွင် ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မော်ဒယ်ပြုလုပ်ရာ၌ ယေဘုယျ အကြံပြုချက်များ။
+ဤအတွေ့အကြုံများသည် NASA Johnson Space Center အတွင်း စူးစမ်းခဲ့သော အသုံးပြုမှုအခြေအနေနှင့်
 `iMETRO facility <https://github.com/NASA-JSC-Robotics/iMETRO>`_.
 
 .. _object-urdfs:
 
-Object URDFs
+Object URDF များ
 ------------
 
-It is helpful to create a URDF to combine an object's sub-parts and keep these object URDFs in an environment/mockups package.
+အရာဝတ္ထုတစ်ခု၏ ခွဲစိတ်ပိုင်းများကို ပေါင်းစည်းရန် URDF တစ်ခု ဖန်တီး၍ ၎င်း object URDF များကို environment/mockups ပက်ကေ့ဂျ်တွင် သိမ်းဆည်းထားခြင်းသည် အထောက်အကူဖြစ်သည်။
 
-Having the object URDFs will make it easier to convert these objects to MJCFs later, as described in the
+object URDF များရှိပါက ဤအရာဝတ္ထုများကို နောက်ပိုင်းတွင် MJCF အဖြစ် ပြောင်းလဲရာ၌ ပိုမိုလွယ်ကူစေမည်။ အသေးစိတ်ကို
 :doc:`MJCF conversion documentation <tools>`.
 
-STL File Type
+STL ဖိုင်အမျိုးအစား
 -------------
 
-STLs come in two types: ASCII and binary.
-CAD can export both types of STL, but RViz can only read binary STL files.
-ASCII STL files can be converted to binary using the Python command line tool
+STL တွင် ASCII နှင့် binary ဟူ၍ နှစ်မျိုးရှိသည်။
+CAD သည် STL နှစ်မျိုးစလုံးကို ထုတ်ယူနိုင်သော်လည်း RViz က binary STL ဖိုင်များကိုသာ ဖတ်နိုင်သည်။
+ASCII STL ဖိုင်များကို Python command line tool အောက်ပါ
 `stlconverter <https://pypi.org/project/stlconverter/>`_.
 
-Interactions with Convex Hulls in MuJoCo
+MuJoCo တွင် Convex Hull နှင့် အပြန်အလှန်တုံ့ပြန်မှု
 -----------------------------------------
 
-Determining how to model complex geometries depends on how the robot (or anything in the simulation) will interact with the objects.
-When the STL files exported from CAD are run through the :doc:`conversion process <tools>`, MuJoCo draws convex hulls for collision checking around the model.
-If an object is modeled as a singular asset, the convex hull will prevent the robot from interacting with any meaningful features of the object.
-Instead, objects should be modeled as separate sub-parts that are brought together in the `Object URDFs`_ section.
+ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မည်သို့မော်ဒယ်ပြုရမည်ကို ဆုံးဖြတ်ရာတွင် robot (သို့မဟုတ် simulation 内ရှိ အခြားအရာ) က အရာဝတ္ထုများနှင့် မည်သို့တုံ့ပြန်မည်ကို မူတည်သည်။
+CAD မှ ထုတ်ယူသော STL ဖိုင်များကို :doc:`ပြောင်းလဲမှုလုပ်ငန်းစဉ် <tools>` မှတစ်ဆင့် လုပ်ဆောင်သည့်အခါ MuJoCo က မော်ဒယ်ပတ်ပတ်လည်တွင် collision စစ်ဆေးရန် convex hull များ ရေးဆွဲသည်။
+အရာဝတ္ထုကို တစ်ခုတည်းသော asset အဖြစ် မော်ဒယ်ပြုလုပ်ပါက convex hull က robot ကို အရာဝတ္ထု၏ အဓိပ္ပါယ်ရှိသော ပိုင်းများနှင့် တုံ့ပြန်မှုကို ကန့်သတ်မည်။
+အစား အရာဝတ္ထုများကို `Object URDFs`_ အပိုင်းတွင် ပေါင်းစည်းထားသော သီးခြား sub-part များအဖြစ် မော်ဒယ်ပြုလုပ်သင့်သည်။
 
-We can see an example of how a low-fidelity lunar habitat concept is modeled in MuJoCo.
+အောက်ပါအရာမှာ low-fidelity lunar habitat concept ကို MuJoCo တွင် မည်သို့မော်ဒယ်ပြုထားသည်ကို ပြသသည်။
 
 .. warning::
 
-   This depiction of a lunar habitat concept does not constitute an official design or official endorsement, either expressed or implied, by NASA.
+လunar habitat concept ကို ဤသို့ဖော်ပြခြင်းသည် NASA ၏ တရားဝင် ဒီဇိုင်း သို့မဟုတ် တရားဝင် အတည်ပြုမှု မဟုတ်ပါ၊ တိတိကျကျ သို့မဟုတ် သွယ်ဝိုက်သော်လည်းမဟုတ်ပါ။
 
-The low-fidelity lunar habitat concept in MuJoCo:
+MuJoCo ရှိ low-fidelity lunar habitat concept:
 
 .. figure:: images/habitat.png
-   :alt: The low-fidelity lunar habitat concept
+   :alt: low-fidelity lunar habitat concept
 
 .. note::
 
-   To visualize convex hulls in the MuJoCo Simulate App, use the following keyboard shortcuts:
+MuJoCo Simulate App တွင် convex hull များကို မြင်နိုင်ရန် အောက်ပါ ကီးဘုတ်အတိုကောက်များကို အသုံးပြုပါ:
 
-   - ``2`` — remove visual objects
-   - ``3`` — add collision objects
-   - ``H`` — show convex hulls
+   - ``2`` — မြင်ကွင်းအရာဝတ္ထုများကို ဖယ်ရှားရန်
+   - ``3`` — collision အရာဝတ္ထုများကို ထည့်ရန်
+   - ``H`` — convex hull များကို ပြရန်
 
-An example of a convex hull around a low-fidelity lunar habitat concept modeled as a singular asset is depicted below;
-the robot is unable to reach onto the habitat porch because of how the convex hull is drawn around this asset.
+တစ်ခုတည်းသော asset အဖြစ် မော်ဒယ်ပြုထားသော low-fidelity lunar habitat concept ပတ်ဝန်းကျင်ရှိ convex hull ဥပမာကို အောက်တွင် ပြထားသည်။
+convex hull ကို ထို asset ပတ်ဝန်းကျင်တွင် ပုံဖော်ပုံကြောင့် robot သည် habitat porch သို့ မရောက်နိုင်ပါ။
 
 .. figure:: images/habitat-convex-hull-bad.png
-   :alt: Convex hull around object modeled as singular asset
+   :alt: တစ်ခုတည်းသော asset အဖြစ် မော်ဒယ်ပြုထားသော အရာဝတ္ထုပတ်ပတ်လည်ရှိ convex hull
 
-Instead, models should be exported from CAD based on the meaningful sub-parts the robot will interact with.
-The lunar habitat, for example, is exported as 3 sub-parts: the habitat module itself, the porch, and the stairs/ladder leading up to the porch.
-The convex hull for the object with modeled sub-parts is depicted below.
+အစား မော်ဒယ်များကို robot က တုံ့ပြန်မည့် အဓိပ္ပါယ်ရှိသော sub-part များအပေါ် မူတည်၍ CAD မှ ထုတ်ယူသင့်သည်။
+ဥပမာ lunar habitat ကို sub-part သုံးခုအဖြစ် ထုတ်ယူထားသည်: habitat module အစရှိ၊ porch နှင့် porch သို့ဆက်သွယ်သော stairs/ladder။
+sub-part များဖြင့် မော်ဒယ်ပြုထားသော အရာဝတ္ထု၏ convex hull ကို အောက်တွင် ပြထားသည်။
 
 .. figure:: images/habitat-convex-hull.png
-   :alt: Convex hull around object modeled with sub-parts
+   :alt: sub-part များဖြင့် မော်ဒယ်ပြုထားသော အရာဝတ္ထုပတ်ပတ်လည်ရှိ convex hull
 
-Note that with this object breakdown, the robot *cannot* reach into the module itself, since the convex hull around the model closes any openings into the module.
-Be aware that how objects are broken into sub-parts will depend on the application and any expected interactions with the object.
+ဤအရာဝတ္ထုခွဲခြမ်းပုံတွင် မော်ဒယ်ပတ်ပတ်လည်ရှိ convex hull သည် module ရှိ ဖွင့်ပေါက်များကို ပိတ်ထားသဖြင့် robot က module အတွင်းသို့ *မရောက်နိုင်* ကြောင်း သတိပြုပါ။
+အရာဝတ္ထုများကို sub-part များအဖြစ် ခွဲပုံက အသုံးချမှုနှင့် ရှိနိုင်သော အပြန်အလှန်တုံ့ပြန်မှုများအပေါ် မူတည်မည်ဖြစ်ကြောင်း သတိပြုပါ။
 
-Generate Object MJCFs
+Object MJCF များ ဖန်တီးခြင်း
 ----------------------
 
-Objects that are not modeled within the standard URDF process (for example, moveable objects not modeled as part of the environment) need to be incorporated into the MuJoCo scene.
-They can be integrated as:
+ပုံမှန် URDF လုပ်ငန်းစဉ်တွင် မော်ဒယ်ပြုမထားသော အရာဝတ္ထုများ (ဥပမာ environment အစိတ်အပိုင်းအဖြစ် မော်ဒယ်ပြုမထားသော ရွှေ့နိုင်သော အရာဝတ္ထုများ) ကို MuJoCo scene ထဲတွင် ထည့်သွင်းရန် လိုအပ်သည်။
+၎င်းတို့ကို အောက်ပါနည်းများဖြင့် ပေါင်းစပ်နိုင်သည်:
 
-- Separate MJCFs, if not using on-the-fly MJCF conversion; or
-- Included into a top-level URDF for on-the-fly MJCF conversion.
+- on-the-fly MJCF ပြောင်းလဲမှု အသုံးမပြုပါက သီးခြား MJCF များအဖြစ်၊ သို့မဟုတ်
+- on-the-fly MJCF ပြောင်းလဲမှုအတွက် top-level URDF ထဲတွင် ထည့်သွင်းနိုင်သည်။
 
-Regardless of the approach for integrating these objects, the process is ultimately very similar to that for
+အရာဝတ္ထုများကို ပေါင်းစပ်ရန် မည်သည့်နည်းကို အသုံးပြုသော်လည်း လုပ်ငန်းစဉ်သည် အဆုံးမှာ
 :doc:`generating a robot MJCF <tools>`.
 
-1. If not already done in a description package:
+1. description ပက်ကေ့ဂျ်တွင် မလုပ်ရသေးပါက:
 
-   a. Create STL models for the objects.
-   b. Create URDFs for the objects.
-      Some objects may not require a special URDF using the MuJoCo ``ros2_control`` hardware interface plugin,
-      since the robot is expected to interact with and move these objects.
-      Instead, conversion can be performed directly on the environment/mockups URDFs or these URDFs can be xacro included into the top-level MuJoCo URDF.
+   a. အရာဝတ္ထုများအတွက် STL မော်ဒယ်များ ဖန်တီးပါ။
+   b. အရာဝတ္ထုများအတွက် URDF များ ဖန်တီးပါ။
+      အချို့အရာဝတ္ထုများသည် robot ၏ ထိတွေ့ရွေ့လျားမှုအတွက် MuJoCo ``ros2_control`` hardware interface plugin အသုံးပြုသော အထူး URDF မလိုအပ်နိုင်သည်။
+      အစား environment/mockups URDF များပေါ်တွင် တိုက်ရိုက်ပြောင်းလဲနိုင်သည်၊ သို့မဟုတ် ၎င်း URDF များကို top-level MuJoCo URDF တွင် xacro ဖြင့် include လုပ်နိုင်သည်။
 
-2. Create input(s) for the conversion process; each object can be converted separately or as part of a top-level MuJoCo inputs file.
-   Most important is decomposing any object sub-parts the robot will need to interact with.
-   This decomposition ensures the convex hulls for collision checking on these interactable sub-parts are accurate.
+2. ပြောင်းလဲမှုလုပ်ငန်းစဉ်အတွက် input(s) ဖန်တီးပါ။ အရာဝတ္ထုတစ်ခုချင်းကို သီးခြားပြောင်းလဲနိုင်သည် သို့မဟုတ် top-level MuJoCo inputs ဖိုင်၏ အစိတ်အပိုင်းအဖြစ် ပြောင်းလဲနိုင်သည်။
+   အရေးအကြီးဆုံးမှာ robot က တုံ့ပြန်မည့် အရာဝတ္ထု sub-part များကို ခွဲခြမ်းခြင်းဖြစ်သည်။
+   ဤခွဲခြမ်းမှုက ၎င်းတုံ့ပြန်နိုင်သော sub-part များ၏ collision စစ်ဆေးမှုအတွက် convex hull များ တိကျစေသည်။
 
-   a. It can often be useful to see what level of precision has been used to decompose interactable sub-parts in past applications,
-      specifically the :ref:`threshold attribute <threshold-attribute>`.
+   a. အတိတ် application များတွင် တုံ့ပြန်နိုင်သော sub-part များကို ခွဲခြမ်းရာ၌ မည်သည့်တိကျမှုအဆင့် အသုံးပြုခဲ့သည်ကို ကြည့်ခြင်းသည် အများအားဖြင့် အထောက်အကူဖြစ်သည်။
+      အထူးသဖြင့် :ref:`threshold attribute <threshold-attribute>`။
 
-3. Run the conversion script.
+3. ပြောင်းလဲမှု script ကို လုပ်ဆောင်ပါ။
 
-4. Test the conversion process has been completed properly:
+4. ပြောင်းလဲမှုလုပ်ငန်းစဉ်ကို မှန်ကန်စွာ ပြီးဆုံးကြောင်း စမ်းသပ်ပါ:
 
    .. code-block:: bash
 

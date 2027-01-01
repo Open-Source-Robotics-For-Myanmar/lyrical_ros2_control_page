@@ -6,12 +6,12 @@
 ros2_controllers
 #################
 
-Commonly used and generalized controllers for ros2_control framework that are ready to use with many robots, `MoveIt2 <https://moveit.picknik.ai/main/index.html>`_ and `Nav2 <https://nav2.org/>`_.
+robot များစွာ၊ `MoveIt2 <https://moveit.picknik.ai/main/index.html>`_ နှင့် `Nav2 <https://nav2.org/>`_ အတွက် အသုံးပြုရန် အဆင်သင့်ဖြစ်သော ros2_control framework の အသုံးအများဆုံးနှင့် စုံလင်သော controllers များ။
 
-`Link to GitHub Repository <https://github.com/ros-controls/ros2_controllers>`_
+`GitHub Repository link <https://github.com/ros-controls/ros2_controllers>`_
 
 
-Guidelines and Best Practices
+လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ
 *****************************
 
 .. toctree::
@@ -21,7 +21,7 @@ Guidelines and Best Practices
    writing_new_controller.rst
 
 
-Controllers for Wheeled Mobile Robots
+ဘီးတပ် Mobile Robots အတွက် Controllers
 *************************************
 
 .. toctree::
@@ -33,7 +33,7 @@ Controllers for Wheeled Mobile Robots
    Steering Controllers Library <../steering_controllers_library/doc/userdoc.rst>
    Tricycle Controller <../tricycle_controller/doc/userdoc.rst>
 
-Controllers for Manipulators and Other Robots
+Manipulators နှင့် အခြား Robots အတွက် Controllers
 *********************************************
 
 .. toctree::
@@ -51,8 +51,8 @@ Controllers for Manipulators and Other Robots
 Broadcasters
 **********************
 
-Broadcasters are used to publish sensor data from hardware components to ROS topics.
-In the sense of ros2_control, broadcasters are still controllers using the same controller interface as the other controllers above.
+Broadcasters များသည် hardware components မှ sensor data ကို ROS topics သို့ publish လုပ်ရန် အသုံးပြုသည်။
+ros2_control အမြင်တွင် broadcasters များသည် အထက်ပါ controller များနှင့် အတူတူ controller interface ကို အသုံးပြုသော controllers ဖြစ်သေးသည်။
 
 .. toctree::
    :titlesonly:
@@ -70,7 +70,7 @@ In the sense of ros2_control, broadcasters are still controllers using the same 
 Filters
 **********************
 
-Chainable controllers for filtering of state interfaces. They export the filtered values as state interfaces, which can be used by other controllers or broadcasters, and don't publish to ROS topics.
+state interfaces ကို filter လုပ်ရန် chainable controllers။ filtered values များကို state interfaces အဖြစ် export လုပ်ပြီး အခြား controllers သို့မဟုတ် broadcasters များက အသုံးပြုနိုင်သည်။ ROS topics သို့မဟုတ်မ publish ပါ။
 
 .. toctree::
    :titlesonly:
@@ -80,7 +80,7 @@ Chainable controllers for filtering of state interfaces. They export the filtere
 Common Controller Parameters
 ****************************
 
-Every controller and broadcaster has a few common parameters. They are optional, but if needed they have to be set before ``onConfigure`` transition to ``inactive`` state, see `lifecycle documents <https://design.ros2.org/articles/node_lifecycle.html>`__. Once the controllers are already loaded, this transition is done using the service ``configure_controller`` of the controller_manager.
+controller နှင့် broadcaster တစ်ခုစီတွင် common parameters အနည်းငယ်ရှိသည်။ မဖြစ်မနေမဟုတ်သော်လည်း လိုအပ်ပါက ``inactive`` state သို့ မဝင်မီ ``onConfigure`` မတိုင်မီ သတ်မှတ်ရမည်။ အသေးစိတ်အတွက် `lifecycle documents <https://design.ros2.org/articles/node_lifecycle.html>`__ ကို ကြည့်ပါ။ controllers များ load ပြီးနောက် ဤ transition ကို controller_manager の ``configure_controller`` service ဖြင့် လုပ်သည်။
 
-* ``update_rate``: An unsigned integer parameter representing the rate at which every controller/broadcaster runs its update cycle. When unspecified, they run at the same frequency as the controller_manager.
-* ``is_async``: A boolean parameter that is needed to specify if the controller update needs to run asynchronously.
+* ``update_rate``: controller/broadcaster တစ်ခုစီ၏ update cycle လည်ပတ်နှုန်းကို ကိုယ်စားပြုသော unsigned integer parameter။ မသတ်မှတ်ပါက controller_manager နှင့် အတူတူ frequency ဖြင့် လည်ပတ်သည်။
+* ``is_async``: controller update ကို asynchronous အဖြစ် လည်ပတ်ရမလား သတ်မှတ်ရန်လိုသော boolean parameter။

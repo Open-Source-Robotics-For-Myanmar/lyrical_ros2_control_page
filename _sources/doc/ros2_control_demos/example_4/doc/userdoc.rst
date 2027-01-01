@@ -3,25 +3,24 @@
 .. _ros2_control_demos_example_4_userdoc:
 
 ***************************************************
-Example 4: Industrial robot with integrated sensor
+ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်
 ***************************************************
 
-This example shows how a sensor can be integrated in a hardware interface:
+ဤဥပမာသည် sensor ကို hardware interface တွင် မည်သို့ ပေါင်းစည်းမည်ကို ပြသသည်-
 
-* The communication is done using proprietary API to communicate with the robot control box.
-* Data for all joints is exchanged at once.
-* Sensor data are exchanged together with joint data
-* Examples: KUKA RSI with sensor connected to KRC (KUKA control box) or a prototype robot (ODRI interface).
+* ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။
+* joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။
+* Sensor ဒေတာကို joint ဒေတာနှင့်အတူ ဖလှယ်သည်။
+* ဥပမာ- KRC (KUKA control box) သို့ချိတ်ထားသော sensor ပါ KUKA RSI သို့မဟုတ် prototype စက်ရုပ် (ODRI interface)။
 
-A 2D Force-Torque Sensor (FTS) is simulated by generating random sensor readings via a hardware interface of
-type ``hardware_interface::SystemInterface``.
+``hardware_interface::SystemInterface`` အမျိုးအစား hardware interface မှ တဆင့် random sensor reading များ ဖန်တီး၍ 2D Force-Torque Sensor (FTS) ကို simulation ပြုလုပ်ထားသည်။
 
 .. include:: ../../doc/run_from_docker.rst
 
-Tutorial steps
+သင်တန်းအဆင့်များ
 --------------------------
 
-1. To check that *RRBot* descriptions are working properly use following launch commands
+1. *RRBot* ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်ကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-
 
    .. code-block:: shell
 
@@ -29,25 +28,25 @@ Tutorial steps
 
    .. note::
 
-    Getting the following output in terminal is OK: ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``.
-    This happens because ``joint_state_publisher_gui`` node need some time to start.
-    The ``joint_state_publisher_gui`` provides a GUI to generate  a random configuration for rrbot. It is immediately displayed in *RViz*.
+    Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- ``Warning: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist``။
+    ၎င်းသည် ``joint_state_publisher_gui`` node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။
+    ``joint_state_publisher_gui`` က RRBot အတွက် random configuration ဖန်တီးနိုင်သော GUI ပေးသည်။ *RViz* တွင် ချက်ချင်းပြသသည်။
 
 
-2. To start *RRBot* example open a terminal, source your ROS2-workspace and execute its launch file with
+2. *RRBot* ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-
 
    .. code-block:: shell
 
     ros2 launch ros2_control_demo_example_4 rrbot_system_with_sensor.launch.py
 
-   The launch file loads and starts the robot hardware, controllers and opens *RViz*.
-   In starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-   This is only of exemplary purposes and should be avoided as much as possible in a hardware interface implementation.
+   launch file က စက်ရုပ် hardware၊ controller များကို ဖွင့်တင်ပြီး စတင်ကာ *RViz* ကို ဖွင့်သည်။
+   စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာရှိမည်။
+   ၎င်းသည် demo သက်သက်သာဖြစ်ပြီး hardware interface implementation တွင် လျော့ပါးအောင် ရှောင်သင့်သည်။
 
-   If you can see two orange and one yellow rectangle in in *RViz* everything has started properly.
-   Still, to be sure, let's introspect the control system before moving *RRBot*.
+   *RViz* တွင် လိမ္မော်ရောင်စတုဂံနှစ်ခုနှင့် အဝါရောင်စတုဂံတစ်ခု မြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
+   သေချာစေရန် *RRBot* မရွေ့မီ control system ကို စစ်ဆေးပါ။
 
-3. Check if the hardware interface loaded properly, by opening another terminal and executing
+3. terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-
 
    .. code-block:: shell
 
@@ -64,15 +63,15 @@ Tutorial steps
             tcp_fts_sensor/force.x
             tcp_fts_sensor/torque.z
 
-   Marker ``[claimed]`` by command interfaces means that a controller has access to command *RRBot*.
+   command interface ရှိ ``[claimed]`` marker က controller တွင် *RRBot* ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။
 
-   Now, let's introspect the hardware components with
+   အောက်ပါ command ဖြင့် hardware component များကို စစ်ဆေးကြည့်ပါ-
 
    .. code-block:: shell
 
     ros2 control list_hardware_components -v
 
-   There is a single hardware component for the robot providing the command and state interfaces:
+   စက်ရုပ်အတွက် command နှင့် state interface များကို ပံ့ပိုးပေးသည့် hardware component တစ်ခုသာ ရှိသည်-
 
    .. code-block:: shell
 
@@ -90,7 +89,7 @@ Tutorial steps
                 tcp_fts_sensor/force.x [available]
                 tcp_fts_sensor/torque.z [available]
 
-4. Check if controllers are running
+4. Controller များ လုပ်ဆောင်နေကြောင်း စစ်ဆေးပါ-
 
    .. code-block:: shell
 
@@ -102,9 +101,9 @@ Tutorial steps
     fts_broadcaster     [force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster] active
     forward_position_controller[forward_command_controller/ForwardCommandController] active
 
-5. If you get output from above you can send commands to *Forward Command Controller*, either:
+5. အထက်ပါ output ရပါက *Forward Command Controller* သို့ command ပို့နိုင်သည်။ နည်းလမ်းမှာ-
 
-   #. Manually using ROS 2 CLI interface.
+   #. ROS 2 CLI interface ကို ကိုယ်တိုင်အသုံးပြုခြင်း။
 
       .. code-block:: shell
 
@@ -112,14 +111,14 @@ Tutorial steps
         - 0.5
         - 0.5"
 
-   #. Or you can start a demo node which sends two goals every 5 seconds in a loop
+   #. သို့မဟုတ် ၅ စက္ကန့်တိုင်း goal နှစ်ခုကို ထပ်ခါတလဲလဲ ပို့ပေးသည့် demo node ကို စတင်နိုင်သည်။
 
       .. code-block:: shell
 
          ros2 launch ros2_control_demo_example_4 test_forward_position_controller.launch.py
 
-   You should now see orange and yellow blocks moving in *RViz*.
-   Also, you should see changing states in the terminal where launch file is started, e.g.
+   ယခု *RViz* တွင် လိမ္မော်ရောင်နှင့် အဝါရောင်တုံးများ ရွေ့လျားနေသည်ကို တွေ့ရမည်။
+   ထို့အပြင် launch file စတင်ထားသော terminal တွင် state များ ပြောင်းလဲနေသည်ကိုလည်း အောက်ပါဥပမာအတိုင်း တွေ့ရမည်-
 
    .. code-block:: shell
 
@@ -127,14 +126,14 @@ Tutorial steps
     [ros2_control_node-1]   0.50 for joint 'joint1'
     [ros2_control_node-1]   0.50 for joint 'joint2'
 
-6. Access wrench data from 2D FTS via
+6. 2D FTS မှ wrench ဒေတာကို အောက်ပါအတိုင်း access လုပ်ပါ-
 
    .. code-block:: shell
 
     ros2 topic echo /fts_broadcaster/wrench
 
-   shows the random generated sensor values, republished by *Force Torque Sensor Broadcaster* as
-   ``geometry_msgs/msg/WrenchStamped`` message
+   ဤ command သည် ကျပန်းဖန်တီးထားသော sensor တန်ဖိုးများကို *Force Torque Sensor Broadcaster* က
+   ``geometry_msgs/msg/WrenchStamped`` message အဖြစ် ပြန်လည်ထုတ်လွှင့်ထားသည်ကို ပြသသည်။
 
    .. code-block:: shell
 
@@ -154,24 +153,24 @@ Tutorial steps
         z: 4.0540995597839355
 
    .. warning::
-    Wrench messages are not displayed properly in *RViz* as NaN values are not handled in *RViz* and FTS Broadcaster may send NaN values.
+    *RViz* သည် NaN တန်ဖိုးများကို မကိုင်တွယ်နိုင်သည့်အပြင် FTS Broadcaster ကလည်း NaN တန်ဖိုးများ ပို့နိုင်သောကြောင့် wrench message များကို *RViz* တွင် မှန်ကန်စွာ ပြသမည်မဟုတ်ပါ။
 
 
-Files used for this demo
+ဤ demo တွင် အသုံးပြုသော ဖိုင်များ
 --------------------------
 
-* Launch file: `rrbot_system_with_sensor.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/bringup/launch/rrbot_system_with_sensor.launch.py>`__
-* Controllers yaml: `rrbot_with_sensor_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/bringup/config/rrbot_with_sensor_controllers.yaml>`__
+* Launch ဖိုင်: `rrbot_system_with_sensor.launch.py <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/bringup/launch/rrbot_system_with_sensor.launch.py>`__
+* Controller များ၏ YAML ဖိုင်: `rrbot_with_sensor_controllers.yaml <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/bringup/config/rrbot_with_sensor_controllers.yaml>`__
 * URDF: `rrbot_system_with_sensor.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/description/urdf/rrbot_system_with_sensor.urdf.xacro>`__
 
-  * Description: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
+  * ဖော်ပြချက်: `rrbot_description.urdf.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro>`__
   * ``ros2_control`` URDF tag: `rrbot_system_with_sensor.ros2_control.xacro <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/description/ros2_control/rrbot_system_with_sensor.ros2_control.xacro>`__
 
-* RViz configuration: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/description/rviz/rrbot.rviz>`__
-* Hardware interface plugin: `rrbot_system_with_sensor.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/hardware/rrbot_system_with_sensor.cpp>`__
+* RViz ပြင်ဆင်သတ်မှတ်မှု: `rrbot.rviz <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/description/rviz/rrbot.rviz>`__
+* ဟာ့ဒ်ဝဲ interface plugin: `rrbot_system_with_sensor.cpp <https://github.com/ros-controls/ros2_control_demos/tree/{REPOS_FILE_BRANCH}/example_4/hardware/rrbot_system_with_sensor.cpp>`__
 
 
-Controllers from this demo
+ဤ demo မှ controller များ
 --------------------------
 * ``Joint State Broadcaster`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/joint_state_broadcaster>`__): :ref:`doc <joint_state_broadcaster_userdoc>`
 * ``Forward Command Controller`` (`ros2_controllers repository <https://github.com/ros-controls/ros2_controllers/tree/{REPOS_FILE_BRANCH}/forward_command_controller>`__): :ref:`doc <forward_command_controller_userdoc>`

@@ -53,7 +53,7 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
     - Dr. Bence Magyar (Locus Robotics)
 
 
-2026 ROSCon Workshop: ros2_control ချဲ့ထွင်ခြင်း - Async ဟာ့ဒ်ဝဲ Driver များမှ RL Inference Engine များအထိ
+2026 ROSCon လက်တွေ့သင်တန်း: ros2_control ချဲ့ထွင်ခြင်း - Async ဟာ့ဒ်ဝဲ Driver များမှ RL Inference Engine များအထိ
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 .. toctree::
@@ -69,7 +69,7 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
 
   ဤလက်တွေ့သင်တန်းသည် ros2_control ကို သင့်ထုတ်လုပ်မှုစနစ်များထဲသို့ ပေါင်းစပ်ပုံနှင့် RL policy များကို ဟာ့ဒ်ဝဲပေါ်တွင် deploy လုပ်ပုံကို ပြသပါမည်။
 
-:doc:`Workshop စာမျက်နှာ <roscon2026_workshop>`
+:doc:`လက်တွေ့သင်တန်း စာမျက်နှာ <roscon2026_workshop>`
 
   စာရေးသူများ:
     - Dr. Bence Magyar (Locus Robotics)
@@ -98,7 +98,7 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
     - Dr. Denis Stogl (b»robotized)
 
 
-2025-09-26 ROSCon UK Workshop: စိတ်ကြိုက် ရိုဘော့ Driver များနှင့် ထိန်းချုပ်မှု ရေးသားခြင်း Workshop (ROSCon 2025 Singapore)
+2025-09-26 ROSCon UK လက်တွေ့သင်တန်း: စိတ်ကြိုက် ရိုဘော့ Driver များနှင့် ထိန်းချုပ်မှု ရေးသားခြင်း လက်တွေ့သင်တန်း (ROSCon 2025 Singapore)
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 .. toctree::
@@ -106,7 +106,7 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
 
    roscon2025_workshop.rst
 
-:doc:`Workshop စာမျက်နှာ <roscon2025_workshop>`
+:doc:`လက်တွေ့သင်တန်း စာမျက်နှာ <roscon2025_workshop>`
 
   စာရေးသူများ:
     - Christoph Fröhlich (Austrian Institute Of Technology)
@@ -134,7 +134,7 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
     - Dr. Bence Magyar (Locus Robotics)
     - Dr. Denis Stogl (Stogl Robotics Consulting)
 
-2024-10-21 ROSCon Workshop: Controller များနှင့် ပျော်ရွှင်ခြင်း
+2024-10-21 ROSCon လက်တွေ့သင်တန်း: Controller များနှင့် ပျော်ရွှင်ခြင်း
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 .. toctree::
@@ -147,14 +147,14 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
 
   Cascade control နှင့် real-time state estimator များအတွက် အသုံးပြုသော controller chaining နှင့် သင့် control loop များတွင် jitter မရှိဘဲ ရှုပ်ထွေးသော တွက်ချက်မှုများကို လုပ်ဆောင်နိုင်စေသော asynchronous နှင့် "side-load" controller များကဲ့သို့သော concept များကို လက်တွေ့ကျကျ ခြုံငုံသုံးသပ်မှု ရရှိမည်ဖြစ်ပါသည်။ သင်၏ တက်ကြွစွာ ပါဝင်မှုကို ကျွန်ုပ်တို့ မျှော်လင့်ပါသည်!
 
-:doc:`Workshop စာမျက်နှာ <roscon2024_workshop>`
+:doc:`လက်တွေ့သင်တန်း စာမျက်နှာ <roscon2024_workshop>`
 
   စာရေးသူများ:
     - Dr. Denis Stogl (Stogl Robotics Consulting)
     - Dr. Bence Magyar (Locus Robotics)
 
 
-2023-10-18 ROSCon Workshop: ros2_control on Steroids
+2023-10-18 ROSCon လက်တွေ့သင်တန်း: ros2_control ကို အရှိန်မြှင့်အသုံးပြုခြင်း
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
 .. toctree::
@@ -167,7 +167,7 @@ Documentation သို့ တင်သွင်းသော မည်သည့�
 
   Controller chaining, ဟာ့ဒ်ဝဲကို modular လုပ်ခြင်း၊ ရိုဘော့အများအပြားပါသော ဗိသုကာများနှင့် ရှုပ်ထွေးသောစနစ်များကို debug လုပ်ခြင်းကဲ့သို့သော concept များကို လက်တွေ့ကျကျ ခြုံငုံသုံးသပ်မှု ရရှိမည်ဖြစ်ပါသည်။ ဤလုပ်ဆောင်ချက်များကို ပြသခြင်းအပြင် သင့်ရှုပ်ထွေးသော application ကို ယူဆောင်လာပြီး ros2_control ရှိ ရှိပြီးသားနှင့် လိုအပ်နိုင်သော tooling များအကြောင်း ဆွေးနွေးခြင်းဖြင့် ဆွေးနွေးမှုတွင် သင့်ပါဝင်မှုကို ကျွန်ုပ်တို့ မျှော်လင့်ပါသည်။
 
-:doc:`Workshop စာမျက်နှာ <roscon2023_workshop>`
+:doc:`လက်တွေ့သင်တန်း စာမျက်နှာ <roscon2023_workshop>`
 
   စာရေးသူများ:
     - Dr. Bence Magyar (Locus Robotics)

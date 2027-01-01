@@ -1,24 +1,23 @@
-MuJoCo ROS 2 Control Plugins
+MuJoCo ROS 2 Control Plugin များ
 ============================
 
-The ``mujoco_ros2_control_plugins`` package provides a plugin interface for extending the
-functionality of ``mujoco_ros2_control``.
-This separation allows for modular, optional features without adding complexity to the core package.
+``mujoco_ros2_control_plugins`` ပက်ကေ့ဂျ်က ``mujoco_ros2_control`` の လုပ်ဆောင်ချက်ကို
+ချဲ့ထွင်ရန် plugin interface ပေးသည်။ core ပက်ကေ့ဂျ်ကို မရှုပ်ထွေးစေဘဲ
+modular、optional အင်္ဂါရပ်များကို ခွဲထား၍ အသုံးပြုနိုင်သည်။
 
 .. note::
 
-   This interface provides flexibility for accessing information from the MuJoCo model and data.
-   Users are responsible for handling that data correctly and avoiding changes to critical information.
+   ဤinterface က MuJoCo မော်ဒယ်နှင့် data အချက်အလက်ကို အသုံးပြုရန် အလွယ်တကူ ပေးသည်။
+   အသုံးပြုသူက ၎င်း data ကို မှန်ကန်စွာ ကိုင်တွယ်ပြီး အရေးကြီးအချက်အလက်များကို မပြောင်းလဲရန် တာဝန်ယူရမည်။
 
 
-Available Plugins
+ရရှိနိုင်သော Plugin များ
 -----------------
 
 HeartbeatPublisherPlugin
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-A simple demonstration plugin that publishes a heartbeat message every second to the
-``/mujoco_heartbeat`` topic.
+စက္ကန့်တိုင်း heartbeat message ကို ``/mujoco_heartbeat`` topic တွင် publish လုပ်သော ရိုးရှင်းသော demo plugin ဖြစ်သည်။
 
 .. list-table::
    :widths: 25 75
@@ -26,19 +25,19 @@ A simple demonstration plugin that publishes a heartbeat message every second to
 
    * - **Topic**
      - ``mujoco_heartbeat`` (``std_msgs/String``)
-   * - **Rate**
+   * - **ကြိမ်နှုန်း**
      - 1 Hz
-   * - **Message format**
+   * - **Message ပုံစံ**
      - ``"MuJoCo ROS2 Control Heartbeat #N | Simulation time: Xs"``
 
-**Example: monitoring the heartbeat**
+**ဥပမာ: heartbeat ကို စောင့်ကြည့်ခြင်း**
 
 .. code-block:: bash
 
-   # Terminal 1: launch your mujoco_ros2_control simulation
+   # Terminal 1: mujoco_ros2_control simulation ကို စတင်ခြင်း
    ros2 launch mujoco_ros2_control_demos 01_basic_robot.launch.py
 
-   # Terminal 2: echo the heartbeat messages
+   # Terminal 2: heartbeat message များကို echo လုပ်ခြင်း
    ros2 topic echo /mujoco_heartbeat
 
 .. _camera_plugin:
@@ -46,20 +45,20 @@ A simple demonstration plugin that publishes a heartbeat message every second to
 CameraPlugin
 ~~~~~~~~~~~~
 
-Using the camera plugin will ensure that any ``camera`` included in the MJCF will automatically have its RGB-D images and camera info published to ROS topics.
+camera plugin အသုံးပြုပါက MJCF ထဲတွင် ပါဝင်သော ``camera`` များ၏ RGB-D image နှင့် camera info များကို ROS topic သို့ အလိုအလျောက် publish လုပ်မည်။
 
-The camera ``name`` attribute sets the defaults for the frame and topic names:
+camera の ``name`` attribute က frame နှင့် topic name များ၏ မူလတန်ဖိုးကို သတ်မှတ်သည်:
 
 - Frame: ``<name>_frame``
-- Topics: ``<name>/camera_info``, ``<name>/color``, ``<name>/depth``
+- Topic များ: ``<name>/camera_info``, ``<name>/color``, ``<name>/depth``
 
-For example, in an MJCF:
+ဥပမာ MJCF တွင်:
 
 .. code-block:: xml
 
    <camera name="camera" fovy="58" mode="fixed" resolution="640 480" pos="0 0 0" quat="0 0 0 1"/>
 
-Then including the plugin will publish the following topics:
+plugin ကို ထည့်သွင်းပါက အောက်ပါ topic များကို publish လုပ်မည်:
 
 .. code-block:: bash
 
@@ -70,16 +69,16 @@ Then including the plugin will publish the following topics:
    $ ros2 topic info /camera/depth
    Type: sensor_msgs/msg/Image
 
-Frame and topic names can be overridden using the yaml configuration.
-Note that any number of cameras can be configured in the plugin configuration.
+frame နှင့် topic name များကို yaml configuration ဖြင့် override လုပ်နိုင်သည်။
+plugin configuration တွင် camera မည်မျှပင် ပါဝင်နိုင်သည်။
 
-**Example configuration**
+**ဥပမာ configuration**
 
 .. code-block:: yaml
 
     mujoco_camera_plugin:
       type: "mujoco_ros2_control_plugins/CameraPlugin"
-      # Note all cameras are published at the same rate
+      # camera အားလုံးကို အတူတူသော rate တွင် publish လုပ်သည်
       camera_publish_rate: 5.0
       camera:
         frame_name: camera_color_optical_frame
@@ -90,31 +89,31 @@ Note that any number of cameras can be configured in the plugin configuration.
 
 .. note::
 
-   MuJoCo's camera coordinate conventions differ from ROS.
-   Refer to the MuJoCo documentation for details.
+MuJoCo の camera coordinate စည်းမျဉ်းများသည် ROS နှင့် မတူပါ။
+အသေးစိတ်အတွက် MuJoCo documentation ကို ကြည့်ပါ။
 
 Headless Rendering
 ^^^^^^^^^^^^^^^^^^
 
-Camera rendering is supported in headless environments (without a display).
-The system automatically detects whether a display is available:
+camera rendering ကို headless environment (display မပါ) တွင် အထောက်အပံ့ပြုသည်။
+display ရရှိမရှိကို စနစ်က အလိုအလျောက် သိရှိသည်:
 
-* With display: Uses GLFW for OpenGL context creation (default behavior)
-* Without display: Falls back to EGL for GPU-accelerated headless rendering
+* Display ရှိ: OpenGL context ဖန်တီးရန် GLFW အသုံးပြုသည် (မူလအပြုအမူ)
+* Display မရှိ: GPU-accelerated headless rendering အတွက် EGL သို့ ပြန်သုံးသည်
 
-This allows camera topics to be published even when running in headless mode (e.g., on a server, in Docker containers, or in CI environments).
+ၤင်းက headless mode တွင်လည်း (ဥပမာ server၊ Docker container သို့မဟုတ် CI environment) camera topic များကို publish လုပ်နိုင်စေသည်။
 
 .. note::
-   EGL requires proper GPU drivers and EGL libraries to be installed (e.g., libegl1-mesa on Ubuntu).
-   If both GLFW and EGL fail to initialize, camera publishing will be disabled with a warning.
+   EGL က သင့်တော်သော GPU driver နှင့် EGL library များ ထည့်သွင်းထားရန် လိုအပ်သည် (ဥပမာ Ubuntu တွင် libegl1-mesa)။
+   GLFW နှင့် EGL နှစ်ခုစလုံး initialize မအောင်မြင်ပါက camera publishing ကို သတိပေးချက်ဖြင့် ပိတ်မည်။
 
 
 ExternalWrenchPlugin
 ~~~~~~~~~~~~~~~~~~~~~
 
-Applies one or more external wrenches (force + torque) to named MuJoCo bodies for configurable
-durations via a ROS 2 service.
-Multiple wrenches can be submitted in a single call and each expires independently.
+နာမည်တပ် MuJoCo body များတွင် external wrench (force + torque) တစ်ခု သို့မဟုတ် အများကို
+ပြင်ဆင်နိုင်သော duration ဖြင့် ROS 2 service မှ အသုံးချသည်။ wrench များကို call တစ်ခုတွင်
+တစ်ပြိုင်နက် ပို့နိုင်ပြီး တစ်ခုချင်း လွတ်လပ်စွာ သက်တမ်းကုန်နိုင်သည်။
 
 .. list-table::
    :widths: 25 75
@@ -128,43 +127,40 @@ Multiple wrenches can be submitted in a single call and each expires independent
 Service Request
 ^^^^^^^^^^^^^^^
 
-The request contains a single ``wrenches`` field of type
-``mujoco_ros2_control_msgs/ExternalWrenchArray``, which holds an array of ``ExternalWrench``
-messages.
-All wrenches in the array are validated atomically — if any body name is unknown the entire
-request is rejected and nothing is applied.
+request တွင် ``mujoco_ros2_control_msgs/ExternalWrenchArray`` အမျိုးအစားရှိ
+တစ်ခုတည်းသော ``wrenches`` field ပါဝင်ပြီး ``ExternalWrench`` message array ကို သိမ်းသည်။
+array ရှိ wrench အားလုံးကို atomically စစ်ဆေးသည်။ body name မသိပါက request တစ်ခုလုံးကို
+ပယ်ချပြီး မည်သည့် wrench မဆို မသက်ရောက်စေပါ။
 
-Each ``ExternalWrench`` in the array has:
+array ရှိ ``ExternalWrench`` တစ်ခုစီတွင်:
 
 .. list-table::
    :widths: 30 30 40
    :header-rows: 1
 
    * - Field
-     - Type
-     - Description
+     - အမျိုးအစား
+     - ဖော်ပြချက်
    * - ``wrench.header.frame_id``
      - ``string``
-     - MuJoCo body name (must match the MJCF ``<body name="...">``)
+     - MuJoCo body name (MJCF ``<body name="...">`` နှင့် တူရမည်)
    * - ``wrench.wrench.force``
      - ``geometry_msgs/Vector3``
-     - Linear force [N] expressed in the **body (link) frame**. Rotates with the body every
-       simulation step.
+     - **body (link) frame** တွင် ဖော်ပြသော linear force [N]။ simulation step တိုင်းတွင် body နှင့်အတူ လှည့်သည်။
    * - ``wrench.wrench.torque``
      - ``geometry_msgs/Vector3``
-     - Angular moment [N·m] expressed in the **body (link) frame**. Rotates with the body every
-       simulation step.
+     - **body (link) frame** တွင် ဖော်ပြသော angular moment [N·m]။ simulation step တိုင်းတွင် body နှင့်အတူ လှည့်သည်။
    * - ``application_point``
      - ``geometry_msgs/Point``
-     - Force application point in the **body (link) frame** (relative to body frame origin,
-       metres). Zero → apply at the body frame origin.
+     - **body (link) frame** တွင် force အသုံးချမည့်အမှတ် (body frame origin နှင့် ဆက်စပ်၍ မီတာ)။
+       Zero → body frame origin တွင် အသုံးချသည်။
    * - ``duration``
      - ``builtin_interfaces/Duration``
-     - How long the wrench remains active. Zero → single simulation step.
+     - wrench active ဖြစ်သည့်အချိန်။ Zero → simulation step တစ်ခု။
    * - ``ramp_down_duration``
      - ``builtin_interfaces/Duration``
-     - Duration over which the wrench linearly ramps from full magnitude to zero at the end of
-       ``duration``. Zero → no ramp-down.
+     - wrench က duration အဆုံးတွင် အပြည့် magnitude မှ သုညသို့ linear ramp-down လုပ်သည့် duration။
+       Zero → ramp-down မရှိ။
 
 Service Response
 ^^^^^^^^^^^^^^^^
@@ -174,25 +170,24 @@ Service Response
    :header-rows: 1
 
    * - Field
-     - Type
-     - Description
+     - အမျိုးအစား
+     - ဖော်ပြချက်
    * - ``success``
      - ``bool``
-     - ``false`` if any body name was not found in the model
+     - model တွင် body name မတွေ့ပါက ``false``
    * - ``message``
      - ``string``
-     - Human-readable status or error description
+     - လူဖတ်နိုင်သော အခြေအနေ သို့မဟုတ် error ဖော်ပြချက်
 
 .. note::
 
-   The service call **blocks** until the longest ``duration`` in the array has elapsed, then
-   returns the response.
-   For long-duration wrenches, call the service from a separate terminal or use an async client.
+   service call က array ရှိ အကြာဆုံး ``duration`` ပြီးဆုံးသည်အထိ **block** လုပ်ပြီး
+   response ပြန်ပေးသည်။ ကြာရှည် wrench များအတွက် service ကို terminal သီးခြားမှ ခေါ်ပါ သို့မဟုတ်
+   async client အသုံးပြုပါ။
 
-**Example: apply a 10 N push along X for 2 seconds at a 10 cm offset, with a 0.5 s ramp-down**
+**ဥပမာ: 10 cm offset ဖြင့် X လမ်းကြောင်းအတိုင်း 10 N push ကို 2 စက္ကန့် လုပ်ပြီး 0.5 s ramp-down**
 
-This applies a constant force of 10 N for 1.5 seconds and then decays linearly over the next
-0.5 seconds.
+ၤင်းက 10 N constant force ကို 1.5 စက္ကန့် အသုံးချပြီး နောက် 0.5 စက္ကန့်တွင် linear decay လုပ်သည်။
 
 .. code-block:: bash
 
@@ -217,7 +212,7 @@ This applies a constant force of 10 N for 1.5 seconds and then decays linearly o
        }
      }"
 
-**Example: apply two simultaneous wrenches in a single call**
+**ဥပမာ: call တစ်ခုတွင် simultaneous wrench နှစ်ခု အသုံးချခြင်း**
 
 .. code-block:: bash
 
@@ -241,19 +236,18 @@ This applies a constant force of 10 N for 1.5 seconds and then decays linearly o
 ExternalWrench Visualization
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-While wrenches are active, arrow markers are published to ``~/wrench_markers`` for display in RViz:
+wrench များ active ဖြစ်နေစဉ် RViz တွင် ပြသရန် arrow marker များကို ``~/wrench_markers`` သို့ publish လုပ်သည်:
 
-- **Red arrow** (``external_wrench/force`` namespace) — force vector, originating at the
-  application point (body frame)
-- **Cyan arrow** (``external_wrench/torque`` namespace) — torque vector, originating at the
-  application point (body frame)
+- **အနီရောင် arrow** (``external_wrench/force`` namespace) — (body frame ရှိ) application point မှ
+  စတင်သော force vector
+- **Cyan arrow** (``external_wrench/torque`` namespace) — (body frame ရှိ) application point မှ
+  စတင်သော torque vector
 
-Each marker uses the body's TF frame as ``header.frame_id``, so RViz correctly follows the body
-as it moves.
-Add a ``MarkerArray`` display in RViz pointed at the topic and ensure the body's TF frames are
-being broadcast.
+marker တစ်ခုစီက body の TF frame ကို ``header.frame_id`` အဖြစ် အသုံးပြုသောကြောင့် RViz က
+body ရွှေ့သွားစဉ် မှန်ကန်စွာ လိုက်မည်။
+RViz တွင် topic ကို ညွှန်သော ``MarkerArray`` display ထည့်ပြီး body の TF frame များကို broadcast လုပ်ထားကြောင်း အတည်ပြုပါ။
 
-ExternalWrench Parameters
+ExternalWrench Parameter များ
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -261,19 +255,19 @@ ExternalWrench Parameters
    :header-rows: 1
 
    * - Parameter
-     - Type
-     - Default
-     - Description
+     - အမျိုးအစား
+     - မူလ
+     - ဖော်ပြချက်
    * - ``force_arrow_scale``
      - ``double``
      - ``0.01``
-     - Arrow length per unit force [m/N]. A 100 N force → 1 m arrow.
+     - force unit တစ်ခုလျှင် arrow အရှည် [m/N]။ 100 N force → 1 m arrow။
    * - ``torque_arrow_scale``
      - ``double``
      - ``0.1``
-     - Arrow length per unit torque [m/(N·m)]. A 10 N·m torque → 1 m arrow.
+     - torque unit တစ်ခုလျှင် arrow အရှည် [m/(N·m)]။ 10 N·m torque → 1 m arrow။
 
-**Example configuration**
+**ဥပမာ configuration**
 
 .. code-block:: yaml
 
@@ -288,52 +282,52 @@ ExternalWrench Parameters
 BaseVelocityPlugin
 ~~~~~~~~~~~~~~~~~~
 
-Drives a mobile or floating-base robot from a commanded planar body velocity (``vx``, ``vy``,
-yaw-rate) received on a ``cmd_vel``-style topic, without relying on wheel-ground contact.
+wheel-ground contact ကို မူတည်မထားဘဲ ``cmd_vel``-style topic မှ ရရှိသော planar body velocity
+(``vx``, ``vy``၊ yaw-rate) ဖြင့် mobile သို့မဟုတ် floating-base robot ကို မောင်းနှင်သည်။
 
-Wheel-terrain friction/slip is often unreliable enough to make it a poor foundation for testing
-navigation stacks. This plugin instead requests a hard **kinematic override** of the base body's
-free-joint velocity every cycle: the (optionally clamped) commanded planar velocity is written
-directly into the joint's ``qvel``, bypassing force/mass dynamics entirely for the driven DOFs.
-There is no gain to tune and no convergence delay — the measured body velocity on the driven axes
-is exactly the commanded velocity on the very next simulation step.
+wheel-terrain friction/slip မရေမရာဖြစ်သောကြောင့် navigation stack စမ်းသပ်ရန် အခြေခံမကောင်းနိုင်သည်။
+ဤ plugin က base body の free-joint velocity ကို စက်ဝန်းတိုင်းတွင် hard **kinematic override**
+လုပ်သည်။ (ရွေးချယ်ကောင်း clamp လုပ်ထားသော) planar velocity ကို joint の ``qvel`` ထဲသို့
+တိုက်ရိုက် ရေးပြီး driven DOF များအတွက် force/mass dynamics ကို လုံးဝ ကျော်သည်။
+tune လုပ်ရသော gain မရှိ၊ convergence delay မရှိ—driven axis များရှိ တကယ့် body velocity က
+နောက် simulation step တွင် အမိန့်ပေးထားသော velocity နှင့် တိတိကျကျ တူမည်။
 
 .. warning::
 
-   Because the override is kinematic, it outranks MuJoCo's contact solver. **Colliding with a
-   wall or obstacle will not slow the base down** on the driven axes — the commanded velocity is
-   reasserted every cycle regardless of what any contact computed in between. If you need
-   physically realistic collision response while driving the base, this plugin is not the right
-   tool; the trade-off it makes is exact, disturbance-immune velocity tracking in exchange for
-   giving up momentum-conserving contacts on the driven DOFs.
+   override က kinematic ဖြစ်သောကြောင့် MuJoCo の contact solver ထက် ပိုမိုဦးစားပေးသည်။
+   **wall သို့မဟုတ် obstacle နှင့် တိုးမိခြင်းက base ကို driven axis များတွင် နှေးစေမည် မဟုတ်**—
+   ကြားတွင် မည်သည့် contact တွက်ချက်မှုမဆို မခွဲဘဲ စက်ဝန်းတိုင်းတွင် commanded velocity ကို ပြန်သတ်မှတ်သည်။
+   base မောင်းနှင်စဉ် ကိုယ်ထိလက်ရောက် realistic collision response လိုပါက ဤ plugin သင့်မည်မဟုတ်။
+   trade-off က driven DOF များရှိ momentum-conserving contact ကို ဖယ်ရှားပြီး exact၊
+   disturbance-immune velocity tracking ကို ရယူသည်။
 
-Only the planar degrees of freedom are driven: body-frame linear x/y and yaw-rate (about body z).
-Vertical motion and roll/pitch are left entirely to gravity and contacts, so the base settles onto
-the ground normally.
+planar degree of freedom များသာ မောင်းနှင်သည်: body-frame linear x/y နှင့် yaw-rate (body z ပတ်လည်)။
+ဒေါင်လိုက်ရွေ့လျားမှုနှင့် roll/pitch ကို gravity နှင့် contact များပေါ်တွင် လုံးဝထား၍
+base က ground ပေါ်သို့ ပုံမှန်ဝင်နေနိုင်သည်။
 
 .. list-table::
    :widths: 25 75
    :header-rows: 0
 
    * - **Topic**
-     - ``cmd_vel`` (``geometry_msgs/msg/Twist``, or ``TwistStamped`` if ``use_stamped_twist`` is
-       set)
+     - ``cmd_vel`` (``geometry_msgs/msg/Twist`` သို့မဟုတ် ``use_stamped_twist`` ကို သတ်မှတ်ထားပါက
+       ``TwistStamped``)
 
-Velocity Override Behavior
+Velocity Override အပြုအမူ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Each cycle, the commanded body-frame ``vx``/``vy`` is clamped to ``max_linear_velocity`` (preserving
-direction) and rotated into the world frame using the body's current orientation, since a free
-joint's linear ``qvel`` is expressed in the world frame. The commanded yaw-rate is clamped to
-``max_yaw_rate`` and used as-is, since a free joint's rotational ``qvel`` is already expressed in
-the body-local frame. The result is written directly into ``data->qvel`` during ``pre_step()``,
-which runs on the physics thread immediately before every ``mj_step``, which will happen per physics
-step!
+စက်ဝန်းတိုင်းတွင် အမိန့်ပေးထားသော body-frame ``vx``/``vy`` ကို direction မပျက်ဘဲ
+``max_linear_velocity`` အတွင်း clamp လုပ်ပြီး body の လက်ရှိ orientation ဖြင့် world frame သို့ လှည့်သည်။
+free joint の linear ``qvel`` က world frame တွင် ဖော်ပြသောကြောင့်ဖြစ်သည်။
+အမိန့်ပေး yaw-rate ကို ``max_yaw_rate`` အတွင်း clamp လုပ်ပြီး အတိုင်း အသုံးပြုသည်။
+free joint の rotational ``qvel`` က body-local frame တွင် ရှိပြီးသားဖြစ်သောကြောင့်ဖြစ်သည်။
+ရလာသောတန်ဖိုးကို ``pre_step()`` တွင် ``data->qvel`` ထဲသို့ တိုက်ရိုက် ရေးသည်။
+ၤင်းက physics thread ပေါ်တွင် physics step တစ်ခုစီမတိုင်မီ လုပ်ဆောင်သည်။
 
-A command that hasn't been refreshed within ``cmd_timeout`` seconds is treated as zero (safety
-stop) rather than left to coast on the last commanded velocity.
+``cmd_timeout`` စက္ကန့်အတွင်း refresh မလုပ်သော command ကို နောက်ဆုံး velocity ကို ဆက်သွားမထားဘဲ
+သုည (safety stop) အဖြစ် သတ်မှတ်သည်။
 
-BaseVelocity Parameters
+BaseVelocity Parameter များ
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -341,50 +335,50 @@ BaseVelocity Parameters
    :header-rows: 1
 
    * - Parameter
-     - Type
-     - Default
-     - Description
+     - အမျိုးအစား
+     - မူလ
+     - ဖော်ပြချက်
    * - ``body``
      - ``string``
-     - *(required)*
-     - MJCF body name of the base. Must carry a ``<freejoint/>`` — ``init()`` fails otherwise,
-       since there is no ``qvel`` to override without one.
+     - *(လိုအပ်)*
+     - base の MJCF body name။ ``<freejoint/>`` ပါရမည်။ မပါပါက
+       override လုပ်ရန် ``qvel`` မရှိသောကြောင့် ``init()`` fail မည်။
    * - ``cmd_vel_topic``
      - ``string``
      - ``cmd_vel``
-     - Command topic name.
+     - command topic name။
    * - ``use_stamped_twist``
      - ``bool``
      - ``false``
-     - Subscribe to ``geometry_msgs/TwistStamped`` instead of ``geometry_msgs/Twist`` (e.g. for
-       Nav2, which publishes stamped twists by default in some configurations). Even when the param
-       is set to ``true``, the header info is internally not used and only the time at which the
-       message received internal to the plugin takes precedence.
+     - ``geometry_msgs/Twist`` အစား ``geometry_msgs/TwistStamped`` ကို subscribe လုပ်သည်
+       (ဥပမာ configuration အချို့တွင် stamped twist ကို မူလ publish လုပ်သော Nav2)။
+       parameter ကို ``true`` သတ်မှတ်ထားလည်း header အချက်အလက်ကို internal အသုံးမပြုဘဲ
+       plugin 内သို့ message ရရှိသည့်အချိန်ကိုသာ ဦးစားပေးသည်။
    * - ``max_linear_velocity``
      - ``double``
      - ``+inf``
-     - Clamps the commanded planar speed ``sqrt(vx^2+vy^2)`` [m/s]; unset (the default) passes
-       the command through unclamped.
+     - အမိန့်ပေး planar speed ``sqrt(vx^2+vy^2)`` [m/s] ကို clamp လုပ်သည်။
+       မသတ်မှတ်ပါက (မူလ) command ကို clamp မလုပ်ဘဲ ဖြတ်ခွင့်ပြုသည်။
    * - ``max_yaw_rate``
      - ``double``
      - ``+inf``
-     - Clamps the commanded yaw-rate [rad/s]; unset (the default) passes the command through
-       unclamped.
+     - အမိန့်ပေး yaw-rate [rad/s] ကို clamp လုပ်သည်။ မသတ်မှတ်ပါက မူလအတိုင်း
+       clamp မလုပ်ဘဲ ဖြတ်ခွင့်ပြုသည်။
    * - ``cmd_timeout``
      - ``double``
      - ``0.5``
-     - Seconds since the last received command after which it is treated as zero.
+     - နောက်ဆုံး command ရရှိပြီးနောက် သုညအဖြစ် သတ်မှတ်မည့် စက္ကန့်အရေအတွက်။
 
 .. note::
 
-   ``rclcpp::Node::create_sub_node()`` (used to give this plugin its own topic/service
-   namespace) does not namespace *parameters* -- they're always node-level. So the plugin's own
-   parameters are declared under an explicitly-built ``mujoco_plugins.<instance_name>.`` prefix
-   (matching the plugin's actual instance key in your YAML), rather than relying on the
-   sub-node's namespace the way topics/services do. This mirrors the pattern used by
-   ``CameraPlugin``/``RangefinderLidarPlugin``/``Mujoco3dLidarPlugin``.
+   plugin ကို မိမိ topic/service namespace ပေးရန် အသုံးပြုသော
+   ``rclcpp::Node::create_sub_node()`` က *parameters* ကို namespace မလုပ်ပါ—၎င်းတို့သည်
+   node-level ဖြစ်သည်။ ထို့ကြောင့် plugin の မိမိ parameter များကို သီးသန့်တည်ဆောက်ထားသော
+   ``mujoco_plugins.<instance_name>.`` prefix အောက်တွင် ကြေညာသည် (YAML ရှိ plugin の
+   လက်တွေ့ instance key နှင့် ကိုက်ညီ)။ topic/service နည်းမဟုတ်ဘဲ sub-node namespace ကို
+   မူတည်မထားပါ။ ၤင်းက ``CameraPlugin``/``RangefinderLidarPlugin``/``Mujoco3dLidarPlugin`` pattern နှင့် တူညီသည်။
 
-**Example configuration**
+**ဥပမာ configuration**
 
 .. code-block:: yaml
 
@@ -396,7 +390,7 @@ BaseVelocity Parameters
            body: base_link
            cmd_vel_topic: /cmd_vel
 
-**Example: teleop from the command line**
+**ဥပမာ: command line မှ teleop**
 
 .. code-block:: bash
 
@@ -405,45 +399,45 @@ BaseVelocity Parameters
 
 .. note::
 
-   Odometry for the floating base is published independently by ``mujoco_ros2_control`` itself
-   (parameter ``odom_free_joint_name``, default topic ``/simulator/floating_base_state``) — this
-   plugin only drives the base, it does not publish odometry.
+floating base の odometry ကို ``mujoco_ros2_control`` ကိုယ်တိုင် သီးခြား publish လုပ်သည်
+(parameter ``odom_free_joint_name``၊ မူလ topic ``/simulator/floating_base_state``)။
+ဤ plugin က base ကိုသာ မောင်းနှင်ပြီး odometry ကို မpublish လုပ်ပါ။
 
 FreeJointStatePublisherPlugin
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Publishes the pose and velocity of every MuJoCo free-joint body (loose objects, unattached
-links, etc.) or a user-selected subset to a single topic, in a user-selectable reference
-frame.
+MuJoCo free-joint body (loose object၊ unattached link စသည်) အားလုံး၏ pose နှင့် velocity ကို
+သို့မဟုတ် အသုံးပြုသူရွေးချယ်သော အစုကို အသုံးပြုသူရွေးချယ်နိုင်သော reference frame တွင်
+topic တစ်ခုတည်းသို့ publish လုပ်သည်။
 
 .. list-table::
    :widths: 25 75
    :header-rows: 0
 
    * - **Topic**
-     - ``free_joint_states`` (``mujoco_ros2_control_msgs/msg/FreeJointStateArray``), configurable
-       via the ``topic`` parameter
+     - ``free_joint_states`` (``mujoco_ros2_control_msgs/msg/FreeJointStateArray``)،
+       ``topic`` parameter ဖြင့် configuration ပြုနိုင်သည်
 
-Each published entry uses the same ``FreeJointState`` layout as the ``~/set_free_joint_state``
-service (see :ref:`simulation_topics_and_services`), so a received message's ``free_joints``
-field can be fed straight into a ``SetFreeJointState`` request to reproduce the snapshotted
-state.
+publish လုပ်သော entry တစ်ခုစီက ``~/set_free_joint_state`` service と同じ
+``FreeJointState`` layout ကို အသုံးပြုသည် (:ref:`simulation_topics_and_services` ကို ကြည့်)။
+ရရှိသော message の ``free_joints`` field ကို snapshotted state ပြန်ဖန်တီးရန်
+``SetFreeJointState`` request ထဲသို့ တိုက်ရိုက် ပေးနိုင်သည်။
 
-Frame semantics
+Frame အနက်အဓိပ္ပါယ်
 ^^^^^^^^^^^^^^^
 
-When ``frame_id`` is empty (the default), poses and twists are expressed in the **world** frame.
-When it names another MuJoCo body, poses are expressed relative to that body's current world
-pose, and twists are rotated into that body's current world orientation — the reference body's
-own velocity is **not** subtracted, exactly mirroring how ``~/set_free_joint_state`` interprets a
-non-empty ``frame_id``. This means a message published in frame ``X`` can be sent straight back
-to ``~/set_free_joint_state`` with the same ``frame_id`` to recover the identical world-frame
-state.
+``frame_id`` ဗလာ (မူလ) ဖြစ်ပါက pose နှင့် twist များကို **world** frame တွင် ဖော်ပြသည်။
+အခြား MuJoCo body name ဖြစ်ပါက pose များကို ထို body の လက်ရှိ world pose နှင့် ဆက်စပ်၍
+ဖော်ပြပြီး twist များကို ထို body の လက်ရှိ world orientation သို့ လှည့်သည်။
+reference body の မိမိ velocity ကို **မနုတ်ပါ**။ ၤင်းက ``~/set_free_joint_state`` က
+non-empty ``frame_id`` ကို ဖော်ပြပုံနှင့် တိတိကျကျ တူသည်။ frame ``X`` တွင် publish လုပ်ထားသော
+message ကို အမည်တူ ``frame_id`` ဖြင့် ``~/set_free_joint_state`` သို့ ပြန်ပို့၍
+အတူတူ world-frame state ကို ပြန်ရနိုင်သည်။
 
-If ``frame_id`` names an unknown body, the plugin logs an error and falls back to the world frame
-(published entries then carry an empty ``frame_id``, reflecting the frame actually used).
+``frame_id`` က မသိသော body ကို ညွှန်ပါက plugin က error log လုပ်ပြီး world frame သို့ ပြန်သွားသည်
+(publish လုပ်သော entry များတွင် အသုံးပြုထားသော frame ကို ဖော်ပြရန် ဗလာ ``frame_id`` ပါမည်)။
 
-FreeJointStatePublisher Parameters
+FreeJointStatePublisher Parameter များ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -451,29 +445,29 @@ FreeJointStatePublisher Parameters
    :header-rows: 1
 
    * - Parameter
-     - Type
-     - Default
-     - Description
+     - အမျိုးအစား
+     - မူလ
+     - ဖော်ပြချက်
    * - ``frame_id``
      - ``string``
      - ``""``
-     - Name of the MuJoCo body every published pose/twist is expressed relative to. Empty means
-       the world frame.
+     - publish လုပ်သော pose/twist တစ်ခုစီကို ဆက်စပ်ဖော်ပြမည့် MuJoCo body name။
+       ဗလာဆို world frame ဖြစ်သည်။
    * - ``body_names``
      - ``string[]``
      - ``[]``
-     - Names of the free-joint bodies to publish. Empty means every free-joint body in the model.
-       An unknown or non-free-joint name here fails plugin initialization.
+     - publish မည့် free-joint body name များ။ ဗလာဆို model ရှိ free-joint body အားလုံး။
+       မသိသော သို့မဟုတ် free-joint မဟုတ်သော name က plugin initialization fail ဖြစ်စေသည်။
    * - ``topic``
      - ``string``
      - ``free_joint_states``
-     - Output topic name.
+     - Output topic name။
    * - ``publish_rate``
      - ``double``
      - ``50.0``
-     - Publish frequency in Hz.
+     - Hz ဖြင့် publish ကြိမ်နှုန်း။
 
-**Example configuration**
+**ဥပမာ configuration**
 
 .. code-block:: yaml
 
@@ -482,12 +476,12 @@ FreeJointStatePublisher Parameters
        mujoco_plugins:
          free_joint_state_publisher:
            type: "mujoco_ros2_control_plugins/FreeJointStatePublisherPlugin"
-           frame_id: ""              # world frame; set to a body name to publish relative poses
-           body_names: []            # empty = all free-joint bodies
+           frame_id: ""              # world frame; relative pose publishရန် body name သတ်မှတ်
+           body_names: []            # ဗလာ = free-joint body အားလုံး
            topic: "free_joint_states"
            publish_rate: 50.0
 
-**Example: monitoring free-joint bodies**
+**ဥပမာ: free-joint body များကို စောင့်ကြည့်ခြင်း**
 
 .. code-block:: bash
 
@@ -496,50 +490,58 @@ FreeJointStatePublisher Parameters
 FtsGravCompPlugin
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Performs gravity compensation for a force torque sensor based on provided parameters.
+ပေးထားသော parameter များအပေါ် မူတည်၍ force torque sensor အတွက် gravity compensation လုပ်သည်။
 
-This is intended to mock hardware configurations that have a way to perform gravity compensation on the force torque sensor data based on the weight and center of gravity of your end effector.
-The compensation runs in ``update_read()``, so the compensated values are what the ``ros2_control`` force torque sensor state interfaces report.
-One example of this is with the `Universal Robots Set Payload <https://www.universal-robots.com/manuals/EN/HTML/SW5_22/Content/prod-usr-man/software/PolyScope/content/BasicProgNodes/commandtab_set_payload_en.htm>`_ command.
+ၤင်းက end effector の weight နှင့် center of gravity အပေါ် မူတည်၍ force torque sensor data တွင်
+gravity compensation လုပ်နိုင်သော hardware configuration ကို simulation လုပ်ရန် ရည်ရွယ်သည်။
+compensation က ``update_read()`` တွင် လုပ်သဖြင့် compensated value များကို
+``ros2_control`` force torque sensor state interface က ပြန်ဖော်ပြသည်။
+ဥပမာ `Universal Robots Set Payload <https://www.universal-robots.com/manuals/EN/HTML/SW5_22/Content/prod-usr-man/software/PolyScope/content/BasicProgNodes/commandtab_set_payload_en.htm>`_ command ဖြစ်သည်။
 
-Each registered force torque sensor also exposes a `Trigger <https://github.com/ros2/common_interfaces/blob/rolling/std_srvs/srv/Trigger.srv>`_ service, named by the ``zero_service_name`` parameter (``<sensor_name>/zero_ft_sensor`` by default, e.g. ``fts_sensor/zero_ft_sensor`` for the example configuration below).
-Calling it tares that sensor: it records the currently-read (already gravity-compensated) wrench and subtracts it from all future readings.
-The tare offset is applied on the next ``update_read()`` call after the service responds.
+မှတ်ပုံတင်ထားသော force torque sensor တစ်ခုစီက `Trigger <https://github.com/ros2/common_interfaces/blob/rolling/std_srvs/srv/Trigger.srv>`_ service ကိုလည်း
+ထုတ်ပေးသည်။ ၎င်း၏ နာမည်ကို ``zero_service_name`` parameter ဖြင့် သတ်မှတ်သည်
+(မူလ ``<sensor_name>/zero_ft_sensor``၊ အောက်နမူနာအတွက် ``fts_sensor/zero_ft_sensor``)。
+၎င်းကို ခေါ်ပါက sensor ကို tare လုပ်သည်။ လက်ရှိဖတ်ထားသော (gravity compensate ပြီး) wrench ကို
+မှတ်တမ်းတင်ပြီး နောက်ပိုင်းဖတ်ချက်များမှ နုတ်မည်။
+tare offset ကို service response ပြီးနောက် နောက်လာသော ``update_read()`` call တွင် သက်ရောက်မည်။
 
-FtsGravCompPlugin Parameters
+FtsGravCompPlugin Parameter များ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Note that each force torque sensor lives as a top level parameter underneath the base `mujoco_ros2_control_plugins/FtsGravCompPlugin` plugin.
-That top level parameter should be named the same as what you see in the `mujoco_sensor_name` parameter in the ros2_control tag of your urdf as you might see like `<param name="mujoco_sensor_name">{sensor_name}</param>`.
-If the top level parameter does not correspond to two sensors in the mujoco config named `<sensor_name>_force` and `<sensor_name>_torque`, the plugin will fail to load.
+force torque sensor တစ်ခုစီကို base `mujoco_ros2_control_plugins/FtsGravCompPlugin` plugin အောက်ရှိ
+top level parameter အဖြစ် သိမ်းသည်။ ၎င်း top level parameter 名称ကို URDF の ros2_control tag 内ရှိ
+`mujoco_sensor_name` parameter တွင် တွေ့ရသော name နှင့် တူညီစေရမည်။
+ဥပမာ `<param name="mujoco_sensor_name">{sensor_name}</param>`။
+top level parameter က mujoco config 内ရှိ `<sensor_name>_force` နှင့် `<sensor_name>_torque`
+ဟူသော sensor နှစ်ခုကို မညွှန်ပါက plugin load fail ဖြစ်မည်။
 
-Each force torque sensor name is treated as a namespace for the remainder of the parameters in the table below.
-See the example configuration below for more details.
+force torque sensor name တစ်ခုစီကို အောက်ဇယား ရှိကျန် parameter များအတွက် namespace အဖြစ် သတ်မှတ်သည်။
+အသေးစိတ်အတွက် အောက်ရှိ နမူနာ configuration ကို ကြည့်ပါ။
 
 .. list-table::
    :widths: 15 15 70
    :header-rows: 1
 
    * - Parameter
-     - Type
-     - Description
+     - အမျိုးအစား
+     - ဖော်ပြချက်
    * - ``frame_id``
      - ``string``
-     - Name of the mujoco site that the center of mass is represented in.
+     - center of mass ကို ဖော်ပြသော mujoco site の name။
    * - ``CoG.pos``
      - ``double[]``
-     - Position in meters w.r.t. the `frame_id` site of the center of gravity.
-       This vector should be size 3 representing x, y, and z.
+     - `frame_id` site နှင့် ဆက်စပ်၍ center of gravity の တည်နေရာကို မီတာဖြင့် ဖော်ပြသည်။
+       vector အရွယ်အစား 3 (x, y, z) ဖြစ်ရမည်။
    * - ``CoG.mass``
      - ``double``
-     - Mass to use for gravity compensation in kg.
+     - gravity compensation အတွက် အသုံးပြုမည့် mass ကို kg ဖြင့်။
    * - ``zero_service_name``
      - ``string``
-     - *(optional)* Name of the ``Trigger`` service used to tare (zero) this sensor.
-       Defaults to ``<sensor_name>/zero_ft_sensor``.
+     - *(optional)* ဤ sensor ကို tare (zero) လုပ်ရန် အသုံးပြုသော ``Trigger`` service name。
+       မူလ ``<sensor_name>/zero_ft_sensor``။
 
 
-**Example configuration**
+**ဥပမာ configuration**
 
 .. code-block:: yaml
 
@@ -548,19 +550,19 @@ See the example configuration below for more details.
        mujoco_plugins:
          fts_grav_comp_plugin:
            type: "mujoco_ros2_control_plugins/FtsGravCompPlugin"
-           # name of the sensor to modify. Note that mujoco sensors will look
-           # like 'fts_sensor_force' and 'fts_sensor_torque'
+           # ပြင်မည့် sensor name။ mujoco sensor များသည်
+           # 'fts_sensor_force' နှင့် 'fts_sensor_torque' အတိုင်းဖြစ်သည်
            fts_sensor:
-             # mujoco site the CoG is represented in
+             # CoG ကို ဖော်ပြသော mujoco site
              frame_id: ft_sensor_site
-             # specifies the center of gravity w.r.t the 'frame_id' parameter
+             # 'frame_id' parameter နှင့် ဆက်စပ်၍ center of gravity ကို သတ်မှတ်သည်
              CoG:
                pos:
                  - 0.1 # x in m
                  - 0.0 # y in m
                  - 0.0 # z in m
                mass: 10.0 # mass in kg
-             # name of the trigger service that zeroes the ft sensor
+             # ft sensor ကို zero လုပ်သော trigger service name
              zero_service_name: /my_sensor/zero_ft_sensor
 
 .. _rangefinder_lidar_plugin:
@@ -570,47 +572,48 @@ RangefinderLidarPlugin
 
 .. warning::
 
-   This plugin is included to support legacy implementations of rangefinder based lidar sensors.
-   We do not recommend using this, and instead would direct users to the 3d lidar plugin for improved
-   features and performance.
+   ဤ plugin ကို rangefinder အခြေခံ lidar sensor の legacy implementation များကို
+   အထောက်အပံ့ပြုရန် ထည့်ထားသည်။ ၤင်းကို မသုံးစေလိုဘဲ အင်္ဂါရပ်နှင့် performance
+   ပိုမိုကောင်းမွန်သော 3d lidar plugin သို့ အသုံးပြုရန် ညွှန်ပါသည်။
 
 MuJoCo 3D Lidar Plugin
 ~~~~~~~~~~~~~~~~~~~~~~
 
-MuJoCo does not include native lidar support.
-This package implements lidar through a custom MuJoCo sensor extension in ``mujoco_extensions`` (``mujoco.plugin.lidar``) that uses
-`mj_multiRay <https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-multiray>`_ to cast rays each simulation step.
-Refer to the extension package for more information about the computation.
+MuJoCo တွင် native lidar support မပါဝင်ပါ။
+ဤပက်ကေ့ဂျ်က lidar ကို ``mujoco_extensions`` (``mujoco.plugin.lidar``) 内ရှိ
+စိတ်ကြိုက် MuJoCo sensor extension ဖြင့် implementation လုပ်သည်။ ၎င်းက simulation step တိုင်းတွင် ray cast လုပ်ရန်
+`mj_multiRay <https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-multiray>`_ ကို အသုံးပြုသည်။
+တွက်ချက်မှုအသေးစိတ်အတွက် extension ပက်ကေ့ဂျ်ကို ကြည့်ပါ။
 
-The ``Mujoco3dLidarPlugin`` wraps the underlying sensor to convert the raw data to relevant messages and publish them to ROS topics.
-Specifically, the data for 2D (single-row) and 3D (multi-row) will be published as
+``Mujoco3dLidarPlugin`` က အခြေခံ sensor を လွှမ်းခြုံပြီး raw data ကို သင့်တော်သော message အဖြစ် ပြောင်းကာ ROS topic သို့ publish လုပ်သည်။
+အထူးအားဖြင့် 2D (single-row) နှင့် 3D (multi-row) data များကို
 `LaserScan <https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/LaserScan.msg>`_ or
-`PointCloud2 <https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/PointCloud2.msg>`_ messages respectively.
+`PointCloud2 <https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/PointCloud2.msg>`_ message အဖြစ် အသီးသီး publish လုပ်မည်။
 
-When using the ``Mujoco3dLidarPlugin``, every ``mujoco.plugin.lidar`` sensor will have its data published.
+``Mujoco3dLidarPlugin`` အသုံးပြုသည့်အခါ ``mujoco.plugin.lidar`` sensor အားလုံး၏ data ကို publish လုပ်မည်။
 
-3D Lidar Parameters
+3D Lidar Parameter များ
 ^^^^^^^^^^^^^^^^^^^
 
-Each sensor is individually configurable by name in the plugin's yaml.
-The available parameters are:
+plugin の yaml တွင် sensor တစ်ခုစီကို name ဖြင့် သီးခြား configuration ပြုနိုင်သည်။
+ရရှိနိုင်သော parameter များ:
 
 .. list-table::
    :widths: 25 15 15 45
    :header-rows: 1
 
    * - Parameter
-     - Type
-     - Default
-     - Description
+     - အမျိုးအစား
+     - မူလ
+     - ဖော်ပြချက်
    * - ``<sensor_name>.frame_name``
      - ``string``
      - ``<sensor_site_name>``
-     - The frame name of the sensor in the URDF. Defaults to the site name from the MJCF.
+     - URDF 内ရှိ sensor frame name။ မူလ MJCF မှ site name။
    * - ``<sensor_name>.topic``
      - ``string``
      - ``/scan`` or ``/points``
-     - Topic name to publish messages. Defaults to ``/scan`` for 2D sensors and ``/points`` for 3D sensors.
+     - message publish မည့် topic name။ 2D sensor အတွက် မူလ ``/scan``၊ 3D sensor အတွက် ``/points``။
 
 .. code-block:: yaml
 
@@ -625,14 +628,14 @@ The available parameters are:
             frame_name: "3d_lidar_sensor_frame"
             topic: "/lidar_points_3d"
 
-3D Lidar Usage
+3D Lidar အသုံးပြုခြင်း
 --------------
 
-Plugins are loaded from ROS 2 parameters under ``mujoco_plugins``.
-Each plugin entry requires:
+Plugin များကို ``mujoco_plugins`` အောက်ရှိ ROS 2 parameter များမှ load လုပ်သည်။
+plugin entry တစ်ခုစီလိုအပ်သည်:
 
-- A unique key (e.g. ``heart_beat_plugin``)
-- A ``type`` field with the pluginlib class name
+- unique key (ဥပမာ ``heart_beat_plugin``)
+- pluginlib class name ပါသော ``type`` field
 
 .. code-block:: yaml
 
@@ -643,21 +646,23 @@ Each plugin entry requires:
            type: "mujoco_ros2_control_plugins/HeartbeatPublisherPlugin"
            update_rate: 1.0
 
-Pass this file to the ``mujoco_ros2_control`` node via ``ParameterFile(...)`` in your launch file.
+ဤဖိုင်ကို launch file 内ရှိ ``ParameterFile(...)`` မှတစ်ဆင့်
+``mujoco_ros2_control`` node ထံ ပေးပို့ပါ။
 
 .. note::
 
-   In this repository, ``mujoco_ros2_control_demos/launch/01_basic_robot.launch.py`` already loads
-   ``mujoco_ros2_control_demos/config/mujoco_ros2_control_plugins.yaml``.
+   ဤ repository တွင် ``mujoco_ros2_control_demos/launch/01_basic_robot.launch.py`` က
+   ``mujoco_ros2_control_demos/config/mujoco_ros2_control_plugins.yaml`` ကို
+   လက်ရှိ load လုပ်ထားပြီးဖြစ်သည်။
 
 
-Creating Your Own Plugin
+သင့်ကိုယ်ပိုင် Plugin ဖန်တီးခြင်း
 ------------------------
 
-1. Create the Plugin Header
+1. Plugin Header ဖန်တီးခြင်း
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Create a header that inherits from ``MuJoCoROS2ControlPluginBase``:
+``MuJoCoROS2ControlPluginBase`` မှ inherit လုပ်သော header တစ်ခု ဖန်တီးပါ:
 
 .. code-block:: cpp
 
@@ -671,8 +676,8 @@ Create a header that inherits from ``MuJoCoROS2ControlPluginBase``:
    public:
      bool init(rclcpp::Node::SharedPtr node, const mjModel* model, mjData* data) override;
 
-     // Override whichever of these you need -- all have a no-op default, see
-     // "Plugin Lifecycle" below for how they differ.
+     // လိုအပ်သော method ကို override လုပ်ပါ။ အားလုံးတွင် no-op မူလရှိသည်။
+     // ကွာခြားမှုအတွက် အောက်ရှိ "Plugin Lifecycle" ကို ကြည့်ပါ။
      void update_write(const mjModel* model, mjData* data) override;
      void pre_step(mjData* data) override;
      void on_reset(mjData* /*data*/)
@@ -680,12 +685,12 @@ Create a header that inherits from ``MuJoCoROS2ControlPluginBase``:
      void cleanup() override;
 
    private:
-     // Your member variables
+     // သင့် member variable များ
    };
 
    }  // namespace my_namespace
 
-2. Implement the Plugin Methods
+2. Plugin Method များကို implementation လုပ်ခြင်း
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: cpp
@@ -701,28 +706,28 @@ Create a header that inherits from ``MuJoCoROS2ControlPluginBase``:
      const mjModel* model,
      mjData* data)
    {
-     // Initialize your plugin
+     // သင့် plugin ကို initialize လုပ်ခြင်း
      return true;
    }
 
    void MyCustomPlugin::update_write(const mjModel* model, mjData* data)
    {
-     // Called once per ros2_control write() cycle, on the control thread.
+     // control thread 上တွင် ros2_control write() cycle တစ်ကြိမ်စီ ခေါ်သည်။
    }
 
    void MyCustomPlugin::pre_step(mjData* data)
    {
-     // Called on the physics thread, immediately before every mj_step.
+     // physics thread 上တွင် mj_step မတိုင်မီ ခေါ်သည်။
    }
 
    void MyCustomPlugin::on_reset(mjData* /*data*/)
    {
-     // Called after a world reset (ResetWorld service or UI reset).
+     // world reset ပြီးနောက် ခေါ်သည် (ResetWorld service သို့မဟုတ် UI reset)။
    }
 
    void MyCustomPlugin::cleanup()
    {
-     // Clean up resources
+     // resource များကို ရှင်းလင်းခြင်း
    }
 
    } // namespace my_namespace
@@ -732,10 +737,10 @@ Create a header that inherits from ``MuJoCoROS2ControlPluginBase``:
      mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase
    )
 
-3. Create the Plugin XML Descriptor
+3. Plugin XML Descriptor ဖန်တီးခြင်း
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Create ``my_plugins.xml``:
+``my_plugins.xml`` ဖန်တီးပါ:
 
 .. code-block:: xml
 
@@ -744,12 +749,12 @@ Create ``my_plugins.xml``:
             type="my_namespace::MyCustomPlugin"
             base_class_type="mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase">
        <description>
-         Description of what your plugin does.
+         သင့် plugin က မည်သည့်လုပ်ဆောင်ချက်ကို ပြုမည်ဆိုသည်။
        </description>
      </class>
    </library>
 
-4. Update CMakeLists.txt
+4. CMakeLists.txt ကို အပ်ဒိတ်လုပ်ခြင်း
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: cmake
@@ -775,46 +780,44 @@ Create ``my_plugins.xml``:
 Plugin Lifecycle
 ----------------
 
-1. **Initialization** (``init``): Called once when the plugin is loaded. Use this to read
-   parameters and set up publishers, subscribers, and services.
-2. **Update read** (``update_read``, optional): Called once per ``ros2_control`` ``read()``
-   cycle, on the control thread, before the state is handed to ``ros2_control``. ``data`` holds
-   only the latest control state (``time``, ``qpos``, ``qvel``, ``act``, ``qfrc_actuator``,
-   ``sensordata``, ``ctrl``), all from the same physics step; derived quantities such as
-   ``site_xpos`` are stale, so call ``mj_kinematics()`` on ``data`` if you need them. Plugins run
-   in order, each sees the previous one's changes, and the result is what the state interfaces
-   report. ``FtsGravCompPlugin`` uses this hook.
-3. **Update write** (``update_write``, optional): Called once per ``ros2_control`` ``write()``
-   cycle, on the control thread, right before the commands are sent to the simulation, so it can
-   read and rewrite ``ctrl``/``qfrc_applied``. ``data`` is a recent snapshot, not the live
-   simulation data. Use this for anything that doesn't need to run on exactly one physics step:
-   publishing sensor data, servicing a trigger, etc. Most plugins in this package (``CameraPlugin``, the lidar plugins,
-   ``HeartbeatPublisherPlugin``, ``FreeJointStatePublisherPlugin``) use only this hook.
-   ``update`` is deprecated: it is what ``update_write`` used to be called, and the default
-   ``update_write`` still forwards to it, so existing plugins keep working. Rename the override
-   to ``update_write``.
-4. **Pre-step** (``pre_step``, optional): Called on the physics thread, immediately before every
-   ``mj_step`` -- including multiple times per outer iteration when the loop batches steps to
-   catch up. ``data`` is the live simulation data: read and write it directly, with no separate
-   command buffer, so an untouched entry keeps its last value. Use this for anything that must
-   hold for exactly one physics step, such as ``BaseVelocityPlugin``'s kinematic velocity
-   override. Runs with the simulation mutex held, so blocking here stalls the physics loop and
-   native viewer too.
-5. **On Reset** (``on_reset``, optional): Called when the simulation is "reset", either from
-   the ResetWorld service from the UI. This lets plugins know that the state of the world has
-   been reset and they can take appropriate action.
-6. **Cleanup** (``cleanup``): Called when shutting down. Release any resources acquired in
-   ``init``.
+1. **Initialization** (``init``): plugin load လုပ်သည့်အခါ တစ်ကြိမ်သာ ခေါ်သည်။ parameter ဖတ်ပြီး
+   publisher၊ subscriber နှင့် service များ ပြင်ဆင်ရန် အသုံးပြုပါ။
+2. **Update read** (``update_read``၊ optional): state ကို ``ros2_control`` ထံ မပေးမီ
+   control thread 上တွင် ``ros2_control`` ``read()`` cycle တစ်ကြိမ်စီ ခေါ်သည်။
+   ``data`` တွင် လက်ရှိ control state (``time``၊ ``qpos``၊ ``qvel``၊ ``act``၊ ``qfrc_actuator``、
+   ``sensordata``၊ ``ctrl``) ကို physics step တစ်မျိုးတည်းမှ သိမ်းသည်။
+   ``site_xpos`` ကဲ့သို့ derived quantity များသည် stale ဖြစ်နိုင်သဖြင့် လိုအပ်ပါက
+   ``data`` 上တွင် ``mj_kinematics()`` ခေါ်ပါ။ Plugin များကို အစဉ်လိုက် လုပ်ဆောင်ပြီး
+   တစ်ခုစီက ယခင် plugin の ပြောင်းလဲမှုကို မြင်သည်။ ရလာသောတန်ဖိုးကို state interface က ပြန်ဖော်သည်။
+   ``FtsGravCompPlugin`` က ဤ hook ကို အသုံးပြုသည်။
+3. **Update write** (``update_write``၊ optional): command များကို simulation သို့ မပို့မီ
+   control thread 上တွင် ``ros2_control`` ``write()`` cycle တစ်ကြိမ်စီ ခေါ်သည်။
+   ၤင်းက ``ctrl``/``qfrc_applied`` ကို ဖတ်ပြီး ပြန်ရေးနိုင်သည်။ ``data`` က live data မဟုတ်ဘဲ
+   မကြာသေးမီ snapshot ဖြစ်သည်။ physics step တိတိမလိုသောအရာ (sensor data publish၊ trigger servicing)
+   အတွက် အသုံးပြုပါ။ ဤပက်ကေ့ဂျ်ရှိ plugin အများ (``CameraPlugin``၊ lidar plugin များ、
+   ``HeartbeatPublisherPlugin``、``FreeJointStatePublisherPlugin``) က ဤ hook တစ်ခုတည်း အသုံးပြုသည်。
+   ``update`` ကို deprecated လုပ်ထားသည်။ ယခင်က ``update_write`` ဟု ခေါ်သောအရာဖြစ်ပြီး
+   မူလ ``update_write`` က ယခုလည်း ၎င်းသို့ forward လုပ်သောကြောင့် ရှိပြီးသား plugin များ အလုပ်လုပ်နေမည်။
+   override အမည်ကို ``update_write`` သို့ ပြောင်းပါ။
+4. **Pre-step** (``pre_step``၊ optional): loop က step များကို batch လုပ်ကာ catch up လုပ်သည့်အခါ
+   outer iteration တစ်ခုတွင် အကြိမ်များစွာ အပါအဝင် ``mj_step`` မတိုင်မီ physics thread 上တွင် ခေါ်သည်။
+   ``data`` က live simulation data ဖြစ်သည်။ ခွဲထားသော command buffer မရှိဘဲ တိုက်ရိုက် ဖတ်ရေးနိုင်ပြီး
+   မပြောင်းထားသော entry က နောက်ဆုံးတန်ဖိုးကို ဆက်ထားမည်။ ဤသည်ကို physics step တစ်ခုတည်းအတွက်
+   လိုအပ်သောအရာ (ဥပမာ ``BaseVelocityPlugin`` の kinematic velocity override) တွင် အသုံးပြုပါ။
+   simulation mutex ကို ဖိထားလျက် လုပ်ဆောင်သောကြောင့် ၤင်းတွင် block လုပ်ပါက physics loop နှင့် native viewer နှစ်ခုစလုံး ရပ်တန့်မည်။
+5. **On Reset** (``on_reset``၊ optional): ResetWorld service သို့မဟုတ် UI reset မှ simulation reset လုပ်သည့်အခါ ခေါ်သည်။
+   ၤင်းက plugin များကို world state reset ဖြစ်သွားကြောင်း သိစေပြီး သင့်တော်သောလုပ်ဆောင်ချက်ကို လုပ်နိုင်စေသည်။
+6. **Cleanup** (``cleanup``): shutdown 時 ခေါ်သည်။ ``init`` တွင် ရယူထားသော resource များကို လွှတ်သည်။
 
-All optional hooks default to doing nothing, so implement whichever fits (or both, or neither). See
-``MuJoCoROS2ControlPluginBase``'s class doc comment in ``mujoco_ros2_control_plugins_base.hpp``
-for the authoritative reference.
+optional hook များ၏ မူလအပြုအမူသည် ဘာမျှမလုပ်ခြင်းဖြစ်သည်။ လိုက်လျောညီသောတစ်ခု (သို့မဟုတ် နှစ်ခု၊ သို့မဟုတ် ဘာမှမလုပ်) ကို implementation လုပ်ပါ။
+တရားဝင်အညွှန်းအတွက် ``mujoco_ros2_control_plugins_base.hpp`` 内ရှိ
+``MuJoCoROS2ControlPluginBase`` の class doc comment ကို ကြည့်ပါ။
 
 
-Building
+တည်ဆောက်ခြင်း
 --------
 
-This package is part of the ``mujoco_ros2_control`` workspace:
+ဤပက်ကေ့ဂျ်သည် ``mujoco_ros2_control`` workspace の အစိတ်အပိုင်းဖြစ်သည်:
 
 .. code-block:: bash
 

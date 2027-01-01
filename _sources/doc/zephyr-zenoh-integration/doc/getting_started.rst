@@ -2,22 +2,22 @@
 
 .. _zephyr_zenoh_getting_started:
 
-Getting Started
-===============
+စတင်အသုံးပြုခြင်း
+=================
 
-This guide walks you through setting up Zenbedded end-to-end.
+ဤလမ်းညွှန်သည် Zenbedded ကို အစအဆုံး တပ်ဆင်သုံးစွဲပုံကို ရှင်းပြသည်။
 
 
-Prerequisites
+လိုအပ်ချက်များ
 -------------
 
-- ROS 2 Lyrical (see :ref:`supported_distributions` for Jazzy)
-- A Zephyr-supported board (ESP32-S3 reference target)
-- ``west`` installed and configured
+- ROS 2 Lyrical (Jazzy အတွက် :ref:`supported_distributions` ကို ကြည့်ပါ)
+- Zephyr ပံ့ပိုးသော board (ESP32-S3 ကို ရည်ညွှန်းထားသည်)
+- ``west`` ကို ထည့်သွင်းပြီး ပြင်ဆင်ထားရမည်
 
 
-1. Build the ROS 2 workspace
-----------------------------
+1. ROS 2 workspace ကို build လုပ်ခြင်း
+-------------------------------------
 
 .. code:: bash
 
@@ -29,12 +29,12 @@ Prerequisites
    colcon build
 
 
-2. Build and flash a demo firmware
-----------------------------------
+2. Demo firmware ကို build နှင့် flash လုပ်ခြင်း
+-----------------------------------------------
 
-The easiest route is the Docker development environment, which provides a
-ready-made west workspace with the modules and ``zenoh-pico`` preloaded (see
-the :ref:`docker_userdoc`):
+အလွယ်ကူဆုံးနည်းမှာ Docker development environment ဖြစ်ပြီး module နှင့်
+``zenoh-pico`` ပြင်ဆင်ပြီးသား west workspace ကို ပေးသည်
+(:ref:`docker_userdoc` ကို ကြည့်ပါ)။
 
 .. code:: bash
 
@@ -44,27 +44,28 @@ the :ref:`docker_userdoc`):
 
 .. note::
 
-   A standalone host west workspace is not supported yet -- the repository has
-   no root ``west.yml`` to initialize from.
+   Standalone host west workspace ကို မပံ့ပိုးသေးပါ -- repository တွင်
+   initialize လုပ်ရန် root ``west.yml`` မရှိသေးပါ။
 
 
-3. Run the hardware interface (ROS 2 host)
-------------------------------------------
+3. Hardware interface ကို လည်ပတ်ခြင်း (ROS 2 host)
+--------------------------------------------------
 
-The hardware interface is loaded via the ``ros2_control`` plugin system.
-You can test it with the included test suite:
+Hardware interface ကို ``ros2_control`` plugin system မှတစ်ဆင့် load လုပ်သည်။
+ပါဝင်သည့် စမ်းသပ်မှု suite ဖြင့် စစ်ဆေးနိုင်သည်။
 
 .. code:: bash
 
    source ~/zephyr_zenoh_ws/install/setup.bash
    colcon test --packages-select zenbedded_hardware_interface
 
-For integration with a real MCU, the ``zenbedded_hardware_interface`` must be instantiated in a ``ros2_control`` URDF with the required parameters.
-See the :ref:`zenbedded_hardware_interface_userdoc` for parameter details.
+အမှန်တကယ် MCU နှင့် ပေါင်းစည်းရန် ``zenbedded_hardware_interface`` ကို လိုအပ်သော
+parameter များပါရှိသည့် ``ros2_control`` URDF တွင် instantiate လုပ်ရမည်။
+Parameter အသေးစိတ်အတွက် :ref:`zenbedded_hardware_interface_userdoc` ကို ကြည့်ပါ။
 
 
-4. Verify
----------
+4. အတည်ပြုစစ်ဆေးခြင်း
+----------------------
 
 .. code:: bash
 
