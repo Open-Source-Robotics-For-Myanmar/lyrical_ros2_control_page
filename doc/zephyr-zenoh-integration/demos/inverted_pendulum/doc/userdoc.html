@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zenbedded Inverted Pendulum Demo &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ဖွဲ့စည်းပုံ &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html" />
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../../search.html" />
-    <link rel="next" title="Zenbedded Sine Wave Demo" href="../../sine_wave/doc/userdoc.html" />
-    <link rel="prev" title="Demos" href="../../doc/userdoc.html" /> 
+    <link rel="next" title="ဖွဲ့စည်းပုံ ပုံစံများ" href="../../sine_wave/doc/userdoc.html" />
+    <link rel="prev" title="Demo များ" href="../../doc/userdoc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,51 +53,56 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../../doc/index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../../doc/index.html#packages">Packages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="../../../doc/index.html#guides-and-examples">Guides and Examples</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../../doc/getting_started.html">Getting Started</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../doc/supported_distributions.html">Supported ROS 2 Distributions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../../doc/architecture.html">Architecture</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../../doc/userdoc.html">Demos</a><ul class="current">
-<li class="toctree-l5 current"><a class="current reference internal" href="#">Inverted Pendulum</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#architecture">Architecture</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#prerequisites">Prerequisites</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#git-lfs-3d-meshes">1. Git LFS 3D Meshes</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#zenoh-router">2. Zenoh Router</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#host-ntp-time-synchronization-chrony">3. Host NTP Time Synchronization (Chrony)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../doc/index.html#package">Package များ</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../../doc/index.html#id2">လမ်းညွှန်များနှင့် နမူနာများ</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../../doc/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../doc/supported_distributions.html">ပံ့ပိုးထားသော ROS 2 Distribution များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../doc/architecture.html">ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/userdoc.html">Demo များ</a><ul class="current">
+<li class="toctree-l5 current"><a class="current reference internal" href="#">ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2">လိုအပ်ချက်များ</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#git-lfs-3d-mesh">1. Git LFS 3D Mesh</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#zenoh-router">2. Zenoh Router</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#host-ntp-sync-chrony">3. Host NTP အချိန် Sync (Chrony)</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#firmware-setup-esp32-s3">Firmware Setup (ESP32-S3)</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#build-firmware">1. Build Firmware</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#flash-and-monitor">2. Flash and Monitor</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#wi-fi-credentials-if-using-wi-fi">3. Wi-Fi Credentials (if using Wi-Fi)</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#led-status-codes">4. LED Status Codes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#firmware-esp32-s3">Firmware တပ်ဆင်ခြင်း (ESP32-S3)</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#firmware-build">1. Firmware Build လုပ်ခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#flash-monitor">2. Flash နှင့် Monitor</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#wi-fi-credential-wi-fi">3. Wi-Fi Credential (Wi-Fi သုံးပါက)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#led-code">4. LED အခြေအနေ Code များ</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#host-bringup-ros-2">Host Bringup (ROS 2)</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#build-the-ros-2-workspace">1. Build the ROS 2 Workspace</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#launch-stack">2. Launch Stack</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#host-ros-2">Host စတင်ခြင်း (ROS 2)</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#ros-2-workspace-build">1. ROS 2 Workspace ကို Build လုပ်ခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#stack-launch">2. Stack ကို Launch လုပ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#hardware-wiring-pinout">Hardware Wiring &amp; Pinout</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#as5600-12-bit-magnetic-encoder-i2c">AS5600 12-Bit Magnetic Encoder (I2C)</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#stepper-driver-tmc2209">Stepper Driver (TMC2209)</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#status-led-ws2812-neopixel">Status LED (WS2812 NeoPixel)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#hardware-pinout">Hardware ဝါယာကြိုးချိတ်ပုံ &amp; Pinout</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#as5600-12-bit-magnetic-encoder-i2c">AS5600 12-Bit Magnetic Encoder (I2C)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#stepper-driver-tmc2209">Stepper Driver (TMC2209)</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#led-ws2812-neopixel">အခြေအနေ LED (WS2812 NeoPixel)</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id3">ပြဿနာရှာဖွေပြင်ဆင်ခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html">ဖွဲ့စည်းပုံ ပုံစံများ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#hardware">Hardware ပံ့ပိုးမှု</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#zenoh-router">လိုအပ်ချက်များ &amp; Zenoh Router</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#firmware-target-locator">Firmware Target Locator ကို ပြင်ဆင်ခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#firmware-build-flash">Firmware ကို Build နှင့် Flash လုပ်ခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#wi-fi-configure-wi-fi-build">Wi-Fi Configure လုပ်ခြင်း (Wi-Fi Build များသာ)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#host-controller-visualization">Host Controller နှင့် Visualization လည်ပတ်ခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#cli">လက်ဖြင့် စမ်းသပ်ခြင်း &amp; CLI စစ်ဆေးခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html#host-time-synchronization-chrony">Host Time Synchronization (Chrony တပ်ဆင်ခြင်း)</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="../../sine_wave/doc/userdoc.html">Sine Wave</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../../../tests/zenoh_e2e/userdoc.html">Tests</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../tests/zenoh_e2e/userdoc.html">စမ်းသပ်မှုများ</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../docker/doc/userdoc.html">Docker</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../doc/benchmarking.html">Benchmarking</a></li>
 </ul>
@@ -107,19 +112,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -136,10 +142,10 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+          <li class="breadcrumb-item"><a href="../../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
           <li class="breadcrumb-item"><a href="../../../doc/index.html">Zenbedded</a></li>
-          <li class="breadcrumb-item"><a href="../../doc/userdoc.html">Demos</a></li>
-      <li class="breadcrumb-item active">Zenbedded Inverted Pendulum Demo</li>
+          <li class="breadcrumb-item"><a href="../../doc/userdoc.html">Demo များ</a></li>
+      <li class="breadcrumb-item active">ဖွဲ့စည်းပုံ</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -151,33 +157,30 @@
              
 
 
-  <section id="zenbedded-inverted-pendulum-demo">
-<h1>Zenbedded Inverted Pendulum Demo<a class="headerlink" href="#zenbedded-inverted-pendulum-demo" title="Link to this heading"></a></h1>
-<p>A stepper-driven Furuta (rotary) inverted pendulum balancing system. An ESP32-S3
-running Zephyr RTOS samples an AS5600 magnetic angle encoder and commands a
-stepper motor, while the non-linear energy-shaping swing-up and LQR balancing
-controller runs on the host PC within the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework.</p>
-<section id="architecture">
-<h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
-<p>The demo supports three execution tiers under a unified <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> stack:</p>
+  <p>Stepper မောင်းနှင်သော Furuta (rotary) ပြောင်းပြန် pendulum အချိန်ညှိစနစ် ဖြစ်သည်။
+Zephyr RTOS လည်ပတ်သော ESP32-S3 က AS5600 သံလိုက်ထောင့် encoder ကို ဖတ်ပြီး
+stepper motor ကို ထိန်းချုပ်ရာတွင် host PC မှ
+non-linear energy-shaping swing-up နှင့် LQR balancing controller ကို
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework အတွင်း လည်ပတ်စေသည်။</p>
+<section id="id1">
+<h1>ဖွဲ့စည်းပုံ<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>Demo သည် ပေါင်းစည်းထားသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> stack အောက်တွင် လုပ်ဆောင်မှု tier သုံးမျိုးကို ပံ့ပိုးသည်။</p>
 <ul class="simple">
-<li><p><strong>Tier 1 (ROS 2 CDR Topics)</strong>: The ESP32-S3 firmware uses <code class="docutils literal notranslate"><span class="pre">ZenbeddedClient</span></code>
-with <code class="docutils literal notranslate"><span class="pre">JointStateCodec</span></code> and <code class="docutils literal notranslate"><span class="pre">JointCommandCodec</span></code>, communicating over standard
-ROS 2 CDR topics (<code class="docutils literal notranslate"><span class="pre">/zenbedded/inverted_pendulum/state</span></code> and
-<code class="docutils literal notranslate"><span class="pre">/zenbedded/inverted_pendulum/cmd</span></code>). On the host,
-<code class="docutils literal notranslate"><span class="pre">InvertedPendulumTier1Hardware</span></code> relays these topics directly into
-<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>.</p></li>
-<li><p><strong>Tier 2 (High-Performance Packed Binary)</strong>: The firmware exchanges compact
-binary C-struct payloads governed by <code class="docutils literal notranslate"><span class="pre">interface_schema.yaml</span></code> directly over
-Zenoh. On the host, <code class="docutils literal notranslate"><span class="pre">ZenbeddedHardware</span></code> bridges these binary buffers into
-<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>.</p></li>
-<li><p><strong>Mock Hardware (In-Process Simulation)</strong>: Simulates coupled 2-DOF Lagrangian
-dynamics with Coulomb friction and motor torque saturation in software,
-enabling development and automated testing without physical hardware.</p></li>
+<li><p><strong>Tier 1 (ROS 2 CDR Topic များ)</strong>: ESP32-S3 firmware က <code class="docutils literal notranslate"><span class="pre">ZenbeddedClient</span></code> ကို
+<code class="docutils literal notranslate"><span class="pre">JointStateCodec</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">JointCommandCodec</span></code> တို့နှင့် အသုံးပြုပြီး စံ ROS 2 CDR topic
+(<code class="docutils literal notranslate"><span class="pre">/zenbedded/inverted_pendulum/state</span></code> နှင့်
+<code class="docutils literal notranslate"><span class="pre">/zenbedded/inverted_pendulum/cmd</span></code>) မှတစ်ဆင့် ဆက်သွယ်သည်။ Host တွင်
+<code class="docutils literal notranslate"><span class="pre">InvertedPendulumTier1Hardware</span></code> က ဤ topic များကို တိုက်ရိုက် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> ထဲသို့ ထပ်ဆင့်ပေးသည်။</p></li>
+<li><p><strong>Tier 2 (အမြင့်ဆုံး စွမ်းဆောင်ရည် Packed Binary)</strong>: Firmware က <code class="docutils literal notranslate"><span class="pre">interface_schema.yaml</span></code> ဖြင့်
+ထိန်းညှိထားသော အရွယ်တစ်သိန်း C-struct payload ကို Zenoh ပေါ်တွင် တိုက်ရိုက် ဖလှယ်သည်။
+Host တွင် <code class="docutils literal notranslate"><span class="pre">ZenbeddedHardware</span></code> က binary buffer များကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> သို့ ပေါင်းစည်းပေးသည်။</p></li>
+<li><p><strong>Mock Hardware (In-Process Simulation)</strong>: Coulomb friction နှင့် motor torque saturation ပါဝင်သော
+coupled 2-DOF Lagrangian dynamics ကို software ဖြင့် simulate လုပ်ပြီး
+physical hardware မလိုဘဲ development နှင့် automated testing ပြုလုပ်နိုင်သည်။</p></li>
 </ul>
-<p>In all tiers, the exact same controller (<code class="docutils literal notranslate"><span class="pre">inverted_pendulum_controller</span></code>),
-joint state broadcaster, robot state publisher, and RViz 3D visualization run
-identically.</p>
+<p>Tier အားလုံးတွင် တူညီသော controller (<code class="docutils literal notranslate"><span class="pre">inverted_pendulum_controller</span></code>),
+joint state broadcaster, robot state publisher နှင့် RViz 3D visualization များ
+တစ်မျိုးတည်း လည်ပတ်သည်။</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>┌──────────────────────┐   USB CDC-ECM / Wi-Fi   ┌─────────────────────────────┐
 │ ESP32-S3 (Zephyr)    │ &lt;─────────────────────&gt; │ Host PC (ROS 2)             │
 │ • AS5600 Encoder     │         Zenoh           │ • zenohd (tcp/7447)         │
@@ -188,126 +191,127 @@ identically.</p>
 </pre></div>
 </div>
 </section>
-<section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
-<section id="git-lfs-3d-meshes">
-<h3>1. Git LFS 3D Meshes<a class="headerlink" href="#git-lfs-3d-meshes" title="Link to this heading"></a></h3>
-<p>The URDF model uses detailed STL meshes for visual rendering in RViz. Ensure
-binary meshes are pulled:</p>
+<section id="id2">
+<h1>လိုအပ်ချက်များ<a class="headerlink" href="#id2" title="Link to this heading"></a></h1>
+<section id="git-lfs-3d-mesh">
+<h2>1. Git LFS 3D Mesh<a class="headerlink" href="#git-lfs-3d-mesh" title="Link to this heading"></a></h2>
+<p>URDF model က RViz တွင် မြင်ကွင်းဖော်ရန် အသေးစိတ် STL mesh အသုံးပြုသည်။
+Binary mesh များကို pull လုပ်ထားရမည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>lfs<span class="w"> </span>pull
 </pre></div>
 </div>
-<p>Verify that the files in <code class="docutils literal notranslate"><span class="pre">demos/inverted_pendulum/inverted_pendulum_ros/meshes/</span></code>
-are binary STLs (several megabytes each) rather than 132-byte pointer text files.</p>
+<p><code class="docutils literal notranslate"><span class="pre">demos/inverted_pendulum/inverted_pendulum_ros/meshes/</span></code> ရှိ file များသည်
+132-byte pointer text file မဟုတ်ဘဲ (တစ်ခုစီ megabyte အနည်းငယ်ရှိသော) binary STL ဖြစ်ကြောင်း စစ်ပါ။</p>
 </section>
 <section id="zenoh-router">
-<h3>2. Zenoh Router<a class="headerlink" href="#zenoh-router" title="Link to this heading"></a></h3>
-<p>When running ROS 2 with <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION=rmw_zenoh_cpp</span></code>, a Zenoh router must
-be running on the network:</p>
+<h2>2. Zenoh Router<a class="headerlink" href="#zenoh-router" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION=rmw_zenoh_cpp</span></code> ဖြင့် ROS 2 လည်ပတ်သောအခါ network တွင်
+Zenoh router လည်ပတ်နေရမည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>zenohd<span class="w"> </span>-l<span class="w"> </span>tcp/0.0.0.0:7447
 </pre></div>
 </div>
-<p>Alternatively:</p>
+<p>နောက်တစ်နည်း:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ZENOH_CONFIG_OVERRIDE</span><span class="o">=</span><span class="s1">'mode="peer";listen/endpoints=["tcp/0.0.0.0:7447"]'</span>
 ros2<span class="w"> </span>run<span class="w"> </span>rmw_zenoh_cpp<span class="w"> </span>rmw_zenohd
 </pre></div>
 </div>
 </section>
-<section id="host-ntp-time-synchronization-chrony">
-<h3>3. Host NTP Time Synchronization (Chrony)<a class="headerlink" href="#host-ntp-time-synchronization-chrony" title="Link to this heading"></a></h3>
-<p>To ensure microsecond-level timestamp synchronization between the host and MCU,
-configure the host Chrony daemon to serve local subnets. In <code class="docutils literal notranslate"><span class="pre">/etc/chrony/chrony.conf</span></code>:</p>
+<section id="host-ntp-sync-chrony">
+<h2>3. Host NTP အချိန် Sync (Chrony)<a class="headerlink" href="#host-ntp-sync-chrony" title="Link to this heading"></a></h2>
+<p>Host နှင့် MCU အကြား microsecond အဆင့် timestamp sync ရှိစေရန်
+host Chrony daemon ကို local subnet များအတွက် ပေးစေပါ။
+<code class="docutils literal notranslate"><span class="pre">/etc/chrony/chrony.conf</span></code> တွင်။</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>allow 192.0.2.0/24
 allow 127.0.0.1
 </pre></div>
 </div>
-<p>Replace <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> with your Wi-Fi subnet (shown by <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">addr</span></code>) so the ESP32 can
-reach the NTP server.</p>
-<p>Then restart the service:</p>
+<p>ESP32 က NTP server သို့ ချိတ်ဆက်နိုင်ရန် <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code> ကို
+(<code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">addr</span></code> ဖြင့် တွေ့ရသည့်) သင့် Wi-Fi subnet ဖြင့် အစားထိုးပါ။</p>
+<p>ပြီးလျှင် service ကို restart လုပ်ပါ။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>chrony
 </pre></div>
 </div>
 </section>
 </section>
-<section id="firmware-setup-esp32-s3">
-<h2>Firmware Setup (ESP32-S3)<a class="headerlink" href="#firmware-setup-esp32-s3" title="Link to this heading"></a></h2>
-<p>The firmware supports both USB CDC-ECM (wired Ethernet over USB) and Wi-Fi
-transports via Zephyr snippets.</p>
+<section id="firmware-esp32-s3">
+<h1>Firmware တပ်ဆင်ခြင်း (ESP32-S3)<a class="headerlink" href="#firmware-esp32-s3" title="Link to this heading"></a></h1>
+<p>Firmware က Zephyr snippet များမှတစ်ဆင့် USB CDC-ECM (USB ပေါ် ကြိုးတပ် Ethernet)
+နှင့် Wi-Fi transport နှစ်မျိုးစလုံးကို ပံ့ပိုးသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For Wi-Fi builds, set <code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_ZENOH_LOCATOR=&quot;&lt;HOST_IP&gt;:7447&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">prj.conf</span></code>.</p>
+<p>Wi-Fi build အတွက် <code class="docutils literal notranslate"><span class="pre">prj.conf</span></code> တွင် <code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_ZENOH_LOCATOR=&quot;&lt;HOST_IP&gt;:7447&quot;</span></code> ကို သတ်မှတ်ပါ။</p>
 </div>
-<section id="build-firmware">
-<h3>1. Build Firmware<a class="headerlink" href="#build-firmware" title="Link to this heading"></a></h3>
-<p>Tier 1 (ROS 2 Topics over USB CDC-ECM):</p>
+<section id="firmware-build">
+<h2>1. Firmware Build လုပ်ခြင်း<a class="headerlink" href="#firmware-build" title="Link to this heading"></a></h2>
+<p>Tier 1 (USB CDC-ECM ပေါ် ROS 2 Topic):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>esp32s3_devkitc/esp32s3/procpu<span class="w"> </span>-p<span class="w"> </span>always<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>demos/inverted_pendulum/inverted_pendulum_tier1<span class="w"> </span>-S<span class="w"> </span>cdc-ecm
 </pre></div>
 </div>
-<p>Tier 2 (Zenbedded Binary over USB CDC-ECM):</p>
+<p>Tier 2 (USB CDC-ECM ပေါ် Zenbedded Binary):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>esp32s3_devkitc/esp32s3/procpu<span class="w"> </span>-p<span class="w"> </span>always<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>demos/inverted_pendulum/inverted_pendulum_tier2<span class="w"> </span>-S<span class="w"> </span>cdc-ecm
 </pre></div>
 </div>
-<p>To enable Wi-Fi, use <code class="docutils literal notranslate"><span class="pre">-S</span> <span class="pre">wifi</span></code> instead. For concurrent dual transport
-(USB CDC-ECM priority with Wi-Fi fallback), pass both snippets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dual Transport (USB CDC-ECM priority with Wi-Fi fallback)</span>
+<p>Wi-Fi ဖွင့်ရန် <code class="docutils literal notranslate"><span class="pre">-S</span> <span class="pre">wifi</span></code> ကို အသုံးပြုပါ။ Concurrent dual transport
+(USB CDC-ECM ဦးစားပေး၊ Wi-Fi fallback) အတွက် snippet နှစ်မျိုးစလုံးကို ပေးပါ။</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dual Transport (USB CDC-ECM ဦးစားပေး၊ Wi-Fi fallback)</span>
 west<span class="w"> </span>build<span class="w"> </span>-b<span class="w"> </span>esp32s3_devkitc/esp32s3/procpu<span class="w"> </span>-p<span class="w"> </span>always<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>demos/inverted_pendulum/inverted_pendulum_tier2<span class="w"> </span>-S<span class="w"> </span>cdc-ecm<span class="w"> </span>-S<span class="w"> </span>wifi
 </pre></div>
 </div>
 </section>
-<section id="flash-and-monitor">
-<h3>2. Flash and Monitor<a class="headerlink" href="#flash-and-monitor" title="Link to this heading"></a></h3>
+<section id="flash-monitor">
+<h2>2. Flash နှင့် Monitor<a class="headerlink" href="#flash-monitor" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>west<span class="w"> </span>flash
 west<span class="w"> </span>espressif<span class="w"> </span>monitor
 </pre></div>
 </div>
 </section>
-<section id="wi-fi-credentials-if-using-wi-fi">
-<h3>3. Wi-Fi Credentials (if using Wi-Fi)<a class="headerlink" href="#wi-fi-credentials-if-using-wi-fi" title="Link to this heading"></a></h3>
-<p>In the serial console, save network credentials to NVS:</p>
+<section id="wi-fi-credential-wi-fi">
+<h2>3. Wi-Fi Credential (Wi-Fi သုံးပါက)<a class="headerlink" href="#wi-fi-credential-wi-fi" title="Link to this heading"></a></h2>
+<p>Serial console တွင် network credential ကို NVS သို့ သိမ်းပါ။</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>wifi cred add -s "YourSSID" -k 1 -p "YourPassword"
 </pre></div>
 </div>
 </section>
-<section id="led-status-codes">
-<h3>4. LED Status Codes<a class="headerlink" href="#led-status-codes" title="Link to this heading"></a></h3>
+<section id="led-code">
+<h2>4. LED အခြေအနေ Code များ<a class="headerlink" href="#led-code" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 25%" />
 <col style="width: 75%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>LED Color</p></th>
-<th class="head"><p>Meaning</p></th>
+<tr class="row-odd"><th class="head"><p>LED အရောင်</p></th>
+<th class="head"><p>အဓိပ္ပါယ်</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Blue (solid)</p></td>
-<td><p>Initialization: peripherals up, acquiring network IP and boot-time
-encoder zero. If the LED stays solid blue, the Zenoh connection never
-completed (see Troubleshooting).</p></td>
+<tr class="row-even"><td><p>အပြာ (တင်းတင်း)</p></td>
+<td><p>Initialization: peripheral များ စတင်ပြီး network IP နှင့် boot-time
+encoder zero ကို ရယူသည်။ LED အပြာတင်းတင်း ဖြစ်နေလျှင် Zenoh connection
+မပြီးစီးပါ (Troubleshooting ကို ကြည့်ပါ)။</p></td>
 </tr>
-<tr class="row-odd"><td><p>Flashing Green (toggles every 250 ms)</p></td>
-<td><p>Zenoh session live; publishing state and executing control commands.</p></td>
+<tr class="row-odd"><td><p>အစိမ်း မှိန်တောက် (250 ms တစ်ကြိမ်)</p></td>
+<td><p>Zenoh session လည်ပတ်နေပြီး state publish နှင့် control command လုပ်ဆောင်နေသည်။</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
-<section id="host-bringup-ros-2">
-<h2>Host Bringup (ROS 2)<a class="headerlink" href="#host-bringup-ros-2" title="Link to this heading"></a></h2>
-<section id="build-the-ros-2-workspace">
-<h3>1. Build the ROS 2 Workspace<a class="headerlink" href="#build-the-ros-2-workspace" title="Link to this heading"></a></h3>
+<section id="host-ros-2">
+<h1>Host စတင်ခြင်း (ROS 2)<a class="headerlink" href="#host-ros-2" title="Link to this heading"></a></h1>
+<section id="ros-2-workspace-build">
+<h2>1. ROS 2 Workspace ကို Build လုပ်ခြင်း<a class="headerlink" href="#ros-2-workspace-build" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/lyrical/setup.bash
 colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>zenbedded_inverted_pendulum<span class="w"> </span>zenbedded_hardware_interface<span class="w"> </span>--symlink-install
 <span class="nb">source</span><span class="w"> </span>install/setup.bash
 </pre></div>
 </div>
 </section>
-<section id="launch-stack">
-<h3>2. Launch Stack<a class="headerlink" href="#launch-stack" title="Link to this heading"></a></h3>
+<section id="stack-launch">
+<h2>2. Stack ကို Launch လုပ်ခြင်း<a class="headerlink" href="#stack-launch" title="Link to this heading"></a></h2>
 <p>Tier 1 (Topic-Based Hardware Interface + RViz):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>zenbedded_inverted_pendulum<span class="w"> </span>inverted_pendulum.launch.py<span class="w"> </span>tier:<span class="o">=</span><span class="m">1</span>
 </pre></div>
@@ -316,24 +320,24 @@ colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<spa
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>zenbedded_inverted_pendulum<span class="w"> </span>inverted_pendulum.launch.py<span class="w"> </span>tier:<span class="o">=</span><span class="m">2</span>
 </pre></div>
 </div>
-<p>In-Process Simulation (Mock Hardware + RViz with Periodic Random Kicks):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Periodic random disturbance kicks enabled by default:</span>
+<p>In-Process Simulation (Mock Hardware + ကာလစဉ် Random Kicks ပါသော RViz):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mူလအတိုင်း ကာလစဉ် random disturbance kick ကို ဖွင့်ထားသည်။</span>
 ros2<span class="w"> </span>launch<span class="w"> </span>zenbedded_inverted_pendulum<span class="w"> </span>inverted_pendulum.launch.py<span class="w"> </span>use_mock_hardware:<span class="o">=</span><span class="nb">true</span>
 
-<span class="c1"># Disable disturbance kicks:</span>
+<span class="c1"># Disturbance kick ကို ပိတ်ရန်:</span>
 ros2<span class="w"> </span>launch<span class="w"> </span>zenbedded_inverted_pendulum<span class="w"> </span>inverted_pendulum.launch.py<span class="w"> </span>use_mock_hardware:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>enable_kicking:<span class="o">=</span><span class="nb">false</span>
 </pre></div>
 </div>
-<p>Headless Mode (disable RViz):</p>
+<p>Headless Mode (RViz ပိတ်ရန်):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>zenbedded_inverted_pendulum<span class="w"> </span>inverted_pendulum.launch.py<span class="w"> </span>tier:<span class="o">=</span><span class="m">2</span><span class="w"> </span>use_rviz:<span class="o">=</span><span class="nb">false</span>
 </pre></div>
 </div>
 </section>
 </section>
-<section id="hardware-wiring-pinout">
-<h2>Hardware Wiring &amp; Pinout<a class="headerlink" href="#hardware-wiring-pinout" title="Link to this heading"></a></h2>
+<section id="hardware-pinout">
+<h1>Hardware ဝါယာကြိုးချိတ်ပုံ &amp; Pinout<a class="headerlink" href="#hardware-pinout" title="Link to this heading"></a></h1>
 <section id="as5600-12-bit-magnetic-encoder-i2c">
-<h3>AS5600 12-Bit Magnetic Encoder (I2C)<a class="headerlink" href="#as5600-12-bit-magnetic-encoder-i2c" title="Link to this heading"></a></h3>
+<h2>AS5600 12-Bit Magnetic Encoder (I2C)<a class="headerlink" href="#as5600-12-bit-magnetic-encoder-i2c" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20%" />
@@ -341,35 +345,35 @@ ros2<span class="w"> </span>launch<span class="w"> </span>zenbedded_inverted_pen
 <col style="width: 55%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Signal</p></th>
+<tr class="row-odd"><th class="head"><p>အချက်ပြ</p></th>
 <th class="head"><p>ESP32 GPIO</p></th>
-<th class="head"><p>Notes</p></th>
+<th class="head"><p>မှတ်ချက်</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>SDA</p></td>
 <td><p>GPIO1</p></td>
-<td><p>Internal pull-up enabled, 400 kHz Fast-Mode</p></td>
+<td><p>Internal pull-up enable၊ 400 kHz Fast-Mode</p></td>
 </tr>
 <tr class="row-odd"><td><p>SCL</p></td>
 <td><p>GPIO2</p></td>
-<td><p>Internal pull-up enabled, 400 kHz Fast-Mode</p></td>
+<td><p>Internal pull-up enable၊ 400 kHz Fast-Mode</p></td>
 </tr>
 <tr class="row-even"><td><p>VCC</p></td>
 <td><p>3.3V</p></td>
-<td><p>Connect to 3V3 rail</p></td>
+<td><p>3V3 rail သို့ ချိတ်ပါ</p></td>
 </tr>
 <tr class="row-odd"><td><p>GND</p></td>
 <td><p>GND</p></td>
-<td><p>Common ground</p></td>
+<td><p>Ground ပေါင်း</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="stepper-driver-tmc2209">
-<h3>Stepper Driver (TMC2209)<a class="headerlink" href="#stepper-driver-tmc2209" title="Link to this heading"></a></h3>
-<p>The demo wires a TMC2209 driver with GPIO-controlled microstepping pins,
-resolved to 32 microsteps in the overlay (matching <code class="docutils literal notranslate"><span class="pre">micro-step-res</span> <span class="pre">=</span> <span class="pre">&lt;32&gt;</span></code>).</p>
+<h2>Stepper Driver (TMC2209)<a class="headerlink" href="#stepper-driver-tmc2209" title="Link to this heading"></a></h2>
+<p>Demo တွင် GPIO ထိန်းချုပ်သော microstepping pin ပါရှိသည့် TMC2209 driver ကို ချိတ်ပြီး
+overlay တွင် 32 microstep အဖြစ် သတ်မှတ်ထားသည် (<code class="docutils literal notranslate"><span class="pre">micro-step-res</span> <span class="pre">=</span> <span class="pre">&lt;32&gt;</span></code> နှင့် တူညီသည်)။</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20%" />
@@ -377,9 +381,9 @@ resolved to 32 microsteps in the overlay (matching <code class="docutils literal
 <col style="width: 55%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Signal</p></th>
+<tr class="row-odd"><th class="head"><p>အချက်ပြ</p></th>
 <th class="head"><p>ESP32 GPIO</p></th>
-<th class="head"><p>Notes</p></th>
+<th class="head"><p>မှတ်ချက်</p></th>
 </tr>
 </thead>
 <tbody>
@@ -389,11 +393,11 @@ resolved to 32 microsteps in the overlay (matching <code class="docutils literal
 </tr>
 <tr class="row-odd"><td><p>M0</p></td>
 <td><p>GPIO5</p></td>
-<td><p>Microstepping select 0</p></td>
+<td><p>Microstepping ရွေးချယ်မှု 0</p></td>
 </tr>
 <tr class="row-even"><td><p>M1</p></td>
 <td><p>GPIO6</p></td>
-<td><p>Microstepping select 1</p></td>
+<td><p>Microstepping ရွေးချယ်မှု 1</p></td>
 </tr>
 <tr class="row-odd"><td><p>STEP</p></td>
 <td><p>GPIO7</p></td>
@@ -401,23 +405,23 @@ resolved to 32 microsteps in the overlay (matching <code class="docutils literal
 </tr>
 <tr class="row-even"><td><p>DIR</p></td>
 <td><p>GPIO8</p></td>
-<td><p>Direction output (inverted in overlay via <code class="docutils literal notranslate"><span class="pre">invert-direction</span></code>)</p></td>
+<td><p>Direction output (overlay တွင် <code class="docutils literal notranslate"><span class="pre">invert-direction</span></code> ဖြင့် ပြောင်းပြန်ထားသည်)</p></td>
 </tr>
 <tr class="row-odd"><td><p>VMOT</p></td>
 <td><p>Motor V+</p></td>
-<td><p>External 12V-24V power with 100 µF capacitor</p></td>
+<td><p>100 µF capacitor ပါသော ပြင်ပ 12V-24V power</p></td>
 </tr>
 <tr class="row-even"><td><p>GND</p></td>
 <td><p>GND</p></td>
-<td><p>Common ground with ESP32</p></td>
+<td><p>ESP32 နှင့် common ground</p></td>
 </tr>
 </tbody>
 </table>
-<p>The legacy A4988 mapping (EN = GPIO13, STEP = GPIO3, DIR = GPIO8) remains
-available as a commented-out <code class="docutils literal notranslate"><span class="pre">a4988</span></code> node in the board overlay.</p>
+<p>Legacy A4988 mapping (EN = GPIO13, STEP = GPIO3, DIR = GPIO8) သည်
+board overlay တွင် comment လုပ်ထားသော <code class="docutils literal notranslate"><span class="pre">a4988</span></code> node အဖြစ် ရှိနေသေးသည်။</p>
 </section>
-<section id="status-led-ws2812-neopixel">
-<h3>Status LED (WS2812 NeoPixel)<a class="headerlink" href="#status-led-ws2812-neopixel" title="Link to this heading"></a></h3>
+<section id="led-ws2812-neopixel">
+<h2>အခြေအနေ LED (WS2812 NeoPixel)<a class="headerlink" href="#led-ws2812-neopixel" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 20%" />
@@ -425,33 +429,33 @@ available as a commented-out <code class="docutils literal notranslate"><span cl
 <col style="width: 55%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Signal</p></th>
+<tr class="row-odd"><th class="head"><p>အချက်ပြ</p></th>
 <th class="head"><p>ESP32 GPIO</p></th>
-<th class="head"><p>Notes</p></th>
+<th class="head"><p>မှတ်ချက်</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>DIN</p></td>
 <td><p>GPIO48</p></td>
-<td><p>On-board NeoPixel data line on ESP32-S3 DevKitC</p></td>
+<td><p>ESP32-S3 DevKitC ရှိ on-board NeoPixel data line</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 </section>
-<section id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="id3">
+<h1>ပြဿနာရှာဖွေပြင်ဆင်ခြင်း<a class="headerlink" href="#id3" title="Link to this heading"></a></h1>
 <ul class="simple">
-<li><p><strong>Robot model is invisible or white in RViz</strong>:
-Ensure Git LFS binary STLs are pulled (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">lfs</span> <span class="pre">pull</span></code>) and the RobotModel
-display has <code class="docutils literal notranslate"><span class="pre">Durability</span> <span class="pre">Policy</span></code> set to <code class="docutils literal notranslate"><span class="pre">Transient</span> <span class="pre">Local</span></code>.</p></li>
-<li><p><strong>Controller manager hangs waiting for robot_description</strong>:
-When using <code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code>, make sure <code class="docutils literal notranslate"><span class="pre">zenohd</span> <span class="pre">-l</span> <span class="pre">tcp/0.0.0.0:7447</span></code> is running.</p></li>
-<li><p><strong>LED stays Blue on MCU</strong>:
-MCU cannot resolve or connect to the Zenoh router. For USB CDC-ECM, verify
-the host interface (<code class="docutils literal notranslate"><span class="pre">enx...</span></code> or <code class="docutils literal notranslate"><span class="pre">usb0</span></code>) has IP <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code>.</p></li>
+<li><p><strong>RViz တွင် robot model မမြင်ရ သို့မဟုတ် အဖြူရောင် ဖြစ်ခြင်း</strong>:
+Git LFS binary STL ကို pull လုပ်ထားကြောင်း (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">lfs</span> <span class="pre">pull</span></code>) နှင့် RobotModel
+display ရှိ <code class="docutils literal notranslate"><span class="pre">Durability</span> <span class="pre">Policy</span></code> ကို <code class="docutils literal notranslate"><span class="pre">Transient</span> <span class="pre">Local</span></code> ထားကြောင်း စစ်ပါ။</p></li>
+<li><p><strong>Controller manager က robot_description ကို စောင့်နေတာ ရပ်မသွားခြင်း</strong>:
+<code class="docutils literal notranslate"><span class="pre">rmw_zenoh_cpp</span></code> အသုံးပြုချိန်တွင် <code class="docutils literal notranslate"><span class="pre">zenohd</span> <span class="pre">-l</span> <span class="pre">tcp/0.0.0.0:7447</span></code> လည်ပတ်နေကြောင်း သေချာပါ။</p></li>
+<li><p><strong>MCU ရှိ LED အပြာရောင် တင်းတင်းဖြစ်နေလျှင်</strong>:
+MCU မှ Zenoh router ကို resolve မလုပ်နိုင်ခြင်း သို့မဟုတ် ချိတ်မဆက်နိုင်ခြင်း ဖြစ်သည်။
+USB CDC-ECM အတွက် host interface (<code class="docutils literal notranslate"><span class="pre">enx...</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">usb0</span></code>) တွင်
+IP <code class="docutils literal notranslate"><span class="pre">192.0.2.1/24</span></code> ရှိကြောင်း စစ်ပါ။</p></li>
 </ul>
-</section>
 </section>
 
 
@@ -459,14 +463,14 @@ the host interface (<code class="docutils literal notranslate"><span class="pre"
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../doc/userdoc.html" class="btn btn-neutral float-left" title="Demos" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../sine_wave/doc/userdoc.html" class="btn btn-neutral float-right" title="Zenbedded Sine Wave Demo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../doc/userdoc.html" class="btn btn-neutral float-left" title="Demo များ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../sine_wave/doc/userdoc.html" class="btn btn-neutral float-right" title="ဖွဲ့စည်းပုံ ပုံစံများ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

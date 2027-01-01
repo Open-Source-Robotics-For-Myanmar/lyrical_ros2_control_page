@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>joint_trajectory_controller &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>joint_trajectory_controller &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,13 +54,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../forward_command_controller/doc/userdoc.html">Forward Command Controller</a></li>
@@ -68,10 +68,10 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Joint Trajectory Controller</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#hardware-interface-types">Hardware interface types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#other-features">Other features</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#using-joint-trajectory-controller-s">Using Joint Trajectory Controller(s)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#joint-trajectory-controller-s">Joint Trajectory Controller(s) အသုံးပြုခြင်း</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#ingesting-positions-only-action-chunks">Ingesting positions-only action chunks</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#preemption-policy">Preemption policy </a></li>
-<li class="toctree-l5"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller’s interfaces</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller's interfaces</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#references">References</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#states">States</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#commands">Commands</a></li>
@@ -104,20 +104,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -150,16 +151,15 @@
 
   <section id="joint-trajectory-controller">
 <span id="joint-trajectory-controller-userdoc"></span><h1>joint_trajectory_controller<a class="headerlink" href="#joint-trajectory-controller" title="Link to this heading"></a></h1>
-<p>Controller for executing joint-space trajectories on a group of joints.
-The controller interpolates in time between the points so that their distance can be arbitrary.
-Even trajectories with only one point are accepted.
-Trajectories are specified as a set of waypoints to be reached at specific time instants,
-which the controller attempts to execute as well as the mechanism allows.
-Waypoints consist of positions, and optionally velocities and accelerations.</p>
+<p>joints အုပ်စု上 joint-space trajectories ကို လုပ်ဆောင်ရန် controller။
+controller သည် points အကြား အချိန်အလိုက် interpolate လုပ်ပြီး points အကွာအဝေးကို မည်မျှမဆို ရှိနိုင်သည်။
+point တစ်ခုတည်းသာပါသော trajectories များကိုပင် လက်ခံသည်။
+trajectories များကို သတ်မှတ်အချိန်တိုင်း ရောက်ရှိရန် waypoints စုအဖြစ် သတ်မှတ်ပြီး hardware ဖြင့် လုပ်ဆောင်နိုင်သလောက် controller က execute ရန် ကြိုးစားသည်။
+waypoints များတွင် positions ပါပြီး velocity/acceleration ကို ရွေးချယ် ထည့်နိုင်သည်။</p>
 <p><em>Parts of this documentation were originally published in the ROS 1 wiki under the</em> <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0 license</a>. <em>Citations are given in the respective section, but were adapted for the ROS 2 implementation.</em> <a class="footnote-reference brackets" href="#f1" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
 <section id="hardware-interface-types">
 <h2>Hardware interface types<a class="headerlink" href="#hardware-interface-types" title="Link to this heading"></a></h2>
-<p>Currently, joints with hardware interface types <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, <code class="docutils literal notranslate"><span class="pre">acceleration</span></code>, and <code class="docutils literal notranslate"><span class="pre">effort</span></code> (defined <a class="reference external" href="https://github.com/ros-controls/ros2_control/blob/master/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp">here</a>) are supported in the following combinations as command interfaces:</p>
+<p>လက်ရှိတွင် hardware interface types <code class="docutils literal notranslate"><span class="pre">position</span></code>၊ <code class="docutils literal notranslate"><span class="pre">velocity</span></code>၊ <code class="docutils literal notranslate"><span class="pre">acceleration</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">effort</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_control/blob/master/hardware_interface/include/hardware_interface/types/hardware_interface_type_values.hpp">here</a> 内သတ်မှတ်) ကို command interfaces အဖြစ် အောက်ပါပေါင်းစပ်ပုံစံများဖြင့် ထောက်ပံ့သည်-</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">position</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code></p></li>
@@ -168,49 +168,49 @@ Waypoints consist of positions, and optionally velocities and accelerations.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">effort</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">effort</span></code></p></li>
 </ul>
-<p>This means that the joints can have one or more command interfaces, where the following control laws are applied at the same time:</p>
+<p>ဒါက joints များတွင် command interfaces တစ်မျိုး သို့မဟုတ် ပိုများ ရှိနိုင်ပြီး အောက်ပါ control laws များကို တစ်ပြိုင်နက် အသုံးပြုသည်-</p>
 <ul class="simple">
-<li><p>For command interfaces <code class="docutils literal notranslate"><span class="pre">position</span></code>, the desired positions are simply forwarded to the joints,</p></li>
-<li><p>For command interfaces <code class="docutils literal notranslate"><span class="pre">acceleration</span></code>, desired accelerations are simply forwarded to the joints.</p></li>
-<li><p>For <code class="docutils literal notranslate"><span class="pre">velocity</span></code> command interfaces, the position+velocity trajectory following error is mapped to <code class="docutils literal notranslate"><span class="pre">velocity</span></code> commands through a PID loop if it is configured (<a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Details about parameters</span></a>).</p></li>
-<li><p>For <code class="docutils literal notranslate"><span class="pre">effort</span></code> command interface (without <code class="docutils literal notranslate"><span class="pre">position</span></code> command interface), the position+velocity trajectory following error is mapped to <code class="docutils literal notranslate"><span class="pre">effort</span></code> commands through a PID loop if it is configured (<a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Details about parameters</span></a>). In addition, it adds trajectory’s effort as feedforward effort to the PID output.</p></li>
-<li><p>For <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">effort</span></code> command interface, PID loop is not used. If the trajectory contains effort, its value will be passed directly to the <code class="docutils literal notranslate"><span class="pre">effort</span></code> interface while the desired positions will be forwarded to the <code class="docutils literal notranslate"><span class="pre">position</span></code> interface. This could be useful for manipulation tasks where you need to add that extra force to maintain contact.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">position</span></code> command interfaces အတွက် desired positions ကို joints များသို့ တိုက်ရိုက် forward လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">acceleration</span></code> command interfaces အတွက် desired accelerations ကို joints များသို့ တိုက်ရိုက် forward လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> command interfaces အတွက် configure ထားပါက position+velocity trajectory following error ကို PID loop ဖြင့် <code class="docutils literal notranslate"><span class="pre">velocity</span></code> commands သို့ map လုပ်သည် (<a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Parameters အကြောင်း အသေးစိတ်</span></a>)။</p></li>
+<li><p>(<code class="docutils literal notranslate"><span class="pre">position</span></code> မပါသော) <code class="docutils literal notranslate"><span class="pre">effort</span></code> command interface အတွက် configure ထားပါက position+velocity trajectory following error ကို PID loop ဖြင့် <code class="docutils literal notranslate"><span class="pre">effort</span></code> commands သို့ map လုပ်သည် (<a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Parameters အကြောင်း အသေးစိတ်</span></a>)။ ထို့အပြင် trajectory の effort ကို feedforward effort အဖြစ် PID output に ထည့်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">effort</span></code> command interface အတွက် PID loop မသုံးပါ။ trajectory 内 effort ပါပါက ၎င်း၏ value ကို <code class="docutils literal notranslate"><span class="pre">effort</span></code> interface သို့ တိုက်ရိုက်ပို့ပြီး desired positions ကို <code class="docutils literal notranslate"><span class="pre">position</span></code> interface သို့ forward လုပ်သည်။ ဆက်သွယ်မှုထိန်းရန် အပိုအား လိုသော manipulation tasks အတွက် အသုံးဝင်သည်။</p></li>
 </ul>
-<p>This leads to the following allowed combinations of command and state interfaces:</p>
+<p>ဒါက အောက်ပါအတိုင်း ခွင့်ပြုသော command/state interface ပေါင်းစပ်ပုံစံများ ဖြစ်စေသည်-</p>
 <ul class="simple">
-<li><p>With command interface <code class="docutils literal notranslate"><span class="pre">position</span></code>, there are no restrictions for state interfaces.</p></li>
-<li><p>With command interface <code class="docutils literal notranslate"><span class="pre">velocity</span></code>:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">position</span></code> command interface ရှိပါက state interfaces 上 ကန့်သတ်ချက်မရှိ။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> command interface ရှိပါက-</p>
 <ul>
-<li><p>if command interface <code class="docutils literal notranslate"><span class="pre">velocity</span></code> is the only one, state interfaces must include  <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity</span></code> .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> တစ်မျိုးတည်းသာပါက state interfaces 内 <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity</span></code> ပါရမည်။</p></li>
 </ul>
 </li>
-<li><p>With command interface <code class="docutils literal notranslate"><span class="pre">effort</span></code> or <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">effort</span></code>, state interfaces must include  <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity</span></code>.</p></li>
-<li><p>With command interface <code class="docutils literal notranslate"><span class="pre">acceleration</span></code>, state interfaces must include  <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">effort</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">effort</span></code> command interface ရှိပါက state interfaces 内 <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity</span></code> ပါရမည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">acceleration</span></code> command interface ရှိပါက state interfaces 内 <code class="docutils literal notranslate"><span class="pre">position,</span> <span class="pre">velocity</span></code> ပါရမည်။</p></li>
 </ul>
 <p>Further restrictions of state interfaces exist:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code> state interface cannot be used if <code class="docutils literal notranslate"><span class="pre">position</span></code> interface  is missing.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">acceleration</span></code> state interface cannot be used if <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity</span></code> interfaces are not present.</p></li>
 </ul>
-<p>Example controller configurations can be found <a class="reference internal" href="#ros-2-interface"><span class="std std-ref">below</span></a>.</p>
+<p>နမူနာ controller configurations များကို <a class="reference internal" href="#ros-2-interface"><span class="std std-ref">below</span></a> တွင် ရှာနိုင်သည်။</p>
 </section>
 <section id="other-features">
 <h2>Other features<a class="headerlink" href="#other-features" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Realtime-safe implementation.</p></li>
-<li><p>Proper handling of wrapping (continuous) joints.</p></li>
-<li><p>Robust to system clock changes: Discontinuous system clock changes do not cause discontinuities in the execution of already queued trajectory segments.</p></li>
-<li><p>Optional smooth deceleration on cancel: Instead of abruptly holding position, the controller can decelerate joints to a stop using configurable per-joint deceleration limits. See <a class="reference internal" href="decelerate_on_cancel.html#joint-trajectory-controller-decelerate-on-cancel"><span class="std std-ref">Decelerate on cancel</span></a>.</p></li>
+<li><p>Realtime-safe implementation</p></li>
+<li><p>Wrapping (continuous) joints များကို မှန်ကန်စွာ စီမံ</p></li>
+<li><p>system clock ပြောင်းလဲမှုနှင့် ခံနိုင်- discontinuous system clock ပြောင်းလဲမှုများက queue 内ရှိ trajectory segments の execution 内 discontinuities မဖြစ်စေပါ။</p></li>
+<li><p>cancel 時 ရွေးချယ်နိုင်သော smooth deceleration- position ကို abrupt hold မလုပ်ဘဲ configure လုပ်နိုင်သော joint တစ်ခုစီ deceleration limits ဖြင့် joints များကို stop သို့ decelerate လုပ်နိုင်သည်။ <a class="reference internal" href="decelerate_on_cancel.html#joint-trajectory-controller-decelerate-on-cancel"><span class="std std-ref">Cancel 時 decelerate လုပ်ခြင်း</span></a> ကို ကြည့်ပါ။</p></li>
 </ul>
 </section>
-<section id="using-joint-trajectory-controller-s">
-<h2>Using Joint Trajectory Controller(s)<a class="headerlink" href="#using-joint-trajectory-controller-s" title="Link to this heading"></a></h2>
-<p>The controller expects at least position feedback from the hardware.
-Joint velocities and accelerations are optional.
-Currently the controller does not internally integrate velocity from acceleration and position from velocity.
-Therefore if the hardware provides only acceleration or velocity states they have to be integrated in the hardware-interface implementation of velocity and position to use these controllers.</p>
-<p>The generic version of Joint Trajectory controller is implemented in this package.
-A yaml file for using it could be:</p>
+<section id="joint-trajectory-controller-s">
+<h2>Joint Trajectory Controller(s) အသုံးပြုခြင်း<a class="headerlink" href="#joint-trajectory-controller-s" title="Link to this heading"></a></h2>
+<p>controller သည် hardware မှ အနည်းဆုံး position feedback မျှော်မှန်းသည်။
+Joint velocities နှင့် accelerations များသည် မဖြစ်မနေမဟုတ်ပါ။
+လက်ရှိ controller သည် acceleration မှ velocity နှင့် velocity မှ position ကို internal integrate မလုပ်ပါ။
+hardware သည် acceleration သို့မဟုတ် velocity states သာပေးပါက controller အသုံးပြုရန် hardware-interface implementation 内 velocity နှင့် position integrate လုပ်ရမည်။</p>
+<p>Joint Trajectory controller の generic version ကို ဤ package 内အကောင်အထည်ဖော်ထားသည်။
+အသုံးပြုရန် yaml file နမူနာ-</p>
 <blockquote>
 <div><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">controller_manager</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
@@ -249,22 +249,10 @@ A yaml file for using it could be:</p>
 </div></blockquote>
 <section id="ingesting-positions-only-action-chunks">
 <h3>Ingesting positions-only action chunks<a class="headerlink" href="#ingesting-positions-only-action-chunks" title="Link to this heading"></a></h3>
-<p>Action policies (e.g. diffusion policy, ACT) emit <em>action chunks</em>: short trajectories of
-positions-only waypoints with no velocities and often no timing. Fed positions-only, the controller
-interpolates linearly (C0), yielding discontinuous velocities at every waypoint (see <a class="reference internal" href="trajectory.html#joint-trajectory-controller-trajectory-representation"><span class="std std-ref">trajectory
-representation</span></a> for the plotted comparison).</p>
+<p>Action policies (ဥပမာ diffusion policy, ACT) က <em>action chunks</em> — velocities မရှိ၊ timing မပါတတ်သော positions-only waypoints ပါသည့် အတို trajectory များကို ထုတ်သည်။ positions-only ဖြင့် ပေးပါက controller က linear (C0) interpolate လုပ်ပြီး waypoint တိုင်းတွင် discontinuous velocities ဖြစ်စေသည် (ပုံနှိုင်းယှဉ်အတွက် <a class="reference internal" href="trajectory.html#joint-trajectory-controller-trajectory-representation"><span class="std std-ref">trajectory representation</span></a> ကို ကြည့်ပါ)။</p>
 <p><code class="docutils literal notranslate"><span class="pre">positions_upsampling.enable</span></code> solves the knot velocities of a global cubic spline for incoming
-positions-only messages on <code class="docutils literal notranslate"><span class="pre">~/joint_trajectory</span></code>, upgrading them from C0 to C2. The state the
-controller last commanded is prepended as an extra waypoint at <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">=</span> <span class="pre">0</span></code>, so the
-segment into the first waypoint is part of the solve and a chunk arriving mid-motion continues it
-rather than braking to a stop. The spline always ends at rest. Messages that already carry
-velocities pass through unchanged; the feature is off by default and has no effect when
-<code class="docutils literal notranslate"><span class="pre">interpolation_method</span></code> is <code class="docutils literal notranslate"><span class="pre">none</span></code>.</p>
-<p>The extra waypoint is only prepended when the message has a zero <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> and its first
-waypoint sits at <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>. Both hold for chunks timed by <code class="docutils literal notranslate"><span class="pre">policy_frequency</span></code>.
-Otherwise the solve falls back to a rest start (<code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">=</span> <span class="pre">0</span></code>), and the chunk accelerates from a
-standstill into its first waypoint. The same fallback applies to the very first chunk after
-activation, before the controller has commanded anything.</p>
+<code class="docutils literal notranslate"><span class="pre">~/joint_trajectory</span></code> 上 positions-only messages များကို C0 မှ C2 သို့ အဆင့်မြှင့်သည်။ controller の နောက်ဆုံး command state ကို <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">=</span> <span class="pre">0</span></code> တွင် extra waypoint အဖြစ် ရှေ့တွင်ထည့်ပြီး ပထမ waypoint သို့ segment ကို solve 内ပါဝင်စေသည်။ Mid-motion chunk ရောက်လာပါက stop မလုပ်ဘဲ ဆက်လုပ်သည်။ spline は အမြဲ rest သို့ဆုံးသည်။ Velocities ရှိပြီးသား messages မပြောင်းဘဲ pass လုပ်သည်။ Feature は default off ဖြစ်ပြီး <code class="docutils literal notranslate"><span class="pre">interpolation_method=none</span></code> ဖြစ်ပါက အကျိုးမရှိ။</p>
+<p>Message တွင် zero <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> နှင့် ပထမ waypoint の <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> ဖြစ်ပါကသာ extra waypoint ကို ရှေ့တွင်ထည့်သည်။ မဟုတ်ပါက rest start (<code class="docutils literal notranslate"><span class="pre">v0</span> <span class="pre">=</span> <span class="pre">0</span></code>) သို့ fallback လုပ်ပြီး chunk は standstill မှ ပထမ waypoint သို့ accelerate လုပ်သည်။ Activation ပြီးနောက် ပထမ chunk အတွက် controller မ command မီလည်း fallback အတူတူ သက်ရောက်သည်။</p>
 <p><code class="docutils literal notranslate"><span class="pre">positions_upsampling.policy_frequency</span></code> (double, Hz) synthesizes
 <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">=</span> <span class="pre">(i</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">policy_frequency</span></code> for chunks that arrive without timing, placing the
 first waypoint one policy step ahead. <code class="docutils literal notranslate"><span class="pre">0</span></code> means the chunks must carry their own
@@ -286,44 +274,43 @@ strictly-increasing <code class="docutils literal notranslate"><span class="pre"
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Only the topic interface (<code class="docutils literal notranslate"><span class="pre">~/joint_trajectory</span></code>) is upsampled. <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code>
-action goals bypass this path and are not upsampled.</p>
+<p>Topic interface (<code class="docutils literal notranslate"><span class="pre">~/joint_trajectory</span></code>) ကိုသာ upsample လုပ်သည်။ <code class="docutils literal notranslate"><span class="pre">FollowJointTrajectory</span></code> action goals များသည် ဤလမ်းကို ကျော်ပြီး upsample မလုပ်ပါ။</p>
 </div>
 </div></blockquote>
 </section>
 <section id="preemption-policy">
 <h3>Preemption policy <a class="footnote-reference brackets" href="#f1" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="headerlink" href="#preemption-policy" title="Link to this heading"></a></h3>
-<p>Only one action goal can be active at any moment, or none if the topic interface is used. Path and goal tolerances are checked only for the trajectory segments of the active goal.</p>
-<p>When an active action goal is preempted by another command coming from the action interface, the goal is aborted and the client is notified. The trajectory is replaced in a defined way, see <a class="reference internal" href="trajectory.html#joint-trajectory-controller-trajectory-replacement"><span class="std std-ref">trajectory replacement</span></a>.</p>
-<p>Sending an empty trajectory message from the topic interface (not the action interface) will override the current action goal and not abort the action.</p>
+<p>တစ်ချိန်တွင် action goal တစ်ခုသာ active ဖြစ်နိုင်သည်၊ topic interface အသုံးပြုပါက ဘာမှမရှိနိုင်ပါ။ Path နှင့် goal tolerances များကို active goal の trajectory segments အတွက်သာ စစ်သည်။</p>
+<p>active action goal ကို action interface မှ အခြား command ဖြင့် preempt လုပ်ပါက goal ကို abort လုပ်ပြီး client ကို အသိပေးသည်။ trajectory ကို သတ်မှတ်နည်းဖြင့် အစားထိုးသည်၊ <a class="reference internal" href="trajectory.html#joint-trajectory-controller-trajectory-replacement"><span class="std std-ref">trajectory replacement</span></a> ကို ကြည့်ပါ။</p>
+<p>topic interface (action interface မဟုတ်) မှ အလွတ် trajectory message ပို့ပါက လက်ရှိ action goal ကို override လုပ်ပြီး action ကို abort မလုပ်ပါ။</p>
 </section>
 <section id="description-of-controller-s-interfaces">
-<span id="ros-2-interface"></span><h3>Description of controller’s interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h3>
+<span id="ros-2-interface"></span><h3>Description of controller's interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h3>
 <section id="references">
 <h4>References<a class="headerlink" href="#references" title="Link to this heading"></a></h4>
-<p>(the controller is not yet implemented as chainable controller)</p>
+<p>(controller ကို chainable controller အဖြစ် မဖွံ့ဖြိုးရသေးပါ)</p>
 </section>
 <section id="states">
 <h4>States<a class="headerlink" href="#states" title="Link to this heading"></a></h4>
-<p>The state interfaces are defined with <code class="docutils literal notranslate"><span class="pre">joints</span></code> and <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameters as follows: <code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;/&lt;state_interface&gt;</span></code>.</p>
+<p>state interfaces များကို <code class="docutils literal notranslate"><span class="pre">joints</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameters ဖြင့် အောက်ပါအတိုင်း သတ်မှတ်သည်- <code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;/&lt;state_interface&gt;</span></code>။</p>
 <p>Legal combinations of state interfaces are given in section <a class="reference internal" href="#hardware-interface-types">Hardware Interface Types</a>.</p>
 </section>
 <section id="commands">
 <h4>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h4>
-<p>There are two mechanisms for sending trajectories to the controller:</p>
+<p>controller သို့ trajectories ပို့ရန် နည်းလမ်းနှစ်မျိုးရှိသည်-</p>
 <ul class="simple">
 <li><p>via action, see <a class="reference internal" href="#actions"><span class="std std-ref">actions</span></a></p></li>
 <li><p>via topic, see <a class="reference internal" href="#subscriber"><span class="std std-ref">subscriber</span></a></p></li>
 </ul>
-<p>Both use the <code class="docutils literal notranslate"><span class="pre">trajectory_msgs/msg/JointTrajectory</span></code> message to specify trajectories, and require specifying values for all the controller joints (as opposed to only a subset) if <code class="docutils literal notranslate"><span class="pre">allow_partial_joints_goal</span></code> is not set to <code class="docutils literal notranslate"><span class="pre">True</span></code>. For further information on the message format, see <a class="reference internal" href="trajectory.html#joint-trajectory-controller-trajectory-representation"><span class="std std-ref">trajectory representation</span></a>.</p>
+<p>နှစ်မျိုးစလုံးသည် trajectory သတ်မှတ်ရန် <code class="docutils literal notranslate"><span class="pre">trajectory_msgs/msg/JointTrajectory</span></code> message အသုံးပြုပြီး <code class="docutils literal notranslate"><span class="pre">allow_partial_joints_goal=True</span></code> မသတ်ထားပါက subset တစ်ခုသာမဟုတ် controller joints အားလုံး၏ values များကို သတ်မှတ်ရမည်။ message format အသေးစိတ်အတွက် <a class="reference internal" href="trajectory.html#joint-trajectory-controller-trajectory-representation"><span class="std std-ref">trajectory representation</span></a> ကို ကြည့်ပါ။</p>
 </section>
 <section id="actions">
 <span id="id4"></span><h4>Actions  <a class="footnote-reference brackets" href="#f1" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="headerlink" href="#actions" title="Link to this heading"></a></h4>
 <dl class="simple">
-<dt>&lt;controller_name&gt;/follow_joint_trajectory [control_msgs::action::FollowJointTrajectory]</dt><dd><p>Action server for commanding the controller</p>
+<dt>&lt;controller_name&gt;/follow_joint_trajectory [control_msgs::action::FollowJointTrajectory]</dt><dd><p>controller ကို command လုပ်ရန် action server</p>
 </dd>
 </dl>
-<p>The primary way to send trajectories is through the action interface, and should be favored when execution monitoring is desired.</p>
+<p>trajectories ပို့ရန် အဓိကနည်းမှာ action interface ဖြစ်ပြီး execution monitoring လိုချင်ပါက ဦးစားပေးသင့်သည်။</p>
 <p>Action goals allow to specify not only the trajectory to execute, but also (optionally) path and goal tolerances. For details, see the <a class="reference external" href="https://github.com/ros-controls/control_msgs/blob/master/control_msgs/msg/JointTolerance.msg">JointTolerance message</a>:</p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span>The tolerances specify the amount the position, velocity, and
 accelerations can vary from the setpoints.  For example, in the case
@@ -337,7 +324,7 @@ There are two special values for tolerances:
         allowed to move without restriction.
 </pre></div>
 </div>
-<p>When no tolerances are specified, the defaults given in the parameter interface are used (see <a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Details about parameters</span></a>).
+<p>When no tolerances are specified, the defaults given in the parameter interface are used (see <a class="reference internal" href="parameters.html#parameters"><span class="std std-ref">Parameters အကြောင်း အသေးစိတ်</span></a>).
 Velocity path and goal tolerances (including <code class="docutils literal notranslate"><span class="pre">constraints.stopped_velocity_tolerance</span></code>) are enforced whenever a <code class="docutils literal notranslate"><span class="pre">velocity</span></code> state interface is present, regardless of the configured command interfaces.
 If tolerances are violated during trajectory execution, the action goal is aborted, the client is notified, and the current position is held.</p>
 <p>The action server returns success to the client and continues with the last commanded point after the target is reached within the specified tolerances.</p>
@@ -345,24 +332,24 @@ If tolerances are violated during trajectory execution, the action goal is abort
 <section id="subscriber">
 <span id="id6"></span><h4>Subscriber <a class="footnote-reference brackets" href="#f1" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a><a class="headerlink" href="#subscriber" title="Link to this heading"></a></h4>
 <dl class="simple">
-<dt>&lt;controller_name&gt;/joint_trajectory [trajectory_msgs::msg::JointTrajectory]</dt><dd><p>Topic for commanding the controller</p>
+<dt>&lt;controller_name&gt;/joint_trajectory [trajectory_msgs::msg::JointTrajectory]</dt><dd><p>controller ကို command လုပ်ရန် topic</p>
 </dd>
 </dl>
-<p>The topic interface is a fire-and-forget alternative. Use this interface if you don’t care about execution monitoring.
-The goal tolerance specification is not used in this case, as there is no mechanism to notify the sender about tolerance violations. If state tolerances are violated, the trajectory is aborted and the current position is held.
-Note that although some degree of monitoring is available through the <code class="docutils literal notranslate"><span class="pre">~/query_state</span></code> service and <code class="docutils literal notranslate"><span class="pre">~/controller_state</span></code> topic it is much more cumbersome to realize than with the action interface.</p>
+<p>topic interface သည် fire-and-forget အခြားနည်းဖြစ်သည်။ execution monitoring မစိုးရပါက ဤ interface ကို အသုံးပြုပါ။
+ဤကိစ္စတွင် goal tolerance specification ကို အသုံးမပြုပါ၊ tolerance violate ဖြစ်လျှင် sender ကို အသိမပေးနိုင်သောကြောင့်ဖြစ်သည်။ state tolerances violate ဖြစ်ပါက trajectory ကို abort လုပ်ပြီး လက်ရှိ position ကို hold လုပ်သည်။
+<code class="docutils literal notranslate"><span class="pre">~/query_state</span></code> service နှင့် <code class="docutils literal notranslate"><span class="pre">~/controller_state</span></code> topic ဖြင့် အချို့ monitoring ရနိုင်သော်လည်း action interface နဲ့နှိုင်းလျှင် အသုံးပြုရန် ပိုခက်ခဲသည်။</p>
 </section>
 <section id="publishers">
 <h4>Publishers<a class="headerlink" href="#publishers" title="Link to this heading"></a></h4>
 <dl class="simple">
-<dt>&lt;controller_name&gt;/controller_state [control_msgs::msg::JointTrajectoryControllerState]</dt><dd><p>Topic publishing internal states with the update-rate of the controller manager</p>
+<dt>&lt;controller_name&gt;/controller_state [control_msgs::msg::JointTrajectoryControllerState]</dt><dd><p>controller manager の update-rate ဖြင့် အတွင်းပိုင်း states များကို publish လုပ်သော topic</p>
 </dd>
 </dl>
 </section>
 <section id="services">
 <h4>Services<a class="headerlink" href="#services" title="Link to this heading"></a></h4>
 <dl class="simple">
-<dt>&lt;controller_name&gt;/query_state [control_msgs::srv::QueryTrajectoryState]</dt><dd><p>Query controller state at any future time</p>
+<dt>&lt;controller_name&gt;/query_state [control_msgs::srv::QueryTrajectoryState]</dt><dd><p>အနာဂတ်အချိန်မည်သည့်အချိန်မဆို controller state ကို စုံစမ်းသည်</p>
 </dd>
 </dl>
 </section>
@@ -403,7 +390,7 @@ Note that although some degree of monitoring is available through the <code clas
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

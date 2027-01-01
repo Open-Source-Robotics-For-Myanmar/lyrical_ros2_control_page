@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Running Hardware Components Asynchronously &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Hardware Component များကို Asynchronously လည်ပတ်ခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/asynchronous_components.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/asynchronous_components.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Different Clocks used by Controller Manager" href="../../controller_manager/doc/clocks.html" />
-    <link rel="prev" title="Running Controllers Asynchronously" href="../../controller_manager/doc/running_controllers_asynchronously.html" /> 
+    <link rel="next" title="Controller Manager အသုံးပြုသော Clock များကွာခြားမှု" href="../../controller_manager/doc/clocks.html" />
+    <link rel="prev" title="Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း" href="../../controller_manager/doc/running_controllers_asynchronously.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,44 +53,45 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../controller_manager/doc/userdoc.html">Controller manager</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/concepts.html">Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/concepts.html">အယူအဆများ</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="hardware_components_userdoc.html">Hardware Components</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="hardware_interface_types_userdoc.html">Hardware Interface Types</a></li>
-<li class="toctree-l3"><a class="reference internal" href="writing_new_hardware_component.html">Writing a Hardware Component</a></li>
-<li class="toctree-l3"><a class="reference internal" href="different_update_rates_userdoc.html">Different Update Rates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware_interface_types_userdoc.html">Hardware Interface အမျိုးအစားများ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="writing_new_hardware_component.html">Hardware Component ရေးသားခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="different_update_rates_userdoc.html">Update Rate များကွာခြားခြင်း</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Asynchronous Execution</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#parameters">Parameters</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#examples">Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">ဥပမာများ</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="semantic_components.html">Semantic Components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mock_components_userdoc.html">Mock Components</a></li>
-<li class="toctree-l3"><a class="reference internal" href="lifecycle_of_a_hardware_component.html">Lifecycle of a Hardware Component</a></li>
-<li class="toctree-l3"><a class="reference internal" href="handling_errors_during_read_write.html">Handling of Errors During read() and write() Calls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lifecycle_of_a_hardware_component.html">Hardware Component တစ်ခု၏ Lifecycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handling_errors_during_read_write.html">read() နှင့် write() Call များအတွင်း Error ကို ကိုင်တွယ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -108,9 +109,9 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">ros2_control</a></li>
-          <li class="breadcrumb-item"><a href="../../doc/concepts.html">Concepts</a></li>
-          <li class="breadcrumb-item"><a href="../../controller_manager/doc/async_updates.html">Support for Asynchronous Updates</a></li>
-      <li class="breadcrumb-item active">Running Hardware Components Asynchronously</li>
+          <li class="breadcrumb-item"><a href="../../doc/concepts.html">အယူအဆများ</a></li>
+          <li class="breadcrumb-item"><a href="../../controller_manager/doc/async_updates.html">Asynchronous Updates အတွက် ပံ့ပိုးမှု</a></li>
+      <li class="breadcrumb-item active">Hardware Component များကို Asynchronously လည်ပတ်ခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control/blob/master/hardware_interface/doc/asynchronous_components.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -123,47 +124,46 @@
              
 
 
-  <section id="running-hardware-components-asynchronously">
-<span id="asynchronous-components"></span><h1>Running Hardware Components Asynchronously<a class="headerlink" href="#running-hardware-components-asynchronously" title="Link to this heading"></a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework allows to run hardware components asynchronously. This is useful when some of the hardware components need to run in a separate thread or executor. For example, a sensor takes longer to read data that affects the periodicity of the  <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> control loop. In this case, the sensor can be run in a separate thread or executor to avoid blocking the control loop.</p>
+  <section id="hardware-component-asynchronously">
+<span id="asynchronous-components"></span><h1>Hardware Component များကို Asynchronously လည်ပတ်ခြင်း<a class="headerlink" href="#hardware-component-asynchronously" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework သည် hardware component များကို asynchronously လည်ပတ်ခွင့်ပေးသည်။ Hardware component အချို့ကို thread သို့မဟုတ် executor မတူပြီး လည်ပတ်ရန် လိုအပ်သည့်အခါ အသုံးဝင်သည်။ ဥပမာ sensor တစ်ခုက ဒေတာဖတ်ရန် အချိန်ကြာသဖြင့် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> control loop တို့၏ periodicity ကို ထိခိုက်စေနိုင်သည်။ ထိုအခြေအနေတွင် control loop ကို မပိတ်ဆို့စေရန် sensor ကို thread သို့မဟုတ် executor မတူသို့ ရွှေ့၍ လည်ပတ်နိုင်သည်။</p>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>The following parameters can be set in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> hardware configuration to run the hardware component asynchronously:</p>
+<p>Hardware component ကို asynchronously လည်ပတ်ရန် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> hardware configuration တွင် အောက်ပါ parameter များကို သတ်မှတ်နိုင်သည်။</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">is_async</span></code>: (optional) If set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the hardware component will run asynchronously. Default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_async</span></code>: (optional) <code class="docutils literal notranslate"><span class="pre">true</span></code> သတ်မှတ်ပါက hardware component ကို asynchronously လည်ပတ်မည်။ Default တန်ဖိုးသည် <code class="docutils literal notranslate"><span class="pre">false</span></code> ဖြစ်သည်။</p></li>
 </ul>
-<p>Under the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag, a <code class="docutils literal notranslate"><span class="pre">properties</span></code> tag can be added to specify the following parameters of the asynchronous hardware component:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag အောက်တွင် asynchronous hardware component ၏ အောက်ပါ parameter များကို သတ်မှတ်ရန် <code class="docutils literal notranslate"><span class="pre">properties</span></code> tag ကို ထည့်နိုင်သည်။</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">thread_priority</span></code>: (optional) The priority of the thread that runs the hardware component. The priority is an integer value between 0 and 99. The default value is 50.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">affinity</span></code>: (optional) The CPU affinity of the thread that runs the hardware component. The affinity is a list of CPU core IDs. The default value is an empty list, which means that the thread can run on any CPU core.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">scheduling_policy</span></code>: (optional) The scheduling policy of the thread that runs the hardware component. The scheduling policy can be one of the following values:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">thread_priority</span></code>: (optional) Hardware component ကို လည်ပတ်သည့် thread の priority။ တန်ဖိုးသည် 0 မှ 99 အတွင်းရှိ integer ဖြစ်သည်။ Default တန်ဖိုးသည် 50 ဖြစ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">affinity</span></code>: (optional) Hardware component ကို လည်ပတ်သည့် thread の CPU affinity။ တန်ဖိုးသည် CPU core ID စာရင်းဖြစ်သည်။ Default တန်ဖိုးသည် empty list ဖြစ်ပြီး thread ကို မည်သည့် CPU core တွင်မဆို လည်ပတ်နိုင်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scheduling_policy</span></code>: (optional) Hardware component ကို လည်ပတ်သည့် thread の scheduling policy။ အောက်ပါတန်ဖိုးများအနက် တစ်ခုဖြစ်သည်။</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">synchronized</span></code> (default): The thread will run synchronized with the main controller_manager thread. The controller_manager is responsible for triggering the read and write calls of the hardware component.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">detached</span></code>: The thread will run independently of the main controller_manager thread. The hardware component will manage its own timing for triggering the read and write calls.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">self_paced</span></code>: The thread will run independently of the main controller_manager thread. The blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code> of the hardware component sets the timing, e.g., a <code class="docutils literal notranslate"><span class="pre">read()</span></code> that waits for the next message from the robot.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">synchronized</span></code> (default): Thread ကို main controller_manager thread နှင့် synchronized လည်ပတ်စေသည်။ Hardware component の read/write call များကို trigger လုပ်ရန် controller_manager က တာဝန်ယူသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">detached</span></code>: Thread ကို main controller_manager thread မှ လွတ်လပ်စွာ လည်ပတ်စေသည်။ Hardware component သည် read/write call များကို trigger လုပ်မည့် timing ကို ကိုယ်တိုင်စီမံသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self_paced</span></code>: Thread ကို main controller_manager thread မှ လွတ်လပ်စွာ လည်ပတ်စေသည်။ Hardware component の blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code> က timing ကို သတ်မှတ်သည်။ ဥပမာ robot မှ နောက် message ကို စောင့်သည့် <code class="docutils literal notranslate"><span class="pre">read()</span></code> ဖြစ်သည်။</p></li>
 </ul>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">print_warnings</span></code>: (optional) If set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, a warning will be printed if the thread is not able to meet its timing requirements. Default is <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print_warnings</span></code>: (optional) <code class="docutils literal notranslate"><span class="pre">true</span></code> သတ်မှတ်ပါက thread သည် timing လိုအပ်ချက်ကို မပြည့်မီပါက warning ကို print လုပ်မည်။ Default တန်ဖိုးသည် <code class="docutils literal notranslate"><span class="pre">true</span></code> ဖြစ်သည်။</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The thread priority is only used when the hardware component is run asynchronously.
-When the hardware component is run asynchronously, it uses the FIFO scheduling policy.</p>
+<p>Thread priority ကို hardware component ကို asynchronously လည်ပတ်သည့်အခါတွင်သာ အသုံးပြုသည်။
+Hardware component ကို asynchronously လည်ပတ်သည့်အခါ FIFO scheduling policy ကို အသုံးပြုသည်။</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For asynchronous components, the <code class="docutils literal notranslate"><span class="pre">read_cycle/periodicity</span></code> and <code class="docutils literal notranslate"><span class="pre">write_cycle/periodicity</span></code> statistics and
-diagnostics are measured from the cycles actually executed by the async thread, not from how often the
-<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> triggers the component. If the async <code class="docutils literal notranslate"><span class="pre">read</span></code> + <code class="docutils literal notranslate"><span class="pre">write</span></code> cycle overruns its period,
-the reported periodicity drops accordingly (e.g. a component with <code class="docutils literal notranslate"><span class="pre">rw_rate=&quot;2000&quot;</span></code> that overruns every cycle
-reports ~1 kHz).</p>
+<p>Asynchronous component များအတွက် <code class="docutils literal notranslate"><span class="pre">read_cycle/periodicity</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">write_cycle/periodicity</span></code> statistic နှင့်
+diagnostic များကို async thread က အမှန်တကယ် လုပ်ဆောင်သည့် cycle မှ တိုင်းတာခြင်းဖြစ်ပြီး
+<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> က component ကို trigger လုပ်သည့်နှုန်းမှ တိုင်းတာခြင်းမဟုတ်ပါ။ Async <code class="docutils literal notranslate"><span class="pre">read</span></code> + <code class="docutils literal notranslate"><span class="pre">write</span></code> cycle သည် ၎င်း၏ period ထက် ကျော်လွန်ပါက
+အစီရင်ခံသော periodicity သည် အသင့်အတင့် ကျဆင်းမည် (ဥပမာ cycle တိုင်း overruns ဖြစ်သည့် <code class="docutils literal notranslate"><span class="pre">rw_rate=&quot;2000&quot;</span></code> component တစ်ခုသည် ~1 kHz ဖြင့် အစီရင်ခံသည်)။</p>
 </div>
 </section>
-<section id="examples">
-<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
-<p>The following examples show how to use the different hardware interface types synchronously and asynchronously with <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> URDF.
-They can be combined together within the different hardware component types (system, actuator, sensor) (<a class="reference internal" href="../../../getting_started/getting_started.html#overview-hardware-components"><span class="std std-ref">see detailed documentation</span></a>) as follows</p>
-<p>For a RRBot with multimodal gripper and external sensor:</p>
+<section id="id1">
+<h2>ဥပမာများ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>အောက်ပါဥပမာများတွင် hardware interface အမျိုးအစားမတူများကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> URDF ဖြင့် synchronously နှင့် asynchronously အသုံးပြုပုံကို ပြထားသည်။
+၎င်းတို့ကို hardware component အမျိုးအစား (system, actuator, sensor) များတွင် ပေါင်းစပ်အသုံးပြုနိုင်သည် (<a class="reference internal" href="../../../getting_started/getting_started.html#overview-hardware-components"><span class="std std-ref">အသေးစိတ်စာတမ်း</span></a> အတိုင်း)။</p>
+<p>Multimodal gripper နှင့် external sensor ပါသော RRBot:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"RRBotSystemMutipleGPIOs"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">    </span><span class="nt">&lt;plugin&gt;</span>ros2_control_demo_hardware/RRBotSystemPositionOnlyHardware<span class="nt">&lt;/plugin&gt;</span>
@@ -231,11 +231,11 @@ They can be combined together within the different hardware component types (sys
 <span class="nt">&lt;/ros2_control&gt;</span>
 </pre></div>
 </div>
-<p>In the above example, the following components are defined:</p>
+<p>အထက်ဖော်ပြပါဥပမာတွင် အောက်ပါ component များကို သတ်မှတ်ထားသည်။</p>
 <ul class="simple">
-<li><p>A system hardware component named <code class="docutils literal notranslate"><span class="pre">RRBotSystemMutipleGPIOs</span></code> with two joints and a GPIO component that runs synchronously.</p></li>
-<li><p>An actuator hardware component named <code class="docutils literal notranslate"><span class="pre">MultimodalGripper</span></code> with a joint that runs asynchronously with a thread priority of 30.</p></li>
-<li><p>A sensor hardware component named <code class="docutils literal notranslate"><span class="pre">RRBotForceTorqueSensor2D</span></code> with two sensors and a GPIO component that runs asynchronously with the default thread priority of 50.</p></li>
+<li><p>အဆစ်နှစ်ခုနှင့် GPIO component ပါသည့် synchronously လည်ပတ်သော <code class="docutils literal notranslate"><span class="pre">RRBotSystemMutipleGPIOs</span></code> အမည်ရှိ system hardware component။</p></li>
+<li><p>Thread priority 30 ဖြင့် asynchronously လည်ပတ်သော joint ပါသည့် <code class="docutils literal notranslate"><span class="pre">MultimodalGripper</span></code> အမည်ရှိ actuator hardware component။</p></li>
+<li><p>Default thread priority 50 ဖြင့် asynchronously လည်ပတ်သော sensor နှစ်ခုနှင့် GPIO component ပါသည့် <code class="docutils literal notranslate"><span class="pre">RRBotForceTorqueSensor2D</span></code> အမည်ရှိ sensor hardware component။</p></li>
 </ul>
 </section>
 </section>
@@ -245,14 +245,14 @@ They can be combined together within the different hardware component types (sys
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../controller_manager/doc/running_controllers_asynchronously.html" class="btn btn-neutral float-left" title="Running Controllers Asynchronously" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../controller_manager/doc/clocks.html" class="btn btn-neutral float-right" title="Different Clocks used by Controller Manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../controller_manager/doc/running_controllers_asynchronously.html" class="btn btn-neutral float-left" title="Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../controller_manager/doc/clocks.html" class="btn btn-neutral float-right" title="Controller Manager အသုံးပြုသော Clock များကွာခြားမှု" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

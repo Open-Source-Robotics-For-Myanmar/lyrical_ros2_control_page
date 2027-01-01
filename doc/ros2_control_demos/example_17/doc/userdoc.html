@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 17: RRBot with Hardware Component that publishes diagnostics and status messages &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ဥပမာ ၁၇: Diagnostics နှင့် status message ထုတ်ပြန်သော Hardware Component ပါသော RRBot &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control_demos/example_17/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control_demos/example_17/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="ros2_control_demo_example_18" href="../../example_18/doc/userdoc.html" />
-    <link rel="prev" title="DiffBot with Chained Controllers" href="../../example_16/doc/userdoc.html" /> 
+    <link rel="prev" title="Chain ချထားသော Controller များပါသော DiffBot" href="../../example_16/doc/userdoc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,59 +54,60 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">Demos</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#what-you-can-find-in-this-repository">What you can find in this repository</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#goals">Goals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#examples-overview">Examples Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#quick-hints">Quick Hints</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#examples">Examples</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">Example 1: RRBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">Example 2: DiffBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">Example 3: RRBot with multiple interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">Example 4: Industrial robot with integrated sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">Example 5: Industrial robots with externally connected sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">Example 6: Modular robots with separate communication to each actuator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">Example 7: Full tutorial with a 6DOF robot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">Example 8: Using transmissions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">Example 9: Gazebo</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">Example 10: Industrial robot with GPIO interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">Example 11: CarlikeBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">Example 12: Controller chaining</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">Example 13: Multiple robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">Example 14: Modular robots with actuators not providing states</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">Example 15: Using multiple controller managers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">Example 16: DiffBot with chained controllers</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Example 17: RRBot with Hardware Component that publishes diagnostics</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#tutorial-steps">Tutorial steps</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#implementation-details-of-the-hardware-status-publisher">Implementation Details of the Hardware Status Publisher</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#implementation-details-of-the-diagnostic-publisher">Implementation Details of the Diagnostic Publisher</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#files-used-for-this-demos">Files used for this demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#controllers-from-this-demo">Controllers from this demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">သရုပ်ပြများ</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#repository">ဤ repository တွင် တွေ့နိုင်သောအရာများ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id2">ပန်းတိုင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id3">ဥပမာများ အနှစ်ချုပ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#ros2-control-demos-install">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id6">အမြန်အကြံပြုချက်များ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#id7">ဥပမာများ</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">ဥပမာ ၁: RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">ဥပမာ ၂: DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">ဥပမာ ၃: interface များစွာပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">ဥပမာ ၈: transmission အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">ဥပမာ ၉: Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">ဥပမာ ၁၀: GPIO interface ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">ဥပမာ ၁၁: CarlikeBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">ဥပမာ ၁၂: Controller chaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">ဥပမာ ၁၃: စက်ရုပ်များစွာ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">ဥပမာ ၁၄: state မပေးသော actuator ပါသော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">ဥပမာ ၁၅: controller manager များစွာ အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">ဥပမာ ၁၆: chain ချထားသော controller ပါသော DiffBot</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ဥပမာ ၁၇: diagnostics ထုတ်ပြန်သော Hardware Component ပါသော RRBot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">သင်တန်းအဆင့်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardware-status-publisher">Hardware Status Publisher အကောင်အထည်ဖော်မှု အသေးစိတ်</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#diagnostic-publisher">Diagnostic Publisher အကောင်အထည်ဖော်မှု အသေးစိတ်</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo">ဤ demo တွင် အသုံးပြုသော ဖိုင်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo-controller">ဤ demo မှ controller များ</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">Example 18: Open Duck Mini in MuJoCo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">ဥပမာ ၁၈: MuJoCo တွင် Open Duck Mini</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -123,8 +124,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../doc/index.html">Demos</a></li>
-      <li class="breadcrumb-item active">Example 17: RRBot with Hardware Component that publishes diagnostics and status messages</li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">သရုပ်ပြများ</a></li>
+      <li class="breadcrumb-item active">ဥပမာ ၁၇: Diagnostics နှင့် status message ထုတ်ပြန်သော Hardware Component ပါသော RRBot</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_17/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -137,67 +138,67 @@
              
 
 
-  <section id="example-17-rrbot-with-hardware-component-that-publishes-diagnostics-and-status-messages">
-<span id="ros2-control-demos-example-17-userdoc"></span><h1>Example 17: RRBot with Hardware Component that publishes diagnostics and status messages<a class="headerlink" href="#example-17-rrbot-with-hardware-component-that-publishes-diagnostics-and-status-messages" title="Link to this heading"></a></h1>
-<p>This example shows how to publish diagnostics and status messages from a hardware component using ROS 2 features available within the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework.</p>
-<p>It is essentially the same as Example 1, but with a modified hardware interface plugin that demonstrates three methods for publishing status information:</p>
+  <section id="diagnostics-status-message-hardware-component-rrbot">
+<span id="ros2-control-demos-example-17-userdoc"></span><h1>ဥပမာ ၁၇: Diagnostics နှင့် status message ထုတ်ပြန်သော Hardware Component ပါသော RRBot<a class="headerlink" href="#diagnostics-status-message-hardware-component-rrbot" title="Link to this heading"></a></h1>
+<p>ဤဥပမာသည် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework အတွင်းရှိ ROS 2 လုပ်ဆောင်ချက်များဖြင့် hardware component တစ်ခုမှ diagnostics နှင့် status message များကို မည်သို့ ထုတ်ပြန်မည်ကို ပြသသည်။</p>
+<p>ဤဥပမာသည် အခြေခံအားဖြင့် Example 1 နှင့် တူသော်လည်း status information ထုတ်ပြန်ရန် နည်းလမ်းသုံးမျိုးကို ပြသသော ပြုပြင်ထားသော hardware interface plugin ပါဝင်သည်-</p>
 <ol class="arabic simple">
-<li><p>Using the standard <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> on the default node to publish to the <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic.</p></li>
-<li><p>Using the Controller Manager’s Executor to add a custom ROS 2 node for publishing to a separate, non-standard topic.</p></li>
-<li><p>Using the framework managed default publisher, which publishes with a <code class="docutils literal notranslate"><span class="pre">HardwareStatus</span></code> message, this is the recommended way when you want to publish structured messages.</p></li>
+<li><p>မူလ node ပေါ်ရှိ စံ <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> ကို အသုံးပြု၍ <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic သို့ ထုတ်ပြန်ခြင်း။</p></li>
+<li><p>Controller Manager၏ Executor ဖြင့် ပုံမှန်မဟုတ်သော သီးခြား topic တစ်ခုသို့ ထုတ်ပြန်ရန် custom ROS 2 node ထည့်ခြင်း။</p></li>
+<li><p>framework က စီမံသော မူလ publisher ကို အသုံးပြု၍ <code class="docutils literal notranslate"><span class="pre">HardwareStatus</span></code> message ဖြင့် ထုတ်ပြန်ခြင်း။ structured message ထုတ်ပြန်လိုပါက ဤနည်းကို အကြံပြုသည်။</p></li>
 </ol>
-<p>Note: Structured messages mentioned above are in reference to <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/hardware_status.md">hardware_status roadmap</a></p>
-<p>See <a class="reference internal" href="#diagnostic-publisher-implementation"><span class="std std-ref">Implementation Details of the Diagnostic Publisher</span></a> and <a class="reference internal" href="#hardware-status-publisher-implementation"><span class="std std-ref">Implementation Details of the Hardware Status Publisher</span></a> for more information.</p>
-<p>For <em>example_17</em>, the hardware interface plugin is implemented having only one interface.</p>
+<p>မှတ်ချက်: အထက်ဖော်ပြထားသော structured message များသည် <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/hardware_status.md">hardware_status roadmap</a> ကို ရည်ညွှန်းသည်။</p>
+<p>အသေးစိတ်အတွက် <a class="reference internal" href="#diagnostic-publisher-implementation"><span class="std std-ref">Diagnostic Publisher အကောင်အထည်ဖော်မှုအသေးစိတ်</span></a> နှင့် <a class="reference internal" href="#hardware-status-publisher-implementation"><span class="std std-ref">Hardware Status Publisher အကောင်အထည်ဖော်မှုအသေးစိတ်</span></a> ကို ကြည့်ပါ။</p>
+<p><em>example_17</em> အတွက် hardware interface plugin တွင် interface တစ်ခုသာ ပါဝင်အကောင်အထည်ဖော်ထားသည်။</p>
 <ul class="simple">
-<li><p>The communication is done using proprietary API to communicate with the robot control box.</p></li>
-<li><p>Data for all joints is exchanged at once.</p></li>
-<li><p>Examples: KUKA RSI</p></li>
+<li><p>ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။</p></li>
+<li><p>joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။</p></li>
+<li><p>ဥပမာ- KUKA RSI</p></li>
 </ul>
-<p>The <em>RRBot</em> URDF files can be found in the <code class="docutils literal notranslate"><span class="pre">description/urdf</span></code> folder.</p>
+<p><em>RRBot</em> URDF ဖိုင်များကို <code class="docutils literal notranslate"><span class="pre">description/urdf</span></code> ဖိုင်တွဲတွင် တွေ့နိုင်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The commands below are given for a local installation of this repository and its dependencies as well as for running them from a docker container. For more information on the docker usage see <a class="reference internal" href="../../doc/index.html#using-docker"><span class="std std-ref">Using Docker</span></a>.</p>
+<p>အောက်ပါ command များသည် ဤ repository နှင့် ယင်း၏ dependencies များကို local တွင် ထည့်သွင်းရန်နှင့် docker container မှ လုပ်ဆောင်ရန်အတွက် ဖြစ်သည်။ docker အသုံးပြုခြင်းအကြောင်း ပိုမိုသိရှိလိုပါက <span class="xref std std-ref">doc/ros2_control_demos/doc/index:using docker</span> ကို ကြည့်ပါ။</p>
 </div>
-<section id="tutorial-steps">
-<h2>Tutorial steps<a class="headerlink" href="#tutorial-steps" title="Link to this heading"></a></h2>
-<p>Follow the same basic steps as in Example 1. You can find the details here:
-<a class="reference internal" href="../../example_1/doc/userdoc.html#ros2-control-demos-example-1-userdoc"><span class="std std-ref">Example 1: RRBot System Position Only</span></a>.</p>
-<p>This tutorial differs by including a hardware interface that publishes diagnostics using two different mechanisms:</p>
+<section id="id1">
+<h2>သင်တန်းအဆင့်များ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Example 1 နှင့်အလားတူ အခြေခံအဆင့်များကို လိုက်နာပါ။ အသေးစိတ်ကို အောက်တွင် ကြည့်နိုင်သည်-
+<a class="reference internal" href="../../example_1/doc/userdoc.html#ros2-control-demos-example-1-userdoc"><span class="std std-ref">ဥပမာ ၁: RRBot System Position Only</span></a>။</p>
+<p>ဤသင်တန်းသည် မတူညီသော နည်းလမ်းနှစ်မျိုးဖြင့် diagnostics ထုတ်ပြန်သော hardware interface ပါဝင်ခြင်းဖြင့် ကွဲပြားသည်-</p>
 <ol class="arabic simple">
-<li><p>A <strong>default node</strong> is automatically provided to the hardware component. We use the standard <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> library on this node to publish structured diagnostic data.</p></li>
-<li><p>A <strong>custom ROS 2 node</strong> is created inside the hardware interface and added to the executor provided by the controller manager. This demonstrates a more manual approach useful for non-diagnostic topics.</p></li>
+<li><p>hardware component အတွက် <strong>မူလ node</strong> ကို အလိုအလျောက် ပေးထားသည်။ structured diagnostic data ထုတ်ပြန်ရန် ၎င်း node ပေါ်ရှိ စံ <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> library ကို အသုံးပြုသည်။</p></li>
+<li><p>hardware interface အတွင်း <strong>custom ROS 2 node</strong> ကို ဖန်တီးပြီး controller manager ပေးသော executor တွင် ထည့်သည်။ ၎င်းသည် diagnostic မဟုတ်သော topic များအတွက် အသုံးဝင်သည့် ပိုမိုလက်ဖြင့်ထိန်းသော နည်းလမ်းကို ပြသသည်။</p></li>
 </ol>
-<p>as well as</p>
+<p>အပြင်-</p>
 <ol class="arabic simple" start="3">
-<li><p>A  <strong>default publisher</strong> is automatically created through steps detailed in <a class="reference internal" href="#hardware-status-publisher-implementation"><span class="std std-ref">Implementation Details of the Hardware Status Publisher</span></a>.</p></li>
+<li><p><a class="reference internal" href="#hardware-status-publisher-implementation"><span class="std std-ref">Hardware Status Publisher အကောင်အထည်ဖော်မှုအသေးစိတ်</span></a> တွင် အသေးစိတ်ဖော်ပြထားသော အဆင့်များဖြင့် <strong>မူလ publisher</strong> ကို အလိုအလျောက် ဖန်တီးသည်။</p></li>
 </ol>
-<p>The nodes and topics:</p>
+<p>Node နှင့် topic များ-</p>
 <ul class="simple">
-<li><p>Default node (via <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code>):</p>
+<li><p>မူလ node (<code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> မှတဆင့်)-</p>
 <ul>
-<li><p>Is named after the hardware component (e.g., <code class="docutils literal notranslate"><span class="pre">/RRBot</span></code>).</p></li>
-<li><p>Publishes periodically to the standard <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic.</p></li>
-<li><p>Uses message type <code class="docutils literal notranslate"><span class="pre">diagnostic_msgs/msg/DiagnosticArray</span></code>.</p></li>
+<li><p>hardware component အမည်ဖြင့် သတ်မှတ်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">/RRBot</span></code>)။</p></li>
+<li><p>စံ <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic သို့ အချိန်အလိုက် ထုတ်ပြန်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">diagnostic_msgs/msg/DiagnosticArray</span></code> message type ကို အသုံးပြုသည်။</p></li>
 </ul>
 </li>
-<li><p>Custom node:</p>
+<li><p>Custom node-</p>
 <ul>
-<li><p>Is named <code class="docutils literal notranslate"><span class="pre">&lt;hardware_name&gt;_custom_node</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">/rrbot_custom_node</span></code>).</p></li>
-<li><p>Publishes on the topic <code class="docutils literal notranslate"><span class="pre">/rrbot_custom_status</span></code>.</p></li>
-<li><p>Uses message type <code class="docutils literal notranslate"><span class="pre">std_msgs/msg/String</span></code>.</p></li>
-<li><p>Sends a message every 2 seconds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;hardware_name&gt;_custom_node</span></code> ဟု အမည်ပေးသည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">/rrbot_custom_node</span></code>)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/rrbot_custom_status</span></code> topic တွင် ထုတ်ပြန်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std_msgs/msg/String</span></code> message type ကို အသုံးပြုသည်။</p></li>
+<li><p>၂ စက္ကန့်တစ်ကြိမ် message ပို့သည်။</p></li>
 </ul>
 </li>
-<li><p>Default Publisher:</p>
+<li><p>မူလ Publisher-</p>
 <ul>
-<li><p>Publishes on the topic <code class="docutils literal notranslate"><span class="pre">/rrbot/hardware_status</span></code>.</p></li>
-<li><p>Uses message type <code class="docutils literal notranslate"><span class="pre">control_msgs/msg/HardwareStatus</span></code>.</p></li>
-<li><p>Sends a message at rate specified by <code class="docutils literal notranslate"><span class="pre">status_publish_rate</span></code> parameter in ros2_control tag.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/rrbot/hardware_status</span></code> topic တွင် ထုတ်ပြန်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">control_msgs/msg/HardwareStatus</span></code> message type ကို အသုံးပြုသည်။</p></li>
+<li><p>ros2_control tag ရှိ <code class="docutils literal notranslate"><span class="pre">status_publish_rate</span></code> parameter ဖြင့် သတ်မှတ်ထားသောနှုန်းဖြင့် message ပို့သည်။</p></li>
 </ul>
 </li>
 </ul>
-<p>To check that the nodes are running and diagnostics are published correctly:</p>
+<p>Node များ လုပ်ဆောင်နေပြီး diagnostics ကောင်းစွာထုတ်ပြန်နေကြောင်း စစ်ရန်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-0-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-0-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-0-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># List available nodes</span>
 ros2<span class="w"> </span>node<span class="w"> </span>list
@@ -233,11 +234,11 @@ ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</
 ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/rrbot/hardware_status
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>Enter the running container shell first:</p>
+</div><div aria-labelledby="tab-0-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>အလုပ်လုပ်နေသော container shell ကို ဦးစွာ ဝင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>ros2_control_demos<span class="w"> </span>./entrypoint.sh<span class="w"> </span>bash
 </pre></div>
 </div>
-<p>Then run the same commands inside the container:</p>
+<p>ထို့နောက် container အတွင်း တူညီသော command များကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>list
 ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/diagnostics
 ros2<span class="w"> </span>topic<span class="w"> </span>info<span class="w"> </span>/rrbot_custom_status
@@ -248,7 +249,7 @@ ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</
 </pre></div>
 </div>
 </div></div>
-<p>The echoed messages should look similar to:</p>
+<p>Echo လုပ်ထားသော message များက အောက်ပါအတိုင်းမျိုး ဖြစ်မည်-</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># From /diagnostics (showing the default node's output)</span>
 <span class="nt">header</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">stamp</span><span class="p">:</span>
@@ -320,16 +321,16 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The custom diagnostics node and its timer are created only if the executor is successfully passed to the hardware component. If you don’t see the topic or node, ensure the hardware plugin is correctly implemented and that the controller manager is providing an executor.</p>
+<p>custom diagnostics node နှင့် ယင်း၏ timer များကို executor ကို hardware component သို့ အောင်မြင်စွာ ပေးပို့ထားမှသာ ဖန်တီးသည်။ topic သို့မဟုတ် node မမြင်ရပါက hardware plugin ကို ကောင်းစွာအကောင်အထည်ဖော်ထားပြီး controller manager က executor ပေးနေကြောင်း သေချာပါစေ။</p>
 </div>
 </section>
-<section id="implementation-details-of-the-hardware-status-publisher">
-<span id="hardware-status-publisher-implementation"></span><h2>Implementation Details of the Hardware Status Publisher<a class="headerlink" href="#implementation-details-of-the-hardware-status-publisher" title="Link to this heading"></a></h2>
-<p><strong>1. Using the Framework-Managed Status Publisher (Recommended for HardwareStatus Messages)</strong></p>
+<section id="hardware-status-publisher">
+<span id="hardware-status-publisher-implementation"></span><h2>Hardware Status Publisher အကောင်အထည်ဖော်မှု အသေးစိတ်<a class="headerlink" href="#hardware-status-publisher" title="Link to this heading"></a></h2>
+<p><strong>၁. Framework စီမံသော Status Publisher အသုံးပြုခြင်း (HardwareStatus Message အတွက် အကြံပြု)</strong></p>
 <blockquote>
-<div><p>The <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework provides a built-in, real-time safe mechanism for publishing standardized hardware status via the <code class="docutils literal notranslate"><span class="pre">control_msgs/msg/HardwareStatus</span></code> message. This is the simplest and most robust way to provide detailed status messages. It is enabled by implementing two virtual methods in your hardware component.</p>
+<div><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework က <code class="docutils literal notranslate"><span class="pre">control_msgs/msg/HardwareStatus</span></code> message မှတဆင့် စံ hardware status ထုတ်ပြန်ရန် built-in၊ real-time safe နည်းလမ်းကို ပေးသည်။ ၧင်းသည် အသေးစိတ် status message များပေးရန် အရိုးရှင်းဆုံးနှင့် ခိုင်မာဆုံးနည်းဖြစ်သည်။ hardware component တွင် virtual method နှစ်ခု အကောင်အထည်ဖော်ခြင်းဖြင့် ဖွင့်နိုင်သည်။</p>
 <ol class="loweralpha">
-<li><p><strong>Override init_hardware_status_message</strong>: This non-realtime method is called once during initialization. You must override it to define the <strong>static structure</strong> of your status message. This includes setting the <code class="docutils literal notranslate"><span class="pre">hardware_id</span></code>, resizing the <code class="docutils literal notranslate"><span class="pre">hardware_device_states</span></code> vector, and for each device, resizing its specific status vectors (e.g., <code class="docutils literal notranslate"><span class="pre">generic_hardware_status</span></code>) and populating static fields like <code class="docutils literal notranslate"><span class="pre">device_id</span></code>.</p>
+<li><p><strong>init_hardware_status_message ကို override လုပ်ခြင်း</strong>: initialization ကာလတွင် တစ်ကြိမ်သာ ခေါ်သော non-realtime method ဖြစ်သည်။ status message၏ <strong>static structure</strong> သတ်မှတ်ရန် override လုပ်ရမည်။ ၎င်းတွင် <code class="docutils literal notranslate"><span class="pre">hardware_id</span></code> သတ်မှတ်ခြင်း၊ <code class="docutils literal notranslate"><span class="pre">hardware_device_states</span></code> vector အရွယ်ပြောင်းခြင်း၊ device တစ်ခုစီအတွက် မိမိ၏ status vector (ဥပမာ <code class="docutils literal notranslate"><span class="pre">generic_hardware_status</span></code>) အရွယ်ပြောင်းခြင်းနှင့် <code class="docutils literal notranslate"><span class="pre">device_id</span></code> ကဲ့သို့ static field များဖြည့်ခြင်း ပါဝင်သည်။</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// In rrbot.hpp, add the override declaration:</span>
 <span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">init_hardware_status_message</span><span class="p">(</span>
 <span class="w">  </span><span class="n">control_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">HardwareStatus</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg_template</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
@@ -352,7 +353,7 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 </pre></div>
 </div>
 </li>
-<li><p><strong>Override update_hardware_status_message</strong>: This real-time safe method is called from the framework’s internal timer. You override it to <strong>fill in the dynamic values</strong> of the pre-structured message, typically by copying your hardware’s internal state variables (updated in your <code class="docutils literal notranslate"><span class="pre">read()</span></code> method) into the fields of the message.</p>
+<li><p><strong>update_hardware_status_message ကို override လုပ်ခြင်း</strong>: framework ရှိ internal timer မှ ခေါ်သော real-time safe method ဖြစ်သည်။ ၎င်းကို override လုပ်၍ ကြိုတင်ဖွဲ့ထားသော message ရှိ <strong>dynamic value</strong> များကို ဖြည့်ရမည်။ ယေဘုယျအားဖြင့် hardware ၏ internal state variable များ (<code class="docutils literal notranslate"><span class="pre">read()</span></code> method တွင် update လုပ်ထားသည်) ကို message field များသို့ မိတ္တူကူးသည်။</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// In rrbot.hpp, add the override declaration:</span>
 <span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">update_hardware_status_message</span><span class="p">(</span>
 <span class="w">  </span><span class="n">control_msgs</span><span class="o">::</span><span class="n">msg</span><span class="o">::</span><span class="n">HardwareStatus</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
@@ -382,7 +383,7 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 </pre></div>
 </div>
 </li>
-<li><p><strong>Enable in URDF</strong>: To activate the publisher, add the <code class="docutils literal notranslate"><span class="pre">status_publish_rate</span></code> parameter to your <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;</span></code> tag in the URDF. Setting it to 0.0 disabled the feature.</p>
+<li><p><strong>URDF တွင် ဖွင့်ခြင်း</strong>: publisher ကို active လုပ်ရန် URDF ရှိ <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;</span></code> tag တွင် <code class="docutils literal notranslate"><span class="pre">status_publish_rate</span></code> parameter ထည့်ပါ။ 0.0 သတ်မှတ်ပါက လုပ်ဆောင်ချက် ပိတ်မည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"RRBotSystemPositionOnly"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">    </span><span class="nt">&lt;plugin&gt;</span>ros2_control_demo_example_17/RRBotSystemPositionOnlyHardware<span class="nt">&lt;/plugin&gt;</span>
@@ -392,21 +393,21 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 <span class="nt">&lt;/ros2_control&gt;</span>
 </pre></div>
 </div>
-<p>This will create a publisher on the topic <code class="docutils literal notranslate"><span class="pre">/rrbot/hardware_status</span></code>.</p>
+<p>၎င်းသည် <code class="docutils literal notranslate"><span class="pre">/rrbot/hardware_status</span></code> topic တွင် publisher တစ်ခု ဖန်တီးမည်။</p>
 </li>
 </ol>
 </div></blockquote>
 </section>
-<section id="implementation-details-of-the-diagnostic-publisher">
-<span id="diagnostic-publisher-implementation"></span><h2>Implementation Details of the Diagnostic Publisher<a class="headerlink" href="#implementation-details-of-the-diagnostic-publisher" title="Link to this heading"></a></h2>
-<p>This example demonstrates the two recommended ways for a hardware component to perform ROS 2 communications: using the standard <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> on the default node, and creating a separate custom node added to the Controller Manager’s executor.</p>
-<p><strong>1. Using the ``diagnostic_updater`` with the Default Node (Standard Method)</strong></p>
-<p>The <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> library is the standard ROS 2 tool for publishing diagnostics. It automatically handles timer creation and publishing to the <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic, making it the preferred method. The <code class="docutils literal notranslate"><span class="pre">HardwareComponentInterface</span></code> provides a <code class="docutils literal notranslate"><span class="pre">get_node()</span></code> method to access the default node, which is passed to the updater.</p>
-<p>The key steps are:</p>
+<section id="diagnostic-publisher">
+<span id="diagnostic-publisher-implementation"></span><h2>Diagnostic Publisher အကောင်အထည်ဖော်မှု အသေးစိတ်<a class="headerlink" href="#diagnostic-publisher" title="Link to this heading"></a></h2>
+<p>ဤဥပမာသည် hardware component က ROS 2 ဆက်သွယ်ရေး လုပ်ရန် အကြံပြုသော နည်းလမ်းနှစ်မျိုးကို ပြသသည်- မူလ node ပေါ်တွင် စံ <code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> အသုံးပြုခြင်းနှင့် Controller Manager၏ executor တွင် ထည့်သွင်းသော သီးခြား custom node ဖန်တီးခြင်း။</p>
+<p><strong>၁. မူလ Node ဖြင့် ``diagnostic_updater`` အသုံးပြုခြင်း (စံနည်းလမ်း)</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">diagnostic_updater</span></code> library သည် diagnostics ထုတ်ပြန်ရန် စံ ROS 2 tool ဖြစ်သည်။ timer ဖန်တီးခြင်းနှင့် <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic သို့ ထုတ်ပြန်ခြင်းကို အလိုအလျောက် စီမံသဖြင့် ဦးစားပေးနည်းလမ်း ဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">HardwareComponentInterface</span></code> က မူလ node ကို access လုပ်နိုင်သော <code class="docutils literal notranslate"><span class="pre">get_node()</span></code> method ပေးပြီး ၎င်းကို updater သို့ ပေးပို့သည်။</p>
+<p>အဓိကအဆင့်များမှာ-</p>
 <ol class="arabic simple">
-<li><p><strong>Create an Updater</strong>: Instantiate <code class="docutils literal notranslate"><span class="pre">diagnostic_updater::Updater</span></code>, passing it the default node. The updater internally creates a publisher to <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> and a periodic timer (default 1 Hz).</p></li>
-<li><p><strong>Set Hardware ID</strong>: Set a unique identifier for the hardware component.</p></li>
-<li><p><strong>Add a Diagnostic Task</strong>: Add a function that will be called periodically by the updater’s internal timer. This function populates a <code class="docutils literal notranslate"><span class="pre">DiagnosticStatusWrapper</span></code> with the current status of the hardware.</p></li>
+<li><p><strong>Updater ဖန်တီးခြင်း</strong>: မူလ node ကို ပေးပြီး <code class="docutils literal notranslate"><span class="pre">diagnostic_updater::Updater</span></code> ကို instantiate လုပ်ပါ။ updater က <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> သို့ publisher နှင့် အချိန်ပေါက် timer (မူလ 1 Hz) ကို အတွင်း၌ ဖန်တီးသည်။</p></li>
+<li><p><strong>Hardware ID သတ်မှတ်ခြင်း</strong>: hardware component အတွက် unique identifier သတ်မှတ်ပါ။</p></li>
+<li><p><strong>Diagnostic Task ထည့်ခြင်း</strong>: updater ရှိ internal timer က အချိန်အလိုက် ခေါ်မည့် function ထည့်ပါ။ ထို function က hardware လက်ရှိအခြေအနေဖြင့် <code class="docutils literal notranslate"><span class="pre">DiagnosticStatusWrapper</span></code> ကို ဖြည့်သည်။</p></li>
 </ol>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"diagnostic_updater/diagnostic_updater.hpp"</span>
 
@@ -429,17 +430,17 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 <span class="p">}</span>
 </pre></div>
 </div>
-<p><strong>2. Creating a Custom Node with the Executor (Advanced Method)</strong></p>
-<p>For non-diagnostic topics or when a separate node identity is required, a hardware component can create its own node and add it to the Controller Manager’s executor.</p>
+<p><strong>၂. Executor ဖြင့် Custom Node ဖန်တီးခြင်း (အဆင့်မြင့်နည်းလမ်း)</strong></p>
+<p>Diagnostic မဟုတ်သော topic သို့မဟုတ် သီးခြား node identity လိုအပ်သောအခါ hardware component က ကိုယ်ပိုင် node ဖန်တီး၍ Controller Manager၏ executor တွင် ထည့်နိုင်သည်။</p>
 <ol class="arabic simple">
-<li><p><strong>Receiving the Executor Reference</strong>: The <code class="docutils literal notranslate"><span class="pre">on_init</span></code> method of the hardware interface is implemented with an updated signature that accepts <code class="docutils literal notranslate"><span class="pre">HardwareComponentInterfaceParams</span></code>. This struct contains a weak pointer to the <code class="docutils literal notranslate"><span class="pre">ControllerManager</span></code>’s executor.</p></li>
+<li><p><strong>Executor ရည်ညွှန်းချက် လက်ခံခြင်း</strong>: hardware interface ရှိ <code class="docutils literal notranslate"><span class="pre">on_init</span></code> method ကို <code class="docutils literal notranslate"><span class="pre">HardwareComponentInterfaceParams</span></code> လက်ခံသည့် update လုပ်ထားသော signature ဖြင့် အကောင်အထည်ဖော်ထားသည်။ ၎င်း struct တွင် <code class="docutils literal notranslate"><span class="pre">ControllerManager</span></code>၏ executor သို့ weak pointer ပါဝင်သည်။</p></li>
 </ol>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Get Weak Pointer to Executor from HardwareComponentInterfaceParams</span>
 <span class="n">executor_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">params</span><span class="p">.</span><span class="n">executor</span><span class="p">;</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p><strong>Safely Accessing the Executor</strong>: Before using the executor, its <code class="docutils literal notranslate"><span class="pre">weak_ptr</span></code> must be “locked” into a <code class="docutils literal notranslate"><span class="pre">shared_ptr</span></code>. This is a crucial safety check to ensure the executor is still valid.</p></li>
+<li><p><strong>Executor ကို လုံခြုံစွာ အသုံးပြုခြင်း</strong>: executor မသုံးမီ ၎င်း၏ <code class="docutils literal notranslate"><span class="pre">weak_ptr</span></code> ကို <code class="docutils literal notranslate"><span class="pre">shared_ptr</span></code> သို့ &quot;lock&quot; လုပ်ရမည်။ executor မှန်ကန်နေဆဲဖြစ်ကြောင်း သေချာစေရန် အရေးကြီးသော safety check ဖြစ်သည်။</p></li>
 </ol>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">locked_executor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">executor_</span><span class="p">.</span><span class="n">lock</span><span class="p">())</span>
 <span class="p">{</span>
@@ -452,7 +453,7 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
-<li><p><strong>Creating and Adding a Node</strong>: Inside the locked scope, a standard <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> is created. This new node is then added to the <code class="docutils literal notranslate"><span class="pre">ControllerManager</span></code>’s executor. This allows the node’s callbacks (e.g., for timers or subscriptions) to be processed by the same multi-threaded executor.</p></li>
+<li><p><strong>Node ဖန်တီး၍ ထည့်ခြင်း</strong>: locked scope အတွင်း စံ <code class="docutils literal notranslate"><span class="pre">rclcpp::Node</span></code> ဖန်တီးသည်။ ဖန်တီးသော node အသစ်ကို <code class="docutils literal notranslate"><span class="pre">ControllerManager</span></code>၏ executor တွင် ထည့်သည်။ ၎င်း node ရှိ callback များကို တူညီသော multi-threaded executor ဖြင့် လုပ်ဆောင်နိုင်သည်။</p></li>
 </ol>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Inside the `if (auto locked_executor = ...)` block</span>
 <span class="n">custom_status_node_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Node</span><span class="o">&gt;</span><span class="p">(</span><span class="n">get_hardware_info</span><span class="p">().</span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"_custom_node"</span><span class="p">);</span>
@@ -460,7 +461,7 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 </pre></div>
 </div>
 <ol class="arabic simple" start="4">
-<li><p><strong>Publishing Status Messages</strong>: A publisher and a periodic wall timer are created on the new custom node. The timer’s callback periodically publishes a status message, demonstrating that the node is alive and running alongside the main control loop.</p></li>
+<li><p><strong>Status Message ထုတ်ပြန်ခြင်း</strong>: custom node အသစ်တွင် publisher နှင့် အချိန်ပေါက် wall timer တစ်ခု ဖန်တီးသည်။ timer callback က status message ကို အချိန်အလိုက် ထုတ်ပြန်ပြီး node က အဓိက control loop နှင့်အတူ လုပ်ဆောင်နေကြောင်း ပြသသည်။</p></li>
 </ol>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Inside the `if (auto locked_executor = ...)` block</span>
 <span class="n">custom_status_publisher_</span><span class="w"> </span><span class="o">=</span>
@@ -470,8 +471,8 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 <span class="w">  </span><span class="mi">2</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="k">this</span><span class="p">](){</span><span class="w"> </span><span class="cm">/* ... lambda to publish message ... */</span><span class="w"> </span><span class="p">});</span>
 </pre></div>
 </div>
-<p><strong>3. (Extra)Using the Default Node, but with a Custom Publisher</strong></p>
-<p>This is not implemented in the example, but is also a viable option.</p>
+<p><strong>၃. (အပို) Custom Publisher ပါသော မူလ Node အသုံးပြုခြင်း</strong></p>
+<p>ဤနည်းကို ဥပမာတွင် အကောင်အထည်မဖော်ထားသော်လည်း အသုံးဝင်သော ရွေးချယ်မှု ဖြစ်သည်။</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Get Default Node added to executor</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">default_node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_node</span><span class="p">();</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">default_node</span><span class="p">)</span>
@@ -482,30 +483,30 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>This pattern is the recommended approach for hardware components that need to perform their own ROS communications without interfering with the real-time control loop.</p>
+<p>real-time control loop ကို မနှောင့်ယှက်ဘဲ ကိုယ်ပိုင် ROS ဆက်သွယ်ရေး လုပ်ရန်လိုသော hardware component များအတွက် ဤပုံစံကို အကြံပြုသည်။</p>
 </section>
-<section id="files-used-for-this-demos">
-<h2>Files used for this demos<a class="headerlink" href="#files-used-for-this-demos" title="Link to this heading"></a></h2>
+<section id="demo">
+<h2>ဤ demo တွင် အသုံးပြုသော ဖိုင်များ<a class="headerlink" href="#demo" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Launch file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/launch/rrbot.launch.py">rrbot.launch.py</a></p></li>
-<li><p>Controllers yaml:</p>
+<li><p>Launch ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/launch/rrbot.launch.py">rrbot.launch.py</a></p></li>
+<li><p>Controller များ၏ YAML ဖိုင်:</p>
 <ul>
 <li><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_controllers.yaml">rrbot_controllers.yaml</a></p></li>
 <li><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_jtc.yaml">rrbot_jtc.yaml</a></p></li>
 </ul>
 </li>
-<li><p>URDF file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/description/urdf/rrbot.urdf.xacro">rrbot.urdf.xacro</a></p>
+<li><p>URDF ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/description/urdf/rrbot.urdf.xacro">rrbot.urdf.xacro</a></p>
 <ul>
-<li><p>Description: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro">rrbot_description.urdf.xacro</a></p></li>
+<li><p>ဖော်ပြချက်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro">rrbot_description.urdf.xacro</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/description/ros2_control/rrbot.ros2_control.xacro">rrbot.ros2_control.xacro</a></p></li>
 </ul>
 </li>
-<li><p>RViz configuration: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/rviz/rrbot.rviz">rrbot.rviz</a></p></li>
-<li><p>Hardware interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_17/hardware/rrbot.cpp">rrbot.cpp</a></p></li>
+<li><p>RViz ပြင်ဆင်သတ်မှတ်မှု: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/rviz/rrbot.rviz">rrbot.rviz</a></p></li>
+<li><p>ဟာ့ဒ်ဝဲ interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_17/hardware/rrbot.cpp">rrbot.cpp</a></p></li>
 </ul>
 </section>
-<section id="controllers-from-this-demo">
-<h2>Controllers from this demo<a class="headerlink" href="#controllers-from-this-demo" title="Link to this heading"></a></h2>
+<section id="demo-controller">
+<h2>ဤ demo မှ controller များ<a class="headerlink" href="#demo-controller" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Joint</span> <span class="pre">State</span> <span class="pre">Broadcaster</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/tree/master/joint_state_broadcaster">ros2_controllers repository</a>): <a class="reference internal" href="../../../ros2_controllers/joint_state_broadcaster/doc/userdoc.html#joint-state-broadcaster-userdoc"><span class="std std-ref">doc</span></a></p></li>
@@ -520,14 +521,14 @@ data:<span class="w"> </span>RRBot<span class="w"> </span><span class="s1">'RRBo
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../example_16/doc/userdoc.html" class="btn btn-neutral float-left" title="DiffBot with Chained Controllers" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../example_16/doc/userdoc.html" class="btn btn-neutral float-left" title="Chain ချထားသော Controller များပါသော DiffBot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../../example_18/doc/userdoc.html" class="btn btn-neutral float-right" title="ros2_control_demo_example_18" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

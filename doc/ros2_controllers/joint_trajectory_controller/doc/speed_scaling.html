@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Speed scaling &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Speed scaling &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/joint_trajectory_controller/doc/speed_scaling.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/speed_scaling.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,8 +29,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Details about parameters" href="parameters.html" />
-    <link rel="prev" title="Decelerate on cancel" href="decelerate_on_cancel.html" /> 
+    <link rel="next" title="Parameters အကြောင်း အသေးစိတ်" href="parameters.html" />
+    <link rel="prev" title="Cancel 時 decelerate လုပ်ခြင်း" href="decelerate_on_cancel.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,13 +54,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../forward_command_controller/doc/userdoc.html">Forward Command Controller</a></li>
@@ -68,18 +68,18 @@
 <li class="toctree-l3 current"><a class="reference internal" href="userdoc.html">Joint Trajectory Controller</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#hardware-interface-types">Hardware interface types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#other-features">Other features</a></li>
-<li class="toctree-l4"><a class="reference internal" href="userdoc.html#using-joint-trajectory-controller-s">Using Joint Trajectory Controller(s)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="userdoc.html#joint-trajectory-controller-s">Joint Trajectory Controller(s) အသုံးပြုခြင်း</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="userdoc.html#further-information">Further information</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="trajectory.html">Trajectory Representation</a></li>
 <li class="toctree-l5"><a class="reference internal" href="trajectory.html#trajectory-replacement">Trajectory Replacement</a></li>
 <li class="toctree-l5"><a class="reference internal" href="decelerate_on_cancel.html">Decelerate on cancel</a></li>
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Speed scaling</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#methods-of-speed-scaling">Methods of speed scaling</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#id1">Speed scaling နည်းလမ်းများ</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="#on-robot-speed-scaling">On-Robot speed scaling</a></li>
 <li class="toctree-l7"><a class="reference internal" href="#on-controller-speed-scaling">On-Controller speed scaling</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#effect-on-tolerances">Effect on tolerances</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#tolerances">Tolerances 上 အကျိုးသက်ရောက်မှု</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="parameters.html">joint_trajectory_controller Parameters</a></li>
@@ -98,20 +98,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -144,87 +145,51 @@
 
   <section id="speed-scaling">
 <span id="jtc-speed-scaling"></span><h1>Speed scaling<a class="headerlink" href="#speed-scaling" title="Link to this heading"></a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code> (JTC) supports dynamically scaling its trajectory execution speed.
-That means, when specifying a scaling factor <span class="math notranslate nohighlight">\({f}\)</span> of less than 1, execution will proceed only
-<span class="math notranslate nohighlight">\({f \cdot \Delta_t}\)</span> per control step where <span class="math notranslate nohighlight">\({\Delta_t}\)</span> is the controller’s cycle time.</p>
-<section id="methods-of-speed-scaling">
-<h2>Methods of speed scaling<a class="headerlink" href="#methods-of-speed-scaling" title="Link to this heading"></a></h2>
-<p>Generally, the speed scaling feature has two separate scaling approaches in mind: On-Robot scaling
-and On-Controller scaling. They are both conceptually different and to correctly configure speed
-scaling it is important to understand the differences.</p>
+<p><code class="docutils literal notranslate"><span class="pre">joint_trajectory_controller</span></code> (JTC) သည် trajectory execution speed ကို dynamically scaling လုပ်နိုင်သည်။
+ဆိုလိုသည်မှာ scaling factor <span class="math notranslate nohighlight">\({f}\)</span> ကို 1 ထက်နိမ့် သတ်မှတ်ပါက control step တစ်ခုစီတွင် execution は <span class="math notranslate nohighlight">\({\Delta_t}\)</span> controller cycle time 内 <span class="math notranslate nohighlight">\({f \cdot \Delta_t}\)</span> အတိုင်းသာ ဆက်လုပ်မည်။</p>
+<section id="id1">
+<h2>Speed scaling နည်းလမ်းများ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>ပုံမှန်အားဖြင့် speed scaling feature တွင် On-Robot scaling နှင့် On-Controller scaling ဟူ၍ နည်းလမ်းနှစ်မျိုးရှိသည်။ နှစ်မျိုး အယူအဆအရ ကွဲပြားသောကြောင့် မှန်ကန်စွာ configure လုပ်ရန် ကွာခြားချက်ကို နားလည်ရမည်။</p>
 <section id="on-robot-speed-scaling">
 <h3>On-Robot speed scaling<a class="headerlink" href="#on-robot-speed-scaling" title="Link to this heading"></a></h3>
-<p>This scaling method is intended for robots that provide a scaling feature directly on the robot’s
-teach pendant and / or through a safety feature. One example of such robots are the <a class="reference external" href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver">Universal
-Robots manipulators</a>.</p>
-<p>The hardware interface needs to report the speed scaling through a state interface so it can be
-read by the controller. Optionally, a command interface for setting the speed scaling value on the
-hardware can be provided (if applicable) in order to set speed scaling through a ROS topic.</p>
-<p>For the scope of this documentation a user-defined scaling and a safety-limited scaling will be
-treated the same resulting in a “hardware scaling factor”.</p>
-<p>In this setup, the hardware will treat the command sent from the ROS controller (e.g. Reach joint
-configuration <span class="math notranslate nohighlight">\({\theta}\)</span> within <span class="math notranslate nohighlight">\({\Delta_t}\)</span> seconds.). This effectively means that the
-robot will only make half of the way towards the target configuration when a scaling factor of 0.5
-is given (neglecting acceleration and deceleration influences during this time period).</p>
-<p>The following plot shows trajectory execution (for one joint) with a hardware-scaled execution and
-a controller that is <strong>not</strong> aware of speed scaling:</p>
+<p>ဤ scaling နည်းလမ်းသည် robot の teach pendant သို့မဟုတ် safety feature မှတိုက်ရိုက် scaling ပေးနိုင်သော robots အတွက်ဖြစ်သည်။ ဥပမာ <a class="reference external" href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver">Universal Robots manipulators</a>။</p>
+<p>hardware interface သည် speed scaling ကို state interface ဖြင့် controller ဖတ်နိုင်အောင် report လုပ်ရမည်။ လိုအပ်ပါက hardware 上 speed scaling value သတ်ရန် command interface ကို ROS topic ဖြင့် သတ်မှတ်နိုင်သည်။</p>
+<p>ဤ documentation အတွင်း အသုံးပြုသူသတ်မှတ် scaling နှင့် safety-limited scaling နှစ်မျိုးကို တူညီသော &quot;hardware scaling factor&quot; အဖြစ် သတ်မှတ်သည်။</p>
+<p>ဤ setup 内 hardware သည် ROS controller မှ ပေးသော command ကို (ဥပမာ joint configuration <span class="math notranslate nohighlight">\({\theta}\)</span> ကို <span class="math notranslate nohighlight">\({\Delta_t}\)</span> စက္ကန့်အတွင်း ရောက်ရန်) အတိုင်း လုပ်သည်။ scaling factor 0.5 ဖြစ်လျှင် robot သည် ပစ်မှတ် configuration の တစ်ဝက်သာ ရောက်မည် (acceleration/deceleration အကျိုးသက်ရောက်မှု မတွက်)။</p>
+<p>အောက်ပါ plot သည် hardware-scaled execution နှင့် speed scaling ကို မသိသော controller ပါသော joint တစ်ခု၏ trajectory execution ကို ပြသည်-</p>
 <img alt="Trajectory with a hardware-scaled-down execution with a non-scaled controller" src="../../../../_images/traj_without_speed_scaling.png" />
-<p>The graph shows a trajectory with one joint being moved to a target point and back to its starting
-point. As the joint’s speed is limited to a very low setting on the teach pendant, speed scaling
-(black line) activates and limits the joint speed (green line). As a result, the target trajectory
-(light blue) doesn’t get executed by the robot, but instead the pink trajectory is executed. The
-vertical distance between the light blue line and the pink line is the path error in each control
-cycle. We can see that the path deviation gets above 300 degrees at some point and the target point
-at -6 radians never gets reached.</p>
-<p>With the scaled version of the trajectory controller the example motion shown in the previous diagram becomes:</p>
+<p>graph 内 joint တစ်ခုကို target point သို့ ရွေ့ပြီး မူလနေရာသို့ ပြန်လာသော trajectory ကို ပြသည်။ teach pendant 上 joint speed ကို အလွန်နိမ့်သတ်ထားသောကြောင့် speed scaling (black line) activate ဖြစ်ပြီး joint speed (green line) ကို ကန့်သတ်သည်။ ရလဒ်အနေဖြင့် target trajectory (light blue) ကို robot မ execute ဘဲ pink trajectory ကို execute သည်။ light blue line နှင့် pink line အကြား vertical distance က control cycle တစ်ခုစီ၏ path error ဖြစ်သည်။ တချို့နေရာတွင် path deviation ကို 300 degrees ကျော်ပြီး -6 radians target point ကို ရောက်မလာမည်။</p>
+<p>scaled version trajectory controller သုံးပါက ယခင် diagram 的 motion အောက်ပါအတိုင်း ဖြစ်သည်-</p>
 <img alt="Trajectory with a hardware-scaled-down execution with a scaled controller" src="../../../../_images/traj_with_speed_scaling.png" />
-<p>The deviation between trajectory interpolation on the ROS side and actual robot execution stays
-minimal and the robot reaches the intermediate setpoint instead of returning “too early” as in the
-example above.</p>
-<p>Scaling is done in such a way, that the time in the trajectory is virtually scaled. For example, if
-a controller runs with a cycle time of 100 Hz, each control cycle is 10 ms long. A speed scaling of
-0.5 means that in each time step the trajectory is moved forward by 5 ms instead.
-So, the beginning of the 3rd timestep is 15 ms instead of 30 ms in the trajectory.</p>
-<p>Command sampling is performed as in the unscaled case, with the timestep’s start plus the <strong>full</strong>
-cycle time of 10 ms. The robot will scale down the motion command by 50% resulting in only half of
-the distance being executed, which is why the next control cycle will be started at the current
-start plus half of the step time.</p>
+<p>ROS side trajectory interpolation နှင့် လက်တွေ့ robot execution အကြား deviation သည် အနည်းဆုံးဖြစ်ပြီး robot သည် ယခင်ဥပမာကဲ့သို့ &quot;စောလွန်း&quot; ပြန်မလာဘဲ intermediate setpoint သို့ ရောက်သည်။</p>
+<p>Scaling ကို trajectory 内အချိန်ကို virtual scaling ဖြစ်အောင် လုပ်သည်။ controller 100 Hz cycle time ဖြစ်ပါက control cycle တစ်ခုသည် 10 ms။ speed scaling 0.5 ဖြစ်ပါက time step တစ်ခုစီတွင် trajectory ကို 5 ms အတိုင်းသာ forward လုပ်သည်။ 3rd timestep の စတင်အချိန်သည် trajectory 内 30 ms အစား 15 ms ဖြစ်သည်။</p>
+<p>Command sampling ကို unscaled case အတိုင်း timestep start နှင့် <strong>full</strong> cycle time 10 ms ဖြင့် လုပ်သည်။ robot က motion command ကို 50% scaling down လုပ်သောကြောင့် တစ်ဝက်သာ execute လုပ်မည်။ ထို့ကြောင့် နောက် control cycle ကို လက်ရှိ start + step time の တစ်ဝက်တွင် စတင်မည်။</p>
 </section>
 <section id="on-controller-speed-scaling">
 <h3>On-Controller speed scaling<a class="headerlink" href="#on-controller-speed-scaling" title="Link to this heading"></a></h3>
-<p>Conceptually, with this scaling the robot hardware isn’t aware of any scaling happening. The JTC
-generates commands to be sent to the robot that are already scaled down accordingly, so they can be
-directly executed by the robot.</p>
-<p>Since the hardware isn’t aware of speed scaling, the speed-scaling related command and state
-interfaces should not be specified and the scaling factor will be set through the
-<code class="docutils literal notranslate"><span class="pre">~/speed_scaling_input</span></code> topic directly:</p>
+<p>သဘောအရ ဤ scaling 内 robot hardware သည် scaling ဖြစ်ပေါ်နေသည်ကို မသိပါ။ JTC က robot သို့ ပို့ရန် scaled-down commands ကို ထုတ်ပေးပြီး robot က တိုက်ရိုက် execute လုပ်နိုင်သည်။</p>
+<p>hardware က speed scaling မသိသောကြောင့် speed-scaling ဆိုင်ရာ command/state interfaces မသတ်မှတ်ရဘဲ scaling factor ကို <code class="docutils literal notranslate"><span class="pre">~/speed_scaling_input</span></code> topic ဖြင့် တိုက်ရိုက် သတ်မှတ်သည်-</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--qos-durability<span class="w"> </span>transient_local<span class="w"> </span>--once<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>/joint_trajectory_controller/speed_scaling_input<span class="w"> </span>control_msgs/msg/SpeedScalingFactor<span class="w"> </span><span class="s2">"{factor: 0.5}"</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">~/speed_scaling_input</span></code> topic uses the QoS durability profile <code class="docutils literal notranslate"><span class="pre">transient_local</span></code>. This
-means you can restart the controller while still having a publisher on that topic active.</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/speed_scaling_input</span></code> topic သည် QoS durability profile <code class="docutils literal notranslate"><span class="pre">transient_local</span></code> အသုံးပြုသည်။ ထို့ကြောင့် ထို topic 上 publisher active ရှိနေစဉ် controller ကို restart နိုင်သည်။</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The current implementation only works for position-based interfaces.</p>
+<p>လက်ရှိ implementation သည် position-based interfaces အတွက်သာ အလုပ်လုပ်သည်။</p>
 </div>
 </section>
 </section>
-<section id="effect-on-tolerances">
-<h2>Effect on tolerances<a class="headerlink" href="#effect-on-tolerances" title="Link to this heading"></a></h2>
-<p>When speed scaling is used while executing a trajectory, the tolerances configured for execution
-will be scaled, as well.</p>
-<p>Since commands are generated from the scaled trajectory time, <strong>path errors</strong> will also be compared
-to the scaled trajectory.</p>
-<p>The <strong>goal time tolerance</strong> also uses the virtual trajectory time. This means that a trajectory
-being executed with a constant scaling factor of 0.5 will take twice as long for execution than the
-<code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> value of the last trajectory point specifies. As long as the robot doesn’t take
+<section id="tolerances">
+<h2>Tolerances 上 အကျိုးသက်ရောက်မှု<a class="headerlink" href="#tolerances" title="Link to this heading"></a></h2>
+<p>trajectory execute လုပ်စဉ် speed scaling အသုံးပြုပါက execution အတွက် configure လုပ်ထားသော tolerances များလည်း scaling ဖြစ်မည်။</p>
+<p>commands များကို scaled trajectory time မှ ထုတ်ပေးသောကြောင့် <strong>path errors</strong> များကို scaled trajectory နှင့် နှိုင်းယှဉ်မည်။</p>
+<p><strong>goal time tolerance</strong> သည် virtual trajectory time ကိုလည်း အသုံးပြုသည်။ ဆိုလိုသည်မှာ constant scaling factor 0.5 ဖြင့် execute လုပ်သော trajectory は နောက်ဆုံး trajectory point の <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> က ဖော်ပြထားသော အချိန်၏ နှစ်ဆ ကြာမည်။ robot က ၎င်းထက်ပိုမကြာပါက
 longer than that the goal time tolerance is considered to be met.</p>
-<p>If an application relies on the actual execution time as set in the <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> fields, an
-external monitoring has to be wrapped around the trajectory execution action.</p>
+<p>application သည် <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> fields 内သတ်ထားသော actual execution time ကို အခြေခံပါက trajectory execution action 周囲တွင် external monitoring ထည့်ရမည်။</p>
 </section>
 </section>
 
@@ -233,14 +198,14 @@ external monitoring has to be wrapped around the trajectory execution action.</p
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="decelerate_on_cancel.html" class="btn btn-neutral float-left" title="Decelerate on cancel" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="parameters.html" class="btn btn-neutral float-right" title="Details about parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="decelerate_on_cancel.html" class="btn btn-neutral float-left" title="Cancel 時 decelerate လုပ်ခြင်း" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters.html" class="btn btn-neutral float-right" title="Parameters အကြောင်း အသေးစိတ်" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

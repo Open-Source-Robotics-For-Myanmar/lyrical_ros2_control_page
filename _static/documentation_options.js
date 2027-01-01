@@ -1,6 +1,6 @@
 const DOCUMENTATION_OPTIONS = {
-    VERSION: 'Dec 2026',
-    LANGUAGE: 'en',
+    VERSION: 'Jan 2027',
+    LANGUAGE: 'my',
     COLLAPSE_INDEX: false,
     BUILDER: 'html',
     FILE_SUFFIX: '.html',

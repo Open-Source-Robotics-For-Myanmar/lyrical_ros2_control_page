@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zenbedded_common &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>zenbedded_common &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/zephyr-zenoh-integration/zenbedded_common/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/zephyr-zenoh-integration/zenbedded_common/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,18 +53,18 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html#packages">Packages</a><ul class="current">
-<li class="toctree-l4 current"><a class="current reference internal" href="#">Common Utilities &amp; Helpers</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#contents">Contents</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#transport-architecture-priority">Transport Architecture &amp; Priority</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#kconfig-options">Kconfig Options</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#usage">Usage</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html#package">Package များ</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">အသုံးပြုနိုင်သော Utility နှင့် Helper များ</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id1">ပါဝင်ချက်များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#transport-architecture">Transport Architecture နှင့် ဦးစားပေးမှု</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#kconfig">Kconfig ရွေးချယ်စရာများ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2">အသုံးပြုနည်း</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="../../zenbedded_hardware_interface/doc/userdoc.html">Hardware Interface</a></li>
@@ -72,25 +72,26 @@
 <li class="toctree-l4"><a class="reference internal" href="../../zenbedded_rcl/doc/userdoc.html">Firmware Client Library</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../doc/index.html#guides-and-examples">Guides and Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/index.html#id2">လမ်းညွှန်များနှင့် နမူနာများ</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -107,7 +108,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+          <li class="breadcrumb-item"><a href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">Zenbedded</a></li>
       <li class="breadcrumb-item active">zenbedded_common</li>
       <li class="wy-breadcrumbs-aside">
@@ -124,38 +125,38 @@
 
   <section id="zenbedded-common">
 <span id="zenbedded-common-userdoc"></span><h1>zenbedded_common<a class="headerlink" href="#zenbedded-common" title="Link to this heading"></a></h1>
-<p>Common network bringup, USB CDC ECM device stack, and multi-transport connectivity
-utilities for Zenbedded applications.</p>
-<section id="contents">
-<h2>Contents<a class="headerlink" href="#contents" title="Link to this heading"></a></h2>
+<p>Zenbedded application များအတွက် common network bringup၊ USB CDC ECM device stack
+နှင့် multi-transport connectivity utility များဖြစ်သည်။</p>
+<section id="id1">
+<h2>ပါဝင်ချက်များ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>Unified Network Initialization</strong>: Simple <code class="docutils literal notranslate"><span class="pre">init_network()</span></code> call supporting standalone
-USB CDC ECM, standalone Wi-Fi STA, and resilient dual-transport operation.</p></li>
-<li><p><strong>Native USB Device Stack Next (USBD)</strong>: Zero-copy USB CDC ECM Ethernet emulation with
-built-in DHCPv4 server leasing an IP to the host PC for plug-and-play operation.</p></li>
-<li><p><strong>Wi-Fi Station Management</strong>: Automated connection via Zephyr credentials storage (NVS),
-automatic DHCPv4 client startup, and modem power management.</p></li>
-<li><p><strong>Transport Redirection Helper</strong>: Dynamic locator adaptation via <code class="docutils literal notranslate"><span class="pre">get_usb_peer_locator()</span></code>
-to automatically direct Zenoh traffic over USB when attached, with seamless fallback to Wi-Fi.</p></li>
+<li><p><strong>Unified Network Initialization</strong>: Standalone USB CDC ECM၊ standalone Wi-Fi STA
+နှင့် resilient dual-transport operation ကို ပံ့ပိုးသော ရိုးရှင်းသည့် <code class="docutils literal notranslate"><span class="pre">init_network()</span></code> call။</p></li>
+<li><p><strong>Native USB Device Stack Next (USBD)</strong>: Plug-and-play အတွက် host PC သို့ IP လွှဲပေးသည့်
+built-in DHCPv4 server ပါဝင်သော zero-copy USB CDC ECM Ethernet emulation။</p></li>
+<li><p><strong>Wi-Fi Station Management</strong>: Zephyr credential storage (NVS) မှတစ်ဆင့် အလိုအလျောက် ချိတ်ဆက်ခြင်း၊
+DHCPv4 client ကို အလိုအလျောက် စတင်ခြင်းနှင့် modem power management။</p></li>
+<li><p><strong>Transport Redirection Helper</strong>: USB ချိတ်ထားစဉ် Zenoh traffic ကို USB ပေါ်သို့
+အလိုအလျောက် လမ်းညွှန်ပြီး Wi-Fi သို့ ချောမွေ့စွာ ပြောင်းလဲနိုင်ရန် <code class="docutils literal notranslate"><span class="pre">get_usb_peer_locator()</span></code> ဖြင့် dynamic locator adaptation။</p></li>
 </ul>
 </section>
-<section id="transport-architecture-priority">
-<h2>Transport Architecture &amp; Priority<a class="headerlink" href="#transport-architecture-priority" title="Link to this heading"></a></h2>
-<p>When both transports are enabled (<code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_COMMON_USB_CDC=y</span></code> and
+<section id="transport-architecture">
+<h2>Transport Architecture နှင့် ဦးစားပေးမှု<a class="headerlink" href="#transport-architecture" title="Link to this heading"></a></h2>
+<p>Transport နှစ်မျိုးစလုံးကို ဖွင့်ထားချိန် (<code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_COMMON_USB_CDC=y</span></code> နှင့်
 <code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_COMMON_WIFI=y</span></code>):</p>
 <ol class="arabic simple">
-<li><p><strong>USB CDC ECM Priority</strong>: The USB device controller is initialized and enabled first.
-If a host cable is connected, the Ethernet carrier comes up within 500 ms and static IP /
-DHCPv4 server are configured immediately.</p></li>
-<li><p><strong>Fast Carrier Check</strong>: If the USB cable is disconnected, the driver detects that the carrier
-is down within 2 seconds and skips waiting, falling back immediately to Wi-Fi.</p></li>
-<li><p><strong>Wi-Fi Fallback</strong>: Wi-Fi station connects to the stored SSID in NVS, starts DHCPv4 discovery,
-and acquires an IPv4 address.</p></li>
-<li><p><strong>Resilience</strong>: <code class="docutils literal notranslate"><span class="pre">init_network()</span></code> succeeds if either transport becomes ready.</p></li>
+<li><p><strong>USB CDC ECM Priority</strong>: USB device controller ကို အရင် initialize နှင့် enable လုပ်သည်။
+Host cable ချိတ်ထားပါက Ethernet carrier ကို 500 ms အတွင်း စတင်ပြီး static IP /
+DHCPv4 server ကို ချက်ချင်း configure လုပ်သည်။</p></li>
+<li><p><strong>Fast Carrier Check</strong>: USB cable ဖြုတ်လျှင် driver က 2 seconds အတွင်း carrier မရှိကြောင်း ရှာဖွေပြီး
+စောင့်ဆိုင်းမထားဘဲ Wi-Fi သို့ ချက်ချင်း ပြောင်းသည်။</p></li>
+<li><p><strong>Wi-Fi Fallback</strong>: Wi-Fi station က NVS တွင် သိမ်းထားသော SSID သို့ ချိတ်ဆက်ပြီး DHCPv4 discovery ကို စတင်ကာ
+IPv4 address ရယူသည်။</p></li>
+<li><p><strong>Resilience</strong>: Transport တစ်ခုခု အသင့်ဖြစ်ပါက <code class="docutils literal notranslate"><span class="pre">init_network()</span></code> အောင်မြင်သည်။</p></li>
 </ol>
 </section>
-<section id="kconfig-options">
-<h2>Kconfig Options<a class="headerlink" href="#kconfig-options" title="Link to this heading"></a></h2>
+<section id="kconfig">
+<h2>Kconfig ရွေးချယ်စရာများ<a class="headerlink" href="#kconfig" title="Link to this heading"></a></h2>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 35%" />
@@ -164,48 +165,48 @@ and acquires an IPv4 address.</p></li>
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Kconfig Symbol</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>မူလတန်ဖိုး</p></th>
+<th class="head"><p>ဖော်ပြချက်</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_COMMON</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
-<td><p>Enable common Zenbedded utilities.</p></td>
+<td><p>Common Zenbedded utility များကို enable လုပ်သည်။</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_COMMON_USB_CDC</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
-<td><p>Enable USB CDC ECM Ethernet emulation interface.</p></td>
+<td><p>USB CDC ECM Ethernet emulation interface ကို enable လုပ်သည်။</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_COMMON_WIFI</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
-<td><p>Enable 802.11 Wi-Fi station interface using stored credentials.</p></td>
+<td><p>သိမ်းထားသော credential ဖြင့် 802.11 Wi-Fi station interface ကို enable လုပ်သည်။</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_USB_CDC_STATIC_IP</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
-<td><p>Assign deterministic static IP (<code class="docutils literal notranslate"><span class="pre">192.0.2.2</span></code>) to device USB interface.</p></td>
+<td><p>Device USB interface သို့ ကိန်းသေအဖြစ် static IP (<code class="docutils literal notranslate"><span class="pre">192.0.2.2</span></code>) ပေးသည်။</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONFIG_ZENBEDDED_USB_CDC_DHCPV4_SERVER</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
-<td><p>Run embedded DHCPv4 server to lease <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code> to the host PC.</p></td>
+<td><p>Host PC သို့ <code class="docutils literal notranslate"><span class="pre">192.0.2.1</span></code> လွှဲပေးရန် embedded DHCPv4 server ကို လည်ပတ်စေသည်။</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="usage">
-<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
-<p>Include the header:</p>
+<section id="id2">
+<h2>အသုံးပြုနည်း<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Header ကို include လုပ်ပါ:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;zenbedded_common/network.hpp&gt;</span>
 </pre></div>
 </div>
-<p>Bring up network connectivity in <code class="docutils literal notranslate"><span class="pre">main()</span></code>:</p>
+<p><code class="docutils literal notranslate"><span class="pre">main()</span></code> တွင် network ချိတ်ဆက်မှုကို စတင်ပါ:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zenbedded</span><span class="o">::</span><span class="n">common</span><span class="o">::</span><span class="n">init_network</span><span class="p">();</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">LOG_ERR</span><span class="p">(</span><span class="s">"Network bringup failed: %d"</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Inspect readiness and select locator:</p>
+<p>အသင့်ဖြစ်မှုကို စစ်ဆေးပြီး locator ကို ရွေးပါ:</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">locator</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">zenbedded</span><span class="o">::</span><span class="n">common</span><span class="o">::</span><span class="n">is_usbd_ready</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">zenbedded</span><span class="o">::</span><span class="n">common</span><span class="o">::</span><span class="n">get_usb_peer_locator</span><span class="p">(</span><span class="n">DEFAULT_LOCATOR</span><span class="p">,</span><span class="w"> </span><span class="n">locator</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">locator</span><span class="p">));</span>
@@ -229,7 +230,7 @@ and acquires an IPv4 address.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

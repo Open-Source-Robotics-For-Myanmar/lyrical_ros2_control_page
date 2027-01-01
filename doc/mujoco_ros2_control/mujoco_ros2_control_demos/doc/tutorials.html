@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demos and Tutorials &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Demos နှင့် Tutorials &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/mujoco_ros2_control_demos/doc/tutorials.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/mujoco_ros2_control/mujoco_ros2_control_demos/doc/tutorials.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="MuJoCo ROS 2 Control Plugins" href="../../mujoco_ros2_control_plugins/doc/plugins.html" />
-    <link rel="prev" title="Tips for Modeling Complex Geometries" href="../../mujoco_ros2_control/docs/modeling_tips.html" /> 
+    <link rel="next" title="MuJoCo ROS 2 Control Plugin များ" href="../../mujoco_ros2_control_plugins/doc/plugins.html" />
+    <link rel="prev" title="ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ" href="../../mujoco_ros2_control/docs/modeling_tips.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,43 +53,43 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls က ပံ့ပိုးထားသော</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../gz_ros2_control/doc/index.html">Gazebo</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html">MuJoCo</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#quick-start">Quick Start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id1">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id2">မြန်ဆန်စတင်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-ros2-control-tag">URDF ထဲသို့ ros2_control tag ထည့်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-mjcf-tool">URDF မှ MJCF ပြောင်းလဲမှု Tool</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id3">အထောက်အပံ့ဇယား</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#documentation">နောက်ထပ် Documentation</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html">Hardware Interface Configuration</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#simulation-topics-and-services">Simulation Topics and Services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#simulation-topic-service">Simulation Topic နှင့် Service များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#debugging">Debugging</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html">URDF to MJCF Conversion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html">URDF မှ MJCF ပြောင်းလဲခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/modeling_tips.html">မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ</a></li>
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Tutorials</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#tutorial-1-basic-robot">Tutorial 1: Basic Robot</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#tutorial-2-mjcf-generation-at-runtime">Tutorial 2: MJCF Generation at Runtime</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#tutorial-3-pid-control">Tutorial 3: PID Control</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#tutorial-4-transmissions">Tutorial 4: Transmissions</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#tutorial-1-robot">Tutorial 1: အခြေခံ Robot</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#tutorial-2-runtime-mjcf">Tutorial 2: Runtime တွင် MJCF ဖန်တီးခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#tutorial-3-pid">Tutorial 3: PID ထိန်းချုပ်မှု</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#tutorial-4-transmission">Tutorial 4: Transmission များ</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#tutorial-5-base-velocity-plugin">Tutorial 5: Base Velocity Plugin</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#combined-demo">Combined Demo</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#controlling-the-robot">Controlling the Robot</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#package-structure">Package Structure</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#demo">ပေါင်းစပ် Demo</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#robot">Robot ကို ထိန်းချုပ်ခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#package">Package ဖွဲ့စည်းပုံ</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html">Plugins</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extensions</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">Developers Guide</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extension များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">တီထွင်သူများ လမ်းညွှန်</a></li>
 </ul>
 </li>
 </ul>
@@ -97,19 +97,20 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#id2">အသိုင်းအဝိုင်းမှ ပံ့ပိုးမှုများ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -126,9 +127,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">mujoco_ros2_control</a></li>
-      <li class="breadcrumb-item active">Demos and Tutorials</li>
+      <li class="breadcrumb-item active">Demos နှင့် Tutorials</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/mujoco_ros2_control/mujoco_ros2_control_demos/doc/tutorials.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -140,107 +141,102 @@
              
 
 
-  <section id="demos-and-tutorials">
-<h1>Demos and Tutorials<a class="headerlink" href="#demos-and-tutorials" title="Link to this heading"></a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_demos</span></code> package provides ready-to-run tutorials that demonstrate how to use MuJoCo with <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>.
-Each tutorial builds on the previous one and introduces a new concept.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>All tutorials support a <code class="docutils literal notranslate"><span class="pre">headless:=true</span></code> argument to run without the MuJoCo visualiser window:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>01_basic_robot.launch.py<span class="w"> </span>headless:<span class="o">=</span><span class="nb">true</span>
+  <section id="demos-tutorials">
+<h1>Demos နှင့် Tutorials<a class="headerlink" href="#demos-tutorials" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_demos</span></code> ပက်ကေ့ဂျ်တွင် MuJoCo ကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> နှင့် အသုံးပြုပုံကို ပြသသော အသင့်လျှောက်နိုင်သော tutorial များ ပါဝင်သည်။
+tutorial တစ်ခုစီသည် ယခင် tutorial အပေါ် အခြေခံပြီး concept အသစ်ကို မိတ်ဆက်သည်။</p>
+<p>tutorial အားလုံးတွင် MuJoCo visualizer ဝင်းဒိုးမပါဘဲ လုပ်ဆောင်ရန် <code class="docutils literal notranslate"><span class="pre">headless:=true</span></code> argument ကို အသုံးပြုနိုင်သည်:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>01_basic_robot.launch.py<span class="w"> </span>headless:<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Inside the MuJoCo viewer, UI panels can be toggled with <kbd class="kbd docutils literal notranslate">Tab</kbd> or <kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Shift</kbd>+<kbd class="kbd docutils literal notranslate">Tab</kbd></kbd>.
-All standard MuJoCo keyboard shortcuts are available; press <kbd class="kbd docutils literal notranslate">F1</kbd> for a short reference.</p>
-</div>
-<section id="tutorial-1-basic-robot">
-<h2>Tutorial 1: Basic Robot<a class="headerlink" href="#tutorial-1-basic-robot" title="Link to this heading"></a></h2>
-<p>The simplest setup — launches a two-link arm with position controllers using a pre-defined MJCF model.</p>
+</div></blockquote>
+<p>MuJoCo viewer အတွင်း UI panel များကို <kbd class="kbd docutils literal notranslate">Tab</kbd> သို့မဟုတ် <kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Shift</kbd>+<kbd class="kbd docutils literal notranslate">Tab</kbd></kbd> ဖြင့် ဖွင့်ပိတ်နိုင်သည်။
+စံ MuJoCo ကီးဘုတ်အတိုကောက်အားလုံး ရရှိနိုင်သည်။ အတိုချုံးအညွှန်းအတွက် <kbd class="kbd docutils literal notranslate">F1</kbd> ကို နှိပ်ပါ။</p>
+<section id="tutorial-1-robot">
+<h2>Tutorial 1: အခြေခံ Robot<a class="headerlink" href="#tutorial-1-robot" title="Link to this heading"></a></h2>
+<p>အလွယ်ဆုံး ပြင်ဆင်မှုမှာ ကြိုတင်သတ်မှတ်ထားသော MJCF မော်ဒယ်ဖြင့် position controller များပါသော link နှစ်ခုတပ် arm ကို စတင်ခြင်းဖြစ်သည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>01_basic_robot.launch.py
 </pre></div>
 </div>
-<p><strong>Key concepts:</strong> Pre-defined MJCF loading, basic <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> integration, position control.</p>
-<p><strong>Resources:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/scenes/scene.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">demo_resources/robot/test_robot.xml</span></code></p>
+<p><strong>အဓိကအကြောင်းအရာများ:</strong> ကြိုတင်သတ်မှတ် MJCF loading၊ အခြေခံ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> ပေါင်းစည်းမှု၊ position ထိန်းချုပ်မှု။</p>
+<p><strong>အရင်းအမြစ်များ:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/scenes/scene.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">demo_resources/robot/test_robot.xml</span></code></p>
 </section>
-<section id="tutorial-2-mjcf-generation-at-runtime">
-<h2>Tutorial 2: MJCF Generation at Runtime<a class="headerlink" href="#tutorial-2-mjcf-generation-at-runtime" title="Link to this heading"></a></h2>
-<p>Demonstrates generating MJCF models from URDF at runtime using the conversion script.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Using external input files</span>
+<section id="tutorial-2-runtime-mjcf">
+<h2>Tutorial 2: Runtime တွင် MJCF ဖန်တီးခြင်း<a class="headerlink" href="#tutorial-2-runtime-mjcf" title="Link to this heading"></a></h2>
+<p>ပြောင်းလဲမှု script ကို အသုံးပြု၍ runtime တွင် URDF မှ MJCF မော်ဒယ်များ ဖန်တီးပုံကို ပြသသည်။</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ပြင်ပ input ဖိုင်များ အသုံးပြုခြင်း</span>
 ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>02_mjcf_generation.launch.py
 
-<span class="c1"># Using mujoco_inputs embedded in the URDF</span>
+<span class="c1"># URDF ထဲတွင် embed လုပ်ထားသော mujoco_inputs အသုံးပြုခြင်း</span>
 ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>02_mjcf_generation.launch.py<span class="w"> </span>use_urdf_inputs:<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
-<p><strong>Key concepts:</strong> Runtime URDF→MJCF conversion, <code class="docutils literal notranslate"><span class="pre">&lt;mujoco_inputs&gt;</span></code> tags, external input files.</p>
-<p><strong>Resources:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/mjcf_generation/test_inputs.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">demo_resources/scenes/scene_info.xml</span></code></p>
-<p>See <a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html"><span class="doc">URDF to MJCF Conversion</span></a> for full documentation of the URDF-to-MJCF conversion tool.</p>
+<p><strong>အဓိကအကြောင်းအရာများ:</strong> Runtime URDF→MJCF ပြောင်းလဲမှု၊ <code class="docutils literal notranslate"><span class="pre">&lt;mujoco_inputs&gt;</span></code> tag များ၊ ပြင်ပ input ဖိုင်များ။</p>
+<p><strong>အရင်းအမြစ်များ:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/mjcf_generation/test_inputs.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">demo_resources/scenes/scene_info.xml</span></code></p>
+<p>URDF မှ MJCF ပြောင်းလဲသည့် tool အတွက် အသေးစိတ် documentation ကို <a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html"><span class="doc">URDF မှ MJCF ပြောင်းလဲခြင်း</span></a> တွင် ကြည့်ပါ။</p>
 </section>
-<section id="tutorial-3-pid-control">
-<h2>Tutorial 3: PID Control<a class="headerlink" href="#tutorial-3-pid-control" title="Link to this heading"></a></h2>
-<p>Demonstrates PID controllers with motor actuators for velocity/effort control modes.</p>
+<section id="tutorial-3-pid">
+<h2>Tutorial 3: PID ထိန်းချုပ်မှု<a class="headerlink" href="#tutorial-3-pid" title="Link to this heading"></a></h2>
+<p>velocity/effort control mode များအတွက် motor actuator တပ်ဆင်ထားသော PID controller များကို ပြသသည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>03_pid_control.launch.py
 </pre></div>
 </div>
-<p><strong>Key concepts:</strong> PID gain configuration, motor actuators, velocity/effort control.</p>
-<p><strong>Resources:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/pid_control/test_robot_pid.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">config/mujoco_pid.yaml</span></code></p>
-<p>Refer to <a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html"><span class="doc">Hardware Interface Configuration</span></a> for the full set of hardware-interface
-parameters, including <code class="docutils literal notranslate"><span class="pre">pids_config_file</span></code>.</p>
+<p><strong>အဓိကအကြောင်းအရာများ:</strong> PID gain configuration၊ motor actuator များ၊ velocity/effort ထိန်းချုပ်မှု။</p>
+<p><strong>အရင်းအမြစ်များ:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/pid_control/test_robot_pid.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">config/mujoco_pid.yaml</span></code></p>
+<p>hardware-interface parameter အားလုံး၊ <code class="docutils literal notranslate"><span class="pre">pids_config_file</span></code> အပါအဝင်၊ ကို <a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html"><span class="doc">Hardware Interface Configuration</span></a> တွင် ကြည့်ပါ။</p>
 </section>
-<section id="tutorial-4-transmissions">
-<h2>Tutorial 4: Transmissions<a class="headerlink" href="#tutorial-4-transmissions" title="Link to this heading"></a></h2>
-<p>Demonstrates <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> transmissions with mechanical reduction ratios.</p>
+<section id="tutorial-4-transmission">
+<h2>Tutorial 4: Transmission များ<a class="headerlink" href="#tutorial-4-transmission" title="Link to this heading"></a></h2>
+<p>mechanical reduction ratio ပါသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> transmission များကို ပြသသည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>04_transmissions.launch.py
 </pre></div>
 </div>
-<p><strong>Key concepts:</strong> <code class="docutils literal notranslate"><span class="pre">DifferentialTransmission</span></code> interface, mechanical reduction, actuator-to-joint mapping.</p>
-<p><strong>Resources:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/robot/test_robot.urdf</span></code> with <code class="docutils literal notranslate"><span class="pre">use_transmissions:=true</span></code></p>
+<p><strong>အဓိကအကြောင်းအရာများ:</strong> <code class="docutils literal notranslate"><span class="pre">DifferentialTransmission</span></code> interface၊ mechanical reduction၊ actuator မှ joint သို့ mapping။</p>
+<p><strong>အရင်းအမြစ်များ:</strong> <code class="docutils literal notranslate"><span class="pre">use_transmissions:=true</span></code> ဖြင့် <code class="docutils literal notranslate"><span class="pre">demo_resources/robot/test_robot.urdf</span></code></p>
 </section>
 <section id="tutorial-5-base-velocity-plugin">
 <h2>Tutorial 5: Base Velocity Plugin<a class="headerlink" href="#tutorial-5-base-velocity-plugin" title="Link to this heading"></a></h2>
-<p>Demonstrates driving a mobile/floating-base robot with <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code>: a free-floating,
-wheeled chassis (MJCF <code class="docutils literal notranslate"><span class="pre">&lt;freejoint&gt;</span></code>) carrying a 1-DOF arm, driven from a <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code> topic via a
-hard velocity override applied directly to the chassis’s free-joint <code class="docutils literal notranslate"><span class="pre">qvel</span></code> every cycle. The
-wheels and ground have zero friction, which is now largely cosmetic – propulsion no longer goes
-through wheel-ground contact at all, so it does not depend on friction either way.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> ဖြင့် mobile/floating-base robot ကို မောင်းနှင်ပုံကို ပြသသည်။ 1-DOF arm ပါသော free-floating
+wheeled chassis (MJCF <code class="docutils literal notranslate"><span class="pre">&lt;freejoint&gt;</span></code>) ကို စက်ဝန်းတစ်ခုစီတွင် chassis free-joint <code class="docutils literal notranslate"><span class="pre">qvel</span></code> သို့ တိုက်ရိုက်
+hard velocity override အဖြစ် အသုံးပြု၍ <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code> topic မှ မောင်းနှင်သည်။
+wheel နှင့် ground friction သုညဖြစ်ရာ propulsion အတွက် wheel-ground contact ကို လုံးဝ မသုံးတော့ဘဲ
+friction အပေါ် မူတည်တော့သည်။</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Because the override is kinematic, it outranks the contact solver: the wall in the scene will
-<strong>not</strong> stop the base – it will push through or climb it rather than being stopped by contact,
-since the commanded velocity is reasserted every cycle regardless of collisions. This is the
-trade-off for exact, disturbance-immune velocity tracking; see the <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code>
-documentation for details.</p>
+<p>override က kinematic ဖြစ်သောကြောင့် ၎င်းသည် contact solver ထက် ပိုမိုဦးစားပေးသည်။ scene ရှိ
+wall သည် base ကို <strong>မတားနိုင်</strong>—collision မရှိသလို တုံ့ပြန်နိုင်သည်။ contact ဖြင့် မရပ်ဘဲ
+၎င်းကို တွန်းဖယ် သို့မဟုတ် တက်မည်။ collision ရှိမရှိတိုင်း commanded velocity ကို စက်ဝန်းတစ်ခုစီတွင်
+ပြန်သတ်မှတ်သည်။ ၎င်းသည် တိကျပြီး disturbance-immune velocity tracking အတွက် trade-off ဖြစ်သည်။
+အသေးစိတ်ကို <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> documentation တွင် ကြည့်ပါ။</p>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>05_base_velocity_plugin.launch.py
 
-<span class="c1"># In another terminal, drive the base:</span>
+<span class="c1"># အခြား terminal တွင် base ကို မောင်းနှင်ရန်:</span>
 ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/cmd_vel<span class="w"> </span>geometry_msgs/msg/Twist<span class="w"> </span><span class="s2">"{linear: {x: 0.5}, angular: {z: 0.2}}"</span><span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span>
 </pre></div>
 </div>
-<p><strong>Disturbance immunity</strong>: swinging the mounted arm creates a reaction force/torque on the base
-through the joint, unrelated to ground friction, since it acts directly between the two bodies.
-Because <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> overrides the base’s driven DOFs directly rather than servoing
-against them, this reaction has <em>no</em> effect on the base’s velocity at all – not approximately,
-exactly none – so with no <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code> active the base stays exactly in place while the arm moves.
-The arm’s joint is range-limited to a back-and-forth sweep rather than a continuous spin:</p>
+<p><strong>Disturbance ခုခံနိုင်မှု</strong>: တပ်ဆင်ထားသော arm ကို လှုပ်ရှားခြင်းက ground friction နှင့် မဆိုင်ဘဲ
+joint တစ်ဆင့် တဆင့် base သို့ reaction force/torque ကို ဖန်တီးသည်။
+<code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> က base ကို servoing မလုပ်ဘဲ driven DOF များကို တိုက်ရိုက် override လုပ်သောကြောင့်
+ဤ reaction သည် base အရှိန်အပေါ် <em>လုံးဝ သက်ရောက်မှုမရှိပါ</em>—ခန့်မှန်းချေမဟုတ်ဘဲ တိကျစွာ မရှိပါ။
+၎င်းကြောင့် <code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code> မရှိလျှင် arm ရွှေ့နေစဉ် base တည်နေရာတွင် တိကျစွာ ရှိနေမည်။
+arm joint ကို continuous spin မဟုတ်ဘဲ back-and-forth sweep အဖြစ် range ချုပ်ထားသည်:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/arm_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data: [0.7]"</span>
 ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/arm_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data: [-0.7]"</span>
 </pre></div>
 </div>
-<p><strong>Key concepts:</strong> <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> free-joint velocity override, driving a MJCF
-<code class="docutils literal notranslate"><span class="pre">&lt;freejoint&gt;</span></code> body, immunity to reaction forces from a moving mounted joint, floating-base
-odometry (<code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code>).</p>
-<p><strong>Resources:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/scenes/scene_mobile_base.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">demo_resources/mobile_base/mobile_base.xml</span></code>,
+<p><strong>အဓိကအကြောင်းအရာများ:</strong> <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> free-joint velocity override၊ MJCF
+<code class="docutils literal notranslate"><span class="pre">&lt;freejoint&gt;</span></code> body ကို မောင်းနှင်ခြင်း၊ ရွှေ့နေသော တပ်ဆင် joint ထံမှ reaction force ခုခံနိုင်မှု၊ floating-base
+odometry (<code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code>)။</p>
+<p><strong>အရင်းအမြစ်များ:</strong> <code class="docutils literal notranslate"><span class="pre">demo_resources/scenes/scene_mobile_base.xml</span></code>, <code class="docutils literal notranslate"><span class="pre">demo_resources/mobile_base/mobile_base.xml</span></code>,
 <code class="docutils literal notranslate"><span class="pre">demo_resources/mobile_base/mobile_base.urdf</span></code>, <code class="docutils literal notranslate"><span class="pre">config/mujoco_ros2_control_plugins_base_velocity.yaml</span></code></p>
-<p>See <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html"><span class="doc">MuJoCo ROS 2 Control Plugins</span></a> for the full list of <code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> parameters.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BaseVelocityPlugin</span></code> parameter အပြည့်အစုံကို <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html"><span class="doc">MuJoCo ROS 2 Control Plugin များ</span></a> တွင် ကြည့်ပါ။</p>
 </section>
-<section id="combined-demo">
-<h2>Combined Demo<a class="headerlink" href="#combined-demo" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">demo.launch.py</span></code> file combines multiple features and is retained for backwards compatibility and
-integration testing:</p>
+<section id="demo">
+<h2>ပေါင်းစပ် Demo<a class="headerlink" href="#demo" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">demo.launch.py</span></code> ဖိုင်သည် အင်္ဂါရပ်များစွာကို ပေါင်းစပ်ထားပြီး နောက်ထပ် compatibility နှင့်
+integration testing အတွက် ဆက်လက်သိမ်းထားသည်:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>demo.launch.py
 ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>demo.launch.py<span class="w"> </span>use_pid:<span class="o">=</span><span class="nb">true</span>
 ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>demo.launch.py<span class="w"> </span>use_mjcf_from_topic:<span class="o">=</span><span class="nb">true</span>
@@ -248,22 +244,22 @@ ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_de
 </pre></div>
 </div>
 </section>
-<section id="controlling-the-robot">
-<h2>Controlling the Robot<a class="headerlink" href="#controlling-the-robot" title="Link to this heading"></a></h2>
-<p>Once any tutorial is running you can send commands and inspect state with standard ROS 2 CLI tools:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set joint positions (joint1, joint2)</span>
+<section id="robot">
+<h2>Robot ကို ထိန်းချုပ်ခြင်း<a class="headerlink" href="#robot" title="Link to this heading"></a></h2>
+<p>tutorial တစ်ခုမဆို လုပ်ဆောင်နေသည့်အခါ စံ ROS 2 CLI tool များဖြင့် command ပို့ပြီး state ကို စစ်ဆေးနိုင်သည်:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># joint positions ကို သတ်မှတ်ခြင်း (joint1, joint2)</span>
 ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data: [0.5, -0.5]"</span>
 
-<span class="c1"># Control the gripper</span>
+<span class="c1"># gripper ကို ထိန်းချုပ်ခြင်း</span>
 ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/gripper_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data: [-0.02]"</span>
 
-<span class="c1"># Monitor joint states</span>
+<span class="c1"># joint state များကို စောင့်ကြည့်ခြင်း</span>
 ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
 </pre></div>
 </div>
 </section>
-<section id="package-structure">
-<h2>Package Structure<a class="headerlink" href="#package-structure" title="Link to this heading"></a></h2>
+<section id="package">
+<h2>Package ဖွဲ့စည်းပုံ<a class="headerlink" href="#package" title="Link to this heading"></a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mujoco_ros2_control_demos/
 ├── launch/
 │   ├── 01_basic_robot.launch.py         # Tutorial 1
@@ -303,14 +299,14 @@ ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../mujoco_ros2_control/docs/modeling_tips.html" class="btn btn-neutral float-left" title="Tips for Modeling Complex Geometries" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../mujoco_ros2_control_plugins/doc/plugins.html" class="btn btn-neutral float-right" title="MuJoCo ROS 2 Control Plugins" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../mujoco_ros2_control/docs/modeling_tips.html" class="btn btn-neutral float-left" title="ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../mujoco_ros2_control_plugins/doc/plugins.html" class="btn btn-neutral float-right" title="MuJoCo ROS 2 Control Plugin များ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

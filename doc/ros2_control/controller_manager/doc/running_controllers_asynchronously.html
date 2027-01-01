@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/running_controllers_asynchronously.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/running_controllers_asynchronously.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Hardware Component များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း" href="../../hardware_interface/doc/asynchronous_components.html" />
-    <link rel="prev" title="Asynchronous Update ပံ့ပိုးမှု" href="async_updates.html" /> 
+    <link rel="next" title="Hardware Component များကို Asynchronously လည်ပတ်ခြင်း" href="../../hardware_interface/doc/asynchronous_components.html" />
+    <link rel="prev" title="Asynchronous Updates အတွက် ပံ့ပိုးမှု" href="async_updates.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -46,54 +46,55 @@
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
-    <input type="text" name="q" placeholder="စာရွက်စာတမ်းများ ရှာဖွေရန်" aria-label="စာရွက်စာတမ်းများ ရှာဖွေရန်" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="userdoc.html">Controller manager</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/concepts.html">အယူအဆများ</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="controller_chaining.html">Controller Chaining / Cascade Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_interface/doc/joints_userdoc.html">Joint Kinematics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_interface/doc/joint_limiting.html">Joint Limiting</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="async_updates.html">Asynchronous Update ပံ့ပိုးမှု</a><ul class="current">
-<li class="toctree-l4 current"><a class="current reference internal" href="#">Asynchronous Controller များ</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#parameters">ကန့်သတ်ချက်များ</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#examples">နမူနာများ</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#scheduling-behavior">Scheduling အပြုအမူ</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#see-also">ဆက်လက်ကြည့်ရှုရန်</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="async_updates.html">Asynchronous Updates အတွက် ပံ့ပိုးမှု</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Asynchronous Controllers</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#parameters">Parameters (ကန့်သတ်ချက်များ)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1">နမူနာများ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#scheduling">Scheduling အပြုအမူ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2">ဆက်လက်ကြည့်ရှုရန်</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="../../hardware_interface/doc/asynchronous_components.html">Asynchronous Hardware Component များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../hardware_interface/doc/asynchronous_components.html">Asynchronous Hardware Components</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="clocks.html">Different Clocks used by Controller Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clocks.html">Controller Manager အသုံးပြုသော Clock များကွာခြားမှု</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../hardware_interface/doc/hardware_components_userdoc.html">Hardware Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -111,8 +112,8 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">ros2_control</a></li>
-          <li class="breadcrumb-item"><a href="../../doc/concepts.html">Concepts</a></li>
-          <li class="breadcrumb-item"><a href="async_updates.html">Asynchronous Update ပံ့ပိုးမှု</a></li>
+          <li class="breadcrumb-item"><a href="../../doc/concepts.html">အယူအဆများ</a></li>
+          <li class="breadcrumb-item"><a href="async_updates.html">Asynchronous Updates အတွက် ပံ့ပိုးမှု</a></li>
       <li class="breadcrumb-item active">Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
@@ -126,51 +127,52 @@
              
 
 
-  <section id="running-controllers-asynchronously">
-<span id="id1"></span><h1>Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း<a class="headerlink" href="#running-controllers-asynchronously" title="Link to this heading"></a></h1>
+  <section id="controller-asynchronous">
+<span id="running-controllers-asynchronously"></span><h1>Controller များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း<a class="headerlink" href="#controller-asynchronous" title="Link to this heading"></a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework က controller များကို asynchronous အနေဖြင့် လည်ပတ်စေနိုင်သည်။
 Controller တစ်ခု၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> method တွင် blocking call များ ပါဝင်သောအခါ သို့မဟုတ် controller manager၏ control loop period ကို ထိခိုက်စေမည့် အလုပ်လုပ်ချိန် ပိုကြာသောအခါ ဤနည်းလမ်းကို အသုံးပြုသည်။ ဤသို့မလုပ်ပါက control loop၏ လုပ်ဆောင်မှုကာလမတည်မငြိမ်ဖြစ်ပြီး overruns ဖြစ်နိုင်သည်။</p>
 <p>ဥပမာအားဖြင့် controller manager၏ <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> ကို 100Hz သတ်မှတ်ထားပါက controller အားလုံး၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> call များနှင့် hardware component များ၏ <code class="docutils literal notranslate"><span class="pre">read()</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">write()</span></code> call များ၏ အလုပ်လုပ်ချိန်ပေါင်းသည် 10ms အောက်တွင် ရှိရမည်။ Controller တစ်ခု၏ အလုပ်လုပ်ချိန် 15ms လိုအပ်ပါက စနစ်၏ update rate တစ်ခုလုံးကို မထိခိုက်စေဘဲ synchronous အနေဖြင့် လည်ပတ်မရနိုင်ပါ။
 ထိုကဲ့သို့သော controller ကို asynchronous အနေဖြင့် လည်ပတ်စေခြင်းဖြင့် dedicated thread တစ်ခုပေါ်တွင် main control loop ကို မပိတ်ဆို့စေဘဲ လည်ပတ်နိုင်သည်။</p>
 <div class="admonition note">
-<p class="admonition-title">မှတ်ချက်</p>
+<p class="admonition-title">Note</p>
 <p>Async update ပံ့ပိုးမှုသည် controller implementation တစ်ခုချင်းစီတွင် မျက်နှာစာမလိုအပ်ပါ။
 ရှိပြီးသား controller များကို <code class="docutils literal notranslate"><span class="pre">is_async</span></code> parameter ကို <code class="docutils literal notranslate"><span class="pre">true</span></code> သတ်မှတ်ခြင်းဖြင့်သာ asynchronous အနေဖြင့် လည်ပတ်စေနိုင်သည်။</p>
 </div>
 <section id="parameters">
-<h2>ကန့်သတ်ချက်များ<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
+<h2>Parameters (ကန့်သတ်ချက်များ)<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
 <p>အောက်ပါ parameter များကို controller တစ်ခုစီအတွက် <code class="docutils literal notranslate"><span class="pre">controller_interface</span></code> က declare လုပ်ထားပြီး controller configuration တွင် asynchronous အနေဖြင့် လည်ပတ်စေရန် သတ်မှတ်နိုင်သည်။</p>
 <dl>
-<dt>update_rate (int)</dt><dd><p>Controller၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> ကို trigger လုပ်မည့် Hz နှုန်းဖြစ်သည်။ သတ်မှတ်မထားပါက controller manager၏ update rate သို့ initialize လုပ်သည်။ <code class="docutils literal notranslate"><span class="pre">0</span></code> သည် ယခင် configure transition က ပြောင်းမထားပါက controller manager၏ rate ဖြစ်သော လက်ရှိ effective rate ကို ထိန်းထားသည်။ Controller manager၏ rate ထက်မြင့်သော rate ကို ၎င်း၏နှုန်းနှင့် ကန့်သတ်သည်။ Controller manager၏ rate ကို ထည့်ဝင်မရသောနှုန်းကို အနီးဆုံး achievable value သို့ rounded လုပ်သည်။ အနုတ် value များသည် configure transition ကို fail ဖြစ်စေသည်။ Configure transition အတွင်း ဖတ်သည်။</p>
+<dt>update_rate (int)</dt><dd><p>The rate in Hz at which the controller's <code class="docutils literal notranslate"><span class="pre">update()</span></code> is triggered. If not set, it is initialized to the update rate of the controller manager. <code class="docutils literal notranslate"><span class="pre">0</span></code> keeps the current effective rate, which is the controller manager's rate unless a previous configure transition changed it. A rate higher than the controller manager's rate is capped to it, and a rate that does not divide the controller manager's rate is rounded to the closest achievable one. Negative values make the configure transition fail. Read during the configure transition.</p>
 <p>Default:  0</p>
 </dd>
-<dt>is_async (bool)</dt><dd><p><code class="docutils literal notranslate"><span class="pre">true</span></code> သတ်မှတ်ပါက controllerသည် ကိုယ်ပိုင် thread တွင် <code class="docutils literal notranslate"><span class="pre">update()</span></code> method ကို asynchronous အနေဖြင့် လည်ပတ်စေပြီး <code class="docutils literal notranslate"><span class="pre">async_parameters</span></code> namespace ဖြင့် configure လုပ်သည်။ Configure transition အတွင်း ဖတ်သည်။</p>
+<dt>is_async (bool)</dt><dd><p>If set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the controller runs its <code class="docutils literal notranslate"><span class="pre">update()</span></code> method asynchronously in its own thread, configured via the <code class="docutils literal notranslate"><span class="pre">async_parameters</span></code> namespace. Read during the configure transition.</p>
 <p>Default:  false</p>
 </dd>
-<dt>type (string)</dt><dd><p>Controller plugin type ဖြစ်သည်။ ဥပမာ <code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster/JointStateBroadcaster</span></code>။ Spawnerသည် parameter ဖိုင်အတွင်းရှိ controller section မှ ဖတ်ပြီး controller managerတွင် <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;.type</span></code> အဖြစ် သတ်မှတ်သည်။ Controller၏ ကိုယ်ပိုင် parameter section တွင် မသတ်မှတ်ပါက empty ဖြစ်သည်။ Controller ကိုယ်တိုင် မသုံးဘဲ parameter ဖိုင်ကို documentation နှင့် validation ပြုလုပ်နိုင်ရန် declare လုပ်ထားခြင်းဖြစ်သည်။</p>
+<dt>type (string)</dt><dd><p>The controller plugin type, e.g., <code class="docutils literal notranslate"><span class="pre">joint_state_broadcaster/JointStateBroadcaster</span></code>. The spawner reads it from the controller's section of the parameter file and sets it on the controller manager as <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;.type</span></code>. It is empty unless set in the controller's own section of the parameter file. The controller itself does not use it; it is declared so the parameter file can be documented and validated.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>remap.command_interfaces (string_array)</dt><dd><p>Controllerက request လုပ်သော command interface များအစား controller managerက claim လုပ်မည့် interface များဖြစ်ပြီး <code class="docutils literal notranslate"><span class="pre">&lt;requested&gt;:=&lt;prefix&gt;/&lt;interface&gt;</span></code> entry အဖြစ် ဖော်ပြသည်။ ဥပမာ <code class="docutils literal notranslate"><span class="pre">joint1/effort:=joint1/torque</span></code>။ Format မမှန်သော entry များ သို့မဟုတ် တောင်းဆိုထားသော interface ကို တစ်ကြိမ်ထက်ပိုဖော်ပြခြင်းသည် configure transition ကို fail ဖြစ်စေသည်။ Configure transition အတွင်း ဖတ်သည်။</p>
+<dt>remap.command_interfaces (string_array)</dt><dd><p>Command interfaces the controller manager claims in place of the ones the controller requests, as entries <code class="docutils literal notranslate"><span class="pre">&lt;requested&gt;:=&lt;prefix&gt;/&lt;interface&gt;</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">joint1/effort:=joint1/torque</span></code>. Malformed entries or a requested interface listed more than once make the configure transition fail. Read during the configure transition.</p>
 <p>Default:  {}</p>
 </dd>
-<dt>remap.state_interfaces (string_array)</dt><dd><p>State interface များအတွက် <code class="docutils literal notranslate"><span class="pre">remap.command_interfaces</span></code> နှင့် အတူတူဖြစ်သည်။</p>
+<dt>remap.state_interfaces (string_array)</dt><dd><p>Same as <code class="docutils literal notranslate"><span class="pre">remap.command_interfaces</span></code>, for state interfaces.</p>
 <p>Default:  {}</p>
 </dd>
 </dl>
 <p>အခြား thread parameter များကို <code class="docutils literal notranslate"><span class="pre">async_parameters</span></code> namespace အောက်တွင် သတ်မှတ်နိုင်သည်။</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">thread_priority</span></code>: (ရွေးချယ်နိုင်) Controller၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> ကို လည်ပတ်စေသည့် thread၏ priority ဖြစ်သည်။ ၎င်းသည် 0 မှ 99 ကြား integer value ဖြစ်သည်။ သတ်မှတ်မထားပါက controller manager threadနှင့် တူညီသော priority ကို inherit လုပ်သည်။</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">cpu_affinity</span></code>: (ရွေးချယ်နိုင်) Async thread ကို pin လုပ်မည့် CPU core ID စာရင်းဖြစ်သည်။ Default အနေနှင့် empty list ဖြစ်ပြီး thread ကို မည်သည့် CPU core တွင်မဆို လည်ပတ်စေနိုင်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpu_affinity</span></code>: (ရွေးချယ်နိုင်) Async thread ကို pin လုပ်မည့် CPU core ID စာရင်းဖြစ်သည်။
+Default အနေနှင့် empty list ဖြစ်ပြီး thread ကို မည်သည့် CPU core တွင်မဆို လည်ပတ်စေနိုင်သည်။</p></li>
 </ul>
 <div class="admonition note">
-<p class="admonition-title">မှတ်ချက်</p>
+<p class="admonition-title">Note</p>
 <p>Thread priority ကို controller asynchronous အနေဖြင့် လည်ပတ်သောအခါသာ အသုံးပြုသည်။
 Asynchronous controller thread များသည် FIFO scheduling policy ကို အသုံးပြုသည်။</p>
 </div>
 </section>
-<section id="examples">
-<h2>နမူနာများ<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
+<section id="id1">
+<h2>နမူနာများ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <p>အောက်ပါနမူနာသည် ROS 2 YAML parameter ဖိုင်တွင် asynchronous controller ကို မည်သို့ configure လုပ်ရမည်ကို ပြသသည်။ Controller manager ကို 100Hz တွင် လည်ပတ်စေပြီး async controller ကို 20Hz တွင် လည်ပတ်စေရန် configure လုပ်ထားသည်။</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">controller_manager</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
@@ -195,12 +197,14 @@ Asynchronous controller thread များသည် FIFO scheduling policy က�
 <span class="w">      </span><span class="nt">cpu_affinity</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">4</span><span class="p p-Indicator">]</span>
 </pre></div>
 </div>
-<p>Parameter အားလုံး၏ ဖော်ပြချက်ကို <code class="docutils literal notranslate"><span class="pre">ros2_controllers</span></code> documentation ရှိ <a class="reference external" href="https://control.ros.org/master/doc/ros2_controllers/doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a> အပိုင်းတွင် ကြည့်နိုင်သည်။</p>
+<p>Parameter အားလုံး၏ ဖော်ပြချက်ကို <code class="docutils literal notranslate"><span class="pre">ros2_controllers</span></code> documentation တွင် <a class="reference external" href="https://control.ros.org/master/doc/ros2_controllers/doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a>
+အပိုင်းတွင် ကြည့်နိုင်သည်။</p>
 </section>
-<section id="scheduling-behavior">
-<h2>Scheduling အပြုအမူ<a class="headerlink" href="#scheduling-behavior" title="Link to this heading"></a></h2>
+<section id="scheduling">
+<h2>Scheduling အပြုအမူ<a class="headerlink" href="#scheduling" title="Link to this heading"></a></h2>
 <p>ဒီဇိုင်းအမြင်အရ controller managerသည် control loop အတွင်း asynchronous controller များ၏ update ကို trigger လုပ်သော scheduler အဖြစ် လုပ်ဆောင်သည်။</p>
-<p><code class="docutils literal notranslate"><span class="pre">ControllerInterfaceBase</span></code>သည် controller၏ လက်တွေ့ <code class="docutils literal notranslate"><span class="pre">update()</span></code> callback ကို စီမံခန့်ခွဲရန် <code class="docutils literal notranslate"><span class="pre">AsyncFunctionHandler</span></code>ကို ခေါ်သည်။ <code class="docutils literal notranslate"><span class="pre">AsyncFunctionHandler</span></code>သည် <a class="reference external" href="https://control.ros.org/rolling/doc/realtime_tools/doc/index.html">realtime_tools</a> package၏ အစိတ်အပိုင်းဖြစ်သည်။ Resource managerက asynchronous hardware component များ၏ <code class="docutils literal notranslate"><span class="pre">read()</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">write()</span></code> operation ကို ပံ့ပိုးရာတွင် အသုံးပြုသော နည်းလမ်းတစ်ခုတည်းဖြစ်သည် (ကြည့်ရန် <a class="reference internal" href="../../hardware_interface/doc/asynchronous_components.html#asynchronous-components"><span class="std std-ref">Hardware Component များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း</span></a>)။ Controller ကို asynchronous အနေဖြင့် configure လုပ်ပါက controller interfaceသည် configuration phase အတွင်း async handler ကိုဖန်တီးပြီး controller၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> method ကိုချိတ်သည်။ Async handler threadကို controller managerနှင့် တူညီသော thread priority ဖြင့် သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">async_parameters.thread_priority</span></code> parameter မှသတ်မှတ်ထားသော priority ဖြင့် ဖန်တီးသည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">ControllerInterfaceBase``သည်</span> <span class="pre">controller၏</span> <span class="pre">လက်တွေ့</span> <span class="pre">``update()</span></code> callback ကို စီမံခန့်ခွဲရန် <code class="docutils literal notranslate"><span class="pre">AsyncFunctionHandler``ကို</span> <span class="pre">ခေါ်သည်။</span> <span class="pre">``AsyncFunctionHandler``သည်</span> <span class="pre">`realtime_tools</span>
+<span class="pre">&lt;https://control.ros.org/rolling/doc/realtime_tools/doc/index.html&gt;`__</span> <span class="pre">package၏</span> <span class="pre">အစိတ်အပိုင်းဖြစ်သည်။</span> <span class="pre">Resource</span> <span class="pre">managerက</span> <span class="pre">asynchronous</span> <span class="pre">hardware</span> <span class="pre">component</span> <span class="pre">များ၏</span> <span class="pre">``read()</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">write()</span></code> operation ကို ပံ့ပိုးရာတွင် အသုံးပြုသော နည်းလမ်းတစ်ခုတည်းဖြစ်သည် (ကြည့်ရန်: <a class="reference internal" href="../../hardware_interface/doc/asynchronous_components.html#asynchronous-components"><span class="std std-ref">Hardware Component များကို Asynchronously လည်ပတ်ခြင်း</span></a>)။ Controller ကို asynchronous အနေဖြင့် configure လုပ်ပါက controller interfaceသည် configuration phase အတွင်း async handler ကိုဖန်တီးပြီး controller၏ <code class="docutils literal notranslate"><span class="pre">update()</span></code> method ကိုချိတ်သည်။ Async handler threadကို controller managerနှင့် တူညီသော thread priority ဖြင့် သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">async_parameters.thread_priority</span></code> parameter မှသတ်မှတ်ထားသော priority ဖြင့် ဖန်တီးသည်။</p>
 <p>Controller managerမှ trigger လုပ်သည့်အခါ async handlerသည် ယခင် trigger ပြီးစီးပြီလား စစ်ဆေးပြီးနောက် <code class="docutils literal notranslate"><span class="pre">update()</span></code> method ကိုခေါ်သည်။ နောက် trigger ရောက်လာချိန်တွင် ယခင် <code class="docutils literal notranslate"><span class="pre">update()</span></code> ရှိနေသေးပါက ယခင်ရလဒ်ကို ပြန်လည်အသုံးပြုပြီး controller managerသည် warning ထုတ်သည်။</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[ros2_control_node-1] [WARN] [1741626670.311533972] [example_async_controller]: The controller missed xx update cycles out of yy total triggers.</span>
 </pre></div>
@@ -214,11 +218,11 @@ Asynchronous controller thread များသည် FIFO scheduling policy က�
 </pre></div>
 </div>
 </section>
-<section id="see-also">
-<h2>ဆက်လက်ကြည့်ရှုရန်<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<section id="id2">
+<h2>ဆက်လက်ကြည့်ရှုရန်<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="../../hardware_interface/doc/asynchronous_components.html#asynchronous-components"><span class="std std-ref">Hardware Component များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း</span></a> — Hardware component များကို asynchronous အနေဖြင့် လည်ပတ်ခြင်း</p></li>
-<li><p><a class="reference internal" href="../../hardware_interface/doc/different_update_rates_userdoc.html#different-update-rates-userdoc"><span class="std std-ref">Hardware Component များ၏ မတူညီသော update rate</span></a> — Hardware component များကို မတူညီသော update rate များဖြင့် လည်ပတ်ခြင်း</p></li>
+<li><p><a class="reference internal" href="../../hardware_interface/doc/asynchronous_components.html#asynchronous-components"><span class="std std-ref">Hardware Component များကို Asynchronously လည်ပတ်ခြင်း</span></a> — Hardware component များကို asynchronous အနေဖြင့် လည်ပတ်ခြင်း</p></li>
+<li><p><a class="reference internal" href="../../hardware_interface/doc/different_update_rates_userdoc.html#different-update-rates-userdoc"><span class="std std-ref">Hardware Components များ၏ Update Rate များကွာခြားခြင်း</span></a> — Hardware component များကို မတူညီသော update rate များဖြင့် လည်ပတ်ခြင်း</p></li>
 </ul>
 </section>
 </section>
@@ -228,14 +232,14 @@ Asynchronous controller thread များသည် FIFO scheduling policy က�
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="async_updates.html" class="btn btn-neutral float-left" title="Asynchronous Update ပံ့ပိုးမှု" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> အရင်စာမျက်နှာ</a>
-        <a href="../../hardware_interface/doc/asynchronous_components.html" class="btn btn-neutral float-right" title="Hardware Component များကို Asynchronous အနေဖြင့် လည်ပတ်ခြင်း" accesskey="n" rel="next">နောက်စာမျက်နှာ <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="async_updates.html" class="btn btn-neutral float-left" title="Asynchronous Updates အတွက် ပံ့ပိုးမှု" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../hardware_interface/doc/asynchronous_components.html" class="btn btn-neutral float-right" title="Hardware Component များကို Asynchronously လည်ပတ်ခြင်း" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

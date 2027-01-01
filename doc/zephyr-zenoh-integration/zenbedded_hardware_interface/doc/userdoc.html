@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zenbedded_hardware_interface &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>zenbedded_hardware_interface &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/zephyr-zenoh-integration/zenbedded_hardware_interface/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/zephyr-zenoh-integration/zenbedded_hardware_interface/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,19 +53,19 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a><ul class="current">
-<li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html#packages">Packages</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../zenbedded_common/doc/userdoc.html">Common Utilities &amp; Helpers</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html#package">Package များ</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../zenbedded_common/doc/userdoc.html">အသုံးပြုနိုင်သော Utility နှင့် Helper များ</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Hardware Interface</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#setup">Setup</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#features">Features</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#parameters">Parameters</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#example-schema-config-interface-schema-yaml">Example schema (<code class="docutils literal notranslate"><span class="pre">config/interface_schema.yaml</span></code>)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1">တပ်ဆင်ခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2">လုပ်ဆောင်ချက်များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#parameter">Parameter များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#schema-config-interface-schema-yaml">နမူနာ schema (<code class="docutils literal notranslate"><span class="pre">config/interface_schema.yaml</span></code>)</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#real-time-safe-state-access">Real-time safe state access</a></li>
 </ul>
 </li>
@@ -73,25 +73,26 @@
 <li class="toctree-l4"><a class="reference internal" href="../../zenbedded_rcl/doc/userdoc.html">Firmware Client Library</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../doc/index.html#guides-and-examples">Guides and Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../doc/index.html#id2">လမ်းညွှန်များနှင့် နမူနာများ</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../../zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -108,7 +109,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+          <li class="breadcrumb-item"><a href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">Zenbedded</a></li>
       <li class="breadcrumb-item active">zenbedded_hardware_interface</li>
       <li class="wy-breadcrumbs-aside">
@@ -125,11 +126,11 @@
 
   <section id="zenbedded-hardware-interface">
 <span id="zenbedded-hardware-interface-userdoc"></span><h1>zenbedded_hardware_interface<a class="headerlink" href="#zenbedded-hardware-interface" title="Link to this heading"></a></h1>
-<p>A <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> implementation that communicates with microcontrollers via Zenoh.
-Reads sensor state from a Zenoh subscriber and writes joint commands to a Zenoh publisher.</p>
-<section id="setup">
-<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
-<p>Build the workspace from source with <code class="docutils literal notranslate"><span class="pre">colcon</span></code>:</p>
+<p>Zenoh မှတစ်ဆင့် microcontroller များနှင့် ဆက်သွယ်သော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> implementation ဖြစ်သည်။
+Zenoh subscriber မှ sensor state ကို ဖတ်ပြီး joint command ကို Zenoh publisher သို့ ရေးသည်။</p>
+<section id="id1">
+<h2>တပ်ဆင်ခြင်း<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Workspace ကို <code class="docutils literal notranslate"><span class="pre">colcon</span></code> ဖြင့် source မှ build လုပ်ပါ:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/zephyr_zenoh_ws/src
 <span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/zephyr_zenoh_ws/src
 git<span class="w"> </span>clone<span class="w"> </span>git@github.com:ros-controls/zenbedded.git
@@ -139,64 +140,63 @@ git<span class="w"> </span>clone<span class="w"> </span>git@github.com:ros-contr
 </pre></div>
 </div>
 </section>
-<section id="features">
-<h2>Features<a class="headerlink" href="#features" title="Link to this heading"></a></h2>
+<section id="id2">
+<h2>လုပ်ဆောင်ချက်များ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Agent-less communication – no ROS 2 bridge process required on the MCU</p></li>
-<li><p>Real-time safe state buffer using <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeThreadSafeBox</span></code></p></li>
-<li><p>YAML-driven interface schema (via <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code>) for wire-format
-compatibility between host and firmware</p></li>
-<li><p>Configurable Zenoh endpoint, mode (client/peer), and topic keys</p></li>
-<li><p>Interfaces declared dynamically from the schema YAML</p></li>
+<li><p>Agent-less ဆက်သွယ်မှု -- MCU တွင် ROS 2 bridge process မလိုအပ်ပါ</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeThreadSafeBox</span></code> အသုံးပြုသည့် real-time safe state buffer</p></li>
+<li><p>Host နှင့် firmware အကြား wire-format သဟဇာတဖြစ်စေရန်
+(<code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code> မှတစ်ဆင့်) YAML-driven interface schema</p></li>
+<li><p>ပြင်ဆင်နိုင်သော Zenoh endpoint၊ mode (client/peer) နှင့် topic key</p></li>
+<li><p>Schema YAML မှ interface များကို dynamic အဖြစ် ကြေညာသည်</p></li>
 </ul>
 </section>
-<section id="parameters">
-<h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>The following parameters are read from the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> URDF <code class="docutils literal notranslate"><span class="pre">&lt;param&gt;</span></code>
-tags:</p>
+<section id="parameter">
+<h2>Parameter များ<a class="headerlink" href="#parameter" title="Link to this heading"></a></h2>
+<p>အောက်ပါ parameter များကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> URDF <code class="docutils literal notranslate"><span class="pre">&lt;param&gt;</span></code> tag များမှ ဖတ်သည်။</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Required</p></th>
-<th class="head"><p>Default</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>အမျိုးအစား</p></th>
+<th class="head"><p>လိုအပ်မှု</p></th>
+<th class="head"><p>မူလတန်ဖိုး</p></th>
+<th class="head"><p>ဖော်ပြချက်</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zenoh_endpoint</span></code></p></td>
 <td><p>string</p></td>
 <td><p>yes</p></td>
-<td><p>–</p></td>
-<td><p>Zenoh endpoint (e.g. <code class="docutils literal notranslate"><span class="pre">tcp/127.0.0.1:7447</span></code>)</p></td>
+<td><p>--</p></td>
+<td><p>Zenoh endpoint (ဥပမာ <code class="docutils literal notranslate"><span class="pre">tcp/127.0.0.1:7447</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_topic</span></code></p></td>
 <td><p>string</p></td>
 <td><p>yes</p></td>
-<td><p>–</p></td>
-<td><p>Zenoh key expression for MCU state publications</p></td>
+<td><p>--</p></td>
+<td><p>MCU state publication အတွက် Zenoh key expression</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">command_topic</span></code></p></td>
 <td><p>string</p></td>
 <td><p>yes</p></td>
-<td><p>–</p></td>
-<td><p>Zenoh key expression for host command publications</p></td>
+<td><p>--</p></td>
+<td><p>Host command publication အတွက် Zenoh key expression</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">schema_path</span></code></p></td>
 <td><p>string</p></td>
 <td><p>yes</p></td>
-<td><p>–</p></td>
-<td><p>Path to the interface schema YAML file</p></td>
+<td><p>--</p></td>
+<td><p>Interface schema YAML file တည်နေရာ</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zenoh_mode</span></code></p></td>
 <td><p>string</p></td>
 <td><p>no</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&quot;client&quot;</span></code></p></td>
-<td><p>Zenoh session mode (<code class="docutils literal notranslate"><span class="pre">&quot;client&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;peer&quot;</span></code>)</p></td>
+<td><p>Zenoh session mode (<code class="docutils literal notranslate"><span class="pre">&quot;client&quot;</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">&quot;peer&quot;</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
-<p>Example URDF snippet:</p>
+<p>နမူနာ URDF snippet:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"ZenbeddedSystem"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">    </span><span class="nt">&lt;plugin&gt;</span>zenbedded::ZenbeddedHardware<span class="nt">&lt;/plugin&gt;</span>
@@ -217,8 +217,8 @@ tags:</p>
 </pre></div>
 </div>
 </section>
-<section id="example-schema-config-interface-schema-yaml">
-<h2>Example schema (<code class="docutils literal notranslate"><span class="pre">config/interface_schema.yaml</span></code>)<a class="headerlink" href="#example-schema-config-interface-schema-yaml" title="Link to this heading"></a></h2>
+<section id="schema-config-interface-schema-yaml">
+<h2>နမူနာ schema (<code class="docutils literal notranslate"><span class="pre">config/interface_schema.yaml</span></code>)<a class="headerlink" href="#schema-config-interface-schema-yaml" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">state_interfaces</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">motor_arm</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float32</span>
@@ -229,7 +229,7 @@ tags:</p>
 <span class="w">    </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float32</span>
 </pre></div>
 </div>
-<p>This generates the following packed C struct via <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code>:</p>
+<p>၎င်းသည် <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code> မှတစ်ဆင့် အောက်ပါ packed C struct ကို ထုတ်ပေးသည်။</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">motor_arm_position</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">pendulum_axis_position</span><span class="p">;</span>
@@ -243,10 +243,10 @@ tags:</p>
 </section>
 <section id="real-time-safe-state-access">
 <h2>Real-time safe state access<a class="headerlink" href="#real-time-safe-state-access" title="Link to this heading"></a></h2>
-<p>State updates from the Zenoh callback are written into a
-<code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeThreadSafeBox&lt;std::vector&lt;uint8_t&gt;&gt;</span></code>, allowing the
-real-time control loop to read the latest state snapshot without
-blocking on the network callback.</p>
+<p>Zenoh callback မှလာသော state update များကို
+<code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeThreadSafeBox&lt;std::vector&lt;uint8_t&gt;&gt;</span></code> တွင် ရေးသွင်းထားသည်။
+Network callback ကို ပိတ်ဆို့မထားဘဲ real-time control loop က နောက်ဆုံး state snapshot ကို
+ဖတ်နိုင်စေသည်။</p>
 </section>
 </section>
 
@@ -262,7 +262,7 @@ blocking on the network callback.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

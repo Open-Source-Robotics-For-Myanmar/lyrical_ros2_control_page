@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benchmarking &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Benchmark တိုင်းတာခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/zephyr-zenoh-integration/doc/benchmarking.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/zephyr-zenoh-integration/doc/benchmarking.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,7 +28,7 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Zenbedded Demos" href="../../zenbedded_demos/doc/index.html" />
+    <link rel="next" title="Zenbedded Demo များ" href="../../zenbedded_demos/doc/index.html" />
     <link rel="prev" title="Docker" href="../docker/doc/userdoc.html" /> 
 </head>
 
@@ -53,25 +53,25 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="index.html#packages">Packages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="index.html#guides-and-examples">Guides and Examples</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
-<li class="toctree-l4"><a class="reference internal" href="supported_distributions.html">Supported ROS 2 Distributions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="architecture.html">Architecture</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../demos/doc/userdoc.html">Demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../tests/zenoh_e2e/userdoc.html">Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#package">Package များ</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#id2">လမ်းညွှန်များနှင့် နမူနာများ</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="supported_distributions.html">ပံ့ပိုးထားသော ROS 2 Distribution များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="architecture.html">ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../demos/doc/userdoc.html">Demo များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tests/zenoh_e2e/userdoc.html">စမ်းသပ်မှုများ</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../docker/doc/userdoc.html">Docker</a></li>
 <li class="toctree-l4 current"><a class="current reference internal" href="#">Benchmarking</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#tier-1-vs-micro-ros-zenoh-vs-dds">Tier 1 vs micro-ROS (Zenoh vs DDS)</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#tier-1-vs-tier-2-serialization">Tier 1 vs Tier 2 (serialization)</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#max-frequency-vs-data-size">Max frequency vs data size</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#tier-1-micro-ros-zenoh-dds">Tier 1 နှင့် micro-ROS (Zenoh နှင့် DDS)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#tier-1-tier-2-serialization">Tier 1 နှင့် Tier 2 (serialization)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#frequency-data">အမြင့်ဆုံး frequency နှင့် data အရွယ်အစား</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id1">မှတ်ချက်များ</a></li>
 </ul>
 </li>
 </ul>
@@ -81,19 +81,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -110,9 +111,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+          <li class="breadcrumb-item"><a href="../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
           <li class="breadcrumb-item"><a href="index.html">Zenbedded</a></li>
-      <li class="breadcrumb-item active">Benchmarking</li>
+      <li class="breadcrumb-item active">Benchmark တိုင်းတာခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/zenbedded/blob/master/doc/benchmarking.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -125,17 +126,17 @@
              
 
 
-  <section id="benchmarking">
-<span id="id1"></span><h1>Benchmarking<a class="headerlink" href="#benchmarking" title="Link to this heading"></a></h1>
-<p>Benchmarks for the Zenbedded transport - Zenoh vs DDS (micro-ROS), Tier 1 vs
-Tier 2, and max control frequency across data sizes.</p>
-<p>Default test setup: ESP32-S3, WiFi, Zenoh client mode, Best Effort QoS,
-ROS 2 Lyrical. All values TBD until measured.</p>
-<p>Data sizes are expressed in float64 values, state to command at a 2:1
-ratio. Tier 2 schemas carry exactly the fields they define.</p>
-<section id="tier-1-vs-micro-ros-zenoh-vs-dds">
-<h2>Tier 1 vs micro-ROS (Zenoh vs DDS)<a class="headerlink" href="#tier-1-vs-micro-ros-zenoh-vs-dds" title="Link to this heading"></a></h2>
-<p>Same CDR messages (<code class="docutils literal notranslate"><span class="pre">JointState</span></code>, <code class="docutils literal notranslate"><span class="pre">JointCommand</span></code>), different wire protocol.</p>
+  <section id="benchmark">
+<span id="benchmarking"></span><h1>Benchmark တိုင်းတာခြင်း<a class="headerlink" href="#benchmark" title="Link to this heading"></a></h1>
+<p>Zenbedded transport အတွက် benchmark များ — Zenoh နှင့် DDS (micro-ROS)၊
+Tier 1 နှင့် Tier 2 နှင့် data အရွယ်အစားအလိုက် အမြင့်ဆုံး control frequency။</p>
+<p>မူလ စမ်းသပ်ပုံစံ: ESP32-S3, WiFi, Zenoh client mode, Best Effort QoS,
+ROS 2 Lyrical။ တိုင်းတာချက် မရရှိမချင်း အားလုံး TBD ဖြစ်သည်။</p>
+<p>Data အရွယ်အစားကို float64 value အဖြစ် ဖော်ပြပြီး state နှင့် command ၏ အချိုး ၂:၁ ဖြစ်သည်။
+Tier 2 schema များတွင် သတ်မှတ်ထားသော field များသာ အတိအကျ ပါဝင်သည်။</p>
+<section id="tier-1-micro-ros-zenoh-dds">
+<h2>Tier 1 နှင့် micro-ROS (Zenoh နှင့် DDS)<a class="headerlink" href="#tier-1-micro-ros-zenoh-dds" title="Link to this heading"></a></h2>
+<p>တူညီသော CDR message (<code class="docutils literal notranslate"><span class="pre">JointState</span></code>, <code class="docutils literal notranslate"><span class="pre">JointCommand</span></code>)၊ မတူညီသော wire protocol။</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 40%" />
@@ -143,17 +144,17 @@ ratio. Tier 2 schemas carry exactly the fields they define.</p>
 <col style="width: 30%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<tr class="row-odd"><th class="head"><p>တိုင်းတာချက်</p></th>
 <th class="head"><p>micro-ROS (DDS)</p></th>
 <th class="head"><p>zenbedded Tier 1 (Zenoh)</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>MCU to ROS 2 latency (ms)</p></td>
+<tr class="row-even"><td><p>MCU မှ ROS 2 latency (ms)</p></td>
 <td><p>TBD</p></td>
 <td><p>TBD</p></td>
 </tr>
-<tr class="row-odd"><td><p>ROS 2 to MCU latency (ms)</p></td>
+<tr class="row-odd"><td><p>ROS 2 မှ MCU latency (ms)</p></td>
 <td><p>TBD</p></td>
 <td><p>TBD</p></td>
 </tr>
@@ -165,18 +166,18 @@ ratio. Tier 2 schemas carry exactly the fields they define.</p>
 <td><p>TBD</p></td>
 <td><p>TBD</p></td>
 </tr>
-<tr class="row-even"><td><p>Max control frequency (Hz)</p></td>
+<tr class="row-even"><td><p>အမြင့်ဆုံး control frequency (Hz)</p></td>
 <td><p>TBD</p></td>
 <td><p>TBD</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="tier-1-vs-tier-2-serialization">
-<h2>Tier 1 vs Tier 2 (serialization)<a class="headerlink" href="#tier-1-vs-tier-2-serialization" title="Link to this heading"></a></h2>
-<p>Same user data, different wire cost. Tier 1 sends standard CDR messages;
-Tier 2 sends <code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">pack(push,</span> <span class="pre">1)</span></code> flat structs for the same values.
-Grid below matches the max frequency table.</p>
+<section id="tier-1-tier-2-serialization">
+<h2>Tier 1 နှင့် Tier 2 (serialization)<a class="headerlink" href="#tier-1-tier-2-serialization" title="Link to this heading"></a></h2>
+<p>တူညီသော user data၊ မတူညီသော wire ကုန်ကျစရိတ်။ Tier 1 သည် စံ CDR message ပို့သည်။
+Tier 2 သည် တူညီသော value များအတွက် <code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">pack(push,</span> <span class="pre">1)</span></code> flat struct ပို့သည်။
+အောက်ပါ grid သည် အမြင့်ဆုံး frequency table နှင့် တူညီသည်။</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 16%" />
@@ -186,7 +187,7 @@ Grid below matches the max frequency table.</p>
 <col style="width: 21%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>State doubles</p></th>
+<tr class="row-odd"><th class="head"><p>State double</p></th>
 <th class="head"><p>Tier 1 payload (bytes)</p></th>
 <th class="head"><p>Tier 2 payload (bytes)</p></th>
 <th class="head"><p>Tier 1 serialize (ns/op)</p></th>
@@ -226,13 +227,14 @@ Grid below matches the max frequency table.</p>
 </tr>
 </tbody>
 </table>
-<p>Both tiers carry the same Zenoh transport framing on top of the payload, so
-the framing cancels out of this comparison.</p>
+<p>Tier နှစ်ခုစလုံးသည် payload ပေါ်တွင် တူညီသော Zenoh transport framing ကို သယ်ဆောင်သည်။
+ထို့ကြောင့် framing က ဤနှိုင်းယှဉ်ချက်တွင် ပယ်ဖျက်လေ့ကျန်သည်။</p>
 </section>
-<section id="max-frequency-vs-data-size">
-<h2>Max frequency vs data size<a class="headerlink" href="#max-frequency-vs-data-size" title="Link to this heading"></a></h2>
-<p>Publish at 50, 100, 200, 500, 1000 Hz for 10 s each. Max freq = highest
-rate with ≥ 99.9 % delivery. 1000+ samples per measurement, 100 warmup.</p>
+<section id="frequency-data">
+<h2>အမြင့်ဆုံး frequency နှင့် data အရွယ်အစား<a class="headerlink" href="#frequency-data" title="Link to this heading"></a></h2>
+<p>50, 100, 200, 500, 1000 Hz ဖြင့် တစ်လျှောက်စီ 10 စက္ကန့် publish လုပ်သည်။
+အမြင့်ဆုံး freq = delivery ≥ 99.9 % ရှိသည့် အမြင့်ဆုံး rate ဖြစ်သည်။
+တိုင်းတာမှုတစ်ခုစီအတွက် နမူနာ 1000+ နှင့် warmup 100 ရှိသည်။</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 16%" />
@@ -241,8 +243,8 @@ rate with ≥ 99.9 % delivery. 1000+ samples per measurement, 100 warmup.</p>
 <col style="width: 32%" />
 </colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>State doubles</p></th>
-<th class="head"><p>Command doubles</p></th>
+<tr class="row-odd"><th class="head"><p>State double</p></th>
+<th class="head"><p>Command double</p></th>
 <th class="head"><p>Tier 1 max freq (Hz)</p></th>
 <th class="head"><p>Tier 2 max freq (Hz)</p></th>
 </tr>
@@ -276,11 +278,11 @@ rate with ≥ 99.9 % delivery. 1000+ samples per measurement, 100 warmup.</p>
 </tbody>
 </table>
 </section>
-<section id="notes">
-<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
-<p>Timestamps: <code class="docutils literal notranslate"><span class="pre">k_uptime_get_32()</span></code> on firmware (ms), <code class="docutils literal notranslate"><span class="pre">rclpy.now()</span></code> on host.
-One-way latencies assume synced clocks (NTP/PTP); round-trip needs no sync.
-ESP32-S3 is the primary target; native_sim results are supplementary.</p>
+<section id="id1">
+<h2>မှတ်ချက်များ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Timestamp: Firmware တွင် <code class="docutils literal notranslate"><span class="pre">k_uptime_get_32()</span></code> (ms), Host တွင် <code class="docutils literal notranslate"><span class="pre">rclpy.now()</span></code>။
+One-way latency တွင် clock sync (NTP/PTP) လုပ်ထားသည်ဟု ယူဆပြီး round-trip တွင် sync မလိုအပ်ပါ။
+ESP32-S3 သည် အဓိကပစ်မှတ်ဖြစ်ပြီး native_sim ရလဒ်များသည် ဖြည့်စွက်အချက်ဖြစ်သည်။</p>
 </section>
 </section>
 
@@ -290,13 +292,13 @@ ESP32-S3 is the primary target; native_sim results are supplementary.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../docker/doc/userdoc.html" class="btn btn-neutral float-left" title="Docker" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../zenbedded_demos/doc/index.html" class="btn btn-neutral float-right" title="Zenbedded Demos" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../zenbedded_demos/doc/index.html" class="btn btn-neutral float-right" title="Zenbedded Demo များ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

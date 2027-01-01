@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 12: Controller chaining with RRBot &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ဥပမာ ၁၂: RRBot ဖြင့် Controller chaining &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control_demos/example_12/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control_demos/example_12/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,7 +28,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Example 13: Multi-robot system with lifecycle management" href="../../example_13/doc/userdoc.html" />
+    <link rel="next" title="ဥပမာ ၁၃: lifecycle management ပါသော စက်ရုပ်များစနစ်" href="../../example_13/doc/userdoc.html" />
     <link rel="prev" title="CarlikeBot" href="../../example_11/doc/userdoc.html" /> 
 </head>
 
@@ -53,57 +53,58 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">Demos</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#what-you-can-find-in-this-repository">What you can find in this repository</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#goals">Goals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#examples-overview">Examples Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#quick-hints">Quick Hints</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#examples">Examples</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">Example 1: RRBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">Example 2: DiffBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">Example 3: RRBot with multiple interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">Example 4: Industrial robot with integrated sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">Example 5: Industrial robots with externally connected sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">Example 6: Modular robots with separate communication to each actuator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">Example 7: Full tutorial with a 6DOF robot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">Example 8: Using transmissions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">Example 9: Gazebo</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">Example 10: Industrial robot with GPIO interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">Example 11: CarlikeBot</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Example 12: Controller chaining</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#tutorial-steps">Tutorial steps</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#files-used-for-this-demos">Files used for this demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#controllers-from-this-demo">Controllers from this demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">သရုပ်ပြများ</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#repository">ဤ repository တွင် တွေ့နိုင်သောအရာများ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id2">ပန်းတိုင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id3">ဥပမာများ အနှစ်ချုပ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#ros2-control-demos-install">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id6">အမြန်အကြံပြုချက်များ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#id7">ဥပမာများ</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">ဥပမာ ၁: RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">ဥပမာ ၂: DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">ဥပမာ ၃: interface များစွာပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">ဥပမာ ၈: transmission အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">ဥပမာ ၉: Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">ဥပမာ ၁၀: GPIO interface ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">ဥပမာ ၁၁: CarlikeBot</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ဥပမာ ၁၂: Controller chaining</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">သင်တန်းအဆင့်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo">ဤ demo တွင် အသုံးပြုသော ဖိုင်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo-controller">ဤ demo မှ controller များ</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">Example 13: Multiple robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">Example 14: Modular robots with actuators not providing states</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">Example 15: Using multiple controller managers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">Example 16: DiffBot with chained controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">Example 17: RRBot with Hardware Component that publishes diagnostics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">Example 18: Open Duck Mini in MuJoCo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">ဥပမာ ၁၃: စက်ရုပ်များစွာ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">ဥပမာ ၁၄: state မပေးသော actuator ပါသော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">ဥပမာ ၁၅: controller manager များစွာ အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">ဥပမာ ၁၆: chain ချထားသော controller ပါသော DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">ဥပမာ ၁၇: diagnostics ထုတ်ပြန်သော Hardware Component ပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">ဥပမာ ၁၈: MuJoCo တွင် Open Duck Mini</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -120,8 +121,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../doc/index.html">Demos</a></li>
-      <li class="breadcrumb-item active">Example 12: Controller chaining with RRBot</li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">သရုပ်ပြများ</a></li>
+      <li class="breadcrumb-item active">ဥပမာ ၁၂: RRBot ဖြင့် Controller chaining</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_12/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -134,33 +135,33 @@
              
 
 
-  <section id="example-12-controller-chaining-with-rrbot">
-<span id="ros2-control-demos-example-12-userdoc"></span><h1>Example 12: Controller chaining with RRBot<a class="headerlink" href="#example-12-controller-chaining-with-rrbot" title="Link to this heading"></a></h1>
-<p>The example shows how to write a simple chainable controller, and how to integrate it properly to have a functional controller chaining.</p>
-<p>For <em>example_12</em>, we will use RRBot, or ‘’Revolute-Revolute Manipulator Robot’’, is a simple 3-linkage, 2-joint arm to demonstrate the controller chaining functionality in ROS2 control.</p>
-<p>For <em>example_12</em>, a simple chainable ros2_controller has been implemented that takes a vector of interfaces as an input and simple forwards them without any changes. Such a controller is simple known as a <code class="docutils literal notranslate"><span class="pre">passthrough_controller</span></code>.</p>
+  <section id="rrbot-controller-chaining">
+<span id="ros2-control-demos-example-12-userdoc"></span><h1>ဥပမာ ၁၂: RRBot ဖြင့် Controller chaining<a class="headerlink" href="#rrbot-controller-chaining" title="Link to this heading"></a></h1>
+<p>ဤဥပမာသည် ရိုးရှင်းသော chainable controller ရေးသားနည်းနှင့် လုပ်ဆောင်နိုင်သော controller chaining ဖန်တီးရန် ပေါင်းစည်းနည်းကို ပြသသည်။</p>
+<p><em>example_12</em> အတွက် controller chaining လုပ်ဆောင်ချက်ကို ပြသရန် ၃-linkage၊ ၂-joint လက်မောင်းဖြစ်သော RRBot (''Revolute-Revolute Manipulator Robot'') ကို အသုံးပြုမည်။</p>
+<p><em>example_12</em> အတွက် interface vector ကို input အဖြစ်ယူကာ ပြောင်းလဲမှုမရှိပဲ ထပ်ဆင့်ထုတ်ပေးသော ရိုးရှင်းသော chainable ros2_controller ကို အကောင်အထည်ဖော်ထားသည်။ ထိုကဲ့သို့ controller ကို ရိုးရှင်းစွာ <code class="docutils literal notranslate"><span class="pre">passthrough_controller</span></code> ဟု ခေါ်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The commands below are given for a local installation of this repository and its dependencies as well as for running them from a docker container. For more information on the docker usage see <a class="reference internal" href="../../doc/index.html#using-docker"><span class="std std-ref">Using Docker</span></a>.</p>
+<p>အောက်ပါ command များသည် ဤ repository နှင့် ယင်း၏ dependencies များကို local တွင် ထည့်သွင်းရန်နှင့် docker container မှ လုပ်ဆောင်ရန်အတွက် ဖြစ်သည်။ docker အသုံးပြုခြင်းအကြောင်း ပိုမိုသိရှိလိုပါက <span class="xref std std-ref">doc/ros2_control_demos/doc/index:using docker</span> ကို ကြည့်ပါ။</p>
 </div>
-<section id="tutorial-steps">
-<h2>Tutorial steps<a class="headerlink" href="#tutorial-steps" title="Link to this heading"></a></h2>
+<section id="id1">
+<h2>သင်တန်းအဆင့်များ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ol class="arabic">
-<li><p>To check that <em>RRBot</em> descriptions are working properly use following launch commands</p>
+<li><p><em>RRBot</em> ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်ကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_12<span class="w"> </span>view_robot.launch.py
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../../_images/rrbot1.png"><img alt="Revolute-Revolute Manipulator Robot" src="../../../../_images/rrbot1.png" style="width: 400px;" /></a>
-<p>The <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> provides a GUI to change the configuration for <em>RRbot</em>. It is immediately displayed in <em>RViz</em>.</p>
+<a class="reference internal image-reference" href="../../../../_images/rrbot1.png"><img alt="လှည့်ပတ်အဆစ်နှစ်ခုပါဝင်သည့် လက်မောင်းစက်ရုပ်" src="../../../../_images/rrbot1.png" style="width: 400px;" /></a>
+<p><code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> က <em>RRBot</em> configuration ပြောင်းရန် GUI ပေးသည်။ <em>RViz</em> တွင် ချက်ချင်းပြသသည်။</p>
 </li>
-<li><p>To start <em>RRBot</em> with the hardware interface, open a terminal, source your ROS2-workspace and execute its launch file with</p>
+<li><p>hardware interface ဖြင့် <em>RRBot</em> ကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_12<span class="w"> </span>rrbot.launch.py
 </pre></div>
 </div>
-<p>The launch file loads and starts the robot hardware, controllers and opens RViz. In starting terminal you will see a lot of output from the hardware implementation showing its internal states. It uses an identical hardware interface as already discussed with <em>example_1</em>, see its docs on details on the hardware interface.</p>
-<p>If you can see two orange and one yellow rectangle in in RViz everything has started properly. Still, to be sure, let’s introspect the control system before moving RRBot.</p>
+<p>launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်ကာ RViz ကို ဖွင့်သည်။ စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာ ရှိမည်။ <em>example_1</em> တွင် ပြောခဲ့သည့်အတိုင်း တူညီသော hardware interface ကို အသုံးပြုသည်။</p>
+<p>RViz တွင် လိမ္မော်ရောင်စတုဂံနှစ်ခုနှင့် အဝါရောင်စတုဂံတစ်ခု မြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။ သေချာစေရန် RRBot မရွေ့မီ control system ကို စစ်ဆေးပါ။</p>
 </li>
-<li><p>Check if controllers are running by</p>
+<li><p>controller များ လုပ်ဆောင်နေကြောင်း အောက်ပါအတိုင်း စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
@@ -170,11 +171,11 @@ joint1_position_controller<span class="o">[</span>passthrough_controller/Passthr
 </pre></div>
 </div>
 </li>
-<li><p>Check if the hardware interface loaded properly, by opening another terminal and executing</p>
+<li><p>terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
 </pre></div>
 </div>
-<p>The output should be something like this:</p>
+<p>output က အောက်ပါအတိုင်း ဖြစ်မည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>interfaces
 <span class="w">      </span>joint1/position<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 <span class="w">      </span>joint1_position_controller/joint1/position<span class="w"> </span><span class="o">[</span>unavailable<span class="o">]</span><span class="w"> </span><span class="o">[</span>unclaimed<span class="o">]</span>
@@ -185,29 +186,29 @@ state<span class="w"> </span>interfaces
 <span class="w">      </span>joint2/position
 </pre></div>
 </div>
-<p>At this stage the reference interfaces of controllers are listed under <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> when <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span> <span class="pre">list_hardware_interfaces</span></code> command is executed.</p>
+<p>ဤအဆင့်တွင် <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span> <span class="pre">list_hardware_interfaces</span></code> ကို လုပ်ဆောင်သောအခါ controller များ၏ reference interface များကို <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> အောက်တွင် စာရင်းပြထားသည်။</p>
 <ul class="simple">
-<li><p>Marker <code class="docutils literal notranslate"><span class="pre">[available]</span></code> by command interfaces means that the hardware interfaces are available and are ready to command.</p></li>
-<li><p>Marker <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> by command interfaces means that a controller has access to command <em>RRBot</em>.</p></li>
-<li><p>Marker <code class="docutils literal notranslate"><span class="pre">[unavailable]</span></code> by command interfaces means that the hardware interfaces are unavailable and cannot be commanded. For instance, when there is an error in reading or writing an actuator module, it’s interfaces are automatically become unavailable.</p></li>
-<li><p>Marker <code class="docutils literal notranslate"><span class="pre">[unclaimed]</span></code> by command interfaces means that the reference interfaces of <code class="docutils literal notranslate"><span class="pre">joint1_position_controller</span></code> and <code class="docutils literal notranslate"><span class="pre">joint2_position_controller</span></code> are not yet in chained mode. However, their reference interfaces are available to be chained, as the controllers are active.</p></li>
+<li><p>command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[available]</span></code> marker က hardware interface အသုံးပြုနိုင်ပြီး command ပို့ရန် အသင့်ဖြစ်ကြောင်း ဖော်ပြသည်။</p></li>
+<li><p>command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> marker က controller တွင် <em>RRBot</em> ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။</p></li>
+<li><p>command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[unavailable]</span></code> marker က hardware interface အသုံးမပြုနိုင်၍ command မပို့နိုင်ကြောင်း ဖော်ပြသည်။ ဥပမာ actuator module ဖတ်ခြင်း သို့မဟုတ် ရေးခြင်း၌ အမှားတစ်ခုရှိပါက ယင်း၏ interface များသည် အလိုအလျောက် unavailable ဖြစ်သွားသည်။</p></li>
+<li><p>command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[unclaimed]</span></code> marker က <code class="docutils literal notranslate"><span class="pre">joint1_position_controller</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">joint2_position_controller</span></code> ရှိ reference interface များ chain mode မဝင်သေးကြောင်း ဖော်ပြသည်။ controller များ active ဖြစ်နေသဖြင့် ယင်းတို့၏ reference interface များကို chain လုပ်နိုင်သည်။</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In case of chained controllers, the command interfaces appear to be <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> and <code class="docutils literal notranslate"><span class="pre">unclaimed</span></code>, even though the controllers whose exposed reference interfaces are active, because these command interfaces become <code class="docutils literal notranslate"><span class="pre">available</span></code> only in chained mode i.e., when an another controller makes use of these command interface. In non-chained mode, it is expected for the chained controller to use references from subscribers, hence they are marked as <code class="docutils literal notranslate"><span class="pre">unavailable</span></code>.</p>
+<p>chain controller များတွင် exposed reference interface ပါသော controller များ active ဖြစ်နေသော်လည်း command interface များသည် <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">unclaimed</span></code> ဖြစ်သည်။ အဘယ်ကြောင့်ဆိုသော် ထို interface များသည် chained mode (အခြား controller က ထို interface ကို အသုံးပြုသောအခါ) တွင်သာ <code class="docutils literal notranslate"><span class="pre">available</span></code> ဖြစ်သောကြောင့်ဖြစ်သည်။ non-chained mode တွင် chain controller က subscriber များထံမှ reference များကို အသုံးပြုရမည်ဖြစ်၍ <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> အဖြစ် သတ်မှတ်သည်။</p>
 </div>
 </li>
-<li><p>To start the complete controller chain, open a terminal, source your ROS2-workspace and execute its launch file with</p>
+<li><p>controller chain အပြည့်အစုံကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_12<span class="w"> </span>launch_chained_controllers.launch.py
 </pre></div>
 </div>
-<p>This launch file starts the <code class="docutils literal notranslate"><span class="pre">position_controller</span></code> that uses the reference interfaces of both <code class="docutils literal notranslate"><span class="pre">joint1_position_controller</span></code> and <code class="docutils literal notranslate"><span class="pre">joint2_position_controller</span></code> and streamlines into one, and then the <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> uses the reference interfaces of the <code class="docutils literal notranslate"><span class="pre">position_controller</span></code> to command the <em>RRBot</em> joints.</p>
+<p>ဤ launch file က <code class="docutils literal notranslate"><span class="pre">joint1_position_controller</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">joint2_position_controller</span></code> နှစ်ခုလုံး၏ reference interface များကို အသုံးပြုပြီး တစ်ခုတည်းသို့ စုစည်းသော <code class="docutils literal notranslate"><span class="pre">position_controller</span></code> ကို စတင်သည်။ ထို့နောက် <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> က <code class="docutils literal notranslate"><span class="pre">position_controller</span></code> ရှိ reference interface များကို အသုံးပြုပြီး <em>RRBot</em> joint များကို ထိန်းချုပ်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The second level <code class="docutils literal notranslate"><span class="pre">position_controller</span></code> is only added for demonstration purposes, however, a new chainable controller can be configured to directly command the reference interfaces of both <code class="docutils literal notranslate"><span class="pre">joint1_position_controller</span></code> and <code class="docutils literal notranslate"><span class="pre">joint2_position_controller</span></code>.</p>
+<p>ဒုတိယအဆင့် <code class="docutils literal notranslate"><span class="pre">position_controller</span></code> ကို demo အတွက်သာ ထည့်ထားခြင်းဖြစ်သည်။ သို့သော် chainable controller အသစ်ကို configure လုပ်၍ <code class="docutils literal notranslate"><span class="pre">joint1_position_controller</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">joint2_position_controller</span></code> နှစ်ခုလုံး၏ reference interface များကို တိုက်ရိုက်ထိန်းချုပ်နိုင်သည်။</p>
 </div>
 </li>
-<li><p>Check if the new controllers are running by</p>
+<li><p>controller အသစ်များ လုပ်ဆောင်နေကြောင်း အောက်ပါအတိုင်း စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
@@ -219,11 +220,11 @@ forward_position_controller<span class="o">[</span>forward_command_controller/Fo
 </pre></div>
 </div>
 </li>
-<li><p>Now check if the interfaces are loaded  properly, by opening another terminal and executing</p>
+<li><p>terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ interface များ ကောင်းစွာဖွင့်တင်ထားကြောင်း ယခု စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
 </pre></div>
 </div>
-<p>The output should be something like this:</p>
+<p>output က အောက်ပါအတိုင်း ဖြစ်မည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>interfaces
 <span class="w">      </span>joint1/position<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 <span class="w">      </span>joint1_position_controller/joint1/position<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
@@ -236,52 +237,52 @@ state<span class="w"> </span>interfaces
 <span class="w">      </span>joint2/position
 </pre></div>
 </div>
-<p>At this stage the reference interfaces of all the controllers are listed under <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> should be <code class="docutils literal notranslate"><span class="pre">available</span></code> and <code class="docutils literal notranslate"><span class="pre">claimed</span></code> when <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span> <span class="pre">list_hardware_interfaces</span></code> command is executed.  Marker <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> by command interfaces means that a controller has access to command <em>RRBot</em>.</p>
+<p>ဤအဆင့်တွင် controller အားလုံး၏ reference interface များကို <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">control</span> <span class="pre">list_hardware_interfaces</span></code> လုပ်ဆောင်လျှင် <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> အောက်တွင် <code class="docutils literal notranslate"><span class="pre">available</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">claimed</span></code> အဖြစ် စာရင်းပြရမည်။ command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> marker က controller တွင် <em>RRBot</em> ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။</p>
 </li>
-<li><p>If you get output from above you can send commands to <em>Forward Command Controller</em>:</p>
+<li><p>အထက်ပါ output ရပါက <em>Forward Command Controller</em> သို့ command ပို့နိုင်သည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/forward_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data:</span>
 <span class="s2">- 0.5</span>
 <span class="s2">- 0.5"</span>
 </pre></div>
 </div>
-<p>You should now see orange and yellow blocks moving in <em>RViz</em>.
-Also, you should see changing states in the terminal where launch file is started, e.g.</p>
+<p><em>RViz</em> တွင် လိမ္မော်နှင့် အဝါရောင်အကွက်များ ရွေ့လျားနေသည်ကို မြင်ရမည်။
+ထို့ပြင် launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည် (ဥပမာ)-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w"> </span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">1721766407</span>.439574931<span class="o">]</span><span class="w"> </span><span class="o">[</span>controller_manager.resource_manager.hardware_component.system.RRBot<span class="o">]</span>:<span class="w"> </span>Writing<span class="w"> </span>commands:
 <span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w">   </span><span class="m">0</span>.50<span class="w"> </span><span class="k">for</span><span class="w"> </span>joint<span class="w"> </span><span class="s1">'joint1'</span>
 <span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w">   </span><span class="m">0</span>.50<span class="w"> </span><span class="k">for</span><span class="w"> </span>joint<span class="w"> </span><span class="s1">'joint2'</span>
 </pre></div>
 </div>
-<p>If you echo the <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> topic you should now get similar values, namely the simulated states of the robot</p>
+<p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> topic ကို echo လုပ်ပါက စက်ရုပ်၏ simulated state များဖြစ်သော အလားတူတန်ဖိုးများကို ရရှိမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
 </pre></div>
 </div>
-<p>This clearly shows that the controller chaining is functional, as the commands sent to the <code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> are passed through properly and then it is reflected in the hardware interfaces of the <em>RRBot</em>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">forward_position_controller</span></code> သို့ ပို့သော command များကို ကောင်းစွာထပ်ဆင့်ပေးပို့ပြီး <em>RRBot</em> hardware interface တွင် ပြန်လည်ဖော်ပြသဖြင့် controller chaining က အလုပ်လုပ်နေကြောင်း ရှင်းလင်းစွာ ပြသည်။</p>
 </li>
 </ol>
 </section>
-<section id="files-used-for-this-demos">
-<h2>Files used for this demos<a class="headerlink" href="#files-used-for-this-demos" title="Link to this heading"></a></h2>
+<section id="demo">
+<h2>ဤ demo တွင် အသုံးပြုသော ဖိုင်များ<a class="headerlink" href="#demo" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Launch files:</p>
+<li><p>Launch ဖိုင်များ:</p>
 <ul>
-<li><p>Hardware: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/bringup/launch/rrbot.launch.py">rrbot.launch.py</a></p></li>
-<li><p>Controllers: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/bringup/launch/launch_chained_controllers.launch.py">rrbot.launch.py</a></p></li>
+<li><p>Hardware အတွက်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/bringup/launch/rrbot.launch.py">rrbot.launch.py</a></p></li>
+<li><p>Controller အတွက်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/bringup/launch/launch_chained_controllers.launch.py">rrbot.launch.py</a></p></li>
 </ul>
 </li>
-<li><p>ROS2 Controller: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/controllers/src/passthrough_controller.cpp">passthrough_controller.cpp</a></p></li>
-<li><p>Controllers yaml: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/bringup/config/rrbot_chained_controllers.yaml">rrbot_controllers.yaml</a></p></li>
-<li><p>URDF file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/description/urdf/rrbot.urdf.xacro">rrbot.urdf.xacro</a></p>
+<li><p>ROS 2 Controller: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/controllers/src/passthrough_controller.cpp">passthrough_controller.cpp</a></p></li>
+<li><p>Controller များ၏ YAML ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/bringup/config/rrbot_chained_controllers.yaml">rrbot_controllers.yaml</a></p></li>
+<li><p>URDF ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/description/urdf/rrbot.urdf.xacro">rrbot.urdf.xacro</a></p>
 <ul>
-<li><p>Description: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro">rrbot_description.urdf.xacro</a></p></li>
+<li><p>ဖော်ပြချက်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro">rrbot_description.urdf.xacro</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/description/ros2_control/rrbot.ros2_control.xacro">rrbot.ros2_control.xacro</a></p></li>
 </ul>
 </li>
-<li><p>RViz configuration: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/rviz/rrbot.rviz">rrbot.rviz</a></p></li>
-<li><p>Hardware interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/hardware/rrbot.cpp">rrbot.cpp</a></p></li>
+<li><p>RViz ပြင်ဆင်သတ်မှတ်မှု: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/rviz/rrbot.rviz">rrbot.rviz</a></p></li>
+<li><p>ဟာ့ဒ်ဝဲ interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_12/hardware/rrbot.cpp">rrbot.cpp</a></p></li>
 </ul>
 </section>
-<section id="controllers-from-this-demo">
-<h2>Controllers from this demo<a class="headerlink" href="#controllers-from-this-demo" title="Link to this heading"></a></h2>
+<section id="demo-controller">
+<h2>ဤ demo မှ controller များ<a class="headerlink" href="#demo-controller" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Joint</span> <span class="pre">State</span> <span class="pre">Broadcaster</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/tree/master/joint_state_broadcaster">ros2_controllers repository</a>): <a class="reference internal" href="../../../ros2_controllers/joint_state_broadcaster/doc/userdoc.html#joint-state-broadcaster-userdoc"><span class="std std-ref">doc</span></a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Forward</span> <span class="pre">Command</span> <span class="pre">Controller</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/tree/master/forward_command_controller">ros2_controllers repository</a>): <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">doc</span></a></p></li>
@@ -295,13 +296,13 @@ Also, you should see changing states in the terminal where launch file is starte
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../../example_11/doc/userdoc.html" class="btn btn-neutral float-left" title="CarlikeBot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../example_13/doc/userdoc.html" class="btn btn-neutral float-right" title="Example 13: Multi-robot system with lifecycle management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../example_13/doc/userdoc.html" class="btn btn-neutral float-right" title="ဥပမာ ၁၃: lifecycle management ပါသော စက်ရုပ်များစနစ်" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mecanum_drive_controller &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>mecanum_drive_controller &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/mecanum_drive_controller/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/mecanum_drive_controller/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,16 +53,16 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../diff_drive_controller/doc/userdoc.html">Differential Drive Controller</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Mecanum Drive Controllers</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#execution-logic-of-the-controller">Execution logic of the controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller’s interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller's interfaces</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#references-from-a-preceding-controller">References (from a preceding controller)</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#commands">Commands</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#states">States</a></li>
@@ -79,26 +79,27 @@
 <li class="toctree-l3"><a class="reference internal" href="../../tricycle_controller/doc/userdoc.html">Tricycle Controller</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#broadcasters">Broadcasters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#filters">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -131,29 +132,29 @@
 
   <section id="mecanum-drive-controller">
 <span id="mecanum-drive-controller-userdoc"></span><h1>mecanum_drive_controller<a class="headerlink" href="#mecanum-drive-controller" title="Link to this heading"></a></h1>
-<p>Library with shared functionalities for mobile robot controllers with mecanum drive (four mecanum wheels).
-The library implements generic odometry and update methods and defines the main interfaces.</p>
+<p>Mecanum drive (mecanum wheel လေးလုံး) ပါသော mobile robot controllers အတွက် မျှဝေထားသော functionalities ပါသည့် library။
+library သည် generic odometry နှင့် update methods ကို အကောင်အထည်ဖော်ပြီး အဓိက interfaces များကို သတ်မှတ်သည်။</p>
 <section id="execution-logic-of-the-controller">
 <h2>Execution logic of the controller<a class="headerlink" href="#execution-logic-of-the-controller" title="Link to this heading"></a></h2>
-<p>The controller uses velocity input, i.e., stamped Twist messages where linear <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, and angular <code class="docutils literal notranslate"><span class="pre">z</span></code> components are used.
-Values in other components are ignored.
-In the chain mode, the controller provides three reference interfaces, one for linear velocity and one for steering angle position.
-Other relevant features are:</p>
+<p>controller သည် linear <code class="docutils literal notranslate"><span class="pre">x</span></code>၊ <code class="docutils literal notranslate"><span class="pre">y</span></code> နှင့် angular <code class="docutils literal notranslate"><span class="pre">z</span></code> components အသုံးပြုသော stamped Twist messages ကို velocity input အဖြစ်ယူသည်။
+အခြား components の values များကို လျစ်လျူရှုသည်။
+chain mode တွင် controller သည် reference interfaces သုံးခု ပေးသည်- linear velocity နှင့် steering angle position။
+အခြားသက်ဆိုင်သော features များမှာ-</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>odometry publishing as Odometry and TF message;</p></li>
-<li><p>input command timeout based on a parameter.</p></li>
+<li><p>Odometry နှင့် TF message အဖြစ် odometry publishing</p></li>
+<li><p>parameter အပေါ်မူတည်သော input command timeout</p></li>
 </ul>
 </div></blockquote>
-<p>Note about odometry calculation:
-In the DiffDRiveController, the velocity is filtered out, but we prefer to return it raw and let the user perform post-processing at will.
-We prefer this way of doing so as filtering introduces delay (which makes it difficult to interpret and compare behavior curves).</p>
+<p>Odometry တွက်ချက်မှုဆိုင်ရာ မှတ်ချက်-
+DiffDRiveController တွင် velocity ကို filter လုပ်သော်လည်း မ filter ထားသော raw values ကို ပြန်ပေးပြီး အသုံးပြုသူက post-processing လုပ်စေခြင်းကို ပိုနှစ်သက်သည်။
+filter လုပ်လျှင် delay ဖြစ်ပေါ်ပြီး behavior curves များကို အဓိပ္ပါယ်ဖော်ထုတ်/နှိုင်းယှဉ်ရန် ခက်ခဲစေသောကြောင့် ဤနည်းကို ပိုရွေးချယ်သည်။</p>
 </section>
 <section id="description-of-controller-s-interfaces">
-<h2>Description of controller’s interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h2>
+<h2>Description of controller's interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h2>
 <section id="references-from-a-preceding-controller">
 <h3>References (from a preceding controller)<a class="headerlink" href="#references-from-a-preceding-controller" title="Link to this heading"></a></h3>
-<p>When controller is in chained mode, it exposes the following references which can be commanded by the preceding controller:</p>
+<p>controller သည် chained mode တွင် ရှိသည့်အခါ ယခင် controller မှ command လုပ်နိုင်သော အောက်ပါ references များကို ထုတ်ဖော်သည်-</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/linear/x/velocity</span></code>, in m/s</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/linear/y/velocity</span></code>, in m/s</p></li>
@@ -178,7 +179,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </section>
 <section id="subscribers">
 <h3>Subscribers<a class="headerlink" href="#subscribers" title="Link to this heading"></a></h3>
-<p>Used when the controller is not in chained mode (<code class="docutils literal notranslate"><span class="pre">in_chained_mode</span> <span class="pre">==</span> <span class="pre">false</span></code>).</p>
+<p>controller သည် chained mode မဟုတ်သည့်အခါ အသုံးပြုသည် (<code class="docutils literal notranslate"><span class="pre">in_chained_mode</span> <span class="pre">==</span> <span class="pre">false</span></code>)။</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/reference</span></code>  [<code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/TwistStamped</span></code>]</p></li>
 </ul>
@@ -194,20 +195,20 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 <section id="services">
 <h3>Services<a class="headerlink" href="#services" title="Link to this heading"></a></h3>
 <dl class="simple">
-<dt>~/set_odometry [control_msgs::srv::SetOdometry]</dt><dd><p>This service can be used to set the current odometry of the robot to desired values.</p>
+<dt>~/set_odometry [control_msgs::srv::SetOdometry]</dt><dd><p>ဤ service ကို အသုံးပြု၍ robot の လက်ရှိ odometry ကို လိုချင်သော values သတ်မှတ်နိုင်သည်။</p>
 </dd>
 </dl>
 </section>
 <section id="parameters">
 <h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters. The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/mecanum_drive_controller/src/mecanum_drive_controller.yaml">definition file located in the src folder</a> contains descriptions for all the parameters used by the controller.</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">src</span></code> ဖိုင်တွဲရှိ parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/mecanum_drive_controller/src/mecanum_drive_controller.yaml">definition file</a> တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။</p>
 <dl>
 <dt>reference_timeout (double)</dt><dd><p>Timeout for controller references after which they will be reset. This is especially useful for controllers that can cause unwanted and dangerous behavior if reference is not reset, e.g., velocity controllers. If value is 0 the reference is reset after each run.</p>
 <p>Default:  0.0</p>
 </dd>
 <dt>front_left_wheel_command_joint_name (string)</dt><dd><p>Name of the joints for commanding front left wheel.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -217,7 +218,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </dd>
 <dt>front_right_wheel_command_joint_name (string)</dt><dd><p>Name of the joints for commanding front right wheel.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -227,7 +228,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </dd>
 <dt>rear_right_wheel_command_joint_name (string)</dt><dd><p>Name of the joints for commanding rear right wheel.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -237,7 +238,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </dd>
 <dt>rear_left_wheel_command_joint_name (string)</dt><dd><p>Name of the joints for commanding rear left wheel.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -247,19 +248,19 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </dd>
 <dt>front_left_wheel_state_joint_name (string)</dt><dd><p>(optional) Specifies a joint name for reading states of front left wheel. This parameter is only relevant when state joints are different then command joint, i.e., when a following controller is used.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>front_right_wheel_state_joint_name (string)</dt><dd><p>(optional) Specifies a joint name for reading states of front right wheel. This parameter is only relevant when state joints are different then command joint, i.e., when a following controller is used.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>rear_right_wheel_state_joint_name (string)</dt><dd><p>(optional) Specifies a joint name for reading states of rear right wheel. This parameter is only relevant when state joints are different then command joint, i.e., when a following controller is used.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>rear_left_wheel_state_joint_name (string)</dt><dd><p>(optional) Specifies a joint name for reading states of rear left wheel. This parameter is only relevant when state joints are different then command joint, i.e., when a following controller is used.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>kinematics.base_frame_offset.x (double)</dt><dd><p>Base frame offset along X axis of base_frame (base_link frame).</p>
 <p>Read only: True</p>
@@ -273,7 +274,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 <p>Read only: True</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>kinematics.wheels_radius (double)</dt><dd><p>Wheel’s radius.</p>
+<dt>kinematics.wheels_radius (double)</dt><dd><p>Wheel's radius.</p>
 <p>Read only: True</p>
 <p>Default:  0.0</p>
 <p>Constraints:</p>
@@ -283,25 +284,25 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </ul>
 </div></blockquote>
 </dd>
-<dt>kinematics.sum_of_robot_center_projection_on_X_Y_axis (double)</dt><dd><p>Wheels geometric param used in mecanum wheels’ IK. lx and ly represent the distance from the robot’s center to the wheels projected on the x and y axis with origin at robots center respectively, sum_of_robot_center_projection_on_X_Y_axis = lx+ly</p>
+<dt>kinematics.sum_of_robot_center_projection_on_X_Y_axis (double)</dt><dd><p>Wheels geometric param used in mecanum wheels' IK. lx and ly represent the distance from the robot's center to the wheels projected on the x and y axis with origin at robots center respectively, sum_of_robot_center_projection_on_X_Y_axis = lx+ly</p>
 <p>Read only: True</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>tf_frame_prefix_enable (bool)</dt><dd><p>Deprecated: this parameter will be removed in a future release. Use ‘tf_frame_prefix’ instead.</p>
+<dt>tf_frame_prefix_enable (bool)</dt><dd><p>Deprecated: this parameter will be removed in a future release. Use 'tf_frame_prefix' instead.</p>
 <p>Read only: True</p>
 <p>Default:  true</p>
 </dd>
-<dt>tf_frame_prefix (string)</dt><dd><p>(optional) Prefix to be appended to the tf frames, will be added to odom_frame_id and base_frame_id before publishing. If the parameter is empty, controller’s namespace will be used.</p>
+<dt>tf_frame_prefix (string)</dt><dd><p>(optional) Prefix to be appended to the tf frames, will be added to odom_frame_id and base_frame_id before publishing. If the parameter is empty, controller's namespace will be used.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>base_frame_id (string)</dt><dd><p>Base frame_id set to value of base_frame_id.</p>
 <p>Read only: True</p>
-<p>Default:  “base_link”</p>
+<p>Default:  &quot;base_link&quot;</p>
 </dd>
 <dt>odom_frame_id (string)</dt><dd><p>Odometry frame_id set to value of odom_frame_id.</p>
 <p>Read only: True</p>
-<p>Default:  “odom”</p>
+<p>Default:  &quot;odom&quot;</p>
 </dd>
 <dt>enable_odom_tf (bool)</dt><dd><p>Publishing to tf is enabled or disabled?</p>
 <p>Default:  true</p>
@@ -519,7 +520,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
 </div></blockquote>
 </dd>
 </dl>
-<p>An example parameter file for this controller can be found in <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/mecanum_drive_controller/test/mecanum_drive_controller_params.yaml">the test directory</a>:</p>
+<p>ဤ controller အတွက် နမူနာ parameter file ကို <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/mecanum_drive_controller/test/mecanum_drive_controller_params.yaml">test directory</a> တွင် ရှာတွေ့နိုင်သည်-</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">/**</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">test_mecanum_drive_controller</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">ros__parameters</span><span class="p">:</span>
@@ -617,7 +618,7 @@ We prefer this way of doing so as filtering introduces delay (which makes it dif
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ဖွဲ့စည်းပုံ &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/zephyr-zenoh-integration/doc/architecture.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/zephyr-zenoh-integration/doc/architecture.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Demos" href="../demos/doc/userdoc.html" />
-    <link rel="prev" title="Supported ROS 2 Distributions" href="supported_distributions.html" /> 
+    <link rel="next" title="Demo များ" href="../demos/doc/userdoc.html" />
+    <link rel="prev" title="ပံ့ပိုးထားသော ROS 2 Distribution များ" href="supported_distributions.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,24 +53,24 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="index.html#packages">Packages</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="index.html#guides-and-examples">Guides and Examples</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
-<li class="toctree-l4"><a class="reference internal" href="supported_distributions.html">Supported ROS 2 Distributions</a></li>
-<li class="toctree-l4 current"><a class="current reference internal" href="#">Architecture</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#no-cdr-architecture">No-CDR architecture</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#cdr-architecture">CDR architecture</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#package-responsibilities">Package responsibilities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="index.html#package">Package များ</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html#id2">လမ်းညွှန်များနှင့် နမူနာများ</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="supported_distributions.html">ပံ့ပိုးထားသော ROS 2 Distribution များ</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">ဖွဲ့စည်းပုံ</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#no-cdr">No-CDR ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#cdr">CDR ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#package">Package တာဝန်များ</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="../demos/doc/userdoc.html">Demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../tests/zenoh_e2e/userdoc.html">Tests</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../demos/doc/userdoc.html">Demo များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tests/zenoh_e2e/userdoc.html">စမ်းသပ်မှုများ</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../docker/doc/userdoc.html">Docker</a></li>
 <li class="toctree-l4"><a class="reference internal" href="benchmarking.html">Benchmarking</a></li>
 </ul>
@@ -80,19 +80,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -109,9 +110,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
+          <li class="breadcrumb-item"><a href="../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
           <li class="breadcrumb-item"><a href="index.html">Zenbedded</a></li>
-      <li class="breadcrumb-item active">Architecture</li>
+      <li class="breadcrumb-item active">ဖွဲ့စည်းပုံ</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/zenbedded/blob/master/doc/architecture.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -125,42 +126,40 @@
 
 
   <section id="architecture">
-<span id="id1"></span><h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
-<p>The integration provides two architecture variants.</p>
-<section id="no-cdr-architecture">
-<h2>No-CDR architecture<a class="headerlink" href="#no-cdr-architecture" title="Link to this heading"></a></h2>
-<a class="reference internal image-reference" href="../../../_images/nocdr_architecture.png"><img alt="No-CDR architecture — uses zenbedded_transport, zenbedded_hardware_interface, and zenbedded_rcl with zero-copy packed binary over Zenoh" class="align-center" src="../../../_images/nocdr_architecture.png" style="width: 500px;" /></a>
-<p>No intermediate serialization. <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code> defines the wire format,
-<code class="docutils literal notranslate"><span class="pre">zenbedded_hardware_interface</span></code> runs on the host, <code class="docutils literal notranslate"><span class="pre">zenbedded_rcl</span></code> runs on
-the MCU — all sharing the same packed struct layout.</p>
+<span id="id1"></span><h1>ဖွဲ့စည်းပုံ<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
+<p>ပေါင်းစည်းမှုတွင် architecture ပုံစံ နှစ်မျိုး ရှိသည်။</p>
+<section id="no-cdr">
+<h2>No-CDR ဖွဲ့စည်းပုံ<a class="headerlink" href="#no-cdr" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../../_images/nocdr_architecture.png"><img alt="No-CDR architecture — Zenoh ပေါ်တွင် zero-copy packed binary အသုံးပြု၍ zenbedded_transport၊ zenbedded_hardware_interface နှင့် zenbedded_rcl ကို အသုံးပြုသည်" class="align-center" src="../../../_images/nocdr_architecture.png" style="width: 500px;" /></a>
+<p>အလယ်အလတ် serialization မရှိပါ။ <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code> သည် wire format ကို သတ်မှတ်သည်။
+<code class="docutils literal notranslate"><span class="pre">zenbedded_hardware_interface</span></code> ကို host တွင် လည်ပတ်စေပြီး
+<code class="docutils literal notranslate"><span class="pre">zenbedded_rcl</span></code> ကို MCU တွင် လည်ပတ်စေသည် — တို့အားလုံးသည် packed struct layout တူညီစွာ မျှဝေသုံးစွဲသည်။</p>
 </section>
-<section id="cdr-architecture">
-<h2>CDR architecture<a class="headerlink" href="#cdr-architecture" title="Link to this heading"></a></h2>
-<a class="reference internal image-reference" href="../../../_images/cdr_architecture.png"><img alt="CDR architecture — uses topic_based_hardware_interface and zenbedded_transport with CDR serialization over Zenoh" class="align-center" src="../../../_images/cdr_architecture.png" style="width: 200px;" /></a>
-<p>Uses standard CDR serialization. <code class="docutils literal notranslate"><span class="pre">topic_based_hardware_interface</span></code> on the host
-communicates with <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code> on the MCU over Zenoh topics.</p>
+<section id="cdr">
+<h2>CDR ဖွဲ့စည်းပုံ<a class="headerlink" href="#cdr" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../../_images/cdr_architecture.png"><img alt="CDR architecture — Zenoh ပေါ်တွင် CDR serialization ဖြင့် topic_based_hardware_interface နှင့် zenbedded_transport ကို အသုံးပြုသည်" class="align-center" src="../../../_images/cdr_architecture.png" style="width: 200px;" /></a>
+<p>စံ CDR serialization ကို အသုံးပြုသည်။ Host ရှိ <code class="docutils literal notranslate"><span class="pre">topic_based_hardware_interface</span></code> သည်
+Zenoh topic များမှတစ်ဆင့် MCU ရှိ <code class="docutils literal notranslate"><span class="pre">zenbedded_transport</span></code> နှင့် ဆက်သွယ်သည်။</p>
 </section>
-<section id="package-responsibilities">
-<h2>Package responsibilities<a class="headerlink" href="#package-responsibilities" title="Link to this heading"></a></h2>
+<section id="package">
+<h2>Package တာဝန်များ<a class="headerlink" href="#package" title="Link to this heading"></a></h2>
 <dl class="simple">
-<dt>zenbedded_hardware_interface <strong>[stable]</strong></dt><dd><p>A <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> that connects to remote MCUs over
-Zenoh. It reads sensor state from a Zenoh subscriber and writes joint
-commands to a Zenoh publisher. Configuration (endpoint, topics, interface
-schema) is done via ROS 2 parameters. Uses <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeBuffer</span></code>
-for lock-free state access.</p>
+<dt>zenbedded_hardware_interface <strong>[stable]</strong></dt><dd><p>Zenoh မှတစ်ဆင့် remote MCU များသို့ ချိတ်ဆက်သော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> ဖြစ်သည်။
+Zenoh subscriber မှ sensor state ကို ဖတ်ပြီး joint command ကို Zenoh publisher သို့ ရေးသည်။
+Configuration (endpoint, topic, interface schema) ကို ROS 2 parameter များဖြင့် လုပ်ဆောင်သည်။
+Lock-free state access အတွက် <code class="docutils literal notranslate"><span class="pre">realtime_tools::RealtimeBuffer</span></code> ကို အသုံးပြုသည်။</p>
 </dd>
-<dt>zenbedded_transport</dt><dd><p>A Zephyr module providing the shared wire format between the MCU and the ROS 2 host.
-It implements MicroCDR-style <code class="docutils literal notranslate"><span class="pre">JointState</span></code> and <code class="docutils literal notranslate"><span class="pre">JointCommand</span></code> serialization for Tier 1,
-and includes the schema-coupled payload generator for Tier 2.</p>
+<dt>zenbedded_transport</dt><dd><p>MCU နှင့် ROS 2 host အကြား မျှဝေသုံးစွဲသော wire format ကို ပေးသော Zephyr module ဖြစ်သည်။
+Tier 1 အတွက် MicroCDR ပုံစံ <code class="docutils literal notranslate"><span class="pre">JointState</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">JointCommand</span></code> serialization ကို ထည့်သွင်းထားပြီး
+Tier 2 အတွက် schema-နှင့် ချိတ်ထားသော payload generator ပါဝင်သည်။</p>
 </dd>
-<dt>zenbedded_rcl <strong>[WIP]</strong></dt><dd><p>An embedded client library for Zephyr RTOS that provides a high-level,
-ROS-like API for hardware components running on the MCU. The
-<code class="docutils literal notranslate"><span class="pre">ZenbeddedClient</span></code> (double-buffered state/command buffers with
-ABA-prevention versioning, Zenoh publish/subscribe, optional control
-thread) is implemented and ready for use. A <code class="docutils literal notranslate"><span class="pre">HardwareComponent</span></code> base
-class (lifecycle-managed sensor/actuator) and <code class="docutils literal notranslate"><span class="pre">ComponentManager</span></code> are
-planned but not yet implemented. Communicates directly with the host over
-Zenoh without any intermediate agent.</p>
+<dt>zenbedded_rcl <strong>[WIP]</strong></dt><dd><p>MCU တွင် လည်ပတ်သော hardware component များအတွက် အဆင့်မြင့် ROS-like API ပေးသော
+Zephyr RTOS embedded client library ဖြစ်သည်။ ABA-prevention versioning ပါသော
+double-buffered state/command buffer၊ Zenoh publish/subscribe နှင့် ရွေးချယ်နိုင်သော
+control thread ပါရှိသော <code class="docutils literal notranslate"><span class="pre">ZenbeddedClient</span></code> ကို အသုံးပြုနိုင်အောင် ထည့်သွင်းထားပြီး ဖြစ်သည်။
+Lifecycle အရ စီမံသော sensor/actuator နှင့် <code class="docutils literal notranslate"><span class="pre">HardwareComponent</span></code> base class
+နှင့် <code class="docutils literal notranslate"><span class="pre">ComponentManager</span></code> ကို စီစဉ်ထားသော်လည်း မပြီးသေးပါ။
+အလယ်အလတ် agent မလိုဘဲ Zenoh မှတဆင့် host နှင့် တိုက်ရိုက်ဆက်သွယ်သည်။</p>
 </dd>
 </dl>
 </section>
@@ -171,14 +170,14 @@ Zenoh without any intermediate agent.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="supported_distributions.html" class="btn btn-neutral float-left" title="Supported ROS 2 Distributions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../demos/doc/userdoc.html" class="btn btn-neutral float-right" title="Demos" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="supported_distributions.html" class="btn btn-neutral float-left" title="ပံ့ပိုးထားသော ROS 2 Distribution များ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../demos/doc/userdoc.html" class="btn btn-neutral float-right" title="Demo များ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 7: Full tutorial with a 6DOF robot &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control_demos/example_7/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control_demos/example_7/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Example 8: Industrial Robots with an exposed transmission interface" href="../../example_8/doc/userdoc.html" />
-    <link rel="prev" title="Example 6: Modular Robots with separate communication to each actuator" href="../../example_6/doc/userdoc.html" /> 
+    <link rel="next" title="ဥပမာ ၈: transmission interface ထုတ်ဖော်ထားသော စက်မှုစက်ရုပ်များ" href="../../example_8/doc/userdoc.html" />
+    <link rel="prev" title="ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော Modular စက်ရုပ်များ" href="../../example_6/doc/userdoc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,71 +53,72 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">Demos</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#what-you-can-find-in-this-repository">What you can find in this repository</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#goals">Goals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#examples-overview">Examples Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#quick-hints">Quick Hints</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#examples">Examples</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">Example 1: RRBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">Example 2: DiffBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">Example 3: RRBot with multiple interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">Example 4: Industrial robot with integrated sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">Example 5: Industrial robots with externally connected sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">Example 6: Modular robots with separate communication to each actuator</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Example 7: Full tutorial with a 6DOF robot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#ros2-control-overview">ros2_control overview</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#writing-a-urdf">Writing a URDF</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#geometry">Geometry</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#urdf-file">URDF file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">သရုပ်ပြများ</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#repository">ဤ repository တွင် တွေ့နိုင်သောအရာများ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id2">ပန်းတိုင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id3">ဥပမာများ အနှစ်ချုပ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#ros2-control-demos-install">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id6">အမြန်အကြံပြုချက်များ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#id7">ဥပမာများ</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">ဥပမာ ၁: RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">ဥပမာ ၂: DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">ဥပမာ ၃: interface များစွာပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော modular စက်ရုပ်</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ros2-control">ros2_control အနှစ်ချုပ်</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#urdf">URDF ရေးသားခြင်း</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id1">ဂျီဩမေတြီ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id2">URDF ဖိုင်</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="#writing-a-hardware-interface">Writing a hardware interface</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#plugin-description-file-hardware">Plugin description file (hardware)</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#cmake-library-hardware">CMake library (hardware)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#hardware-interface">Hardware interface ရေးသားခြင်း</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#plugin-hardware">Plugin ဖော်ပြချက်ဖိုင် (hardware)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#cmake-library">ဟာ့ဒ်ဝဲအတွက် CMake library</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="#writing-a-controller">Writing a controller</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#plugin-description-file-controller">Plugin description file (controller)</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#cmake-library-controller">CMake library (controller)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#controller">Controller ရေးသားခြင်း</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#plugin-controller">Plugin ဖော်ပြချက်ဖိုင် (controller)</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#controller-cmake-library">Controller အတွက် CMake library</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="#launching-the-example">Launching the example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#launch">ဥပမာကို launch လုပ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">Example 8: Using transmissions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">Example 9: Gazebo</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">Example 10: Industrial robot with GPIO interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">Example 11: CarlikeBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">Example 12: Controller chaining</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">Example 13: Multiple robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">Example 14: Modular robots with actuators not providing states</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">Example 15: Using multiple controller managers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">Example 16: DiffBot with chained controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">Example 17: RRBot with Hardware Component that publishes diagnostics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">Example 18: Open Duck Mini in MuJoCo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">ဥပမာ ၈: transmission အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">ဥပမာ ၉: Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">ဥပမာ ၁၀: GPIO interface ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">ဥပမာ ၁၁: CarlikeBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">ဥပမာ ၁၂: Controller chaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">ဥပမာ ၁၃: စက်ရုပ်များစွာ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">ဥပမာ ၁၄: state မပေးသော actuator ပါသော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">ဥပမာ ၁၅: controller manager များစွာ အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">ဥပမာ ၁၆: chain ချထားသော controller ပါသော DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">ဥပမာ ၁၇: diagnostics ထုတ်ပြန်သော Hardware Component ပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">ဥပမာ ၁၈: MuJoCo တွင် Open Duck Mini</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -134,8 +135,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../doc/index.html">Demos</a></li>
-      <li class="breadcrumb-item active">Example 7: Full tutorial with a 6DOF robot</li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">သရုပ်ပြများ</a></li>
+      <li class="breadcrumb-item active">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_7/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -148,76 +149,76 @@
              
 
 
-  <section id="example-7-full-tutorial-with-a-6dof-robot">
-<span id="ros2-control-demos-example-7-userdoc"></span><h1>Example 7: Full tutorial with a 6DOF robot<a class="headerlink" href="#example-7-full-tutorial-with-a-6dof-robot" title="Link to this heading"></a></h1>
-<p>ros2_control is a realtime control framework designed for general robotics applications. Standard c++ interfaces exist for interacting with hardware and querying user defined controller commands. These interfaces enhance code modularity and robot agnostic design. Application specific details, e.g. what controller to use, how many joints a robot has and their kinematic structure, are specified via YAML parameter configuration files and a Universal Robot Description File (URDF). Finally, the ros2_control framework is deployed via ROS 2 launch a file.</p>
-<p>This tutorial will address each component of ros2_control in detail, namely:</p>
+  <section id="dof">
+<span id="ros2-control-demos-example-7-userdoc"></span><h1>ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း<a class="headerlink" href="#dof" title="Link to this heading"></a></h1>
+<p>ros2_control သည် အထွေထွေ robotics application များအတွက် စီစဉ်ထားသော realtime control framework ဖြစ်သည်။ Hardware နှင့် ဆက်သွယ်ခြင်းနှင့် အသုံးပြုသူသတ်မှတ် controller command များကို မေးမြန်းခြင်းအတွက် စံ c++ interface များ ရှိသည်။ ၎င်း interface များသည် code modularity နှင့် စက်ရုပ်ပေါ်မူတည်မနေသော design ကို မြှင့်တင်သည်။ controller မည်သည့်အမျိုးအစားအသုံးပြုမည်၊ စက်ရုပ်တွင် joint မည်မျှရှိမည်နှင့် ၎င်းတို့၏ kinematic structure စသည့် application-specific အသေးစိတ်များကို YAML parameter configuration ဖိုင်နှင့် Universal Robot Description File (URDF) ဖြင့် သတ်မှတ်သည်။ နောက်ဆုံးတွင် ros2_control framework ကို ROS 2 launch ဖိုင်မှတဆင့် ဖြန့်ကျက်သည်။</p>
+<p>ဤသင်တန်းတွင် ros2_control အစိတ်အပိုင်းတစ်ခုစီကို အသေးစိတ် ဖော်ပြမည်-</p>
 <ol class="arabic simple">
-<li><p>ros2_control overview</p></li>
-<li><p>Writing a URDF</p></li>
-<li><p>Writing a hardware interface</p></li>
-<li><p>Writing a controller</p></li>
+<li><p>ros2_control အနှစ်ချုပ်</p></li>
+<li><p>URDF ရေးသားခြင်း</p></li>
+<li><p>hardware interface ရေးသားခြင်း</p></li>
+<li><p>controller ရေးသားခြင်း</p></li>
 </ol>
-<section id="ros2-control-overview">
-<h2>ros2_control overview<a class="headerlink" href="#ros2-control-overview" title="Link to this heading"></a></h2>
-<p>ros2_control introduces <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> to abstract hardware interfacing. The <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> are read only data handles that generally represent sensors readings, e.g. joint encoder. The <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> are read and write data handles that hardware commands, like setting a joint velocity reference. The <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> are exclusively accessed, meaning if a controller has “claimed” an interface, it cannot be used by any other controller until it is released. Both interface types are uniquely designated with a name and type. The names and types for all available state and command interfaces are specified in a YAML configuration file and a URDF file.</p>
-<p>ros2_control provides the <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> and <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> classes for robot agnostic control. During initialization, controllers request <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> required for operation through the <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code>. On the other hand, hardware drivers offer <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> via the <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code>. ros2_control ensure all requested interfaces are available before starting the controllers. The interface pattern allows vendors to write hardware specific drivers that are loaded at runtime.</p>
-<p>The main program is a realtime read, update, write loop. During the  read call, hardware drivers that conform to <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> update their offered <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> with the newest values received from the hardware. During the update call, controllers calculate commands from the updated <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> and writes them into its <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code>. Finally, during to write call, the hardware drivers read values from the <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> and sends them to the hardware. The <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> runs the main loop in a realtime thread. The <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> runs a second non-realtime thread to interact with ROS publishers, subscribers, and services.</p>
+<section id="ros2-control">
+<h2>ros2_control အနှစ်ချုပ်<a class="headerlink" href="#ros2-control" title="Link to this heading"></a></h2>
+<p>ros2_control က hardware interfacing ကို abstraction လုပ်ရန် <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> ကို မိတ်ဆက်သည်။ <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> သည် joint encoder ကဲ့သို့ sensor reading ကို ကိုယ်စားပြုသော read-only data handle များဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">command_interface</span></code> များသည် joint velocity reference သတ်မှတ်ခြင်းကဲ့သို့ hardware command ပေးသော read/write data handle များဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> ကို တစ်ခုတည်းပိုင်သည်—controller တစ်ခုက interface ကို &quot;claim&quot; လုပ်ပါက release မလုပ်မချင်း အခြား controller က အသုံးမပြုနိုင်ပါ။ Interface နှစ်မျိုးလုံးကို name နှင့် type ဖြင့် သီးခြားသတ်မှတ်သည်။ ရရှိနိုင်သော state နှင့် command interface အားလုံး၏ name/type ကို YAML configuration ဖိုင်နှင့် URDF ဖိုင်တွင် သတ်မှတ်သည်။</p>
+<p>ros2_control က စက်ရုပ်ပေါ်မူတည်မနေသော ထိန်းချုပ်မှုအတွက် <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> class များကို ပေးသည်။ initialization ကာလတွင် controller များက လိုအပ်သော <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> ကို <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> မှတဆင့် တောင်းဆိုသည်။ hardware driver များက <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> မှတဆင့် ၎င်းတို့ကို ပေးသည်။ ros2_control က controller မစမီ တောင်းဆိုထားသော interface အားလုံး ရရှိနိုင်ကြောင်း သေချာစေသည်။ ဤ interface ပုံစံက vendor များကို runtime တွင် ဖွင့်တင်နိုင်သော hardware-specific driver များ ရေးသားခွင့်ပေးသည်။</p>
+<p>အဓိက program က realtime read, update, write loop ဖြစ်သည်။ read call ကာလတွင် <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> ကိုလိုက်နာသော hardware driver များက hardware မှရသော နောက်ဆုံးတန်ဖိုးများဖြင့် ၎င်းတို့၏ <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> ကို update လုပ်သည်။ update call တွင် controller များက update လုပ်ထားသော <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> မှ command တွက်ချက်ပြီး ၎င်းတို့၏ <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> သို့ ရေးသည်။ နောက်ဆုံး write call တွင် hardware driver များက <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> မှ တန်ဖိုးဖတ်ပြီး hardware သို့ ပို့သည်။ <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> က အဓိက loop ကို realtime thread တွင် လုပ်ဆောင်ပြီး ROS publisher၊ subscriber၊ service များနှင့် ဆက်သွယ်ရန် ဒုတိယ non-realtime thread လည်း လုပ်ဆောင်သည်။</p>
 </section>
-<section id="writing-a-urdf">
-<h2>Writing a URDF<a class="headerlink" href="#writing-a-urdf" title="Link to this heading"></a></h2>
-<p>The URDF file is a standard XML based file used to describe characteristic of a robot. It can represent any robot with a tree structure, except those with cycles. Each link must have only one parent. For ros2_control, there are three primary tags: <code class="docutils literal notranslate"><span class="pre">link</span></code>, <code class="docutils literal notranslate"><span class="pre">joint</span></code>, and <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>. The <code class="docutils literal notranslate"><span class="pre">joint</span></code> tag define the robot’s kinematic structure, while the <code class="docutils literal notranslate"><span class="pre">link</span></code> tag defines the dynamic properties and 3D geometry. The <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> defines the hardware and controller configuration.</p>
-<section id="geometry">
-<h3>Geometry<a class="headerlink" href="#geometry" title="Link to this heading"></a></h3>
-<p>Most commercial robots already have <code class="docutils literal notranslate"><span class="pre">robot_description</span></code> packages defined, see the <a class="reference external" href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Description">Universal Robots</a> for an example. However, this tutorial will go through the details of creating one from scratch.</p>
-<p>First, we need a 3D model of our robot. For illustration, a generic 6 DOF robot manipulator will be used.</p>
-<figure class="align-center" id="id1">
+<section id="urdf">
+<h2>URDF ရေးသားခြင်း<a class="headerlink" href="#urdf" title="Link to this heading"></a></h2>
+<p>URDF ဖိုင်သည် စက်ရုပ်၏ လက္ခဏာများကို ဖော်ပြရန် အသုံးပြုသော စံ XML-based ဖိုင်ဖြစ်သည်။ cycle မရှိသော tree structure ဖြင့် မည်သည့်စက်ရုပ်မဆို ဖော်ပြနိုင်သည်။ Link တစ်ခုစီတွင် parent တစ်ခုသာ ရှိရမည်။ ros2_control အတွက် အဓိက tag သုံးမျိုးမှာ <code class="docutils literal notranslate"><span class="pre">link</span></code>၊ <code class="docutils literal notranslate"><span class="pre">joint</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> ဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">joint</span></code> tag က စက်ရုပ်၏ kinematic structure ကို၊ <code class="docutils literal notranslate"><span class="pre">link</span></code> tag က dynamic properties နှင့် 3D geometry ကို၊ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> က hardware နှင့် controller configuration ကို သတ်မှတ်သည်။</p>
+<section id="id1">
+<h3>ဂျီဩမေတြီ<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>စီးပွားဖြစ်စက်ရုပ်များတွင် <code class="docutils literal notranslate"><span class="pre">robot_description</span></code> package များ ရှိပြီးသား ဖြစ်သည်။ ဥပမာ <a class="reference external" href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Description">Universal Robots</a> ကို ကြည့်ပါ။ သို့သော် ဤသင်တန်းတွင် ဘာမှမရှိဘဲ တစ်ခုတည်ဆောက်နည်းကို အသေးစိတ်ဖော်ပြမည်။</p>
+<p>ဦးစွာ စက်ရုပ်၏ 3D model လိုအပ်သည်။ ရှင်းပြရန်အတွက် ယေဘုယျ 6 DOF စက်ရုပ် manipulator ကို အသုံးပြုမည်။</p>
+<figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../../../../_images/robot.png"><img alt="r6bot" src="../../../../_images/robot.png" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text">a generic 6 DOF robot manipulator</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">ယေဘုယျ 6 DOF စက်ရုပ် manipulator</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>The robot’s 6 links each need to be processed and exported to their own <code class="docutils literal notranslate"><span class="pre">.stl</span></code> and <code class="docutils literal notranslate"><span class="pre">.dae</span></code> files. Generally, the <code class="docutils literal notranslate"><span class="pre">.stl</span></code> 3D model files are coarse meshes used for fast collision checking, while the <code class="docutils literal notranslate"><span class="pre">.dae</span></code> files are used for visualization purposed only. We will use the same mesh in our case for simplicity.</p>
-<p>By convention, each <code class="docutils literal notranslate"><span class="pre">.stl</span></code> file expresses the position its vertices in its own reference frame. Hence, we need to specify the linear transformation (rotation and translation) between each link to define the robot’s full geometry. The 3D model for each link should be adjusted such that the proximal joint axis (the axis that connects the link to its parent) is in the z-axis direction. The 3D model’s origin should also be adjusted such that the bottom face of the mesh is co-planer with the xy-plane. The following mesh illustrates this configuration.</p>
-<figure class="align-center" id="id2">
+<p>စက်ရုပ်၏ link ၆ ခုစလုံးကို ပြုပြင်ပြီး ကိုယ်ပိုင် <code class="docutils literal notranslate"><span class="pre">.stl</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">.dae</span></code> ဖိုင်များအဖြစ် ထုတ်ရမည်။ ယေဘုယျအားဖြင့် <code class="docutils literal notranslate"><span class="pre">.stl</span></code> 3D model mesh များသည် မြန်ဆန်သော collision checking အတွက် coarse mesh ဖြစ်ပြီး <code class="docutils literal notranslate"><span class="pre">.dae</span></code> ဖိုင်များသည် visualization အတွက်သာ ဖြစ်သည်။ ရိုးရှင်းစေရန် မတူညီသော mesh မယူမည်။</p>
+<p>လမ်းညွှန်အတိုင်း <code class="docutils literal notranslate"><span class="pre">.stl</span></code> ဖိုင်တစ်ခုစီသည် vertex များ၏နေရာကို ကိုယ်ပိုင် reference frame တွင် ဖော်ပြသည်။ စက်ရုပ် geometry အပြည့်အစုံသတ်မှတ်ရန် link တစ်ခုနှင့်တစ်ခုအကြား linear transformation (rotation နှင့် translation) ကို ဖော်ပြရမည်။ Link တစ်ခုစီ၏ 3D model တွင် parent link သို့ချိတ်သော proximal joint axis ကို z-axis ဘက်သို့ စီစဉ်ရမည်။ 3D model origin ကို mesh ၏ အောက်မျက်နှာပြင် xy-plane အပေါ်တွင် ရှိစေရန် ချိန်ရမည်။ အောက်ပါ mesh က အဆိုပါ configuration ကို ပြသည်။</p>
+<figure class="align-center" id="id4">
 <a class="reference internal image-reference" href="../../../../_images/link_1.png"><img alt="link_1" src="../../../../_images/link_1.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-text">Link 1</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+<p><span class="caption-text">Link 1</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<figure class="align-center" id="id3">
+<figure class="align-center" id="id5">
 <a class="reference internal image-reference" href="../../../../_images/link_2_aligned.png"><img alt="link_2_aligned" src="../../../../_images/link_2_aligned.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-text">Link 2 aligned</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+<p><span class="caption-text">Link 2 ကို အညှိလုပ်ထားသည်</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>Each mesh should be exported to its own file after processing them. <a class="reference external" href="https://www.blender.org/">Blender</a> is an open source 3D modeling software, which can import/export <code class="docutils literal notranslate"><span class="pre">.stl</span></code> and <code class="docutils literal notranslate"><span class="pre">.dae</span></code> files and manipulate their vertices. Blender was used to process the robot model in this tutorial.</p>
-<p>We can finally calculate the transforms between the robot’s joints and begin writing the URDF. First, apply a negative 90 degree roll to link 2 in its frame.</p>
-<figure class="align-center" id="id4">
+<p>mesh တစ်ခုစီကို ပြုပြင်ပြီးနောက် ကိုယ်ပိုင်ဖိုင်အဖြစ် export လုပ်ရမည်။ <a class="reference external" href="https://www.blender.org/">Blender</a> သည် <code class="docutils literal notranslate"><span class="pre">.stl</span></code>၊ <code class="docutils literal notranslate"><span class="pre">.dae</span></code> ဖိုင်များ import/export လုပ်၍ vertex များ ပြင်ဆင်နိုင်သော open-source 3D modeling software ဖြစ်သည်။ ဤသင်တန်းတွင် Blender ဖြင့် စက်ရုပ် model ပြုလုပ်ထားသည်။</p>
+<p>ယခု စက်ရုပ် joint များအကြား transform တွက်ချက်၍ URDF ရေးသားနိုင်သည်။ ဦးစွာ link 2 frame တွင် -90 degree roll ပေးပါ။</p>
+<figure class="align-center" id="id6">
 <a class="reference internal image-reference" href="../../../../_images/link_2_roll.png"><img alt="link_2_roll" src="../../../../_images/link_2_roll.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-text">Link 2 with -90 degree roll</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+<p><span class="caption-text">-90 degree roll ပါသော Link 2</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>To keep the example simple, we will not apply a pitch now. Then, we apply a positive 90 degree yaw.</p>
-<figure class="align-center" id="id5">
+<p>ဥပမာကို ရိုးရှင်းစေရန် pitch မထည့်သေးပါ။ ထို့နောက် +90 degree yaw ပေးပါ။</p>
+<figure class="align-center" id="id7">
 <a class="reference internal image-reference" href="../../../../_images/link_2_roll_yaw.png"><img alt="link_2_roll_yaw" src="../../../../_images/link_2_roll_yaw.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-text">Link 2 with -90 degree roll and 90 degree yaw</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+<p><span class="caption-text">-90 degree roll နှင့် 90 degree yaw ပါသော Link 2</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>Finally, we apply a translation of -0.1 meters in the x-axis and 0.18 meters in the z-axis between the link 2 and link 1 frame. The final result is shown below.</p>
-<figure class="align-center" id="id6">
+<p>နောက်ဆုံး link 2 နှင့် link 1 frame အကြား x-axis တွင် -0.1 meter၊ z-axis တွင် 0.18 meter translation ပေးပါ။ ရလဒ်ကို အောက်တွင် ပြထားသည်။</p>
+<figure class="align-center" id="id8">
 <a class="reference internal image-reference" href="../../../../_images/link_2_roll_yaw_trans.png"><img alt="link_2_roll_yaw_trans" src="../../../../_images/link_2_roll_yaw_trans.png" style="width: 400px;" /></a>
 <figcaption>
-<p><span class="caption-text">Link 2 with -90 degree roll, 90 degree yaw, and translation</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+<p><span class="caption-text">-90 degree roll၊ 90 degree yaw နှင့် translation ပါသော Link 2</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
 </figcaption>
 </figure>
-<p>The described process is then repeated for all links.</p>
+<p>ဖော်ပြထားသောလုပ်ငန်းစဉ်ကို link အားလုံးအတွက် ထပ်လုပ်သည်။</p>
 </section>
-<section id="urdf-file">
-<h3>URDF file<a class="headerlink" href="#urdf-file" title="Link to this heading"></a></h3>
-<p>The URDF file is generally formatted according to the following template.</p>
+<section id="id2">
+<h3>URDF ဖိုင်<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>URDF ဖိုင်ကို ယေဘုယျအားဖြင့် အောက်ပါပုံစံအတိုင်း ဖွဲ့စည်းသည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;robot</span><span class="w"> </span><span class="na">name=</span><span class="s">"robot_6_dof"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="cm">&lt;!-- create link fixed to the "world" --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;link</span><span class="w"> </span><span class="na">name=</span><span class="s">"base_link"</span><span class="nt">&gt;</span>
@@ -281,41 +282,41 @@
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">robot</span></code> tag encloses all contents of the URDF file. It has a name attribute which must be specified.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">link</span></code> tag defines the robot’s geometry and inertia properties. It has a name attribute which will be referred to by the <code class="docutils literal notranslate"><span class="pre">joint</span></code> tags.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">visual</span></code> tag specifies the rotation and translation of the visual mesh. If the meshes were process as described previously, then the <code class="docutils literal notranslate"><span class="pre">origin</span></code> tag can be left at all zeros.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">geometry</span></code> and <code class="docutils literal notranslate"><span class="pre">mesh</span></code> tags specify the location of the 3D mesh file relative to a specified ROS 2 package.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">collision</span></code> tag is equivalent to the <code class="docutils literal notranslate"><span class="pre">visual</span></code> tag, except the specified mesh is used for collision checking in some applications.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">inertial</span></code> tag specifies mass and inertia for the link. The origin tag specifies the link’s center of mass. These values are used to calculate forward and inverse dynamics. Since our application does not use dynamics, uniform arbitrary values are used.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">additional</span> <span class="pre">links</span> <span class="pre">...</span> <span class="pre">--&gt;</span></code> comments indicates that many consecutive <code class="docutils literal notranslate"><span class="pre">link</span></code> tags will be defined, one for each link.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">name=&quot;world&quot;/&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">name=&quot;tool0&quot;/&gt;</span></code> elements are not required. However, it is convention to set the link at the tip of the robot to  tool0 and to define the robot’s base link relative to a world frame.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">joint</span></code> tag specifies the kinematic structure of the robot. It has two required attributes: name and type. The type specifies the viable motion between the two connected links. The subsequent <code class="docutils literal notranslate"><span class="pre">parent</span></code> and <code class="docutils literal notranslate"><span class="pre">child</span></code> links specify which two links are joined by the joint.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">axis</span></code> tag species the joint’s degree of freedom. If the meshes were process as described previously, then the axis value is always <code class="docutils literal notranslate"><span class="pre">&quot;0</span> <span class="pre">0</span> <span class="pre">1&quot;</span></code>.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">limits</span></code> tag specifies kinematic and dynamics limits for the joint.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag specifies hardware configuration of the  robot. More specifically, the available state and command interfaces. The tag has two required attributes: name and type. Additional elements, such as sensors, are also included in this tag.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">hardware</span></code> and <code class="docutils literal notranslate"><span class="pre">plugin</span></code> tags instruct the ros2_control framework to dynamically load a hardware driver conforming to <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> as a plugin. The plugin is specified as <code class="docutils literal notranslate"><span class="pre">&lt;{Name_Space}/{Class_Name}</span></code>.</p></li>
-<li><p>Finally, the <code class="docutils literal notranslate"><span class="pre">joint</span></code> tag specifies the state and command interfaces that the loaded plugins will offer. The joint is specified with the name attribute. The <code class="docutils literal notranslate"><span class="pre">command_interface</span></code> and <code class="docutils literal notranslate"><span class="pre">state_interface</span></code> tags specify the interface type, usually position, velocity, acceleration, or effort.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">robot</span></code> tag က URDF ဖိုင်၏ အကြောင်းအရာအားလုံးကို ဖော်ထားသည်။ မဖြစ်မနေ သတ်မှတ်ရသော name attribute ရှိသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">link</span></code> tag က စက်ရုပ်၏ geometry နှင့် inertia property များကို သတ်မှတ်သည်။ <code class="docutils literal notranslate"><span class="pre">joint</span></code> tag များက ရည်ညွှန်းမည့် name attribute ရှိသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">visual</span></code> tag က visual mesh ရှိ rotation နှင့် translation ကို သတ်မှတ်သည်။ အထက်တွင်ဖော်ပြသည့်အတိုင်း ပြုပြင်ထားပါက <code class="docutils literal notranslate"><span class="pre">origin</span></code> tag ကို zeros အဖြစ် ချန်ထားနိုင်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">geometry</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">mesh</span></code> tag များက သတ်မှတ်ထားသော ROS 2 package နှင့်ဆိုင်ရာ 3D mesh ဖိုင်နေရာကို ဖော်ပြသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">collision</span></code> tag က <code class="docutils literal notranslate"><span class="pre">visual</span></code> tag နှင့် အလားတူသော်လည်း အချို့ application တွင် collision checking အတွက် mesh ကို အသုံးပြုသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inertial</span></code> tag က link ရှိ mass နှင့် inertia ကို သတ်မှတ်သည်။ origin tag က link၏ center of mass ကို ဖော်ပြသည်။ forward/inverse dynamics တွက်ရန် အသုံးပြုသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;!--</span> <span class="pre">additional</span> <span class="pre">links</span> <span class="pre">...</span> <span class="pre">--&gt;</span></code> comment က link တစ်ခုစီအတွက် ဆက်တိုက် <code class="docutils literal notranslate"><span class="pre">link</span></code> tag များ အများအပြားသတ်မှတ်မည်ကို ဖော်ပြသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">name=&quot;world&quot;/&gt;</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">&lt;link</span> <span class="pre">name=&quot;tool0&quot;/&gt;</span></code> element များ မလိုအပ်ပါ။ သို့သော် စက်ရုပ်အစွန်းရှိ link ကို tool0 အဖြစ် သတ်မှတ်ပြီး base link ကို world frame နှင့် ယှဉ်သတ်မှတ်ခြင်းက လမ်းညွှန်ပုံစံ ဖြစ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">joint</span></code> tag က စက်ရုပ်၏ kinematic structure ကို သတ်မှတ်သည်။ name နှင့် type ဟူသော လိုအပ် attribute နှစ်ခုရှိသည်။ type က link နှစ်ခုအကြား လုပ်နိုင်သော လှုပ်ရှားမှုကို သတ်မှတ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">axis</span></code> tag က joint၏ degree of freedom ကို ဖော်ပြသည်။ mesh ပြုပြင်ထားပြီးပါက axis တန်ဖိုးသည် အမြဲ <code class="docutils literal notranslate"><span class="pre">&quot;0</span> <span class="pre">0</span> <span class="pre">1&quot;</span></code> ဖြစ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">limits</span></code> tag က joint ရှိ kinematic/dynamic limit များကို သတ်မှတ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag က စက်ရုပ်၏ hardware configuration ကို ဖော်ပြသည်။ အထူးသဖြင့် ရရှိနိုင်သော state နှင့် command interface များကို ဖော်ပြသည်။ name၊ type လိုအပ် attribute နှစ်ခုရှိသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hardware</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">plugin</span></code> tag များက ros2_control framework ကို <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> လိုက်နာသော hardware driver ကို plugin အဖြစ် dynamic ဖွင့်တင်ရန် ညွှန်သည်။</p></li>
+<li><p>နောက်ဆုံးတွင် <code class="docutils literal notranslate"><span class="pre">joint</span></code> tag က ဖွင့်တင်ထားသော plugin များပေးမည့် state/command interface ကို သတ်မှတ်သည်။ name attribute ဖြင့် joint ကို သတ်မှတ်ပြီး interface type ကို position၊ velocity၊ acceleration သို့မဟုတ် effort အဖြစ် ဖော်ပြသည်။</p></li>
 </ul>
-<p>To simplify the URDF file, <code class="docutils literal notranslate"><span class="pre">xacro</span></code> is used to define macros, see <a class="reference external" href="https://docs.ros.org/en/lyrical/Tutorials/Intermediate/URDF/Using-Xacro-to-Clean-Up-a-URDF-File.html">this tutorial</a>. The complete xacro file for the robot in this tutorial is available <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/description/urdf/r6bot.urdf.xacro">here</a>. To verify the kinematic chain, the tool <code class="docutils literal notranslate"><span class="pre">urdf_to_graphviz</span></code> can be used after the URDF is generated by <code class="docutils literal notranslate"><span class="pre">xacro</span></code>. Running</p>
+<p>URDF ဖိုင်ကို ရိုးရှင်းစေရန် macro သတ်မှတ်ရန် <code class="docutils literal notranslate"><span class="pre">xacro</span></code> ကို အသုံးပြုသည်။ <a class="reference external" href="https://docs.ros.org/en/rolling/Tutorials/Intermediate/URDF/Using-Xacro-to-Clean-Up-a-URDF-File.html">ဤသင်တန်း</a> ကို ကြည့်ပါ။ ဤသင်တန်းစက်ရုပ်အတွက် xacro ဖိုင်အပြည့်အစုံကို <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/description/urdf/r6bot.urdf.xacro">ဤနေရာ</a> တွင် ရနိုင်သည်။ URDF ကို <code class="docutils literal notranslate"><span class="pre">xacro</span></code> ဖြင့် generate ပြီးနောက် kinematic chain အတည်ပြုရန် <code class="docutils literal notranslate"><span class="pre">urdf_to_graphviz</span></code> tool ကို အသုံးပြုနိုင်သည်။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xacro<span class="w"> </span>description/urdf/r6bot.urdf.xacro<span class="w"> </span>&gt;<span class="w"> </span>r6bot.urdf
 urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 </pre></div>
 </div>
-<p>generates <code class="docutils literal notranslate"><span class="pre">r6bot.pdf</span></code>, showing the kinematic chain of the robot.</p>
+<p>၎င်းသည် စက်ရုပ်၏ kinematic chain ပြသသော <code class="docutils literal notranslate"><span class="pre">r6bot.pdf</span></code> ကို ဖန်တီးမည်။</p>
 </section>
 </section>
-<section id="writing-a-hardware-interface">
-<h2>Writing a hardware interface<a class="headerlink" href="#writing-a-hardware-interface" title="Link to this heading"></a></h2>
-<p>In ros2_control, hardware system components are integrated via user defined driver plugins that conform to the <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> public interface. Hardware plugins specified in the URDF are dynamically loaded during initialization using the pluginlib interface. In order to run the <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code>, a parameter named <code class="docutils literal notranslate"><span class="pre">robot_description</span></code> must be set. This normally done in the ros2_control launch file.</p>
-<p>The following code blocks will explain the requirements for writing a new hardware interface.</p>
-<p>The hardware plugin for the tutorial robot is a class called <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> that inherits from  <code class="docutils literal notranslate"><span class="pre">hardware_interface::SystemInterface</span></code>. The <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> is one of the offered hardware interfaces designed for a complete robot system. For example, The UR5 uses this interface. The <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> must implement the following public methods.</p>
+<section id="hardware-interface">
+<h2>Hardware interface ရေးသားခြင်း<a class="headerlink" href="#hardware-interface" title="Link to this heading"></a></h2>
+<p>ros2_control တွင် hardware system component များကို <code class="docutils literal notranslate"><span class="pre">HardwareInterface</span></code> public interface ကိုလိုက်နာသော အသုံးပြုသူသတ်မှတ် driver plugin များဖြင့် ပေါင်းစည်းသည်။ URDF တွင်ဖော်ပြထားသော hardware plugin များကို initialization ကာလတွင် pluginlib interface ဖြင့် dynamic ဖွင့်တင်သည်။ <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> လုပ်ဆောင်ရန် <code class="docutils literal notranslate"><span class="pre">robot_description</span></code> ဟူသော parameter သတ်မှတ်ရမည်။ ၎င်းကို ယေဘုယျအားဖြင့် ros2_control launch file တွင် လုပ်သည်။</p>
+<p>အောက်ပါ code block များသည် hardware interface အသစ်ရေးသားရန် လိုအပ်ချက်များကို ရှင်းပြမည်။</p>
+<p>ဤသင်တန်းရှိ စက်ရုပ်အတွက် hardware plugin က <code class="docutils literal notranslate"><span class="pre">hardware_interface::SystemInterface</span></code> မှဆင်းသက်သော <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> class ဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">SystemInterface</span></code> သည် စက်ရုပ် system တစ်ခုလုံးအတွက် စီစဉ်ထားသော hardware interface ဖြစ်သည်။ ဥပမာ UR5 က ဤ interface ကို အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> က အောက်ပါ public method များကို အကောင်အထည်ဖော်ရမည်-</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">on_init</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">on_configure</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">read</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">write</span></code></p></li>
 </ol>
-<p>There are more methods that can be implemented for lifecycle changes, but they are not required for the tutorial robot.</p>
+<p>lifecycle ပြောင်းလဲမှုအတွက် အကောင်အထည်ဖော်နိုင်သော နောက်ထပ် method များ ရှိသော်လည်း ဤသင်တန်း စက်ရုပ်အတွက် မလိုအပ်ပါ။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">LifecycleNodeInterface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="p">;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"hardware_interface/types/hardware_interface_return_values.hpp"</span>
 
@@ -330,7 +331,7 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">on_init</span></code> method is called once during ros2_control initialization if the <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> was specified in the URDF. In this method, communication between the robot hardware needs to be setup and memory dynamic should be allocated. Since the tutorial robot is simulated, explicit communication will not be established.</p>
+<p>URDF တွင် <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> ကို ဖော်ပြထားပါက ros2_control initialization ကာလတွင် <code class="docutils literal notranslate"><span class="pre">on_init</span></code> method ကို တစ်ကြိမ် ခေါ်သည်။ ဤ method တွင် စက်ရုပ် hardware ဆက်သွယ်မှုကို စီစဉ်ပြီး dynamic memory ခွဲပေးရမည်။ ဤသင်တန်းစက်ရုပ်ကို simulation လုပ်ထားသဖြင့် တိုက်ရိုက်ဆက်သွယ်မှု မတည်ဆောက်ပါ။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">RobotSystem::on_init</span><span class="p">(</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">HardwareComponentInterfaceParams</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span><span class="o">::</span><span class="n">on_init</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">ERROR</span><span class="p">;</span>
@@ -341,8 +342,8 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Notably, the behavior of <code class="docutils literal notranslate"><span class="pre">on_init</span></code> is expected to vary depending on the URDF file. The <code class="docutils literal notranslate"><span class="pre">SystemInterface::on_init(info)</span></code> call fills out the <code class="docutils literal notranslate"><span class="pre">info</span></code> object with specifics from the URDF. For example, the <code class="docutils literal notranslate"><span class="pre">info</span></code> object has fields for joints, sensors, gpios, and more. Suppose the sensor field has a name value of <code class="docutils literal notranslate"><span class="pre">tcp_force_torque_sensor</span></code>. Then the <code class="docutils literal notranslate"><span class="pre">on_init</span></code> must try to establish communication with that sensor. If it fails, then an error value is returned.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> method is called once during ros2_control lifecycle of the <code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code>. Initial values are set for state and command interfaces that represent the state all the hardware, e.g. doubles describing joint angles, etc.</p>
+<p><code class="docutils literal notranslate"><span class="pre">on_init</span></code> လုပ်ဆောင်ပုံသည် URDF ပေါ်မူတည်၍ ကွဲပြားနိုင်သည်။ <code class="docutils literal notranslate"><span class="pre">SystemInterface::on_init(info)</span></code> ခေါ်ဆိုမှုက URDF အချက်အလက်ဖြင့် <code class="docutils literal notranslate"><span class="pre">info</span></code> object ကို ဖြည့်သည်။ ဥပမာ <code class="docutils literal notranslate"><span class="pre">info</span></code> တွင် joint၊ sensor၊ gpio စသည် fields ရှိသည်။ sensor field အမည်သည် <code class="docutils literal notranslate"><span class="pre">tcp_force_torque_sensor</span></code> ဖြစ်ပါက <code class="docutils literal notranslate"><span class="pre">on_init</span></code> က ထို sensor နှင့် ဆက်သွယ်ရန် ကြိုးစားရမည်။ မအောင်မြင်ပါက error တန်ဖိုး ပြန်ပေးမည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">RobotSystem</span></code> ရှိ ros2_control lifecycle ကာလတွင် <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> method ကို တစ်ကြိမ် ခေါ်သည်။ hardware အခြေအနေကို ကိုယ်စားပြုသော state နှင့် command interface များအတွက် မူလတန်ဖိုးများ သတ်မှတ်သည် (ဥပမာ joint angle ကိုဖော်ပြသော double)။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">RobotSystem::on_configure</span><span class="p">(</span>
 <span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*previous_state*/</span><span class="p">)</span>
 <span class="w">    </span><span class="c1">// setup communication with robot hardware</span>
@@ -351,7 +352,7 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">read</span></code> method is core method in the ros2_control loop. During the main loop, ros2_control loops over all hardware components and calls the <code class="docutils literal notranslate"><span class="pre">read</span></code> method. It is executed on the realtime thread, hence the method must obey by realtime constraints. The <code class="docutils literal notranslate"><span class="pre">read</span></code> method is responsible for updating the data values of the <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code>. Since the data value point to class member variables, those values can be filled with their corresponding sensor values, which will in turn update the values of each exported <code class="docutils literal notranslate"><span class="pre">StateInterface</span></code> object.</p>
+<p><code class="docutils literal notranslate"><span class="pre">read</span></code> method သည် ros2_control loop ရှိ အဓိက method ဖြစ်သည်။ အဓိက loop တွင် hardware component အားလုံးကို လှည့်ပြီး <code class="docutils literal notranslate"><span class="pre">read</span></code> method ကို ခေါ်သည်။ realtime thread တွင် လုပ်ဆောင်သဖြင့် realtime ကန့်သတ်ချက်များကို လိုက်နာရမည်။ <code class="docutils literal notranslate"><span class="pre">read</span></code> က <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> တန်ဖိုးများကို update လုပ်သည်။ ဒေတာတန်ဖိုးများသည် class member variable ကို ညွှန်ပြီး sensor တန်ဖိုးများဖြင့် ဖြည့်ကာ export လုပ်ထားသော <code class="docutils literal notranslate"><span class="pre">StateInterface</span></code> object တစ်ခုစီကို update လုပ်သည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">return_type</span><span class="w"> </span><span class="nf">RobotSystem::read</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="n">period</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// read hardware values for state interfaces, e.g joint encoders and sensor readings</span>
 <span class="w">    </span><span class="c1">// ...</span>
@@ -359,7 +360,7 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">write</span></code> method is another core method in the ros2_control loop. It is called after <code class="docutils literal notranslate"><span class="pre">update</span></code> in the realtime loop. For this reason, it must also obey by realtime constraints. The <code class="docutils literal notranslate"><span class="pre">write</span></code> method is responsible for updating the data values of the <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code>. As opposed to <code class="docutils literal notranslate"><span class="pre">read</span></code>, <code class="docutils literal notranslate"><span class="pre">write</span></code> accesses data values pointer to by the exported <code class="docutils literal notranslate"><span class="pre">CommandInterface</span></code> objects sends them to the corresponding hardware. For example, if the hardware supports setting a joint velocity via TCP, then this method accesses data of the corresponding <code class="docutils literal notranslate"><span class="pre">command_interface</span></code> and sends a packet with the value.</p>
+<p><code class="docutils literal notranslate"><span class="pre">write</span></code> method လည်း ros2_control loop ရှိ အဓိက method ဖြစ်သည်။ realtime loop တွင် <code class="docutils literal notranslate"><span class="pre">update</span></code> ပြီးနောက် ခေါ်သည်။ realtime ကန့်သတ်ချက်ကိုလည်း လိုက်နာရမည်။ <code class="docutils literal notranslate"><span class="pre">write</span></code> က <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> ဒေတာတန်ဖိုးများကို update လုပ်သည်။ <code class="docutils literal notranslate"><span class="pre">read</span></code> နှင့်မတူဘဲ export လုပ်ထားသော <code class="docutils literal notranslate"><span class="pre">CommandInterface</span></code> object များက ညွှန်ထားသော ဒေတာတန်ဖိုးကို access လုပ်ပြီး သက်ဆိုင်ရာ hardware သို့ ပို့သည်။ ဥပမာ hardware က TCP ဖြင့် joint velocity သတ်မှတ်နိုင်ပါက ၎င်း method က သက်ဆိုင်ရာ <code class="docutils literal notranslate"><span class="pre">command_interface</span></code> ဒေတာကို access လုပ်ပြီး တန်ဖိုးပါ packet ပို့သည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">return_type</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">period</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// send command interface values to hardware, e.g joint set joint velocity</span>
 <span class="w">    </span><span class="c1">// ...</span>
@@ -367,16 +368,16 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Finally, all ros2_control plugins should have the following two lines of code at the end of the file.</p>
+<p>နောက်ဆုံး ros2_control plugin အားလုံးတွင် ဖိုင်အဆုံး၌ အောက်ပါ code ကြောင်းနှစ်ကြောင်း ရှိရမည်-</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"pluginlib/class_list_macros.hpp"</span>
 
 <span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span><span class="n">robot_6_dof_hardware</span><span class="o">::</span><span class="n">RobotSystem</span><span class="p">,</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">PLUGINLIB_EXPORT_CLASS</span></code> is a c++ macro creates a plugin library using <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code>.</p>
-<section id="plugin-description-file-hardware">
-<h3>Plugin description file (hardware)<a class="headerlink" href="#plugin-description-file-hardware" title="Link to this heading"></a></h3>
-<p>The plugin description file is a required XML file that describes a plugin’s library name, class type, namespace, description, and interface type. This file allows the ROS 2 to automatically discover and load plugins. It is formatted as follows.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PLUGINLIB_EXPORT_CLASS</span></code> က <code class="docutils literal notranslate"><span class="pre">pluginlib</span></code> ဖြင့် plugin library ဖန်တီးသော c++ macro ဖြစ်သည်။</p>
+<section id="plugin-hardware">
+<h3>Plugin ဖော်ပြချက်ဖိုင် (hardware)<a class="headerlink" href="#plugin-hardware" title="Link to this heading"></a></h3>
+<p>plugin description ဖိုင်သည် plugin library name၊ class type၊ namespace၊ description နှင့် interface type ကို ဖော်ပြသော လိုအပ်သော XML ဖိုင်ဖြစ်သည်။ ROS 2 က plugin များကို အလိုအလျောက် ရှာဖွေ၍ load လုပ်နိုင်စေသည်။ အောက်ပါပုံစံဖြင့် ဖွဲ့စည်းသည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;library</span><span class="w"> </span><span class="na">path=</span><span class="s">"{Library_Name}"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;class</span>
 <span class="w">    </span><span class="na">name=</span><span class="s">"{Namespace}/{Class_Name}"</span>
@@ -389,11 +390,11 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 <span class="nt">&lt;/library&gt;</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">path</span></code> attribute of the <code class="docutils literal notranslate"><span class="pre">library</span></code> tags refers to the cmake library name of the user defined hardware plugin. See <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/ros2_control_demo_example_7.xml">here</a> for the complete XML file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">library</span></code> tag ရှိ <code class="docutils literal notranslate"><span class="pre">path</span></code> attribute က အသုံးပြုသူသတ်မှတ် hardware plugin ရှိ cmake library name ကို ညွှန်သည်။ XML ဖိုင်အပြည့်အစုံအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/ros2_control_demo_example_7.xml">ဤနေရာ</a> ကို ကြည့်ပါ။</p>
 </section>
-<section id="cmake-library-hardware">
-<h3>CMake library (hardware)<a class="headerlink" href="#cmake-library-hardware" title="Link to this heading"></a></h3>
-<p>The general CMake template to make a hardware plugin available in ros2_control is shown below. Notice that a library is created using the plugin source code just like any other  cmake library. In addition, an extra compile definition and cmake export macro (<code class="docutils literal notranslate"><span class="pre">pluginlib_export_plugin_description_file</span></code>) need to be added. See <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/CMakeLists.txt">here</a> for the complete <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> file.</p>
+<section id="cmake-library">
+<h3>ဟာ့ဒ်ဝဲအတွက် CMake library<a class="headerlink" href="#cmake-library" title="Link to this heading"></a></h3>
+<p>hardware plugin ကို ros2_control တွင် ရရှိစေရန် ယေဘုယျ CMake template ကို အောက်တွင် ပြထားသည်။ plugin source code ဖြင့် cmake library တစ်ခု ဖန်တီးသည်။ ထို့ပြင် compile definition ထပ်တိုးနှင့် cmake export macro (<code class="docutils literal notranslate"><span class="pre">pluginlib_export_plugin_description_file</span></code>) ထည့်ရမည်။ <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> အပြည့်အစုံအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/CMakeLists.txt">ဤနေရာ</a> ကို ကြည့်ပါ။</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span>
 <span class="w">    </span><span class="s">robot_6_dof_hardware</span>
 <span class="w">    </span><span class="s">SHARED</span>
@@ -403,25 +404,25 @@ urdf_to_graphviz<span class="w"> </span>r6bot.urdf<span class="w"> </span>r6bot
 </div>
 </section>
 </section>
-<section id="writing-a-controller">
-<h2>Writing a controller<a class="headerlink" href="#writing-a-controller" title="Link to this heading"></a></h2>
-<p>In ros2_control, controllers are implemented as plugins that conform to the <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> public interface. Similar to the hardware interfaces, the controller plugins to load are specified using ROS parameters. This is normally  achieved by passing a YAML parameter file to the <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code>. Unlike hardware interfaces, controllers exists in a finite set of states:</p>
+<section id="controller">
+<h2>Controller ရေးသားခြင်း<a class="headerlink" href="#controller" title="Link to this heading"></a></h2>
+<p>ros2_control တွင် controller များကို <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> public interface ကိုလိုက်နာသော plugin အဖြစ် အကောင်အထည်ဖော်သည်။ hardware interface များကဲ့သို့ ဖွင့်တင်မည့် controller plugin များကို ROS parameter ဖြင့် သတ်မှတ်သည်။ ယေဘုယျအားဖြင့် YAML parameter ဖိုင်ကို <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> သို့ ပေးခြင်းဖြင့် လုပ်သည်။ hardware interface နှင့်မတူဘဲ controller များတွင် အခြေအနေအနည်းငယ်ရှိသည်-</p>
 <ol class="arabic simple">
 <li><p>Unconfigured</p></li>
 <li><p>Inactive</p></li>
 <li><p>Active</p></li>
 <li><p>Finalized</p></li>
 </ol>
-<p>Certain interface methods are called during transitions between these states. During the main control loop, the controller is in the active state.</p>
-<p>The following code blocks will explain the requirements for writing a new controller.</p>
-<p>The controller plugin for the tutorial robot is a class called <code class="docutils literal notranslate"><span class="pre">RobotController</span></code> that inherits from  <code class="docutils literal notranslate"><span class="pre">controller_interface::ControllerInterface</span></code>. The <code class="docutils literal notranslate"><span class="pre">RobotController</span></code> must implement the following public methods:</p>
+<p>အခြေအနေပြောင်းလဲမှုကာလတွင် interface method အချို့ကို ခေါ်သည်။ အဓိက control loop ကာလတွင် controller သည် active အခြေအနေဖြစ်သည်။</p>
+<p>အောက်ပါ code block များသည် controller အသစ်ရေးသားရန် လိုအပ်ချက်များကို ရှင်းပြမည်။</p>
+<p>ဤသင်တန်းစက်ရုပ်အတွက် controller plugin က <code class="docutils literal notranslate"><span class="pre">controller_interface::ControllerInterface</span></code> မှဆင်းသက်သော <code class="docutils literal notranslate"><span class="pre">RobotController</span></code> class ဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">RobotController</span></code> က အောက်ပါ public method များကို အကောင်အထည်ဖော်ရမည်-</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">command_interface_configuration</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">state_interface_configuration</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">update</span></code></p></li>
 </ol>
-<p>The following methods are <a class="reference external" href="https://design.ros2.org/articles/node_lifecycle.html">managed node</a>  transitions callbacks. These overrides are optional and only the <code class="docutils literal notranslate"><span class="pre">on_configure</span></code>, <code class="docutils literal notranslate"><span class="pre">on_activate</span></code> and <code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code> have been used in this example.
-The <code class="docutils literal notranslate"><span class="pre">on_cleanup</span></code> and <code class="docutils literal notranslate"><span class="pre">on_shutdown</span></code> methods are called when the controller’s lifecycle node transitions to the shutdown state. They should handle memory deallocation and general cleanup. The <code class="docutils literal notranslate"><span class="pre">on_error</span></code> method is invoked if the managed node encounters a failure during a state transition.</p>
+<p>အောက်ပါ method များသည် <a class="reference external" href="https://design.ros2.org/articles/node_lifecycle.html">managed node</a> transition callback ဖြစ်သည်။ Override များသည် optional ဖြစ်ပြီး ဤဥပမာတွင် <code class="docutils literal notranslate"><span class="pre">on_configure</span></code>၊ <code class="docutils literal notranslate"><span class="pre">on_activate</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code> ကိုသာ အသုံးပြုသည်။
+controller lifecycle node က shutdown အခြေအနေသို့ ပြောင်းလဲသောအခါ <code class="docutils literal notranslate"><span class="pre">on_cleanup</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">on_shutdown</span></code> ကို ခေါ်သည်။ memory deallocation နှင့် cleanup ကို စီမံရမည်။ state transition ကာလတွင် managed node တွင် အမှားရှိပါက <code class="docutils literal notranslate"><span class="pre">on_error</span></code> ကို ခေါ်သည်။</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">on_configure</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">on_activate</span></code></p></li>
@@ -444,7 +445,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">on_init</span></code> method is called immediately after the controller plugin is dynamically loaded. The method is called only once during the lifetime for the controller, hence memory that exists for the lifetime of the controller should be allocated. Additionally, the parameter values for <code class="docutils literal notranslate"><span class="pre">joints</span></code>, <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> should be declared and accessed. Those parameter values are required for the next two methods.</p>
+<p>controller plugin ကို dynamic ဖွင့်တင်ပြီးနောက် <code class="docutils literal notranslate"><span class="pre">on_init</span></code> ကို ချက်ချင်းခေါ်သည်။ controller တစ်သက်တာတွင် တစ်ကြိမ်သာခေါ်သဖြင့် controller တစ်သက်တာအတွက် လိုအပ်သော memory ကို ခွဲပေးရမည်။ ထို့ပြင် <code class="docutils literal notranslate"><span class="pre">joints</span></code>၊ <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code>၊ <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameter တန်ဖိုးများကို declare လုပ်ပြီး access လုပ်ရမည်။ နောက် method နှစ်ခုအတွက် ထို parameter များလိုအပ်သည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">node_interfaces</span><span class="o">::</span><span class="n">LifecycleNodeInterface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="p">;</span>
 
 <span class="n">controller_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">on_init</span><span class="p">(){</span>
@@ -455,7 +456,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> method is called immediately after the controller is set to the inactive state. This state occurs when the controller is started for the first time, but also when it is restarted. Reconfigurable parameters should be read in this method. Additionally, publishers and subscribers should be created.</p>
+<p>controller ကို inactive အခြေအနေသို့ သတ်မှတ်ပြီးနောက် <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> ကို ချက်ချင်းခေါ်သည်။ controller ကို ပထမဆုံး စတင်သောအခါနှင့် restart လုပ်သောအခါ ဖြစ်ပေါ်သည်။ ဤ method တွင် reconfigure လုပ်နိုင်သော parameter များကို ဖတ်ရမည်။ publisher နှင့် subscriber များလည်း ဖန်တီးရမည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">controller_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">on_configure</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="n">previous_state</span><span class="p">){</span>
 <span class="w">    </span><span class="c1">// declare and get parameters needed for controller operations</span>
 <span class="w">    </span><span class="c1">// setup realtime buffers, ROS publishers, and ROS subscribers</span>
@@ -464,7 +465,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">command_interface_configuration</span></code>  method is called after <code class="docutils literal notranslate"><span class="pre">on_configure</span></code>. The method returns a list of <code class="docutils literal notranslate"><span class="pre">InterfaceConfiguration</span></code> objects to indicate which command interfaces the controller needs to operate. The command interfaces are uniquely identified by their name and interface type. If a requested interface is not offered by a loaded hardware interface, then the controller will fail.</p>
+<p><code class="docutils literal notranslate"><span class="pre">on_configure</span></code> ပြီးနောက် <code class="docutils literal notranslate"><span class="pre">command_interface_configuration</span></code> ကို ခေါ်သည်။ controller လုပ်ဆောင်ရန်လိုအပ်သော command interface များကို ဖော်ပြသည့် <code class="docutils literal notranslate"><span class="pre">InterfaceConfiguration</span></code> object များစာရင်းကို ပြန်ပေးသည်။ command interface များကို name နှင့် interface type ဖြင့် သီးခြား identifier လုပ်သည်။ ဖွင့်တင်ထားသော hardware interface က တောင်းဆိုထားသော interface မပေးပါက controller မအောင်မြင်ပါ။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">controller_interface</span><span class="o">::</span><span class="n">InterfaceConfiguration</span><span class="w"> </span><span class="nf">command_interface_configuration</span><span class="p">(){</span>
 <span class="w">    </span><span class="n">controller_interface</span><span class="o">::</span><span class="n">InterfaceConfiguration</span><span class="w"> </span><span class="n">conf</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// add required command interface to `conf` by specifying their names and interface types.</span>
@@ -473,7 +474,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">state_interface_configuration</span></code> method is then called, which is similar to the last method. The difference is that  a list of <code class="docutils literal notranslate"><span class="pre">InterfaceConfiguration</span></code> objects representing the required state interfaces to operate is returned.</p>
+<p>နောက်တွင် ယခင် method နှင့်တူသော <code class="docutils literal notranslate"><span class="pre">state_interface_configuration</span></code> ကို ခေါ်သည်။ ကွာခြားချက်မှာ လုပ်ဆောင်ရန်လိုအပ်သော state interface ကို ကိုယ်စားပြုသော <code class="docutils literal notranslate"><span class="pre">InterfaceConfiguration</span></code> object များစာရင်းကို ပြန်ပေးခြင်း ဖြစ်သည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">controller_interface</span><span class="o">::</span><span class="n">InterfaceConfiguration</span><span class="w"> </span><span class="nf">state_interface_configuration</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">controller_interface</span><span class="o">::</span><span class="n">InterfaceConfiguration</span><span class="w"> </span><span class="n">conf</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// add required state interface to `conf` by specifying their names and interface types.</span>
@@ -482,7 +483,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">on_activate</span></code> is called once when the controller is activated. This method should handle controller restarts, such as setting the resetting reference to safe values. It should also perform controller specific safety checks. The <code class="docutils literal notranslate"><span class="pre">command_interface_configuration</span></code> and <code class="docutils literal notranslate"><span class="pre">state_interface_configuration</span></code> methods are also called again when the controller is activated.</p>
+<p>controller active ဖြစ်သောအခါ <code class="docutils literal notranslate"><span class="pre">on_activate</span></code> ကို တစ်ကြိမ် ခေါ်သည်။ controller restart ကာလတွင် reset reference ကို safe value သတ်မှတ်ခြင်းကဲ့သို့ လုပ်ဆောင်ရမည်။ controller-specific safety check များလည်း လုပ်ရမည်။ active ဖြစ်သောအခါ <code class="docutils literal notranslate"><span class="pre">command_interface_configuration</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">state_interface_configuration</span></code> ကိုလည်း ထပ်ခေါ်သည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">controller_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">on_activate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="n">previous_state</span><span class="p">){</span>
 <span class="w">  </span><span class="c1">// Handle controller restarts and dynamic parameter updating</span>
 <span class="w">  </span><span class="c1">// ...</span>
@@ -490,7 +491,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">update</span></code> method is part of the main control loop. Since the method is part of the realtime control loop, the realtime constraint must be enforced. The controller should read from its state interfaces, read its reference and calculate a control output. Normally, the reference is accessed via a ROS 2 subscriber. Since the subscriber runs on the non-realtime thread, a realtime buffer is used to a transfer the message to the realtime thread. The realtime buffer is eventually a pointer to a ROS message with a mutex that guarantees thread safety and that the realtime thread is never blocked. The calculated control output should then be written to the command interface, which will in turn control the hardware.</p>
+<p><code class="docutils literal notranslate"><span class="pre">update</span></code> method သည် အဓိက control loop ပါဝင်သော method ဖြစ်သည်။ realtime control loop ပါဝင်သဖြင့် realtime ကန့်သတ်ချက်ကို လိုက်နာရမည်။ controller က state interface မှဖတ်ပြီး reference ဖတ်ကာ control output တွက်ရမည်။ ယေဘုယျအားဖြင့် reference ကို ROS 2 subscriber မှ access လုပ်သည်။ subscriber က non-realtime thread တွင် လုပ်ဆောင်သဖြင့် realtime buffer ဖြင့် message ကို realtime thread သို့ လွှဲသည်။ realtime buffer သည် thread safety ရှိပြီး realtime thread မပိတ်ဆို့စေရန် mutex ပါသော ROS message pointer ဖြစ်သည်။ တွက်ချက်ထားသော control output ကို command interface သို့ ရေးပြီး hardware ကို ထိန်းချုပ်သည်။</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">controller_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="n">period</span><span class="p">){</span>
 <span class="w">  </span><span class="c1">// Read controller inputs values from state interfaces</span>
 <span class="w">  </span><span class="c1">// Calculate controller output values and write them to command interfaces</span>
@@ -499,7 +500,7 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code> is called when a controller stops running. In our case it is empty:</p>
+<p>controller ရပ်သောအခါ <code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code> ကို ခေါ်သည်။ ဤဥပမာတွင် အလွတ်ဖြစ်သည်-</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">controller_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">on_deactivate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="n">previous_state</span><span class="p">){</span>
 <span class="w">    </span><span class="c1">// The controller should be properly shutdown during this</span>
 <span class="w">    </span><span class="c1">// ...</span>
@@ -507,9 +508,9 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 <span class="p">}</span>
 </pre></div>
 </div>
-<section id="plugin-description-file-controller">
-<h3>Plugin description file (controller)<a class="headerlink" href="#plugin-description-file-controller" title="Link to this heading"></a></h3>
-<p>The plugin description file is again required for the controller, since it is exported as a library. The controller plugin description file is formatted as follows. See <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/ros2_control_demo_example_7.xml">here</a> for the complete XML file.</p>
+<section id="plugin-controller">
+<h3>Plugin ဖော်ပြချက်ဖိုင် (controller)<a class="headerlink" href="#plugin-controller" title="Link to this heading"></a></h3>
+<p>controller ကို library အဖြစ် export လုပ်သောကြောင့် plugin description ဖိုင် လိုအပ်ပါသေးသည်။ controller plugin description ဖိုင်ကို အောက်ပါပုံစံဖြင့် ဖွဲ့စည်းသည်။ XML ဖိုင်အပြည့်အစုံအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/ros2_control_demo_example_7.xml">ဤနေရာ</a> ကို ကြည့်ပါ။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;library</span><span class="w"> </span><span class="na">path=</span><span class="s">"{Library_Name}"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;class</span>
 <span class="w">    </span><span class="na">name=</span><span class="s">"{Namespace}/{Class_Name}"</span>
@@ -523,9 +524,9 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 </pre></div>
 </div>
 </section>
-<section id="cmake-library-controller">
-<h3>CMake library (controller)<a class="headerlink" href="#cmake-library-controller" title="Link to this heading"></a></h3>
-<p>The plugin must be specified in the CMake file that builds the controller plugin. See <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/CMakeLists.txt">here</a> for the complete <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> file.</p>
+<section id="controller-cmake-library">
+<h3>Controller အတွက် CMake library<a class="headerlink" href="#controller-cmake-library" title="Link to this heading"></a></h3>
+<p>controller plugin တည်ဆောက်သော CMake ဖိုင်တွင် plugin ကို သတ်မှတ်ရမည်။ <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> ဖိုင်အပြည့်အစုံအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_7/CMakeLists.txt">ဤနေရာ</a> ကို ကြည့်ပါ။</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span>
 <span class="w">    </span><span class="s">r6bot_controller</span>
 <span class="w">    </span><span class="s">SHARED</span>
@@ -535,36 +536,34 @@ The <code class="docutils literal notranslate"><span class="pre">on_cleanup</spa
 </div>
 </section>
 </section>
-<section id="launching-the-example">
-<h2>Launching the example<a class="headerlink" href="#launching-the-example" title="Link to this heading"></a></h2>
-<p>The full tutorial example can be run by first building the workspace.</p>
+<section id="launch">
+<h2>ဥပမာကို launch လုပ်ခြင်း<a class="headerlink" href="#launch" title="Link to this heading"></a></h2>
+<p>workspace ကို ဦးစွာ build လုပ်ပြီး သင်တန်းဥပမာအပြည့်အစုံကို လုပ်ဆောင်နိုင်သည်။</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>master<span class="w"> </span>https://github.com/ros-controls/ros2_control_demos.git
 <span class="nb">cd</span><span class="w"> </span>ros2_control_demos
 colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
 <span class="nb">source</span><span class="w"> </span>install/setup.bash
 </pre></div>
 </div>
-<p>To view the robot, open a terminal and launch the <code class="docutils literal notranslate"><span class="pre">view_r6bot.launch.py</span></code> file from the <code class="docutils literal notranslate"><span class="pre">ros2_control_demo_example_7</span></code> package.</p>
+<p>စက်ရုပ်ကို ကြည့်ရန် terminal ဖွင့်ပြီး <code class="docutils literal notranslate"><span class="pre">ros2_control_demo_example_7</span></code> package မှ <code class="docutils literal notranslate"><span class="pre">view_r6bot.launch.py</span></code> ဖိုင်ကို launch လုပ်ပါ။</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_7<span class="w"> </span>view_r6bot.launch.py
 </pre></div>
 </div>
-<p>With the <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> you can now change the position of every joint.</p>
-<p>Next, kill the process in the launch file and start the simulation of the controlled robot.
-Open a terminal and launch the <code class="docutils literal notranslate"><span class="pre">r6bot_controller.launch.py</span></code> file from the <code class="docutils literal notranslate"><span class="pre">ros2_control_demo_example_7</span></code> package.</p>
+<p><code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> ဖြင့် joint တစ်ခုစီ၏နေရာကို ယခု ပြောင်းနိုင်သည်။</p>
+<p>နောက်တစ်ဆင့် launch file ရှိ process ကို ရပ်ပြီး ထိန်းချုပ်ထားသော စက်ရုပ် simulation ကို စတင်ပါ။
+terminal ဖွင့်ပြီး <code class="docutils literal notranslate"><span class="pre">ros2_control_demo_example_7</span></code> package မှ <code class="docutils literal notranslate"><span class="pre">r6bot_controller.launch.py</span></code> ဖိုင်ကို launch လုပ်ပါ။</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_7<span class="w"> </span>r6bot_controller.launch.py
 </pre></div>
 </div>
-<p>Finally, open a new  terminal and run the following command.</p>
+<p>နောက်ဆုံး terminal အသစ်ဖွင့်ပြီး အောက်ပါ command ကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_7<span class="w"> </span>send_trajectory.launch.py
 </pre></div>
 </div>
-<p>You should see the tutorial robot making a circular motion in RViz.</p>
-<figure class="align-center" id="id7">
+<p>RViz တွင် သင်တန်းစက်ရုပ်သည် အဝိုင်းလှည့်ရွေ့နေသည်ကို မြင်ရမည်။</p>
+<figure class="align-center">
 <a class="reference internal image-reference" href="../../../../_images/trajectory.gif"><img alt="trajectory" src="../../../../_images/trajectory.gif" style="width: 100%;" /></a>
-<figcaption>
-<p><span class="caption-text">Trajectory following example.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
-</figcaption>
 </figure>
+<p>Trajectory follow ဥပမာ</p>
 </section>
 </section>
 
@@ -573,14 +572,14 @@ Open a terminal and launch the <code class="docutils literal notranslate"><span 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../example_6/doc/userdoc.html" class="btn btn-neutral float-left" title="Example 6: Modular Robots with separate communication to each actuator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../example_8/doc/userdoc.html" class="btn btn-neutral float-right" title="Example 8: Industrial Robots with an exposed transmission interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../example_6/doc/userdoc.html" class="btn btn-neutral float-left" title="ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော Modular စက်ရုပ်များ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../example_8/doc/userdoc.html" class="btn btn-neutral float-right" title="ဥပမာ ၈: transmission interface ထုတ်ဖော်ထားသော စက်မှုစက်ရုပ်များ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

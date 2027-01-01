@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mock Components &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Mock Components &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,7 +28,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Lifecycle of a Hardware Component" href="lifecycle_of_a_hardware_component.html" />
+    <link rel="next" title="Hardware Component တစ်ခု၏ Lifecycle" href="lifecycle_of_a_hardware_component.html" />
     <link rel="prev" title="Semantic Components" href="semantic_components.html" /> 
 </head>
 
@@ -53,50 +53,51 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../controller_manager/doc/userdoc.html">Controller manager</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/concepts.html">Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/concepts.html">အယူအဆများ</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="hardware_components_userdoc.html">Hardware Components</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="hardware_interface_types_userdoc.html">Hardware Interface Types</a></li>
-<li class="toctree-l3"><a class="reference internal" href="writing_new_hardware_component.html">Writing a Hardware Component</a></li>
-<li class="toctree-l3"><a class="reference internal" href="different_update_rates_userdoc.html">Different Update Rates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware_interface_types_userdoc.html">Hardware Interface အမျိုးအစားများ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="writing_new_hardware_component.html">Hardware Component ရေးသားခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="different_update_rates_userdoc.html">Update Rate များကွာခြားခြင်း</a></li>
 <li class="toctree-l3"><a class="reference internal" href="asynchronous_components.html">Asynchronous Execution</a></li>
 <li class="toctree-l3"><a class="reference internal" href="semantic_components.html">Semantic Components</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Mock Components</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#generic-system">Generic System</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#parameters">Parameters</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#component-parameters">Component Parameters</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#per-interface-parameters">Per-Interface Parameters</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#interface-parameters">Interface တစ်ခုစီ၏ Parameters</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="lifecycle_of_a_hardware_component.html">Lifecycle of a Hardware Component</a></li>
-<li class="toctree-l3"><a class="reference internal" href="handling_errors_during_read_write.html">Handling of Errors During read() and write() Calls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lifecycle_of_a_hardware_component.html">Hardware Component တစ်ခု၏ Lifecycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handling_errors_during_read_write.html">read() နှင့် write() Call များအတွင်း Error ကို ကိုင်တွယ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -130,29 +131,29 @@
 
   <section id="mock-components">
 <span id="mock-components-userdoc"></span><h1>Mock Components<a class="headerlink" href="#mock-components" title="Link to this heading"></a></h1>
-<p>Mock components are trivial “simulations” of the hardware components, i.e., System, Sensor, and Actuator.
-They provide ideal behavior by mirroring commands to their states.
-The corresponding hardware interface can be added instead of real hardware for offline testing of ros2_control framework.
-The main advantage is that you can test all the “piping” inside the framework without having access to the hardware.
-This means that you can test your controllers, broadcaster, launch files, and even integrations with, e.g., MoveIt.
-The main intention is to reduce debugging time on the physical hardware and boost your development.</p>
+<p>Mock component များသည် Hardware Component တစ်မျိုး၊ ဆိုလိုသည်မှာ System, Sensor နှင့် Actuator တို့၏ ရိုးရှင်းသော &quot;simulation&quot; များဖြစ်သည်။
+Command များကို state များသို့ mirror လုပ်ခြင်းဖြင့် ideal behavior ကို ပေးသည်။
+ros2_control framework ကို offline စမ်းသပ်ရန်အတွက် အမှန် hardware အစား သက်ဆိုင်ရာ hardware interface ကို ထည့်သွင်းနိုင်သည်။
+အဓိကအားသာချက်မှာ hardware မလိုဘဲ framework အတွင်းရှိ &quot;piping&quot; အားလုံးကို စမ်းသပ်နိုင်ခြင်းဖြစ်သည်။
+ဆိုလိုသည်မှာ controller, broadcaster, launch file နှင့် MoveIt ကဲ့သို့ integration များကိုပါ စမ်းသပ်နိုင်သည်။
+ရည်ရွယ်ချက်မှာ physical hardware တွင် debugging အချိန်ကို လျှော့ပြီး development ကို မြန်ဆန်စေရန်ဖြစ်သည်။</p>
 <section id="generic-system">
 <h2>Generic System<a class="headerlink" href="#generic-system" title="Link to this heading"></a></h2>
-<p>The component implements <code class="docutils literal notranslate"><span class="pre">hardware_interface::SystemInterface</span></code> supporting command and state interfaces.
-For more information about hardware components check <a class="reference internal" href="../../../getting_started/getting_started.html#overview-hardware-components"><span class="std std-ref">detailed documentation</span></a>.</p>
-<p>Features:</p>
+<p>Component က command နှင့် state interface များကို ပံ့ပိုးသည့် <code class="docutils literal notranslate"><span class="pre">hardware_interface::SystemInterface</span></code> ကို implement လုပ်သည်။
+Hardware component ပိုမိုသိလိုပါက <a class="reference internal" href="../../../getting_started/getting_started.html#overview-hardware-components"><span class="std std-ref">အသေးစိတ်စာတမ်း</span></a> ကို ကြည့်ပါ။</p>
+<p>ဝိသေသများ:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>support for mimic joints, which is parsed from the URDF (see the <a class="reference external" href="http://wiki.ros.org/urdf/XML/joint">URDF wiki</a>)</p></li>
-<li><p>mirroring commands to states with and without offset</p></li>
-<li><p>fake command interfaces for setting sensor data from an external node (combined with a <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a>)</p></li>
-<li><p>fake gpio interfaces for setting sensor data from an external node (combined with a <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a>)</p></li>
-<li><p>async operation (see <a class="reference internal" href="asynchronous_components.html#asynchronous-components"><span class="std std-ref">asynchronous components</span></a>). With the <code class="docutils literal notranslate"><span class="pre">self_paced</span></code> scheduling policy, <code class="docutils literal notranslate"><span class="pre">read()</span></code> waits one period of <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code>, the same as a real hardware with a blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code>.</p></li>
+<li><p>URDF မှ parse လုပ်ထားသော mimic joint ကို ပံ့ပိုးသည် (<a class="reference external" href="http://wiki.ros.org/urdf/XML/joint">URDF wiki</a> ကို ကြည့်ပါ)</p></li>
+<li><p>Offset ပါနှင့် မပါ command များကို state များသို့ mirror လုပ်ခြင်း</p></li>
+<li><p>External node မှ sensor data သတ်မှတ်ရန် fake command interface (<a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a> နှင့်ပေါင်း၍)</p></li>
+<li><p>External node မှ sensor data သတ်မှတ်ရန် fake GPIO interface (<a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a> နှင့်ပေါင်း၍)</p></li>
+<li><p>Async operation (<a class="reference internal" href="asynchronous_components.html#asynchronous-components"><span class="std std-ref">asynchronous component</span></a> ကို ကြည့်ပါ)။ <code class="docutils literal notranslate"><span class="pre">self_paced</span></code> scheduling policy ဖြင့် <code class="docutils literal notranslate"><span class="pre">read()</span></code> သည် blocking <code class="docutils literal notranslate"><span class="pre">read()</span></code> ရှိ real hardware တစ်ခုကဲ့သို့ <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code> တစ် period ကို စောင့်သည်။</p></li>
 </ul>
 </div></blockquote>
 <section id="parameters">
 <h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
-<p>A full example including all optional parameters (with default values):</p>
+<p>Default တန်ဖိုးပါဝင်သည့် optional parameter အားလုံးပါဝင်သော full example:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"MockHardwareSystem"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">    </span><span class="nt">&lt;plugin&gt;</span>mock_components/GenericSystem<span class="nt">&lt;/plugin&gt;</span>
@@ -189,43 +190,42 @@ For more information about hardware components check <a class="reference interna
 <span class="nt">&lt;/ros2_control&gt;</span>
 </pre></div>
 </div>
-<p>See <a class="reference internal" href="../../../ros2_control_demos/example_2/doc/userdoc.html#ros2-control-demos-example-2-userdoc"><span class="std std-ref">example_2</span></a> for an example using <code class="docutils literal notranslate"><span class="pre">calculate_dynamics</span></code> or <a class="reference internal" href="../../../ros2_control_demos/example_10/doc/userdoc.html#ros2-control-demos-example-10-userdoc"><span class="std std-ref">example_10</span></a> for using in combination with GPIO interfaces.</p>
+<p><code class="docutils literal notranslate"><span class="pre">calculate_dynamics</span></code> အသုံးပြုသည့် ဥပမာကို <a class="reference internal" href="../../../ros2_control_demos/example_2/doc/userdoc.html#ros2-control-demos-example-2-userdoc"><span class="std std-ref">example_2</span></a> တွင်၊ GPIO interface နှင့်ပေါင်းအသုံးပြုခြင်းကို <a class="reference internal" href="../../../ros2_control_demos/example_10/doc/userdoc.html#ros2-control-demos-example-10-userdoc"><span class="std std-ref">example_10</span></a> တွင် ကြည့်ပါ။</p>
 <section id="component-parameters">
 <h4>Component Parameters<a class="headerlink" href="#component-parameters" title="Link to this heading"></a></h4>
 <dl class="simple">
-<dt>calculate_dynamics (optional; boolean; default: false)</dt><dd><p>Calculation of states from commands by using Euler-forward integration or finite differences.</p>
+<dt>calculate_dynamics (optional; boolean; default: false)</dt><dd><p>Euler-forward integration သို့မဟုတ် finite difference အသုံးပြု၍ command မှ state များကို တွက်ချက်ခြင်း။</p>
 </dd>
-<dt>custom_interface_with_following_offset (optional; string; default: “”)</dt><dd><p>Mapping of offsetted commands to a custom interface (see <code class="docutils literal notranslate"><span class="pre">position_state_following_offset</span></code>).</p>
+<dt>custom_interface_with_following_offset (optional; string; default: &quot;&quot;)</dt><dd><p>Offset ပါသော command များကို custom interface သို့ mapping လုပ်ခြင်း (<code class="docutils literal notranslate"><span class="pre">position_state_following_offset</span></code> ကို ကြည့်ပါ)။</p>
 </dd>
-<dt>disable_commands (optional; boolean; default: false)</dt><dd><p>Disables mirroring commands to states.
-This option is helpful to simulate an erroneous connection to the hardware when nothing breaks, but suddenly there is no feedback from a hardware interface.
-Or it can help you to test your setup when the hardware is running without feedback, i.e., in open loop configuration.</p>
+<dt>disable_commands (optional; boolean; default: false)</dt><dd><p>Command များကို state များသို့ mirror လုပ်ခြင်းကို ပိတ်သည်။
+Hardware connection မပျက်သော်လည်း hardware interface မှ feedback မရှိသွားသည့်အခါ error ပြနေခြင်းကို simulation လုပ်ရန် အသုံးဝင်သည်။
+Open loop configuration ကဲ့သို့ feedback မပါဘဲ hardware လည်ပတ်နေသည့် setup ကို စမ်းသပ်ရာတွင်လည်း အသုံးဝင်သည်။</p>
 </dd>
-<dt>mock_gpio_commands (optional; boolean; default: false)</dt><dd><p>Creates fake command interfaces for faking GPIO states with an external command.
-Those interfaces are usually used by a <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a> to provide access from ROS-world.</p>
+<dt>mock_gpio_commands (optional; boolean; default: false)</dt><dd><p>External command ဖြင့် GPIO state ကို fake လုပ်ရန် fake command interface များကို ဖန်တီးသည်။
+ထို interface များကို ROS-world မှ access ရရှိရန် <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a> က အများအားဖြင့် အသုံးပြုသည်။</p>
 </dd>
-<dt>mock_sensor_commands (optional; boolean; default: false)</dt><dd><p>Creates fake command interfaces for faking sensor measurements with an external command.
-Those interfaces are usually used by a <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a> to provide access from ROS-world.</p>
+<dt>mock_sensor_commands (optional; boolean; default: false)</dt><dd><p>External command ဖြင့် sensor measurement ကို fake လုပ်ရန် fake command interface များကို ဖန်တီးသည်။
+ထို interface များကို ROS-world မှ access ရရှိရန် <a class="reference internal" href="../../../ros2_controllers/forward_command_controller/doc/userdoc.html#forward-command-controller-userdoc"><span class="std std-ref">forward controller</span></a> က အများအားဖြင့် အသုံးပြုသည်။</p>
 </dd>
-<dt>position_state_following_offset (optional; double; default: 0.0)</dt><dd><p>Following offset added to the state values when commands are mirrored to states.
-If <code class="docutils literal notranslate"><span class="pre">custom_interface_with_following_offset</span></code> is empty, the offset is applied to the <code class="docutils literal notranslate"><span class="pre">position</span></code> state interface.
-If a custom interface is set, the <code class="docutils literal notranslate"><span class="pre">position</span></code> state value + offset is applied to that interface.</p>
+<dt>position_state_following_offset (optional; double; default: 0.0)</dt><dd><p>Command များကို state များသို့ mirror လုပ်သည့်အခါ state တန်ဖိုးများသို့ ထပ်ထည့်မည့် following offset။
+<code class="docutils literal notranslate"><span class="pre">custom_interface_with_following_offset</span></code> မရှိပါက offset ကို <code class="docutils literal notranslate"><span class="pre">position</span></code> state interface တွင် အသုံးပြုသည်။
+Custom interface သတ်မှတ်ထားပါက <code class="docutils literal notranslate"><span class="pre">position</span></code> state တန်ဖိုး + offset ကို ထို interface တွင် အသုံးပြုသည်။</p>
 </dd>
 </dl>
 </section>
-<section id="per-interface-parameters">
-<h4>Per-Interface Parameters<a class="headerlink" href="#per-interface-parameters" title="Link to this heading"></a></h4>
+<section id="interface-parameters">
+<h4>Interface တစ်ခုစီ၏ Parameters<a class="headerlink" href="#interface-parameters" title="Link to this heading"></a></h4>
 <dl>
-<dt>initial_value (optional; double)</dt><dd><p>Initial value of certain state interface directly after startup. Example:</p>
+<dt>initial_value (optional; double)</dt><dd><p>Startup ပြီးချက်ချင်းတွင် state interface အချို့၏ initial value။ ဥပမာ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"initial_value"</span><span class="nt">&gt;</span>3.45<span class="nt">&lt;/param&gt;</span>
 <span class="nt">&lt;/state_interface&gt;</span>
 </pre></div>
 </div>
-<p>If unset, the initial value is set to 0.0 for state interfaces of joints in <code class="docutils literal notranslate"><span class="pre">configure</span></code> lifecycle transition.</p>
-<p>Note: This parameter is shared with the gz_ros2_control plugins for
-joint interfaces. For Mock components it is also possible to set initial
-values for gpio or sensor state interfaces.</p>
+<p>မသတ်မှတ်ပါက <code class="docutils literal notranslate"><span class="pre">configure</span></code> lifecycle transition အတွင်း joint の state interface များ၏ initial value ကို 0.0 သတ်မှတ်သည်။</p>
+<p>မှတ်ချက်: ဤ parameter ကို joint interface အတွက် gz_ros2_control plugin များနှင့် မျှဝေထားသည်။
+Mock component များတွင် gpio သို့မဟုတ် sensor state interface များ၏ initial value ကိုလည်း သတ်မှတ်နိုင်သည်။</p>
 </dd>
 </dl>
 </section>
@@ -239,13 +239,13 @@ values for gpio or sensor state interfaces.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="semantic_components.html" class="btn btn-neutral float-left" title="Semantic Components" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="lifecycle_of_a_hardware_component.html" class="btn btn-neutral float-right" title="Lifecycle of a Hardware Component" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="lifecycle_of_a_hardware_component.html" class="btn btn-neutral float-right" title="Hardware Component တစ်ခု၏ Lifecycle" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

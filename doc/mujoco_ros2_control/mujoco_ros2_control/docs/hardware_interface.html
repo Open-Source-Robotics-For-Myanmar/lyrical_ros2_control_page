@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hardware Interface Configuration &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Hardware Interface Configuration &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/mujoco_ros2_control/docs/hardware_interface.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/mujoco_ros2_control/mujoco_ros2_control/docs/hardware_interface.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,7 +28,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="URDF to MJCF Conversion" href="tools.html" />
+    <link rel="next" title="URDF မှ MJCF ပြောင်းလဲခြင်း" href="tools.html" />
     <link rel="prev" title="mujoco_ros2_control" href="../../doc/index.html" /> 
 </head>
 
@@ -53,37 +53,37 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls က ပံ့ပိုးထားသော</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../gz_ros2_control/doc/index.html">Gazebo</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html">MuJoCo</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#quick-start">Quick Start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id1">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id2">မြန်ဆန်စတင်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-ros2-control-tag">URDF ထဲသို့ ros2_control tag ထည့်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-mjcf-tool">URDF မှ MJCF ပြောင်းလဲမှု Tool</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id3">အထောက်အပံ့ဇယား</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#documentation">နောက်ထပ် Documentation</a><ul class="current">
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Hardware Interface Configuration</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#plugin">Plugin</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#overriding-parameters-with-ros-parameters">Overriding parameters with ROS parameters</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#ros-parameter-parameter-override">ROS parameter များဖြင့် parameter ကို override လုပ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#joints">Joints</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#joint">Joint များ</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="#joint-state-noise">Joint State Noise</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#plugin-actuators">Plugin Actuators</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#plugin-actuator">Plugin Actuator များ</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#grippers-and-mimic-joints">Grippers and Mimic Joints</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#sensors">Sensors</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#force-torque-sensors">Force-Torque Sensors</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#gripper-mimic-joint">Gripper နှင့် Mimic Joint များ</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#sensor">Sensor များ</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#force-torque-sensor">Force-Torque Sensor များ</a></li>
 <li class="toctree-l7"><a class="reference internal" href="#imu">IMU</a></li>
 <li class="toctree-l7"><a class="reference internal" href="#magnetometer">Magnetometer</a></li>
 <li class="toctree-l7"><a class="reference internal" href="#sensor-noise">Sensor Noise</a></li>
@@ -92,23 +92,23 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="#simulation-topics-and-services">Simulation Topics and Services</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#topics">Topics</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#services">Services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#simulation-topic-service">Simulation Topic နှင့် Service များ</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#topic">Topic များ</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#service">Service များ</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="#debugging">Debugging</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#pausing-the-simulation">Pausing the Simulation</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#single-stepping-via-the-keyboard">Single-Stepping via the Keyboard</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#single-stepping-via-ros-2-service">Single-Stepping via ROS 2 Service</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#simulation">Simulation ကို ရပ်တန့်ခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#step">ကီးဘုတ်ဖြင့် တစ်ဆင့်ချင်း Step လုပ်ခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#ros-2-service-step">ROS 2 Service ဖြင့် တစ်ဆင့်ချင်း Step လုပ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="tools.html">URDF to MJCF Conversion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="tools.html">URDF မှ MJCF ပြောင်းလဲခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="modeling_tips.html">မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_demos/doc/tutorials.html">Tutorials</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html">Plugins</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extensions</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">Developers Guide</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extension များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">တီထွင်သူများ လမ်းညွှန်</a></li>
 </ul>
 </li>
 </ul>
@@ -116,19 +116,20 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#id2">အသိုင်းအဝိုင်းမှ ပံ့ပိုးမှုများ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -145,7 +146,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">mujoco_ros2_control</a></li>
       <li class="breadcrumb-item active">Hardware Interface Configuration</li>
       <li class="wy-breadcrumbs-aside">
@@ -163,8 +164,8 @@
 <h1>Hardware Interface Configuration<a class="headerlink" href="#hardware-interface-configuration" title="Link to this heading"></a></h1>
 <section id="plugin">
 <h2>Plugin<a class="headerlink" href="#plugin" title="Link to this heading"></a></h2>
-<p>The MuJoCo hardware interface is shipped as a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> plugin.
-Specify it in your URDF and point to a valid MJCF on launch:</p>
+<p>MuJoCo hardware interface ကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> plugin အဖြစ် ပါဝင်ပေးထားသည်။
+၎င်းကို URDF တွင် သတ်မှတ်ပြီး launch 時 တရားဝင် MJCF ကို ညွှန်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"MujocoSystem"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">    </span><span class="nt">&lt;plugin&gt;</span>mujoco_ros2_control/MujocoSystemInterface<span class="nt">&lt;/plugin&gt;</span>
@@ -215,11 +216,11 @@ Specify it in your URDF and point to a valid MJCF on launch:</p>
 ...
 </pre></div>
 </div>
-<section id="overriding-parameters-with-ros-parameters">
-<h3>Overriding parameters with ROS parameters<a class="headerlink" href="#overriding-parameters-with-ros-parameters" title="Link to this heading"></a></h3>
-<p>The following <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;&lt;param&gt;</span></code> entries can also be set as a ROS parameter of the same name on the simulator node,
-<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_node</span></code>.
-A ROS parameter takes precedence over the URDF value, so the URDF does not need to change per run.</p>
+<section id="ros-parameter-parameter-override">
+<h3>ROS parameter များဖြင့် parameter ကို override လုပ်ခြင်း<a class="headerlink" href="#ros-parameter-parameter-override" title="Link to this heading"></a></h3>
+<p>အောက်ပါ <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;&lt;param&gt;</span></code> entry များကို simulator node ဖြစ်သော
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_node</span></code> တွင် အမည်တူ ROS parameter အဖြစ်လည်း သတ်မှတ်နိုင်သည်။
+ROS parameter က URDF တန်ဖိုးထက် ဦးစားပေးသောကြောင့် run တစ်ခုချင်းစီတွင် URDF ကို ပြောင်းရန် မလိုအပ်ပါ။</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 35%" />
@@ -228,14 +229,14 @@ A ROS parameter takes precedence over the URDF value, so the URDF does not need 
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Default when unset</p></th>
+<th class="head"><p>အမျိုးအစား</p></th>
+<th class="head"><p>သတ်မှတ်မထားပါက မူလ</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco_model</span></code></p></td>
 <td><p>string</p></td>
-<td><p>none (<code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code> is used instead)</p></td>
+<td><p>မရှိ (အစား <code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code> အသုံးပြု)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco_model_topic</span></code></p></td>
 <td><p>string</p></td>
@@ -251,19 +252,19 @@ A ROS parameter takes precedence over the URDF value, so the URDF does not need 
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sim_speed_factor</span></code></p></td>
 <td><p>double</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (use the rate requested from the App window)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> (App window က တောင်းဆိုထားသော rate ကို အသုံးပြု)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_keyframe</span></code></p></td>
 <td><p>string</p></td>
-<td><p>empty (no keyframe)</p></td>
+<td><p>ဗလာ (keyframe မရှိ)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">override_start_position_file</span></code></p></td>
 <td><p>string</p></td>
-<td><p>empty (not used)</p></td>
+<td><p>ဗလာ (မအသုံးပြု)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_tracked_body</span></code></p></td>
 <td><p>string</p></td>
-<td><p>empty (default free camera)</p></td>
+<td><p>ဗလာ (မူလ free camera)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">odom_free_joint_name</span></code></p></td>
 <td><p>string</p></td>
@@ -275,28 +276,28 @@ A ROS parameter takes precedence over the URDF value, so the URDF does not need 
 </tr>
 </tbody>
 </table>
-<p>Either put it in the parameters file passed to <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code>:</p>
+<p>၎င်းကို <code class="docutils literal notranslate"><span class="pre">ros2_control_node</span></code> သို့ ပေးပို့သော parameters ဖိုင်တွင် ထည့်နိုင်သည်:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">mujoco_ros2_control_node</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">headless</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">sim_speed_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
 </pre></div>
 </div>
-<p>or pass it on the command line:</p>
+<p>သို့မဟုတ် command line မှ ပေးနိုင်သည်:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>ros2_control_node<span class="w"> </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>headless:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-p<span class="w"> </span>sim_speed_factor:<span class="o">=</span><span class="m">2</span>.0
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Only the parameters in the table above can be overridden. <code class="docutils literal notranslate"><span class="pre">pids_config_file</span></code> is read from the URDF only, because it
-is used to create the node that holds the ROS parameters. Per-joint, per-sensor and per-actuator <code class="docutils literal notranslate"><span class="pre">&lt;param&gt;</span></code> entries
-(for example <code class="docutils literal notranslate"><span class="pre">mujoco_type</span></code> or <code class="docutils literal notranslate"><span class="pre">mujoco_sensor_name</span></code>) are URDF-only.
-ROS parameters are read once while the hardware is initialised, so they cannot be changed at runtime.</p>
+<p>အထက်ပါ ဇယားရှိ parameter များကိုသာ override လုပ်နိုင်သည်။ <code class="docutils literal notranslate"><span class="pre">pids_config_file</span></code> ကို URDF မှသာ ဖတ်သည်။
+ၤင်းက ROS parameter ကို သိမ်းဆည်းသော node ကို ဖန်တီးရန် အသုံးပြုသောကြောင့်ဖြစ်သည်။ joint၊ sensor နှင့် actuator တစ်ခုစီရှိ
+<code class="docutils literal notranslate"><span class="pre">&lt;param&gt;</span></code> entry များ (ဥပမာ <code class="docutils literal notranslate"><span class="pre">mujoco_type</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">mujoco_sensor_name</span></code>) က URDF-only ဖြစ်သည်။
+hardware initialize လုပ်စဉ် ROS parameter ကို တစ်ကြိမ်သာ ဖတ်သဖြင့် runtime တွင် ပြောင်းလဲ၍ မရပါ။</p>
 </div>
-<p>Due to compatibility requirements, a slightly modified <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> node is required.
-It is the same executable and accepts the same parameters as the upstream node:</p>
+<p>compatibility လိုအပ်ချက်များကြောင့် အနည်းငယ် ပြင်ဆင်ထားသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> node လိုအပ်သည်။
+၎င်းသည် upstream node နှင့် executable တစ်မျိုးတည်းဖြစ်ပြီး parameter အတူတူကို လက်ခံသည်:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">control_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
-    <span class="c1"># Use the node from this package</span>
+    <span class="c1"># ဤပက်ကေ့ဂျ်ရှိ node ကို အသုံးပြုခြင်း</span>
     <span class="n">package</span><span class="o">=</span><span class="s2">"mujoco_ros2_control"</span><span class="p">,</span>
     <span class="n">executable</span><span class="o">=</span><span class="s2">"ros2_control_node"</span><span class="p">,</span>
     <span class="n">output</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span>
@@ -307,34 +308,31 @@ It is the same executable and accepts the same parameters as the upstream node:<
 <span class="p">)</span>
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The custom node can be removed after the next <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> upstream release, which will include
-the required changes.</p>
-</div>
+<p>လိုအပ်သော ပြောင်းလဲမှုများ ပါဝင်မည့် နောက်တစ်ကြိမ် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> upstream release အပြီးတွင်
+custom node ကို ဖယ်ရှားနိုင်သည်။</p>
 </section>
 </section>
-<section id="joints">
-<h2>Joints<a class="headerlink" href="#joints" title="Link to this heading"></a></h2>
-<p>Joints in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> interface are mapped to actuators defined in the MJCF, either directly or as transmission interfaces.
-If a joint is listed in a <code class="docutils literal notranslate"><span class="pre">&lt;transmission&gt;</span></code> and also has an MJCF actuator driving a joint of the same name, the transmission is applied to both commands and states.
-For example, a <code class="docutils literal notranslate"><span class="pre">SimpleTransmission</span></code> with <code class="docutils literal notranslate"><span class="pre">mechanical_reduction</span></code> 2.0 drives the actuator to twice the joint command and reports half the actuator position as the joint state.
-A transmission actuator marked <code class="docutils literal notranslate"><span class="pre">read_only=&quot;true&quot;</span></code> is one the transmission only reads, for instance a coupling input commanded through another transmission.
-Claiming the transmission’s joints does not change the control mode of a read-only actuator (requires a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> version with <code class="docutils literal notranslate"><span class="pre">ActuatorInfo::read_only</span></code>, not available on Humble).
-The system supports different joint control modes based on the actuator type and available command interfaces.</p>
-<p>MuJoCo’s PD-level <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input is used for direct position, velocity, or effort control.
-For velocity, motor, or custom actuators, a position or velocity PID is created if specified using ROS parameters.
-Incompatible actuator-interface combinations trigger an error at startup.</p>
-<p>Refer to MuJoCo’s <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#geactuation">actuation model</a> for more information.</p>
-<p>Only one type of MuJoCo actuator per-joint can be controllable at a time, and the type <strong>cannot</strong> be switched at runtime.
-However, the active command interface can be switched dynamically, allowing control to shift between position, velocity, or effort as supported by the actuator type.</p>
-<p>For example, a position-controlled joint in MJCF:</p>
+<section id="joint">
+<h2>Joint များ<a class="headerlink" href="#joint" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> interface ရှိ joint များကို MJCF တွင် သတ်မှတ်ထားသော actuator များသို့ တိုက်ရိုက် သို့မဟုတ် transmission interface အဖြစ် mapping လုပ်သည်။
+joint တစ်ခုကို <code class="docutils literal notranslate"><span class="pre">&lt;transmission&gt;</span></code> တွင် ဖော်ပြထားပြီး အမည်တူ joint ကို မောင်းနှင်သော MJCF actuator ပါရှိပါက transmission ကို command နှင့် state နှစ်ခုလုံးတွင် အသုံးပြုသည်။
+ဥပမာ <code class="docutils literal notranslate"><span class="pre">mechanical_reduction</span></code> 2.0 ပါသော <code class="docutils literal notranslate"><span class="pre">SimpleTransmission</span></code> က actuator ကို joint command ထက် နှစ်ဆ မောင်းနှင်ပြီး actuator position ထက် ခြမ်းကို joint state အဖြစ် ဖော်ပြသည်။
+<code class="docutils literal notranslate"><span class="pre">read_only=&quot;true&quot;</span></code> ဟု သတ်မှတ်ထားသော transmission actuator ဆိုသည်မှာ transmission က ဖတ်ရုံသာဖြစ်ပြီး အခြား transmission မှ အမိန့်ပေးထားသော coupling input ကဲ့သို့ ဖြစ်သည်။
+transmission joint ကို ရယူခြင်းက read-only actuator ၏ control mode ကို ပြောင်းလဲမည် မဟုတ်ပါ (Humble တွင် မရနိုင်သော <code class="docutils literal notranslate"><span class="pre">ActuatorInfo::read_only</span></code> ပါဝင်သော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> ဗားရှင်း လိုအပ်)။
+စနစ်သည် actuator အမျိုးအစားနှင့် ရရှိနိုင်သော command interface များအပေါ် မူတည်၍ မတူညီသော joint control mode များကို အထောက်အပံ့ပြုသည်။</p>
+<p>MuJoCo ၏ PD-level <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input ကို position၊ velocity သို့မဟုတ် effort ကို တိုက်ရိုက် ထိန်းချုပ်ရန် အသုံးပြုသည်။
+velocity၊ motor သို့မဟုတ် စိတ်ကြိုက် actuator များအတွက် ROS parameter ဖြင့် သတ်မှတ်ပါက position သို့မဟုတ် velocity PID ဖန်တီးသည်။
+မလိုက်လျောညီထွေသော actuator-interface ပေါင်းစပ်မှုများက startup တွင် error ဖြစ်စေသည်။</p>
+<p>အသေးစိတ်အတွက် MuJoCo ၏ <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#geactuation">actuation model</a> ကို ကြည့်ပါ။</p>
+<p>joint တစ်ခုအတွက် MuJoCo actuator အမျိုးအစားတစ်မျိုးတည်းကိုသာ တစ်ကြိမ်တွင် ထိန်းချုပ်နိုင်ပြီး ၎င်းအမျိုးအစားကို runtime တွင် <a href="#id1"><span class="problematic" id="id2">**</span></a>မပြောင်းနိုင်**ပါ။
+သို့သော် active command interface ကို dynamic အဖြစ် ပြောင်းနိုင်သည်။ actuator အမျိုးအစားက အထောက်အပံ့ပြုသည့် position၊ velocity သို့မဟုတ် effort အကြား ထိန်းချုပ်မှုပြောင်းနိုင်သည်။</p>
+<p>ဥပမာ MJCF ရှိ position ထိန်းချုပ် joint:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;actuator&gt;</span>
 <span class="w">  </span><span class="nt">&lt;position</span><span class="w"> </span><span class="na">joint=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">kp=</span><span class="s">"25000"</span><span class="w"> </span><span class="na">dampratio=</span><span class="s">"1.0"</span><span class="w"> </span><span class="na">ctrlrange=</span><span class="s">"0.0 2.0"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/actuator&gt;</span>
 </pre></div>
 </div>
-<p>Maps to the following <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> hardware interface:</p>
+<p>အောက်ပါ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> hardware interface သို့ mapping လုပ်သည်:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="cm">&lt;!-- Initial values for state interfaces default to 0 if not specified --&gt;</span>
@@ -346,7 +344,7 @@ However, the active command interface can be switched dynamically, allowing cont
 <span class="nt">&lt;/joint&gt;</span>
 </pre></div>
 </div>
-<p><strong>Supported modes between MuJoCo actuators and ros2_control command interfaces:</strong></p>
+<p><strong>MuJoCo actuator နှင့် ros2_control command interface များအကြား အထောက်အပံ့ပြု mode များ:</strong></p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head stub"><p>Command Interface</p></th>
@@ -358,37 +356,34 @@ However, the active command interface can be switched dynamically, allowing cont
 </thead>
 <tbody>
 <tr class="row-even"><th class="stub"><p><strong>position</strong></p></th>
-<td><p>Native support</p></td>
-<td><p>Supported using PIDs</p></td>
-<td><p>Supported using PIDs</p></td>
-<td><p>Supported using PIDs</p></td>
+<td><p>အလိုအလျောက်အထောက်အပံ့</p></td>
+<td><p>PID ဖြင့် အထောက်အပံ့</p></td>
+<td><p>PID ဖြင့် အထောက်အပံ့</p></td>
+<td><p>PID ဖြင့် အထောက်အပံ့</p></td>
 </tr>
 <tr class="row-odd"><th class="stub"><p><strong>velocity</strong></p></th>
-<td><p>Not supported</p></td>
-<td><p>Native support</p></td>
-<td><p>Native support</p></td>
-<td><p>Supported using PIDs</p></td>
+<td><p>အထောက်အပံ့မရှိ</p></td>
+<td><p>အလိုအလျောက်အထောက်အပံ့</p></td>
+<td><p>အလိုအလျောက်အထောက်အပံ့</p></td>
+<td><p>PID ဖြင့် အထောက်အပံ့</p></td>
 </tr>
 <tr class="row-even"><th class="stub"><p><strong>effort</strong></p></th>
-<td><p>Not supported</p></td>
-<td><p>Not supported</p></td>
-<td><p>Not supported</p></td>
-<td><p>Native support</p></td>
+<td><p>အထောက်အပံ့မရှိ</p></td>
+<td><p>အထောက်အပံ့မရှိ</p></td>
+<td><p>အထောက်အပံ့မရှိ</p></td>
+<td><p>အလိုအလျောက်အထောက်အပံ့</p></td>
 </tr>
 </tbody>
 </table>
-<p>MuJoCo’s <code class="docutils literal notranslate"><span class="pre">intvelocity</span></code> actuator integrates its <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input into an internal position setpoint. The input itself has
-velocity semantics, so it maps natively to a ros2_control <code class="docutils literal notranslate"><span class="pre">velocity</span></code> command interface without changing the actuator’s
-integrated-velocity dynamics.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">torque</span></code> and <code class="docutils literal notranslate"><span class="pre">force</span></code> command/state interfaces are semantically equivalent to <code class="docutils literal notranslate"><span class="pre">effort</span></code> and map to the same underlying data in the sim.</p>
-</div>
+<p>MuJoCo ရှိ <code class="docutils literal notranslate"><span class="pre">intvelocity</span></code> actuator က ၎င်း၏ <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input ကို internal position setpoint အဖြစ် ပေါင်းစည်းသည်။
+input ကိုယ်တိုင်တွင် velocity အနက်အဓိပ္ပါယ်ရှိသောကြောင့် actuator ၏ integrated-velocity dynamics မပြောင်းဘဲ
+ros2_control <code class="docutils literal notranslate"><span class="pre">velocity</span></code> command interface သို့ အလိုအလျောက် mapping လုပ်သည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">torque</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">force</span></code> command/state interface များသည် အနက်အဓိပ္ပါယ်အရ <code class="docutils literal notranslate"><span class="pre">effort</span></code> နှင့် ညီမျှပြီး sim အတွင်း အခြေခံ data တစ်မျိုးတည်းသို့ mapping လုပ်သည်။</p>
 <section id="joint-state-noise">
-<span id="id1"></span><h3>Joint State Noise<a class="headerlink" href="#joint-state-noise" title="Link to this heading"></a></h3>
-<p>The MJCF standard has no attribute for joint-level noise, so each exported state interface takes its
-standard deviation directly as a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint parameter: <code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code>. Each defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> (disabled) and is independent — set only the ones you need:</p>
+<span id="id3"></span><h3>Joint State Noise<a class="headerlink" href="#joint-state-noise" title="Link to this heading"></a></h3>
+<p>MJCF စံနှုန်းတွင် joint-level noise အတွက် attribute မရှိသောကြောင့် ထုတ်ယူသည့် state interface တစ်ခုစီက standard deviation ကို
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint parameter အဖြစ် တိုက်ရိုက်ယူသည်။ ၎င်းတို့မှာ <code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code>
+နှင့် <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code> ဖြစ်သည်။ တစ်ခုစီ၏ မူလတန်ဖိုးသည် <code class="docutils literal notranslate"><span class="pre">0</span></code> (ပိတ်ထား) ဖြစ်ပြီး လွတ်လပ်စွာ သတ်မှတ်သည်။ လိုအပ်သောတန်ဖိုးများကိုသာ သတ်မှတ်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
@@ -397,32 +392,32 @@ and <code class="docutils literal notranslate"><span class="pre">effort_noise_st
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"position_noise_stddev"</span><span class="nt">&gt;</span>0.001<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity_noise_stddev"</span><span class="nt">&gt;</span>0.01<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort_noise_stddev"</span><span class="nt">&gt;</span>0.5<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- "gaussian" (default) or "uniform", shared by all three fields above --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- အထက်ပါ field သုံးခုလုံးအတွက် သုံးသော "gaussian" (မူလ) သို့မဟုတ် "uniform" --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"noise_distribution"</span><span class="nt">&gt;</span>gaussian<span class="nt">&lt;/param&gt;</span>
 <span class="nt">&lt;/joint&gt;</span>
 </pre></div>
 </div>
-<p>As with <a class="reference internal" href="#sensor-noise"><span class="std std-ref">sensor noise</span></a>, noise is applied on every <code class="docutils literal notranslate"><span class="pre">read()</span></code> using its own RNG per
-<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint (seeded from <code class="docutils literal notranslate"><span class="pre">std::random_device</span></code>; there is no seed parameter), and
-<code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> chooses the shape (<code class="docutils literal notranslate"><span class="pre">uniform</span></code> draws from <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code>, so its
-true standard deviation still matches the configured value). It only perturbs the exported
-<code class="docutils literal notranslate"><span class="pre">HW_IF_POSITION</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_VELOCITY</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_EFFORT</span></code> state read by controllers and broadcasters — MuJoCo’s own
-<code class="docutils literal notranslate"><span class="pre">qpos</span></code>/<code class="docutils literal notranslate"><span class="pre">qvel</span></code>/<code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> are never written to directly.</p>
+<p><a class="reference internal" href="#sensor-noise"><span class="std std-ref">sensor noise</span></a> ကဲ့သို့ပင် noise ကို <code class="docutils literal notranslate"><span class="pre">read()</span></code> တစ်ကြိမ်စီတွင် ၎င်းနှင့်သက်ဆိုင်သော RNG ဖြင့်
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint တစ်ခုစီအတွက် အသုံးပြုသည် (<code class="docutils literal notranslate"><span class="pre">std::random_device</span></code> မှ seed ထုတ်သည်။ seed parameter မရှိ)။
+<code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> က ပုံစံကို သတ်မှတ်သည် (<code class="docutils literal notranslate"><span class="pre">uniform</span></code> က <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code> မှ
+ဆွဲယူသည်။ ၎င်း၏ တကယ့် standard deviation က သတ်မှတ်တန်ဖိုးနှင့် တူညီနေမည်)။ controller နှင့် broadcaster များက
+ဖတ်သော ထုတ်ယူထားသည့် <code class="docutils literal notranslate"><span class="pre">HW_IF_POSITION</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_VELOCITY</span></code>/<code class="docutils literal notranslate"><span class="pre">HW_IF_EFFORT</span></code> state ကိုသာ perturb လုပ်သည်။
+MuJoCo ကိုယ်ပိုင် <code class="docutils literal notranslate"><span class="pre">qpos</span></code>/<code class="docutils literal notranslate"><span class="pre">qvel</span></code>/<code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> များကို တိုက်ရိုက် မရေးပါ။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code> affect the built-in mujoco_ros2_control position/velocity
-PIDs if they are used - the noisy values get fed into those controllers, so the resulting control value is affected
-in that case. <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code> does not affect anything about the mujoco side of the simulation directly, but
-shows up on ros2_control state interfaces.</p>
+<p><code class="docutils literal notranslate"><span class="pre">position_noise_stddev</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">velocity_noise_stddev</span></code> က built-in mujoco_ros2_control position/velocity
+PID များကို အသုံးပြုပါက ထိခိုက်သည်။ noise ပါသော တန်ဖိုးများကို ထို controller များထဲသို့ ပေးပို့သောကြောင့်
+ရလာသော control တန်ဖိုးကို ထိခိုက်စေသည်။ <code class="docutils literal notranslate"><span class="pre">effort_noise_stddev</span></code> က MuJoCo စမ်းသပ်ဘက်ကို တိုက်ရိုက် မထိခိုက်စေသော်လည်း
+ros2_control state interface တွင် ပေါ်လာသည်။</p>
 </div>
 </section>
-<section id="plugin-actuators">
-<span id="id2"></span><h3>Plugin Actuators<a class="headerlink" href="#plugin-actuators" title="Link to this heading"></a></h3>
-<p>Actuators driven by a <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/programming/extension.html">MuJoCo actuator plugin</a> are detected automatically.
-In these instances, the plugin owns the control loop, so the hardware interface does not apply its own PIDs or infer a control mode from the actuator’s gain and bias parameters.
-Instead, whichever command interface is declared in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint is written directly to the actuator’s <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input.
-It is entirely up to the plugin to know what to do with the control input.</p>
-<p>For instance,</p>
+<section id="plugin-actuator">
+<span id="plugin-actuators"></span><h3>Plugin Actuator များ<a class="headerlink" href="#plugin-actuator" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://mujoco.readthedocs.io/en/stable/programming/extension.html">MuJoCo actuator plugin</a> ဖြင့် မောင်းနှင်သော actuator များကို အလိုအလျောက် ရှာဖွေသည်။
+ဤအခြေအနေတွင် plugin က control loop ကို ပိုင်ဆိုင်သည်။ hardware interface က မိမိ PIDs ကို မသက်ရောက်စေပါ၊ actuator ၏ gain နှင့် bias parameter များမှ control mode ကို မခန့်မှန်းပါ။
+အစား <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> joint တွင် ကြေညာထားသော command interface မည်သည်ကို actuator の <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input သို့ တိုက်ရိုက် ရေးသည်။
+control input ကို မည်သို့လုပ်မည်ကို plugin ကသာ ဆုံးဖြတ်သည်။</p>
+<p>ဥပမာ,</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;actuator&gt;</span>
 <span class="w">  </span><span class="nt">&lt;plugin</span><span class="w"> </span><span class="na">joint=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">name=</span><span class="s">"joint1"</span><span class="w"> </span><span class="na">plugin=</span><span class="s">"mujoco.pid"</span><span class="w"> </span><span class="na">instance=</span><span class="s">"joint1_pid"</span><span class="w"> </span><span class="na">actdim=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/actuator&gt;</span>
@@ -435,18 +430,18 @@ It is entirely up to the plugin to know what to do with the control input.</p>
 <span class="nt">&lt;/joint&gt;</span>
 </pre></div>
 </div>
-<p>Note that a MuJoCo actuator has a single <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input, and there is no mechanism to inform a plugin that a command mode has changed.
-For this reason a joint driven by a plugin actuator must declare exactly one command interface; declaring more fails initialization with an error.
-Users should understand the limitations and handle their own plugin implementations accordingly.</p>
+<p>MuJoCo actuator တစ်ခုတွင် <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> input တစ်ခုသာ ရှိပြီး command mode ပြောင်းသွားကြောင်း plugin သို့ အသိမပေးနိုင်သော mechanism မရှိပါ။
+ဤအတွက် plugin actuator ဖြင့် မောင်းနှင်သော joint က တိကျစွာ command interface တစ်ခုသာ ကြေညာရမည်။ အများကြီးကြေညာပါက initialization 時 error ဖြစ်မည်။
+အသုံးပြုသူများက ကန့်သတ်ချက်များကို နားလည်ပြီး မိမိ plugin implementation ကို သင့်တော်သလို ထိန်းချုပ်သင့်သည်။</p>
 </section>
 </section>
-<section id="grippers-and-mimic-joints">
-<h2>Grippers and Mimic Joints<a class="headerlink" href="#grippers-and-mimic-joints" title="Link to this heading"></a></h2>
-<p>Many robot grippers include mimic joints, where a single actuator drives the state of multiple joints.
-In the current implementation, drivers require a motor-type actuator for joint control and state information.
-Tendons and other non-standard joint types in an MJCF are not directly controllable through the drivers.</p>
-<p>For parallel jaw mechanisms and similar mimic joints, we recommend combining tendon actuators with an equality constraint.
-For example, from the test robot:</p>
+<section id="gripper-mimic-joint">
+<h2>Gripper နှင့် Mimic Joint များ<a class="headerlink" href="#gripper-mimic-joint" title="Link to this heading"></a></h2>
+<p>robot gripper များစွာတွင် actuator တစ်ခုက joint အများအပြား၏ အခြေအနေကို မောင်းနှင်သော mimic joint ပါဝင်သည်။
+လက်ရှိ implementation တွင် driver များက joint control နှင့် state အချက်အလက်အတွက် motor-type actuator လိုအပ်သည်။
+MJCF ရှိ tendon နှင့် အခြား စံမဟုတ်သော joint အမျိုးအစားများကို driver မှ တိုက်ရိုက် ထိန်းချုပ်၍ မရပါ။</p>
+<p>parallel jaw mechanism နှင့် အလားတူ mimic joint များအတွက် tendon actuator ကို equality constraint နှင့် ပေါင်းစပ်ရန် အကြံပြုပါသည်။
+ဥပမာ စမ်းသပ် robot မှ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;actuator&gt;</span>
 <span class="w">  </span><span class="nt">&lt;position</span><span class="w"> </span><span class="na">tendon=</span><span class="s">"split"</span><span class="w"> </span><span class="na">name=</span><span class="s">"gripper_left_finger_joint"</span><span class="w"> </span><span class="na">kp=</span><span class="s">"1000"</span><span class="w"> </span><span class="na">dampratio=</span><span class="s">"3.0"</span><span class="w"> </span><span class="na">ctrlrange=</span><span class="s">"-0.09 0.005"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/actuator&gt;</span>
@@ -461,30 +456,30 @@ For example, from the test robot:</p>
 <span class="nt">&lt;/equality&gt;</span>
 </pre></div>
 </div>
-<p>The tendon name matches the controllable joint in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> configuration.
-The drivers expose control and state for that single joint, while the simulation enforces the mimic constraint internally.</p>
+<p>tendon name က <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> configuration ရှိ ထိန်းချုပ်နိုင်သော joint နာမည်နှင့် တူညီသည်။
+driver များက ၎င်း joint တစ်ခုတည်း၏ control နှင့် state ကို ထုတ်ပေးပြီး simulation က mimic constraint ကို internal ဖြင့် ကျင့်သုံးသည်။</p>
 </section>
-<section id="sensors">
-<h2>Sensors<a class="headerlink" href="#sensors" title="Link to this heading"></a></h2>
-<p>The hardware interface supports force-torque sensors (FTS), inertial measurement units (IMUs), pose sensors, and magnetometers.
-MuJoCo does not model complete FTS and IMUs natively, so we combine supported MJCF sensor constructs to map to a single <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor.</p>
-<section id="force-torque-sensors">
-<h3>Force-Torque Sensors<a class="headerlink" href="#force-torque-sensors" title="Link to this heading"></a></h3>
-<p>Model <code class="docutils literal notranslate"><span class="pre">force</span></code> and <code class="docutils literal notranslate"><span class="pre">torque</span></code> sensors separately in the MJCF, suffixed with <code class="docutils literal notranslate"><span class="pre">_force</span></code> and <code class="docutils literal notranslate"><span class="pre">_torque</span></code>.
-Each optionally takes a <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard deviation, in N / N*m) to add zero-mean Gaussian noise
-to its readings, see <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> below:</p>
+<section id="sensor">
+<h2>Sensor များ<a class="headerlink" href="#sensor" title="Link to this heading"></a></h2>
+<p>hardware interface က force-torque sensor (FTS)、 inertial measurement unit (IMU)、 pose sensor နှင့် magnetometer ကို အထောက်အပံ့ပြုသည်။
+MuJoCo က ပြည့်စုံသော FTS နှင့် IMU ကို native မော်ဒယ်မလုပ်သောကြောင့် အထောက်အပံ့ပြု MJCF sensor construct များကို ပေါင်း၍ တစ်ခုတည်းသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor သို့ mapping လုပ်သည်။</p>
+<section id="force-torque-sensor">
+<h3>Force-Torque Sensor များ<a class="headerlink" href="#force-torque-sensor" title="Link to this heading"></a></h3>
+<p>MJCF တွင် <code class="docutils literal notranslate"><span class="pre">force</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">torque</span></code> sensor များကို သီးခြား မော်ဒယ်ပြုလုပ်ပြီး နောက်ဆက် <code class="docutils literal notranslate"><span class="pre">_force</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">_torque</span></code> ဖြင့် သတ်မှတ်ပါ။
+တစ်ခုစီတွင် ရက်ရောက်စွာ မဟုတ်သော <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard deviation၊ N / N*m ဖြင့်) ကို ဖော်ပြ၍ ဆက်ဖတ်ချက်များထဲသို့
+zero-mean Gaussian noise ထည့်နိုင်သည်။ အောက်ရှိ <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> ကို ကြည့်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
 <span class="w">  </span><span class="nt">&lt;force</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_force"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;torque</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_torque"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p>Map them to a single <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor:</p>
+<p>၎င်းတို့ကို တစ်ခုတည်းသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor သို့ mapping လုပ်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>fts<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name does not need to match the ros2_control sensor name --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name က ros2_control sensor name နှင့် မတူလည်း ရ --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>fts_sensor<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- Defaults: _force and _torque --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- မူလ: _force နှင့် _torque --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"force_mjcf_suffix"</span><span class="nt">&gt;</span>_force<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"torque_mjcf_suffix"</span><span class="nt">&gt;</span>_torque<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"force.x"</span><span class="nt">/&gt;</span>
@@ -499,9 +494,9 @@ to its readings, see <a class="reference internal" href="#sensor-noise"><span cl
 </section>
 <section id="imu">
 <h3>IMU<a class="headerlink" href="#imu" title="Link to this heading"></a></h3>
-<p>Simulate a <code class="docutils literal notranslate"><span class="pre">framequat</span></code>, <code class="docutils literal notranslate"><span class="pre">gyro</span></code>, and <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code> as a single IMU. Each optionally takes a <code class="docutils literal notranslate"><span class="pre">noise</span></code>
-attribute (standard deviation) to add zero-mean Gaussian noise to its readings, see
-<a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> below:</p>
+<p><code class="docutils literal notranslate"><span class="pre">framequat</span></code>၊ <code class="docutils literal notranslate"><span class="pre">gyro</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code> ကို တစ်ခုတည်းသော IMU အဖြစ် simulation လုပ်ပါ။ တစ်ခုစီတွင်
+ဆက်ဖတ်ချက်များထဲသို့ zero-mean Gaussian noise ထည့်ရန် optional <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard deviation) ကို သတ်မှတ်နိုင်သည်။
+အောက်ရှိ <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> ကို ကြည့်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
 <span class="w">  </span><span class="nt">&lt;framequat</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor_quat"</span><span class="w"> </span><span class="na">objtype=</span><span class="s">"site"</span><span class="w"> </span><span class="na">objname=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;gyro</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor_gyro"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
@@ -509,12 +504,12 @@ attribute (standard deviation) to add zero-mean Gaussian noise to its readings, 
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p>Map to the corresponding <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor:</p>
+<p>သက်ဆိုင်ရာ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor သို့ mapping လုပ်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>imu<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name does not need to match the ros2_control sensor name --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name က ros2_control sensor name နှင့် မတူလည်း ရ --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>imu_sensor<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- Defaults: _quat, _gyro, _accel --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- မူလ: _quat, _gyro, _accel --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"orientation_mjcf_suffix"</span><span class="nt">&gt;</span>_quat<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"angular_velocity_mjcf_suffix"</span><span class="nt">&gt;</span>_gyro<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"linear_acceleration_mjcf_suffix"</span><span class="nt">&gt;</span>_accel<span class="nt">&lt;/param&gt;</span>
@@ -531,21 +526,21 @@ attribute (standard deviation) to add zero-mean Gaussian noise to its readings, 
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p>These sensor state interfaces work out of the box with the standard ROS 2 broadcasters.</p>
+<p>ဤ sensor state interface များသည် စံ ROS 2 broadcaster များဖြင့် အသင့်လျှောက် အလုပ်လုပ်သည်။</p>
 </section>
 <section id="magnetometer">
 <h3>Magnetometer<a class="headerlink" href="#magnetometer" title="Link to this heading"></a></h3>
-<p>Model a MuJoCo <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code> sensor in the MJCF. It optionally takes a <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard
-deviation) to add zero-mean Gaussian noise to its readings, see <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> below:</p>
+<p>MJCF တွင် MuJoCo <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code> sensor ကို မော်ဒယ်ပြုပါ။ ဆက်ဖတ်ချက်များထဲသို့ zero-mean Gaussian noise
+ထည့်ရန် optional <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute (standard deviation) ကို သတ်မှတ်နိုင်သည်။ အောက်ရှိ <a class="reference internal" href="#sensor-noise"><span class="std std-ref">Sensor Noise</span></a> ကို ကြည့်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
 <span class="w">  </span><span class="nt">&lt;magnetometer</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetometer_sensor"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_sensor"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.0"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p>Map it to the corresponding <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor:</p>
+<p>သက်ဆိုင်ရာ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor သို့ mapping လုပ်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetometer_sensor"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>magnetometer<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name does not need to match the ros2_control sensor name --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- mujoco_sensor_name က ros2_control sensor name နှင့် မတူလည်း ရ --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>magnetometer_sensor<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetic_field.x"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetic_field.y"</span><span class="nt">/&gt;</span>
@@ -555,11 +550,11 @@ deviation) to add zero-mean Gaussian noise to its readings, see <a class="refere
 </div>
 </section>
 <section id="sensor-noise">
-<span id="id3"></span><h3>Sensor Noise<a class="headerlink" href="#sensor-noise" title="Link to this heading"></a></h3>
-<p>Every MJCF sensor element used above (<code class="docutils literal notranslate"><span class="pre">force</span></code>, <code class="docutils literal notranslate"><span class="pre">torque</span></code>, <code class="docutils literal notranslate"><span class="pre">framequat</span></code>, <code class="docutils literal notranslate"><span class="pre">gyro</span></code>, <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code>,
-<code class="docutils literal notranslate"><span class="pre">framepos</span></code>, <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code>) accepts MuJoCo’s native <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute: the standard deviation, in the
-sensor’s native units, of the noise added to its reading. It defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code> (no noise). Noise magnitude is
-entirely driven by the MJCF, e.g.:</p>
+<span id="id4"></span><h3>Sensor Noise<a class="headerlink" href="#sensor-noise" title="Link to this heading"></a></h3>
+<p>အထက်တွင် အသုံးပြုသော MJCF sensor element တစ်ခုချင်းစီ (<code class="docutils literal notranslate"><span class="pre">force</span></code>, <code class="docutils literal notranslate"><span class="pre">torque</span></code>, <code class="docutils literal notranslate"><span class="pre">framequat</span></code>, <code class="docutils literal notranslate"><span class="pre">gyro</span></code>, <code class="docutils literal notranslate"><span class="pre">accelerometer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">framepos</span></code>, <code class="docutils literal notranslate"><span class="pre">magnetometer</span></code>) က MuJoCo native <code class="docutils literal notranslate"><span class="pre">noise</span></code> attribute ကို လက်ခံသည်။ ၎င်းသည် ဆက်ဖတ်ချက်ထဲသို့
+ပေါင်းထည့်သော noise ၏ standard deviation ကို sensor native unit ဖြင့် ဖော်ပြသည်။ မူလ <code class="docutils literal notranslate"><span class="pre">0</span></code> (noise မရှိ) ဖြစ်သည်။
+noise အားသည် MJCF ဖြင့်သာ ဆုံးဖြတ်သည်။ ဥပမာ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor&gt;</span>
 <span class="w">  </span><span class="nt">&lt;force</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_force"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.5"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;torque</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor_torque"</span><span class="w"> </span><span class="na">site=</span><span class="s">"ft_frame"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.05"</span><span class="nt">/&gt;</span>
@@ -568,142 +563,144 @@ entirely driven by the MJCF, e.g.:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>MuJoCo compiles <code class="docutils literal notranslate"><span class="pre">noise</span></code> into <code class="docutils literal notranslate"><span class="pre">mjModel::sensor_noise</span></code> but does not apply it itself (<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> leaves
-<code class="docutils literal notranslate"><span class="pre">sensordata</span></code> noise-free) — it’s normally left for tools like the <code class="docutils literal notranslate"><span class="pre">simulate</span></code> GUI to apply for display.
-This hardware interface applies it on every <code class="docutils literal notranslate"><span class="pre">read()</span></code>, using its own RNG per <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor
-(seeded from <code class="docutils literal notranslate"><span class="pre">std::random_device</span></code>, so the noise sequence differs between runs; there is no seed
-parameter).</p>
+<p>MuJoCo က <code class="docutils literal notranslate"><span class="pre">noise</span></code> ကို <code class="docutils literal notranslate"><span class="pre">mjModel::sensor_noise</span></code> ထဲသို့ compile လုပ်သော်လည်း မိမိကိုယ်တိုင် မသက်ရောက်စေပါ။
+(<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> က <code class="docutils literal notranslate"><span class="pre">sensordata</span></code> ကို noise-free ထားသည်)။ ယေဘုယျအားဖြင့် <code class="docutils literal notranslate"><span class="pre">simulate</span></code> GUI ကဲ့သို့ tool များက
+မြင်ရစေရန် အသုံးပြုသည်။ ဤ hardware interface က <code class="docutils literal notranslate"><span class="pre">read()</span></code> တစ်ကြိမ်စီတွင် ၎င်း၏ RNG ကို
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor တစ်ခုစီအတွက် အသုံးပြု၍ သက်ရောက်စေသည် (<code class="docutils literal notranslate"><span class="pre">std::random_device</span></code> မှ seed ထုတ်သဖြင့်
+run တစ်ခုစီတွင် noise sequence မတူနိုင်သည်။ seed parameter မရှိပါ)။</p>
 </div>
-<p>MJCF has no concept of noise <em>shape</em> though — <code class="docutils literal notranslate"><span class="pre">noise</span></code> only ever means “standard deviation of zero-mean
-noise”. Choose the shape with the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> parameter, applying to every field
-of that sensor:</p>
+<p>MJCF တွင် noise <em>ပုံစံ</em> သတ်မှတ်မှု မရှိပါ။ <code class="docutils literal notranslate"><span class="pre">noise</span></code> ဆိုသည်မှာ &quot;zero-mean noise ၏ standard deviation&quot; ကိုသာ
+ဆိုလိုသည်။ ထို sensor ရှိ field တစ်ခုစီတွင် အသုံးပြုသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">noise_distribution</span></code> parameter ဖြင့်
+ပုံစံကို ရွေးချယ်ပါ:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"fts_sensor"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>fts<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_sensor_name"</span><span class="nt">&gt;</span>fts_sensor<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- "gaussian" (default) or "uniform" --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- "gaussian" (မူလ) သို့မဟုတ် "uniform" --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"noise_distribution"</span><span class="nt">&gt;</span>gaussian<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span>...
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">uniform</span></code> draws from <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code>, so its actual standard deviation still matches
-the configured MJCF <code class="docutils literal notranslate"><span class="pre">noise</span></code> value — switching distributions doesn’t change the noise magnitude, only its
-shape (bounded vs. unbounded tails).</p>
-<p>For an IMU, the configured <code class="docutils literal notranslate"><span class="pre">noise</span></code> values are also surfaced as the diagonal of that field’s (previously
-always-zero) covariance state interfaces (e.g. <code class="docutils literal notranslate"><span class="pre">orientation_covariance.0</span></code>), for controllers that consume a
-covariance estimate.</p>
+<p><code class="docutils literal notranslate"><span class="pre">uniform</span></code> က <code class="docutils literal notranslate"><span class="pre">[-stddev*sqrt(3),</span> <span class="pre">stddev*sqrt(3)]</span></code> မှ ဆွဲယူသောကြောင့် တကယ့် standard deviation က သတ်မှတ်ထားသော
+MJCF <code class="docutils literal notranslate"><span class="pre">noise</span></code> တန်ဖိုးနှင့် တူညီနေမည်။ distribution ပြောင်းခြင်းသည် noise အားကို မပြောင်းစေဘဲ ပုံစံ
+(bounded နှင့် unbounded tail) ကိုသာ ပြောင်းသည်။</p>
+<p>IMU အတွက် သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">noise</span></code> တန်ဖိုးများကို covariance estimate အသုံးပြုသော controller များအတွက်
+(ယခင်က အမြဲသုညဖြစ်သော) ထို field covariance state interface (ဥပမာ <code class="docutils literal notranslate"><span class="pre">orientation_covariance.0</span></code>) ၏
+diagonal အဖြစ်လည်း ထုတ်ပေးသည်။</p>
 </section>
 <section id="sensor-update-rate">
 <h3>Sensor update rate<a class="headerlink" href="#sensor-update-rate" title="Link to this heading"></a></h3>
-<p>By default every sensor (FTS, IMU, pose, magnetometer) is refreshed on every <code class="docutils literal notranslate"><span class="pre">read()</span></code>, i.e. at the
-controller manager rate. Set the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> parameter (Hz) to emulate a slower sensor:
-the state interfaces are then only refreshed once per <code class="docutils literal notranslate"><span class="pre">1/update_rate</span></code> seconds of simulation time, and hold
-their last value (noise included) in between.</p>
-<p>This exists because real sensors are often limited by their own sampling rate or communication bandwidth
-(e.g. an IMU or force/torque sensor streaming over a slow bus). When the control loop runs faster than such
-a sensor, the controller keeps seeing the same reading for several cycles. Setting <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> to the
-real sensor’s rate reproduces this in simulation, so controllers are tested against stale data as they would
-be on hardware.</p>
+<p>မူလအနေဖြင့် sensor တိုင်း (FTS, IMU、pose、magnetometer) ကို <code class="docutils literal notranslate"><span class="pre">read()</span></code> တစ်ကြိမ်စီ (အများအားဖြင့် controller manager rate) တွင် refresh လုပ်သည်။
+နှေးသော sensor ကို simulation လုပ်ရန် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> parameter (Hz) ကို သတ်မှတ်ပါ။
+state interface များကို simulation time စက္ကန့် <code class="docutils literal notranslate"><span class="pre">1/update_rate</span></code> တစ်ကြိမ်သာ refresh လုပ်ပြီး
+ကြားကာလတွင် နောက်ဆုံးတန်ဖိုး (noise ပါဝင်) ကို ဆက်သိမ်းထားသည်။</p>
+<p>၎င်းက တကယ့် sensor များသည် မိမိ sampling rate သို့မဟုတ် communication bandwidth အားဖြင့်
+(ဥပမာ နှေးသော bus ပေါ်တွင် stream လုပ်သော IMU သို့မဟုတ် force/torque sensor) ကန့်သတ်လျက်ရှိသောကြောင့်ဖြစ်သည်။
+control loop က sensor ထက် ပိုမြန်ပါက controller က ဆက်ဖတ်ချက်တူကို စက်ဝန်းများစွာ မြင်ရမည်။
+သကဲ့သို့ simulation တွင် ပြန်ဖန်တီးရန် <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> ကို တကယ့် sensor rate သို့ သတ်မှတ်ပါ။
+hardware ပေါ်ကဲ့သို့ stale data ကို controller က စမ်းသပ်ရမည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;sensor</span><span class="w"> </span><span class="na">name=</span><span class="s">"imu_sensor"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"mujoco_type"</span><span class="nt">&gt;</span>imu<span class="nt">&lt;/param&gt;</span>
-<span class="w">  </span><span class="cm">&lt;!-- Refreshed at 20 Hz: with a 200 Hz controller manager the value changes every 10 cycles --&gt;</span>
+<span class="w">  </span><span class="cm">&lt;!-- 20 Hz တွင် refresh: 200 Hz controller manager ပါက တန်ဖိုးသည် စက်ဝန်း 10 ခုတိုင်း ပြောင်းမည် --&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"update_rate"</span><span class="nt">&gt;</span>20<span class="nt">&lt;/param&gt;</span>
 <span class="w">  </span>...
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p>Rates that don’t divide the controller manager rate keep their average frequency (e.g. 30 Hz at 200 Hz
-alternates between 6 and 7 cycle holds). A missing, non-numeric or non-positive <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> falls back to
-the MJCF sensor’s <code class="docutils literal notranslate"><span class="pre">interval</span></code> (see below), or to refreshing on every <code class="docutils literal notranslate"><span class="pre">read()</span></code> if that is unset too; invalid
-values also log a warning.</p>
-<p><strong>Relation to the MJCF</strong> <code class="docutils literal notranslate"><span class="pre">interval</span></code> <strong>attribute.</strong> MuJoCo &gt;= 3.12 lets an MJCF sensor declare its own
-sampling period (<code class="docutils literal notranslate"><span class="pre">interval</span></code>, in seconds). When a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor has no <code class="docutils literal notranslate"><span class="pre">update_rate</span></code>, the largest
-<code class="docutils literal notranslate"><span class="pre">interval</span></code> among its underlying MJCF sensors (e.g. an IMU’s <code class="docutils literal notranslate"><span class="pre">_quat</span></code>/<code class="docutils literal notranslate"><span class="pre">_gyro</span></code>/<code class="docutils literal notranslate"><span class="pre">_accel</span></code>) is used as its
-refresh period, so the rate can be configured in either place:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- MJCF: refreshed every 0.05 s (20 Hz) without any ros2_control parameter --&gt;</span>
+<p>controller manager rate ကို မခွဲနိုင်သော rate များသည် ပျမ်းမျှကြိမ်နှုန်းကို ထိန်းထားသည် (ဥပမာ 200 Hz တွင် 30 Hz က
+စက်ဝန်း 6 ခုနှင့် 7 ခု hold အကြား ပြောင်းသည်)။ <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> မရှိခြင်း၊ numeric မဟုတ်ခြင်း သို့မဟုတ်
+positive မဟုတ်ခြင်းက MJCF sensor の <code class="docutils literal notranslate"><span class="pre">interval</span></code> သို့ (အောက်ကိုကြည့်) ပြန်လည်သုံးသည်။ ၎င်းလည်း မသတ်မှတ်ထားပါက
+<code class="docutils literal notranslate"><span class="pre">read()</span></code> တစ်ကြိမ်စီ refresh လုပ်သည်။ မမှန်သောတန်ဖိုးများသည် warning log မှတ်တမ်းတင်မည်။</p>
+<p><strong>MJCF</strong> <code class="docutils literal notranslate"><span class="pre">interval</span></code> <strong>attribute နှင့် ဆက်နွယ်မှု။</strong> MuJoCo &gt;= 3.12 က MJCF sensor သည် မိမိ sampling period
+(<code class="docutils literal notranslate"><span class="pre">interval</span></code>၊ စက္ကန့်ဖြင့်) ကို ကြေညာနိုင်သည်။ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor တွင် <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> မရှိပါက
+အခြေခံ MJCF sensor များ (ဥပမာ IMU の <code class="docutils literal notranslate"><span class="pre">_quat</span></code>/<code class="docutils literal notranslate"><span class="pre">_gyro</span></code>/<code class="docutils literal notranslate"><span class="pre">_accel</span></code>) အကြား အကြီးဆုံး <code class="docutils literal notranslate"><span class="pre">interval</span></code> ကို
+refresh period အဖြစ် အသုံးပြုသည်။ ထို့ကြောင့် နှစ်နေရာတွင်မဆို rate ကို configuration ပြုနိုင်သည်:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- MJCF: ros2_control parameter မပါဘဲ 0.05 s တစ်ကြိမ် (20 Hz) refresh --&gt;</span>
 <span class="nt">&lt;magnetometer</span><span class="w"> </span><span class="na">name=</span><span class="s">"magnetometer"</span><span class="w"> </span><span class="na">site=</span><span class="s">"imu_site"</span><span class="w"> </span><span class="na">noise=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">interval=</span><span class="s">"0.05"</span><span class="nt">/&gt;</span>
 </pre></div>
 </div>
-<p>An explicit <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> takes precedence over <code class="docutils literal notranslate"><span class="pre">interval</span></code>. <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> is still needed on top of what
-MuJoCo does with <code class="docutils literal notranslate"><span class="pre">interval</span></code> alone because:</p>
+<p>ရှင်းလင်းသတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> က <code class="docutils literal notranslate"><span class="pre">interval</span></code> ထက် ဦးစားပေးသည်။ MuJoCo က <code class="docutils literal notranslate"><span class="pre">interval</span></code> တစ်ခုတည်းဖြင့်
+လုပ်ပုံလုပ်နည်းတွင် အပေါ်မှ အဖို့ <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> လိုအပ်သေးသည်။ အကြောင်း:</p>
 <ul class="simple">
-<li><p>MuJoCo only holds a sensor’s value between intervals if it also has a history buffer (<code class="docutils literal notranslate"><span class="pre">nsample</span></code> &gt; 0);
-<code class="docutils literal notranslate"><span class="pre">interval</span></code> on its own is silently ignored and the value changes on every step.</p></li>
-<li><p>MuJoCo never applies <code class="docutils literal notranslate"><span class="pre">noise</span></code> itself; this interface adds it on <code class="docutils literal notranslate"><span class="pre">read()</span></code>. Only the <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> gate
-holds the noisy value too, otherwise fresh noise would be drawn every control cycle.</p></li>
+<li><p>MuJoCo က history buffer (<code class="docutils literal notranslate"><span class="pre">nsample</span></code> &gt; 0) ရှိမှသာ interval ကြားက sensor တန်ဖိုးကို ဆက်ထိန်းသည်။
+<code class="docutils literal notranslate"><span class="pre">interval</span></code> တစ်ခုတည်းကို သင်ချပ်ပျက်တကယ် မသိမ်းဘဲ step တစ်ခုစီတွင် တန်ဖိုးပြောင်းသည်။</p></li>
+<li><p>MuJoCo က မိမိကိုယ်တိုင် <code class="docutils literal notranslate"><span class="pre">noise</span></code> မသက်ရောက်စေပါ။ ဤ interface က <code class="docutils literal notranslate"><span class="pre">read()</span></code> တွင် ထည့်သည်။
+<code class="docutils literal notranslate"><span class="pre">update_rate</span></code> gate သာ noise ပါသောတန်ဖိုးကို ဆက်ထိန်းသည်။ မပါပါက control cycle တစ်ခုစီတွင် noise အသစ်ထုတ်မည်။</p></li>
 </ul>
-<p>What <code class="docutils literal notranslate"><span class="pre">interval</span></code> adds is skipping the sensor’s computation between samples, and a value that is held
-consistently for every consumer of <code class="docutils literal notranslate"><span class="pre">mjData::sensordata</span></code> (plugins, the simulate UI), not only for the
-<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> state interfaces. If <code class="docutils literal notranslate"><span class="pre">nsample</span></code> is set as well, MuJoCo samples on its own schedule, which
-may be out of phase with this interface’s, adding up to one period of extra latency.</p>
+<p><code class="docutils literal notranslate"><span class="pre">interval</span></code> က ပေးသောအရာမှာ sampling ကြားတွင် sensor computation ကို ကျော်သွားခြင်းနှင့်
+<code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> state interface တစ်ခုတည်းမဟုတ်ဘဲ <code class="docutils literal notranslate"><span class="pre">mjData::sensordata</span></code> consumer အားလုံး
+(plugin၊ simulate UI) အတွက် တန်ဖိုးကို တသမတ်တည်း ထိန်းထားခြင်းဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">nsample</span></code> ကိုလည်း
+သတ်မှတ်ထားပါက MuJoCo က မိမိ schedule ဖြင့် sampling လုပ်ပြီး ဤ interface ၏ schedule နှင့်
+phase မတူနိုင်သဖြင့် latency အပိုဆောင်း period တစ်ခုအထိ ပေါင်းနိုင်သည်။</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Cameras and lidar sensors are no longer supported in the base interface, they are now provided as <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code>.
-Refer to the <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html#camera-plugin"><span class="std std-ref">CameraPlugin</span></a> and <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html#rangefinder-lidar-plugin"><span class="std std-ref">RangefinderLidarPlugin</span></a> for more information.</p>
+<p>Camera နှင့် lidar sensor များကို base interface တွင် မအထောက်အပံ့ပြုပဲ
+<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code> အဖြစ် ပေးသည်။ အသေးစိတ်အတွက်
+<a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html#camera-plugin"><span class="std std-ref">CameraPlugin</span></a> နှင့် <a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html#rangefinder-lidar-plugin"><span class="std std-ref">RangefinderLidarPlugin</span></a> ကို ကြည့်ပါ။</p>
 </div>
 </section>
 </section>
 </section>
-<section id="simulation-topics-and-services">
-<span id="id4"></span><h1>Simulation Topics and Services<a class="headerlink" href="#simulation-topics-and-services" title="Link to this heading"></a></h1>
-<section id="topics">
-<h2>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h2>
+<section id="simulation-topic-service">
+<span id="simulation-topics-and-services"></span><h1>Simulation Topic နှင့် Service များ<a class="headerlink" href="#simulation-topic-service" title="Link to this heading"></a></h1>
+<section id="topic">
+<h2>Topic များ<a class="headerlink" href="#topic" title="Link to this heading"></a></h2>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">/mujoco_actuators_states</span></code> (<code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code>)</dt><dd><p>Provides information on all internal MuJoCo joints, regardless of whether their interfaces are exposed via <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">/mujoco_actuators_states</span></code> (<code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code>)</dt><dd><p>၎င်းတို့၏ interface ကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> မှ ထုတ်ပြန်ထားမထားမခွဲဘဲ internal MuJoCo joint အားလုံး၏ အချက်အလက်ကို ပေးသည်။</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">/clock</span></code> (<code class="docutils literal notranslate"><span class="pre">rosgraph_msgs/msg/Clock</span></code>)</dt><dd><p>Contains the internal physics clock tracked by each MuJoCo simulation step.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">/clock</span></code> (<code class="docutils literal notranslate"><span class="pre">rosgraph_msgs/msg/Clock</span></code>)</dt><dd><p>MuJoCo simulation step တစ်ခုစီမှ ခြေရာခံထားသော internal physics clock ပါဝင်သည်။</p>
 </dd>
 </dl>
 </section>
-<section id="services">
-<h2>Services<a class="headerlink" href="#services" title="Link to this heading"></a></h2>
+<section id="service">
+<h2>Service များ<a class="headerlink" href="#service" title="Link to this heading"></a></h2>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">~/set_pause</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/SetPause</span></code>)</dt><dd><p>Pauses or resumes the simulation.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">~/set_pause</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/SetPause</span></code>)</dt><dd><p>simulation ကို ရပ်တန့် သို့မဟုတ် ပြန်လည်စတင်သည်။</p>
 <ul class="simple">
-<li><p>Set <code class="docutils literal notranslate"><span class="pre">paused</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> to pause, or <code class="docutils literal notranslate"><span class="pre">false</span></code> to resume.</p></li>
-<li><p>Returns immediately with no blocking. Returns <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">true</span></code> even if already in the requested state.</p></li>
-<li><p>When resuming, the physics loop automatically re-syncs its wall-clock reference so no catch-up steps are executed.</p></li>
+<li><p>ရပ်တန့်ရန် <code class="docutils literal notranslate"><span class="pre">paused</span></code> ကို <code class="docutils literal notranslate"><span class="pre">true</span></code>၊ ပြန်စရန် <code class="docutils literal notranslate"><span class="pre">false</span></code> သတ်မှတ်ပါ။</p></li>
+<li><p>blocking မရှိဘဲ ချက်ချင်း ပြန်ပေးသည်။ တောင်းဆိုထားသော အခြေအနေတွင် ရှိပြီးသားဖြစ်လည်း <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">true</span></code> ပြန်ပေးသည်။</p></li>
+<li><p>ပြန်စတင်သည့်အခါ physics loop က wall-clock reference ကို အလိုအလျောက် ပြန်တည့်အောင် sync လုပ်ပြီး catch-up step မများ လုပ်မည်မဟုတ်ပါ။</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pause the simulation</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># simulation ကို ရပ်တန့်ခြင်း</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_pause<span class="w"> </span>mujoco_ros2_control_msgs/srv/SetPause<span class="w"> </span><span class="s2">"{paused: true}"</span>
 
-<span class="c1"># Resume the simulation</span>
+<span class="c1"># simulation ကို ပြန်စခြင်း</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_pause<span class="w"> </span>mujoco_ros2_control_msgs/srv/SetPause<span class="w"> </span><span class="s2">"{paused: false}"</span>
 </pre></div>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">~/reset_world</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/ResetWorld</span></code>)</dt><dd><p>Resets the simulation state, optionally applying per-joint state overrides on top of the restored state.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">~/reset_world</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/ResetWorld</span></code>)</dt><dd><p>simulation state ကို reset လုပ်ပြီး restore လုပ်ထားသော state အပေါ် joint တစ်ခုစီ၏ state override ကို ရွေးချယ်ကောင်း ပြုလုပ်သည်။</p>
 <ul class="simple">
-<li><p>If the optional <code class="docutils literal notranslate"><span class="pre">keyframe</span></code> string field is empty, the simulation is restored to the state captured at startup (initial joint positions, velocities, and control values).</p></li>
-<li><p>If a <code class="docutils literal notranslate"><span class="pre">keyframe</span></code> name is provided, that named keyframe from the MJCF is applied instead.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">state_overrides</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/SimulationState</span></code>): optional overrides applied on top of the
-restored state — <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> for single-DOF (hinge/slide) joints keyed by MuJoCo joint name, and
-<code class="docutils literal notranslate"><span class="pre">free_joints</span></code> for free joints keyed by the name of the body each one drives.
-The split follows the representation: <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> carries raw scalar joint coordinates, while
-<code class="docutils literal notranslate"><span class="pre">free_joints</span></code> carries a frame-relative Cartesian pose and twist. Ball and other multi-DOF joints fit
-neither and are not supported.</p></li>
-<li><p>In <code class="docutils literal notranslate"><span class="pre">joint_states</span></code>, <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity</span></code> must each be empty or the same length as <code class="docutils literal notranslate"><span class="pre">name</span></code>, so a given
-field is set for every listed joint or for none of them; an empty array leaves that field at its reset value.
-<code class="docutils literal notranslate"><span class="pre">effort</span></code> is not supported and must be empty.</p></li>
-<li><p>In <code class="docutils literal notranslate"><span class="pre">free_joints</span></code>, entries behave exactly like the <code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> service (see below), except that any
-<code class="docutils literal notranslate"><span class="pre">pose</span></code>/<code class="docutils literal notranslate"><span class="pre">twist</span></code> <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> is resolved against body poses <em>after</em> the reset and <em>after</em> any <code class="docutils literal notranslate"><span class="pre">joint_states</span></code>
-overrides have been written. An object can therefore be placed relative to where another body ends up, rather than
-where it was before the reset.</p></li>
-<li><p>Returns <code class="docutils literal notranslate"><span class="pre">success</span></code> and a human-readable <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p></li>
+<li><p>မလိုအပ်သော <code class="docutils literal notranslate"><span class="pre">keyframe</span></code> string field ဗလာဖြစ်ပါက startup 時 ဖမ်းယူထားသော state (joint position၊ velocity နှင့် control value များ) သို့ ပြန် restore လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">keyframe</span></code> name ပေးပါက MJCF ရှိ သတ်မှတ်နာမည် keyframe ကို အသုံးပြုသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state_overrides</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/SimulationState</span></code>): restore လုပ်ထားသော state အပေါ် ရွေးချယ်နိုင်သော override —
+MuJoCo joint name ဖြင့် key လုပ်ထားသော single-DOF (hinge/slide) joint အတွက် <code class="docutils literal notranslate"><span class="pre">joint_states</span></code>၊
+၎င်းမောင်းနှင်သော body name ဖြင့် key လုပ်ထားသော free joint အတွက် <code class="docutils literal notranslate"><span class="pre">free_joints</span></code>။
+ခွဲပုံက representation ကိုလိုက်သည်။ <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> က raw scalar joint coordinate ကို သိမ်းပြီး
+<code class="docutils literal notranslate"><span class="pre">free_joints</span></code> က frame-relative Cartesian pose နှင့် twist ကို သိမ်းသည်။ Ball နှင့် အခြား multi-DOF joint များက
+နှစ်မျိုးစလုံးမညီသဖြင့် အထောက်အပံ့မရှိပါ။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">joint_states</span></code> တွင် <code class="docutils literal notranslate"><span class="pre">position</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">velocity</span></code> တစ်ခုစီသည် ဗလာဖြစ်ရမည် သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">name</span></code> နှင့် အရှည်တူရမည်။
+ၤင်းဖြင့် field တစ်ခုကို ဖော်ပြထားသော joint အားလုံး သို့မဟုတ် တစ်ခုမျှ မသတ်မှတ်နိုင်သည်။
+ဗလာ array က ၎င်း field ကို reset တန်ဖိုးအတိုင်း ထားမည်။ <code class="docutils literal notranslate"><span class="pre">effort</span></code> ကို အထောက်အပံ့မပြုပဲ ဗလာဖြစ်ရမည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">free_joints</span></code> တွင် entry များသည် အောက်ပါ <code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> service တို့အတိုင်း အတိအကျ လုပ်ဆောင်သည်။
+ကွာခြားချက်မှာ reset ပြီးနောက်နှင့် <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> override ရေးပြီးနောက်တွင်သာ
+<code class="docutils literal notranslate"><span class="pre">pose</span></code>/<code class="docutils literal notranslate"><span class="pre">twist</span></code> <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> ကို body pose များနှင့် resolve လုပ်သည်။
+ၤင်းကြောင့် reset မတိုင်မီ အရာရှိရာအစား reset ပြီးနောက် အခြား body တည်နေရာနှင့် ဆက်စပ်၍ အရာတစ်ခုကို တည်နေရာချနိုင်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">success</span></code> နှင့် လူဖတ်နိုင်သော <code class="docutils literal notranslate"><span class="pre">message</span></code> ပြန်ပေးသည်။</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>There is no standalone service for setting a single-DOF joint; unlike free-joint bodies, articulated joints are
-usually actuated, so writing one has to re-sync the hardware interface’s command interfaces and reset its PIDs.
-That reconciliation only happens as part of a reset, which is why the capability lives here.</p>
+<p>single-DOF joint သတ်မှတ်ရန် သီးခြား service မရှိပါ။ free-joint body များနှင့် မတူဘဲ articulated joint များကို
+actuator ဖြင့် မောင်းနှင်လေ့ရှိသောကြောင့် ၎င်းကို ရေးရာတွင် hardware interface の command interface ကို ပြန် sync လုပ်ပြီး
+PID များကို reset လုပ်ရမည်။ ထို reconciliation ကို reset အတွင်းသာ လုပ်သောကြောင့် ၤင်း capability ကို ဤနေရာတွင် ထားသည်။</p>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Reset to startup state</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># startup state သို့ reset</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/reset_world<span class="w"> </span>mujoco_ros2_control_msgs/srv/ResetWorld<span class="w"> </span><span class="s2">"{}"</span>
 
-<span class="c1"># Reset to a named MJCF keyframe</span>
+<span class="c1"># နာမည်တပ် MJCF keyframe သို့ reset</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/reset_world<span class="w"> </span>mujoco_ros2_control_msgs/srv/ResetWorld<span class="w"> </span><span class="s2">"{keyframe: 'home'}"</span>
 
-<span class="c1"># Reset to a keyframe, but with the cabinet door open and "box_1" placed on the table</span>
+<span class="c1"># keyframe သို့ reset၊ cabinet door ကို ဖွင့်ပြီး "box_1" ကို စားပွဲပေါ်တွင် ထားခြင်း</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/reset_world<span class="w"> </span>mujoco_ros2_control_msgs/srv/ResetWorld<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"{keyframe: 'home',</span>
 <span class="s2">    state_overrides: {</span>
@@ -717,74 +714,70 @@ ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> 
 </div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>If controllers are active during the service call, the robot may reset to the initial state and then immediately
-snap back to its previous commanded position. Deactivate any active joint controllers before calling this service.
-This applies equally to <code class="docutils literal notranslate"><span class="pre">state_overrides.joint_states</span></code> targeting controlled joints: the hardware interface re-syncs
-its command interfaces to the overridden positions as part of the reset, but an active controller may still
-command the joints elsewhere on its next update.</p>
+<p>service call ကာလတွင် controller များ active ဖြစ်ပါက robot က မူလအခြေအနေသို့ reset ပြီး
+ချက်ချင်း ယခင်အမိန့်ပေးထားသော တည်နေရာသို့ ပြန်ရောက်နိုင်သည်။ ၤင်း service မခေါ်မီ active joint controller များကို deactivate လုပ်ပါ။
+ထိန်းချုပ်ထားသော joint ကို ဦးတည်သော <code class="docutils literal notranslate"><span class="pre">state_overrides.joint_states</span></code> တွင်လည်း အလားတူဖြစ်သည်။
+hardware interface က reset အစိတ်အပိုင်းအဖြစ် command interface ကို override position သို့ ပြန် sync လုပ်သော်လည်း
+active controller က နောက် update တွင် joint များကို အခြားတည်နေရာသို့ အမိန့်ပေးနိုင်သေးသည်။</p>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/StepSimulation</span></code>)</dt><dd><p>Advances the paused simulation by an exact number of physics steps and blocks until all steps have completed.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/StepSimulation</span></code>)</dt><dd><p>ရပ်ထားသော simulation ကို physics step အရေအတွက်တိကျစွာ တိုး၍ step အားလုံး ပြီးဆုံးသည်အထိ block လုပ်သည်။</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>): number of physics steps to execute. Must be ≥ 1.</p></li>
-<li><p>Blocks until all requested steps finish, the simulation diverges, or a timeout is reached.</p></li>
-<li><p>Returns <code class="docutils literal notranslate"><span class="pre">success</span></code> and a human-readable <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p></li>
-<li><p><strong>The simulation must be paused</strong> before calling this service. Returns <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">false</span></code> immediately if the simulation is running.</p></li>
-<li><p>Timeout: whichever is larger — 30 s, or 10 ms × <code class="docutils literal notranslate"><span class="pre">steps</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code> (<code class="docutils literal notranslate"><span class="pre">uint32</span></code>): လုပ်ဆောင်မည့် physics step အရေအတွက်။ ≥ 1 ဖြစ်ရမည်။</p></li>
+<li><p>တောင်းဆိုထားသော step အားလုံးပြီးဆုံးသည်၊ simulation diverge ဖြစ်သည် သို့မဟုတ် timeout ရောက်သည်အထိ block လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">success</span></code> နှင့် လူဖတ်နိုင်သော <code class="docutils literal notranslate"><span class="pre">message</span></code> ပြန်ပေးသည်။</p></li>
+<li><p>ဤ service မခေါ်မီ <strong>simulation ကို ရပ်ထားရမည်</strong>။ simulation လုပ်ဆောင်နေပါက <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">false</span></code> ချက်ချင်း ပြန်ပေးသည်။</p></li>
+<li><p>Timeout: ပိုကြီးသောတန်ဖိုး — 30 s သို့မဟုတ် 10 ms × <code class="docutils literal notranslate"><span class="pre">steps</span></code>။</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Step the simulation forward by 100 physics steps</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># simulation ကို physics step 100 ဆင့် တိုးခြင်း</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/step_simulation<span class="w"> </span>mujoco_ros2_control_msgs/srv/StepSimulation<span class="w"> </span><span class="s2">"{steps: 100}"</span>
 </pre></div>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/SetFreeJointState</span></code>)</dt><dd><p>Directly sets the pose and velocity of one or more MuJoCo free-joint objects (e.g. manipulable
-props) in a single call, each identified by the name of the body its free joint drives. Useful
-for teleporting or resetting object poses.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">~/set_free_joint_state</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/srv/SetFreeJointState</span></code>)</dt><dd><p>MuJoCo free-joint object (ဥပမာ manipulable prop) တစ်ခု သို့မဟုတ် အများ၏ pose နှင့် velocity ကို
+call တစ်ကြိမ်တည်းတွင် တိုက်ရိုက် သတ်မှတ်သည်။ တစ်ခုစီကို ၎င်း free joint က မောင်းနှင်သော body name ဖြင့် သတ်မှတ်သည်။
+object pose ကို teleport သို့မဟုတ် reset လုပ်ရာတွင် အသုံးဝင်သည်။</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">free_joints</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/FreeJointState[]</span></code>): list of free-joint
-bodies to set. Each entry has:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">free_joints</span></code> (<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_msgs/FreeJointState[]</span></code>): သတ်မှတ်မည့် free-joint
+body စာရင်း။ entry တစ်ခုစီတွင်:</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>): name of the MuJoCo body driven by the target free joint.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pose</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/PoseStamped</span></code>): desired pose. An unset <code class="docutils literal notranslate"><span class="pre">orientation</span></code>
-defaults to identity. <code class="docutils literal notranslate"><span class="pre">pose.header.frame_id</span></code> selects the reference frame: empty
-(default) means the world frame; set to the name of another MuJoCo body to compose
-<code class="docutils literal notranslate"><span class="pre">pose.pose</span></code> onto that body’s current world pose, letting you place an object relative
-to a link instead of computing its world pose yourself. <code class="docutils literal notranslate"><span class="pre">pose.header.stamp</span></code> is not
-used.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">twist</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/TwistStamped</span></code>): desired velocity. Left at its default
-(all-zero), the object comes to rest at the new pose. <code class="docutils literal notranslate"><span class="pre">twist.header.frame_id</span></code> selects
-the reference frame the same way as <code class="docutils literal notranslate"><span class="pre">pose.header.frame_id</span></code>, but <strong>independently</strong>: if
-set, <code class="docutils literal notranslate"><span class="pre">twist.twist</span></code> is rotated into the world frame using that body’s current world
-orientation (the reference body’s own velocity is not added). <code class="docutils literal notranslate"><span class="pre">twist.header.stamp</span></code> is
-not used.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (<code class="docutils literal notranslate"><span class="pre">string</span></code>): target free joint က မောင်းနှင်သော MuJoCo body name။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pose</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/PoseStamped</span></code>): လိုချင်သော pose။ သတ်မှတ်မထားသော <code class="docutils literal notranslate"><span class="pre">orientation</span></code> က
+identity ဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">pose.header.frame_id</span></code> က reference frame ကို ရွေးသည်။ ဗလာ (မူလ) ဆိုလျှင်
+world frame ဖြစ်သည်။ အခြား MuJoCo body name သတ်မှတ်ပါက ၎င်း body の လက်ရှိ world pose ပေါ်တွင်
+<code class="docutils literal notranslate"><span class="pre">pose.pose</span></code> ကို ပေါင်းစပ်ပြီး object ကို link နှင့် ဆက်စပ်၍ တည်နေရာချနိုင်သည်။
+သင့်ကိုယ်တိုင် world pose မတွက်ဘဲ ထားနိုင်သည်။ <code class="docutils literal notranslate"><span class="pre">pose.header.stamp</span></code> ကို မအသုံးပြုပါ။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">twist</span></code> (<code class="docutils literal notranslate"><span class="pre">geometry_msgs/TwistStamped</span></code>): လိုချင်သော velocity။ မူလ (တန်ဖိုးအားလုံး zero)
+ထားပါက object သည် pose အသစ်တွင် ရပ်သွားမည်။ <code class="docutils literal notranslate"><span class="pre">twist.header.frame_id</span></code> က
+<code class="docutils literal notranslate"><span class="pre">pose.header.frame_id</span></code> အတိုင်း reference frame ကို ရွေးသော်လည်း <strong>လွတ်လပ်စွာ</strong> ဖြစ်သည်။
+သတ်မှတ်ပါက ထို body の လက်ရှိ world orientation ဖြင့် <code class="docutils literal notranslate"><span class="pre">twist.twist</span></code> ကို world frame သို့ လှည့်သည်။
+reference body の မိမိ velocity ကို မပေါင်းပါ။ <code class="docutils literal notranslate"><span class="pre">twist.header.stamp</span></code> ကို မအသုံးပြုပါ။</p></li>
 </ul>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pose</span></code> and <code class="docutils literal notranslate"><span class="pre">twist</span></code> are resolved <strong>independently</strong> – they may reference different
-bodies, or one may be world-frame while the other is relative.</p></li>
-<li><p>Application is <strong>atomic across the whole list</strong>: every entry is validated (body exists, is
-driven by a free joint, and any <code class="docutils literal notranslate"><span class="pre">pose</span></code>/<code class="docutils literal notranslate"><span class="pre">twist</span></code> <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> names a known body) before
-anything is written. Returns <code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">false</span></code> (with no data modified for <em>any</em> entry) if
-a single entry is invalid; <code class="docutils literal notranslate"><span class="pre">message</span></code> identifies the offending entry by index and body
-name.</p></li>
-<li><p>If the same body name appears more than once in the list, entries are applied in order, so
-the last one wins.</p></li>
-<li><p>To <em>observe</em> the current state of every free-joint object, see the <code class="docutils literal notranslate"><span class="pre">FreeJointPlugin</span></code> in
-<code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code> (published on its <code class="docutils literal notranslate"><span class="pre">free_joint_states</span></code> topic).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pose</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">twist</span></code> ကို <strong>လွတ်လပ်စွာ</strong> resolve လုပ်သည်။ ၎င်းတို့သည် မတူညီသော body ကို
+ညွှန်နိုင်သည်၊ သို့မဟုတ် တစ်ခု world-frame ဖြစ်ပြီး အခြားတစ်ခု relative ဖြစ်နိုင်သည်။</p></li>
+<li><p>အသုံးချမှုသည် <strong>စာရင်းတစ်ခုလုံးအတွက် atomic</strong> ဖြစ်သည်။ မရေးမီ entry တစ်ခုစီကို
+(body ရှိမရှိ၊ free joint ဖြင့် မောင်းနှင်ထားမရှိ၊ <code class="docutils literal notranslate"><span class="pre">pose</span></code>/<code class="docutils literal notranslate"><span class="pre">twist</span></code> <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> က သိသော body ကို
+ညွှန်မရှိ) စစ်ဆေးသည်။ entry တစ်ခု ပျက်ကွက်ပါက <em>entry အားလုံးအတွက်</em> data မပြောင်းဘဲ
+<code class="docutils literal notranslate"><span class="pre">success</span> <span class="pre">=</span> <span class="pre">false</span></code> ပြန်ပေးသည်။ <code class="docutils literal notranslate"><span class="pre">message</span></code> က မမှန်သော entry ကို index နှင့် body name ဖြင့် ဖော်ပြမည်။</p></li>
+<li><p>စာရင်းတွင် body name တစ်မျိုးစီ ထပ်တလဲလဲရှိပါက entry များကို အစဉ်လိုက် အသုံးချသည်။ နောက်ဆုံး entry က အနိုင်ရသည်။</p></li>
+<li><p>free-joint object တစ်ခုချင်းစီ၏ လက်ရှိ state ကို <em>ကြည့်ရန်</em> <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control_plugins</span></code> ရှိ
+<code class="docutils literal notranslate"><span class="pre">FreeJointPlugin</span></code> ကို ကြည့်ပါ (၎င်း၏ <code class="docutils literal notranslate"><span class="pre">free_joint_states</span></code> topic တွင် publish လုပ်သည်)။</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Teleport "box_1" to (x=0, y=0, z=1) with identity orientation, at rest</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># "box_1" ကို identity orientation ဖြင့် (x=0, y=0, z=1) သို့ teleport လုပ်ပြီး အနားယူအောင်</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_free_joint_state<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>mujoco_ros2_control_msgs/srv/SetFreeJointState<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"{free_joints: [{name: 'box_1', pose: {pose: {position: {x: 0.0, y: 0.0, z: 1.0}}}}]}"</span>
 
-<span class="c1"># Place "box_1" 10 cm above the "gripper_link" body, in that link's frame, while giving</span>
-<span class="c1"># it a world-frame velocity</span>
+<span class="c1"># "box_1" ကို "gripper_link" body အထက် 10 cm၊ link frame အတွင်း တည်နေရာချပြီး</span>
+<span class="c1"># world-frame velocity ပေးခြင်း</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_free_joint_state<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>mujoco_ros2_control_msgs/srv/SetFreeJointState<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"{free_joints: [{name: 'box_1',</span>
 <span class="s2">                   pose: {header: {frame_id: 'gripper_link'}, pose: {position: {z: 0.1}}},</span>
 <span class="s2">                   twist: {twist: {linear: {x: 0.2}}}}]}"</span>
 
-<span class="c1"># Teleport both "box_1" and "box_2" in a single, atomic call</span>
+<span class="c1"># "box_1" နှင့် "box_2" ကို atomic call တစ်ခုတည်းတွင် teleport</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/set_free_joint_state<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>mujoco_ros2_control_msgs/srv/SetFreeJointState<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"{free_joints: [</span>
@@ -799,40 +792,41 @@ ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> 
 </section>
 <section id="debugging">
 <h1>Debugging<a class="headerlink" href="#debugging" title="Link to this heading"></a></h1>
-<p>The simulator provides several mechanisms for pausing execution and advancing it in a controlled, step-by-step fashion.
-This is useful for inspecting robot state, verifying controller output, or reproducing intermittent issues.</p>
-<section id="pausing-the-simulation">
-<h2>Pausing the Simulation<a class="headerlink" href="#pausing-the-simulation" title="Link to this heading"></a></h2>
-<p>Click the <strong>Pause</strong> button in the MuJoCo Simulate window (or press <strong>Space</strong>) to pause the physics loop.
-When paused, the simulation clock stops advancing and no physics steps are executed until explicitly requested.</p>
+<p>simulator က လုပ်ဆောင်မှုကို ရပ်တန့်ပြီး controlled step-by-step အနေဖြင့် တိုးတက်စေရန် နည်းလမ်းများစွာ ပေးသည်။
+robot state စစ်ဆေးခြင်း၊ controller output အတည်ပြုခြင်း သို့မဟုတ် အခါခါဖြစ်သော ပြဿနာပြန်ဖန်တီးခြင်းတွင် အသုံးဝင်သည်။</p>
+<section id="simulation">
+<h2>Simulation ကို ရပ်တန့်ခြင်း<a class="headerlink" href="#simulation" title="Link to this heading"></a></h2>
+<p>MuJoCo Simulate ဝင်းဒိုးရှိ <strong>Pause</strong> ခလုတ်ကို နှိပ် (သို့မဟုတ် <strong>Space</strong> နှိပ်)၍ physics loop ကို ရပ်တန့်ပါ။
+ရပ်တန့်ထားပါက simulation clock ရပ်သွားပြီး တိတိကျကျ တောင်းဆိုမှသာ physics step များကို လုပ်မည်။</p>
 </section>
-<section id="single-stepping-via-the-keyboard">
-<h2>Single-Stepping via the Keyboard<a class="headerlink" href="#single-stepping-via-the-keyboard" title="Link to this heading"></a></h2>
-<p>While the simulation window is focused and the simulation is <strong>paused</strong>, press the <strong>right arrow key</strong> (<code class="docutils literal notranslate"><span class="pre">→</span></code>) to
-advance the simulation by exactly one physics step.
-Holding the key down advances the simulation continuously one step at a time, allowing slow frame-by-frame inspection.</p>
-<p>The status overlay in the top-right corner of the simulation window shows the current state (<code class="docutils literal notranslate"><span class="pre">Running</span></code> / <code class="docutils literal notranslate"><span class="pre">Paused</span></code>)
-and the total number of physics steps executed.</p>
+<section id="step">
+<h2>ကီးဘုတ်ဖြင့် တစ်ဆင့်ချင်း Step လုပ်ခြင်း<a class="headerlink" href="#step" title="Link to this heading"></a></h2>
+<p>simulation ဝင်းဒိုးကို focus လုပ်ထားပြီး <strong>ရပ်တန့်</strong> နေစဉ် <strong>right arrow key</strong> (<code class="docutils literal notranslate"><span class="pre">→</span></code>) ကို နှိပ်၍
+simulation ကို physics step တစ်ခုတိတိ တိုးပါ။
+key ကို ဖိထားပါက simulation ကို တစ်ကြိမ်တည်း step တစ်ခုစီဖြင့် ဆက်လက်တိုး၍ frame-by-frame အနှေးစစ်ဆေးနိုင်သည်။</p>
+<p>simulation ဝင်းဒိုး၏ အပေါ်ညာဘက်ရှိ status overlay က လက်ရှိအခြေအနေ (<code class="docutils literal notranslate"><span class="pre">Running</span></code> / <code class="docutils literal notranslate"><span class="pre">Paused</span></code>)
+နှင့် လုပ်ဆောင်ပြီးသော physics step အရေအတွက်ကို ပြသည်။</p>
 </section>
-<section id="single-stepping-via-ros-2-service">
-<h2>Single-Stepping via ROS 2 Service<a class="headerlink" href="#single-stepping-via-ros-2-service" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> service allows programmatic step-by-step control from the command line or from test/debug scripts.
-This is particularly useful for automated testing scenarios where a reproducible sequence of physics steps is needed.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pause the simulation first (from the UI or via the set_pause service), then:</span>
+<section id="ros-2-service-step">
+<h2>ROS 2 Service ဖြင့် တစ်ဆင့်ချင်း Step လုပ်ခြင်း<a class="headerlink" href="#ros-2-service-step" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> service က command line သို့မဟုတ် test/debug script များမှ
+programmatic step-by-step ထိန်းချုပ်မှုကို ပေးသည်။ reproducible physics step အစဉ်လိုအပ်သော
+automated testing scenario များတွင် အထူးအသုံးဝင်သည်။</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># UI သို့မဟုတ် set_pause service မှ simulation ကို ဦးစွာ ရပ်တန့်ပြီး၊ ထို့နောက်:</span>
 
-<span class="c1"># Advance by a single physics step</span>
+<span class="c1"># physics step တစ်ခု တိုးခြင်း</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/step_simulation<span class="w"> </span>mujoco_ros2_control_msgs/srv/StepSimulation<span class="w"> </span><span class="s2">"{steps: 1}"</span>
 
-<span class="c1"># Advance by 500 steps (blocks until complete)</span>
+<span class="c1"># step 500 တိုးခြင်း (ပြီးဆုံးသည်အထိ block)</span>
 ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/ros2_control_node/step_simulation<span class="w"> </span>mujoco_ros2_control_msgs/srv/StepSimulation<span class="w"> </span><span class="s2">"{steps: 500}"</span>
 </pre></div>
 </div>
-<p>The service call blocks until all requested steps have been executed, the simulation diverges, or a timeout is reached.
-This makes it safe to pipeline service calls sequentially without additional synchronisation (send a command → step N times → read state → repeat).</p>
+<p>service call က တောင်းဆိုထားသော step အားလုံး လုပ်ဆောင်ပြီး၊ simulation diverge ဖြစ်ပြီး သို့မဟုတ် timeout ရောက်သည်အထိ block လုပ်သည်။
+စဉ်ဆက်မပြတ် service call များကို အပို sync မလိုဘဲ pipeline လုပ်နိုင်စေသည် (command ပို့ → N ကြိမ် step → state ဖတ် → ပြန်လုပ်)။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> requires the simulation to be <strong>paused</strong>. Calling it while the simulation is running
-returns <code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">false</span></code> immediately without executing any steps.</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/step_simulation</span></code> က simulation ကို <strong>ရပ်တန့်</strong> ထားရန် လိုအပ်သည်။ simulation လုပ်ဆောင်နေစဉ် ခေါ်ပါက
+step မလုပ်ဘဲ <code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">false</span></code> ကို ချက်ချင်း ပြန်ပေးသည်။</p>
 </div>
 </section>
 </section>
@@ -843,13 +837,13 @@ returns <code class="docutils literal notranslate"><span class="pre">success:</s
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../../doc/index.html" class="btn btn-neutral float-left" title="mujoco_ros2_control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="tools.html" class="btn btn-neutral float-right" title="URDF to MJCF Conversion" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tools.html" class="btn btn-neutral float-right" title="URDF မှ MJCF ပြောင်းလဲခြင်း" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

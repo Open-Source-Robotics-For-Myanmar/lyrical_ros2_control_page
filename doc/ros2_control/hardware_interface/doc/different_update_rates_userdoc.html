@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Different update rates for Hardware Components &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Hardware Components များ၏ Update Rate များကွာခြားခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/different_update_rates_userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/different_update_rates_userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="Semantic Components" href="semantic_components.html" />
-    <link rel="prev" title="Writing a Hardware Component" href="writing_new_hardware_component.html" /> 
+    <link rel="prev" title="Hardware Component ရေးသားခြင်း" href="writing_new_hardware_component.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,43 +53,44 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../controller_manager/doc/userdoc.html">Controller manager</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/concepts.html">Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/concepts.html">အယူအဆများ</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="hardware_components_userdoc.html">Hardware Components</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="hardware_interface_types_userdoc.html">Hardware Interface Types</a></li>
-<li class="toctree-l3"><a class="reference internal" href="writing_new_hardware_component.html">Writing a Hardware Component</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Different Update Rates</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#examples">Examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hardware_interface_types_userdoc.html">Hardware Interface အမျိုးအစားများ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="writing_new_hardware_component.html">Hardware Component ရေးသားခြင်း</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Update Rate များကွာခြားခြင်း</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">ဥပမာများ</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="asynchronous_components.html">Asynchronous Execution</a></li>
 <li class="toctree-l3"><a class="reference internal" href="semantic_components.html">Semantic Components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mock_components_userdoc.html">Mock Components</a></li>
-<li class="toctree-l3"><a class="reference internal" href="lifecycle_of_a_hardware_component.html">Lifecycle of a Hardware Component</a></li>
-<li class="toctree-l3"><a class="reference internal" href="handling_errors_during_read_write.html">Handling of Errors During read() and write() Calls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lifecycle_of_a_hardware_component.html">Hardware Component တစ်ခု၏ Lifecycle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handling_errors_during_read_write.html">read() နှင့် write() Call များအတွင်း Error ကို ကိုင်တွယ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -108,7 +109,7 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">ros2_control</a></li>
           <li class="breadcrumb-item"><a href="hardware_components_userdoc.html">Hardware Components</a></li>
-      <li class="breadcrumb-item active">Different update rates for Hardware Components</li>
+      <li class="breadcrumb-item active">Hardware Components များ၏ Update Rate များကွာခြားခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control/blob/master/hardware_interface/doc/different_update_rates_userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -121,15 +122,15 @@
              
 
 
-  <section id="different-update-rates-for-hardware-components">
-<span id="different-update-rates-userdoc"></span><h1>Different update rates for Hardware Components<a class="headerlink" href="#different-update-rates-for-hardware-components" title="Link to this heading"></a></h1>
-<p>The <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework allows to run different hardware components at different update rates. This is useful when some of the hardware components needs to run at a different frequency than the traditional control loop frequency which is same as the one of the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>. It is very typical to have different components with different frequencies in a robotic system with different sensors or different components using different communication protocols.
-This is useful when you have a hardware component that needs to run at a higher rate than the rest of the components. For example, you might have a sensor that needs to be read at 1000Hz, while the rest of the components can run at 500Hz, given that the control loop frequency of the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> is higher than 1000Hz. The read/write rate can be defined easily by adding the parameter <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code> to the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag of the hardware component.</p>
-<section id="examples">
-<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
-<p>The following examples show how to use the different hardware interface types with different update frequencies in a <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> URDF.
-They can be combined together within the different hardware component types (system, actuator, sensor) (<a class="reference internal" href="../../../getting_started/getting_started.html#overview-hardware-components"><span class="std std-ref">see detailed documentation</span></a>) as follows</p>
-<p>For a RRBot with Multimodal gripper and external sensor running at different rates:</p>
+  <section id="hardware-components-update-rate">
+<span id="different-update-rates-userdoc"></span><h1>Hardware Components များ၏ Update Rate များကွာခြားခြင်း<a class="headerlink" href="#hardware-components-update-rate" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> framework သည် hardware component များကို update rate မတူညီစွာ လုပ်ဆောင်ခွင့်ပေးသည်။ Hardware component အချို့ကို ရိုးရာ control loop frequency (<code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> နှင့်တူ) ထက် မတူသော frequency ဖြင့် လုပ်ဆောင်ရသည့်အခါ အသုံးဝင်သည်။ Communication protocol မျိုးစုံ သို့မဟုတ် sensor မျိုးစုံရှိသော robotic system တစ်ခုတွင် component များ၏ frequency မတူခြင်းသည် သာမာန်ဖြစ်သည်။
+Hardware component တစ်ခုကို အခြား component များထက် ပိုမြန်သော rate ဖြင့် လုပ်ဆောင်ရန် လိုအပ်သည့်အခါ အသုံးဝင်သည်။ ဥပမာအားဖြင့် sensor ကို 1000Hz ဖြင့် ဖတ်ရန် လိုပြီး အခြား component များကို 500Hz ဖြင့် လုပ်ဆောင်နိုင်သည်။ ထိုအခါ <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> ၏ control loop frequency သည် 1000Hz ထက်ပိုမြင့်ရမည်။ Hardware component ရှိ <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag တွင် <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code> parameter ကို ထည့်ခြင်းဖြင့် read/write rate ကို လွယ်ကူစွာ သတ်မှတ်နိုင်သည်။</p>
+<section id="id1">
+<h2>ဥပမာများ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>အောက်ပါဥပမာများတွင် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> URDF မှာ hardware interface အမျိုးအစားမတူများကို update frequency မတူစွာ အသုံးပြုပုံကို ပြထားသည်။
+၎င်းတို့ကို hardware component အမျိုးအစား (system, actuator, sensor) များတွင် ပေါင်းစပ်အသုံးပြုနိုင်သည် (<a class="reference internal" href="../../../getting_started/getting_started.html#overview-hardware-components"><span class="std std-ref">အသေးစိတ်စာတမ်း</span></a> အတိုင်း)။</p>
+<p>Multimodal gripper နှင့် external sensor ပါသော RRBot ကို rate မတူစွာ လည်ပတ်ခြင်း:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">"RRBotSystemMutipleGPIOs"</span><span class="w"> </span><span class="na">type=</span><span class="s">"system"</span><span class="w"> </span><span class="na">rw_rate=</span><span class="s">"500"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">    </span><span class="nt">&lt;plugin&gt;</span>ros2_control_demo_hardware/RRBotSystemPositionOnlyHardware<span class="nt">&lt;/plugin&gt;</span>
@@ -198,10 +199,10 @@ They can be combined together within the different hardware component types (sys
 <span class="nt">&lt;/ros2_control&gt;</span>
 </pre></div>
 </div>
-<p>In the above example, the system hardware component that controls the joints of the RRBot is running at 500 Hz, the multimodal gripper is running at 200 Hz and the force torque sensor is running at 250 Hz.</p>
+<p>အထက်ဖော်ပြပါဥပမာတွင် RRBot အဆစ်များကို ထိန်းချုပ်သော system hardware component ကို 500 Hz ဖြင့်၊ multimodal gripper ကို 200 Hz ဖြင့်၊ force torque sensor ကို 250 Hz ဖြင့် လည်ပတ်ထားသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In the above example, the <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code> parameter is set to 500 Hz, 200 Hz and 250 Hz for the system, actuator and sensor hardware components respectively. This parameter is optional and if not set, the default value of 0 will be used which means that the hardware component will run at the same rate as the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>. However, if the specified rate is higher than the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> rate, the hardware component will then run at the rate of the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>.</p>
+<p>အထက်ဖော်ပြပါဥပမာတွင် system, actuator နှင့် sensor hardware component တို့အတွက် <code class="docutils literal notranslate"><span class="pre">rw_rate</span></code> parameter ကို 500 Hz, 200 Hz နှင့် 250 Hz ဖြင့် သတ်မှတ်ထားသည်။ ဤ parameter မှာ optional ဖြစ်ပြီး မသတ်မှတ်ပါက default value 0 ကို အသုံးပြုမည်။ ၎င်းအဓိပ္ပါယ်မှာ hardware component သည် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> နှင့်အတူတူသော rate ဖြင့် လည်ပတ်မည်ဖြစ်သည်။ သို့သော် သတ်မှတ်ထားသော rate က <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> rate ထက်မြင့်ပါက hardware component သည် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> rate ဖြင့် လည်ပတ်မည်။</p>
 </div>
 </section>
 </section>
@@ -211,14 +212,14 @@ They can be combined together within the different hardware component types (sys
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="writing_new_hardware_component.html" class="btn btn-neutral float-left" title="Writing a Hardware Component" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="writing_new_hardware_component.html" class="btn btn-neutral float-left" title="Hardware Component ရေးသားခြင်း" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="semantic_components.html" class="btn btn-neutral float-right" title="Semantic Components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

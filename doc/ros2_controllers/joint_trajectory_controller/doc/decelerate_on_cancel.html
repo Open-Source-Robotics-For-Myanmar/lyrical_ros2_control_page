@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decelerate on cancel &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Cancel 時 decelerate လုပ်ခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/joint_trajectory_controller/doc/decelerate_on_cancel.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/decelerate_on_cancel.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,13 +54,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../forward_command_controller/doc/userdoc.html">Forward Command Controller</a></li>
@@ -68,13 +68,13 @@
 <li class="toctree-l3 current"><a class="reference internal" href="userdoc.html">Joint Trajectory Controller</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#hardware-interface-types">Hardware interface types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#other-features">Other features</a></li>
-<li class="toctree-l4"><a class="reference internal" href="userdoc.html#using-joint-trajectory-controller-s">Using Joint Trajectory Controller(s)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="userdoc.html#joint-trajectory-controller-s">Joint Trajectory Controller(s) အသုံးပြုခြင်း</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="userdoc.html#further-information">Further information</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="trajectory.html">Trajectory Representation</a></li>
 <li class="toctree-l5"><a class="reference internal" href="trajectory.html#trajectory-replacement">Trajectory Replacement</a></li>
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Decelerate on cancel</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#how-it-works">How it works</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#id1">အလုပ်လုပ်ပုံ</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#id2">လိုအပ်ချက်များ</a></li>
 <li class="toctree-l6"><a class="reference internal" href="#configuration">Configuration</a></li>
 </ul>
 </li>
@@ -95,20 +95,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -127,7 +128,7 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/controllers_index.html">ros2_controllers</a></li>
           <li class="breadcrumb-item"><a href="userdoc.html">joint_trajectory_controller</a></li>
-      <li class="breadcrumb-item active">Decelerate on cancel</li>
+      <li class="breadcrumb-item active">Cancel 時 decelerate လုပ်ခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_controllers/blob/master/joint_trajectory_controller/doc/decelerate_on_cancel.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -140,43 +141,43 @@
              
 
 
-  <section id="decelerate-on-cancel">
-<span id="joint-trajectory-controller-decelerate-on-cancel"></span><h1>Decelerate on cancel<a class="headerlink" href="#decelerate-on-cancel" title="Link to this heading"></a></h1>
-<p>By default, when a trajectory is canceled or preempted, the controller immediately holds the current position.
-This can cause problems for hardware that is moving at high velocity, as the abrupt stop may trigger faults or cause excessive wear.</p>
-<p>When the <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> feature is enabled, the controller instead generates a smooth stop trajectory that decelerates each joint to zero velocity using a constant deceleration profile before holding position.</p>
-<img alt="Default behavior: immediate hold position on cancel" src="../../../../_images/decelerate_hold_position.png" />
-<p><em>Default behavior: the controller instantly sets the command position to the current position when a trajectory is canceled, causing an abrupt stop.</em></p>
-<img alt="Decelerate to stop behavior on cancel" src="../../../../_images/decelerate_to_stop.png" />
-<p><em>With decelerate on cancel enabled: the controller generates a ramped stop trajectory that smoothly decelerates each joint before holding position.</em></p>
-<section id="how-it-works">
-<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
-<p>When a trajectory is canceled or preempted and <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> is enabled, the controller:</p>
+  <section id="cancel-decelerate">
+<span id="joint-trajectory-controller-decelerate-on-cancel"></span><h1>Cancel 時 decelerate လုပ်ခြင်း<a class="headerlink" href="#cancel-decelerate" title="Link to this heading"></a></h1>
+<p>default အားဖြင့် trajectory ကို cancel သို့မဟုတ် preempt လုပ်သည့်အခါ controller သည် လက်ရှိ position ကို ချက်ချင်း hold လုပ်သည်။
+high velocity ဖြင့် ရွေ့နေသော hardware အတွက် abrupt stop သည် faults ဖြစ်ပေါ်စေနိုင်ပြီး ဝတ်ဆိုးစွာ wear ဖြစ်နိုင်သည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> feature enable ဖြစ်ပါက controller သည် constant deceleration profile အသုံးပြု၍ joint တစ်ခုစီကို zero velocity သို့ decelerate လုပ်ပြီး position hold မတိုင်မီ smooth stop trajectory ထုတ်ပေးသည်။</p>
+<img alt="Default behavior: cancel 時 position ကို ချက်ချင်း hold" src="../../../../_images/decelerate_hold_position.png" />
+<p><em>Default behavior: trajectory ကို cancel လုပ်သည့်အခါ controller က command position ကို လက်ရှိ position သို့ ချက်ချင်းသတ်မှတ်ပြီး abrupt stop ဖြစ်စေသည်။</em></p>
+<img alt="Cancel 時 decelerate လုပ်၍ stop" src="../../../../_images/decelerate_to_stop.png" />
+<p><em>decelerate on cancel enable ဖြစ်ပါက controller က joint တစ်ခုစီကို smoothly decelerate ပြီး position hold မတိုင်မီ ramped stop trajectory ထုတ်ပေးသည်။</em></p>
+<section id="id1">
+<h2>အလုပ်လုပ်ပုံ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>trajectory ကို cancel သို့မဟုတ် preempt လုပ်ပြီး <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> enable ဖြစ်ပါက controller က-</p>
 <ol class="arabic">
-<li><p>Takes each joint’s starting position and velocity from the last command when the controller has a position command interface, and otherwise, as for fault stops, from the measured state.</p></li>
-<li><p>Computes the stopping distance and time for each joint using its configured <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> value:</p>
+<li><p>controller တွင် position command interface ရှိပါက joint တစ်ခုစီ၏ starting position နှင့် velocity ကို နောက်ဆုံး command မှယူပြီး မဟုတ်ပါက fault stop ကဲ့သို့ measured state မှယူသည်။</p></li>
+<li><p>configure လုပ်ထားသော <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> အသုံးပြု၍ joint တစ်ခုစီ၏ stopping distance နှင့် time ကို တွက်သည်-</p>
 <div class="math notranslate nohighlight">
 \[t_{stop} = \frac{|v|}{a_{max}}\]</div>
 <div class="math notranslate nohighlight">
 \[d_{stop} = \frac{v \cdot t_{stop}}{2}\]</div>
-<p>where <span class="math notranslate nohighlight">\(v\)</span> is the current velocity and <span class="math notranslate nohighlight">\(a_{max}\)</span> is the configured maximum deceleration.</p>
+<p>ဒီတွင် <span class="math notranslate nohighlight">\(v\)</span> သည် လက်ရှိ velocity၊ <span class="math notranslate nohighlight">\(a_{max}\)</span> သည် configure လုပ်ထားသော maximum deceleration ဖြစ်သည်။</p>
 </li>
-<li><p>Generates a trajectory with intermediate waypoints that linearly ramp velocity to zero over the computed stopping time.</p></li>
-<li><p>Appends a final hold-position point at the computed stop position.</p></li>
+<li><p>တွက်ထားသော stopping time 内 velocity ကို သုညသို့ linear ramp လုပ်သော intermediate waypoints ပါ trajectory ကို ထုတ်သည်။</p></li>
+<li><p>တွက်ထားသော stop position တွင် final hold-position point ကို ပေါင်းထည့်သည်။</p></li>
 </ol>
-<p>Each joint decelerates independently based on its own <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> value, but the trajectory is synchronized so all joints finish at the same time (the slowest joint’s stop time).</p>
-<p>The ramp ignores speed scaling: it starts from the joints’ actual velocity and decelerates at <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> in wall-clock time.</p>
+<p>joint တစ်ခုစီသည် မိမိ၏ <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> အပေါ်မူတည်၍ သီးခြား decelerate သော်လည်း trajectory ကို synchronize လုပ်ထားသောကြောင့် joints အားလုံးတစ်ပြိုင်နက် ပြီးဆုံးသည် (အနှေးဆုံး joint の stop time)။</p>
+<p>ramp သည် speed scaling ကို လျစ်လျူရှုသည်- joints の လက်ရှိ velocity မှစပြီး wall-clock time 内 <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> ဖြင့် decelerate လုပ်သည်။</p>
 </section>
-<section id="requirements">
-<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<section id="id2">
+<h2>လိုအပ်ချက်များ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>The hardware must provide a <code class="docutils literal notranslate"><span class="pre">velocity</span></code> state interface for all joints in the controller. If velocity state feedback is not available, the controller falls back to the default hold-position behavior.</p></li>
-<li><p>Each joint must have a valid (greater than zero) <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> value. Joints with a value of <code class="docutils literal notranslate"><span class="pre">0.0</span></code> cause the controller to fall back to hold-position behavior.</p></li>
+<li><p>hardware သည် controller 内 joints အားလုံးအတွက် <code class="docutils literal notranslate"><span class="pre">velocity</span></code> state interface ပေးရမည်။ velocity state feedback မရပါက controller သည် default hold-position behavior သို့ ပြန်သွားသည်။</p></li>
+<li><p>joint တစ်ခုစီတွင် သုညထက်ကြီးသော valid <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> value ရှိရမည်။ value <code class="docutils literal notranslate"><span class="pre">0.0</span></code> ဖြစ်သော joints တွင် controller သည် hold-position သို့ ပြန်သွားသည်။</p></li>
 </ul>
 </section>
 <section id="configuration">
 <h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
-<p>Enable the feature by setting <code class="docutils literal notranslate"><span class="pre">constraints.decelerate_on_cancel</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> and providing a <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> value (in rad/s^2 or m/s^2) for each joint under <code class="docutils literal notranslate"><span class="pre">constraints.&lt;joint_name&gt;</span></code>:</p>
+<p>feature ကို enable လုပ်ရန် <code class="docutils literal notranslate"><span class="pre">constraints.decelerate_on_cancel=true</span></code> သတ်မှတ်ပြီး joint တစ်ခုစီအတွက် <code class="docutils literal notranslate"><span class="pre">constraints.&lt;joint_name&gt;</span></code> အောက်တွင် <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> value (rad/s^2 သို့မဟုတ် m/s^2) ပေးပါ-</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">controller_name</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">joints</span><span class="p">:</span>
@@ -198,11 +199,11 @@ This can cause problems for hardware that is moving at high velocity, as the abr
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Both <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> and <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> are read-only parameters. They can only be set at controller configuration time and cannot be changed at runtime.</p>
+<p><code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> နှစ်ခုလုံး read-only parameters ဖြစ်သည်။ controller configure လုပ်သည့်အချိန်တွင်သာ သတ်မှတ်နိုင်ပြီး runtime 内ပြောင်း၍မရပါ။</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Choose <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> values that are within the physical limits of your hardware. Values that are too high may still cause faults, while values that are too low will result in longer stopping distances.</p>
+<p>hardware の physical limits 内ရှိ <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> values များကို ရွေးပါ။ များလွန်းပါက faults ဖြစ်နိုင်ပြီး နည်းလွန်းပါက stopping distance ပိုရှည်နိုင်သည်။</p>
 </div>
 </section>
 </section>
@@ -219,7 +220,7 @@ This can cause problems for hardware that is moving at high velocity, as the abr
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../">
+<html class="writer-html5" lang="my" data-content_root="../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Embedded ပေါင်းစပ်မှု (Embedded Integration) &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/embedded_integration.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/embedded_integration.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../_static/doctools.js?v=9a2dae69"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,28 +53,29 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a><ul>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -91,7 +92,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Embedded ပေါင်းစပ်မှု (Embedded Integration)</li>
+      <li class="breadcrumb-item active">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/embedded_integration.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -103,31 +104,48 @@
              
 
 
-  <section id="embedded-embedded-integration">
-<h1>Embedded ပေါင်းစပ်မှု (Embedded Integration)<a class="headerlink" href="#embedded-embedded-integration" title="Link to this heading"></a></h1>
-<p>ဤအပိုင်းတွင် ros2_control ကို embedded system များနှင့် microcontroller များနှင့် ပေါင်းစပ်ခြင်းအတွက် အရင်းအမြစ်များနှင့် documentation များကို စုစည်းထားပါသည်။</p>
+  <section id="id1">
+<h1>ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>ဤအပိုင်းတွင် ros2_control ကို ထည့်သွင်းစနစ်များနှင့် microcontroller များတွင် ပေါင်းစပ်အသုံးပြုရန် လိုအပ်သော အရင်းအမြစ်များနှင့် စာတမ်းများကို စုစည်းထားပါသည်။</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="zephyr-zenoh-integration/doc/index.html">Zenbedded: Zephyr ပံ့ပိုးသော ဟာ့ဒ်ဝဲပလက်ဖောင်းများအတွက် Zenoh အခြေပြု ပေါင်းစပ်မှု</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/zenbedded_common/doc/userdoc.html">Common Utilities &amp; Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/zenbedded_common/doc/userdoc.html">အသုံးပြုနိုင်သော Utility နှင့် Helper များ</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/zenbedded_hardware_interface/doc/userdoc.html">Hardware Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/zenbedded_transport/doc/userdoc.html">Transport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/zenbedded_rcl/doc/userdoc.html">Firmware Client Library</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/getting_started.html">Getting Started</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/supported_distributions.html">Supported ROS 2 Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/architecture.html">Architecture</a></li>
-<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/demos/doc/userdoc.html">Demos</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html">Inverted Pendulum</a></li>
-<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html">Sine Wave</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/supported_distributions.html">ပံ့ပိုးထားသော ROS 2 Distribution များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/architecture.html">ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/demos/doc/userdoc.html">Demo များ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html">ဖွဲ့စည်းပုံ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html#id2">လိုအပ်ချက်များ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html#firmware-esp32-s3">Firmware တပ်ဆင်ခြင်း (ESP32-S3)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html#host-ros-2">Host စတင်ခြင်း (ROS 2)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html#hardware-pinout">Hardware ဝါယာကြိုးချိတ်ပုံ &amp; Pinout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/inverted_pendulum/doc/userdoc.html#id3">ပြဿနာရှာဖွေပြင်ဆင်ခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html">ဖွဲ့စည်းပုံ ပုံစံများ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#hardware">Hardware ပံ့ပိုးမှု</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#zenoh-router">လိုအပ်ချက်များ &amp; Zenoh Router</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#firmware-target-locator">Firmware Target Locator ကို ပြင်ဆင်ခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#firmware-build-flash">Firmware ကို Build နှင့် Flash လုပ်ခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#wi-fi-configure-wi-fi-build">Wi-Fi Configure လုပ်ခြင်း (Wi-Fi Build များသာ)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#host-controller-visualization">Host Controller နှင့် Visualization လည်ပတ်ခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#cli">လက်ဖြင့် စမ်းသပ်ခြင်း &amp; CLI စစ်ဆေးခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zephyr-zenoh-integration/demos/sine_wave/doc/userdoc.html#host-time-synchronization-chrony">Host Time Synchronization (Chrony တပ်ဆင်ခြင်း)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/tests/zenoh_e2e/userdoc.html">Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/tests/zenoh_e2e/userdoc.html">စမ်းသပ်မှုများ</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/docker/doc/userdoc.html">Docker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="zephyr-zenoh-integration/doc/benchmarking.html">Benchmarking</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="zenbedded_demos/doc/index.html">Zenbedded Demos: Zenbedded အတွက် နမူနာ application များ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/example_1/doc/userdoc.html">Example 1: Servo Joint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/example_1/doc/userdoc.html">ဝါယာကြိုးချိတ်ပုံ (ESP32-S3 DevKitC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/example_1/doc/userdoc.html#firmware">Firmware ပရိုဂရမ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/example_1/doc/userdoc.html#host">Host တပ်ဆင်ခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/example_1/doc/userdoc.html#demo">Demo လည်ပတ်ခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zenbedded_demos/example_1/doc/userdoc.html#id1">လက်ဖြင့် ထိန်းချုပ်ခြင်း</a></li>
 </ul>
 </li>
 </ul>
@@ -146,7 +164,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

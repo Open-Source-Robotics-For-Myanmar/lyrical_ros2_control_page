@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Example 1: RRBot &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ဥပမာ ၁: RRBot &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control_demos/example_1/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control_demos/example_1/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -30,7 +30,7 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="DiffBot" href="../../example_2/doc/userdoc.html" />
-    <link rel="prev" title="Demos" href="../../doc/index.html" /> 
+    <link rel="prev" title="သရုပ်ပြများ" href="../../doc/index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -54,57 +54,58 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">Demos</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#what-you-can-find-in-this-repository">What you can find in this repository</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#goals">Goals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#examples-overview">Examples Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#quick-hints">Quick Hints</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#examples">Examples</a><ul class="current">
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Example 1: RRBot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#tutorial-steps">Tutorial steps</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#files-used-for-this-demos">Files used for this demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#controllers-from-this-demo">Controllers from this demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">သရုပ်ပြများ</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#repository">ဤ repository တွင် တွေ့နိုင်သောအရာများ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id2">ပန်းတိုင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id3">ဥပမာများ အနှစ်ချုပ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#ros2-control-demos-install">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id6">အမြန်အကြံပြုချက်များ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#id7">ဥပမာများ</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ဥပမာ ၁: RRBot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">သင်တန်းအဆင့်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo">ဤ demo တွင် အသုံးပြုသော ဖိုင်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo-controller">ဤ demo မှ controller များ</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">Example 2: DiffBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">Example 3: RRBot with multiple interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">Example 4: Industrial robot with integrated sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">Example 5: Industrial robots with externally connected sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">Example 6: Modular robots with separate communication to each actuator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">Example 7: Full tutorial with a 6DOF robot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">Example 8: Using transmissions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">Example 9: Gazebo</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">Example 10: Industrial robot with GPIO interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">Example 11: CarlikeBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">Example 12: Controller chaining</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">Example 13: Multiple robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">Example 14: Modular robots with actuators not providing states</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">Example 15: Using multiple controller managers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">Example 16: DiffBot with chained controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">Example 17: RRBot with Hardware Component that publishes diagnostics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">Example 18: Open Duck Mini in MuJoCo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">ဥပမာ ၂: DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">ဥပမာ ၃: interface များစွာပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">ဥပမာ ၈: transmission အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">ဥပမာ ၉: Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">ဥပမာ ၁၀: GPIO interface ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">ဥပမာ ၁၁: CarlikeBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">ဥပမာ ၁၂: Controller chaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">ဥပမာ ၁၃: စက်ရုပ်များစွာ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">ဥပမာ ၁၄: state မပေးသော actuator ပါသော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">ဥပမာ ၁၅: controller manager များစွာ အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">ဥပမာ ၁၆: chain ချထားသော controller ပါသော DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">ဥပမာ ၁၇: diagnostics ထုတ်ပြန်သော Hardware Component ပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">ဥပမာ ၁၈: MuJoCo တွင် Open Duck Mini</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -121,8 +122,8 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../doc/index.html">Demos</a></li>
-      <li class="breadcrumb-item active">Example 1: RRBot</li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">သရုပ်ပြများ</a></li>
+      <li class="breadcrumb-item active">ဥပမာ ၁: RRBot</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_1/doc/userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -135,92 +136,106 @@
              
 
 
-  <section id="example-1-rrbot">
-<span id="ros2-control-demos-example-1-userdoc"></span><h1>Example 1: RRBot<a class="headerlink" href="#example-1-rrbot" title="Link to this heading"></a></h1>
-<p><em>RRBot</em>, or ‘’Revolute-Revolute Manipulator Robot’’, is a simple 3-linkage, 2-joint arm that we will
-use to demonstrate various features.</p>
-<p>It is essentially a double inverted pendulum and demonstrates some fun control concepts within a
-simulator and was originally introduced for Gazebo tutorials.</p>
-<p>For <em>example_1</em>, the hardware interface plugin is implemented having only one interface.</p>
+  <section id="rrbot">
+<span id="ros2-control-demos-example-1-userdoc"></span><h1>ဥပမာ ၁: RRBot<a class="headerlink" href="#rrbot" title="Link to this heading"></a></h1>
+<p><em>RRBot</em> (''Revolute-Revolute Manipulator Robot'') သည် လုပ်ဆောင်ချက်အမျိုးမျိုးကို ပြသရန် အသုံးပြုမည့် ၃-linkage၊ ၂-joint ရှိသော ရိုးရှင်းသော လက်မောင်းဖြစ်သည်။</p>
+<p>၎င်းသည် အစရှိသော double inverted pendulum ဖြစ်ပြီး simulator အတွင်း ထိန်းချုပ်ရေးအယူအဆများကို ပြသကာ Gazebo သင်တန်းများအတွက် မူလတီထွင်ခဲ့ခြင်းဖြစ်သည်။</p>
+<p><em>example_1</em> အတွက် hardware interface plugin တွင် interface တစ်ခုသာ ပါဝင်အကောင်အထည်ဖော်ထားသည်။</p>
 <ul class="simple">
-<li><p>The communication is done using proprietary API to communicate with the robot control box.</p></li>
-<li><p>Data for all joints is exchanged at once.</p></li>
-<li><p>Examples: KUKA RSI</p></li>
+<li><p>ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။</p></li>
+<li><p>joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။</p></li>
+<li><p>ဥပမာ- KUKA RSI</p></li>
 </ul>
-<p>The <em>RRBot</em> URDF files can be found in the <code class="docutils literal notranslate"><span class="pre">description/urdf</span></code> folder.</p>
+<p><em>RRBot</em> URDF ဖိုင်များကို <code class="docutils literal notranslate"><span class="pre">description/urdf</span></code> ဖိုင်တွဲတွင် တွေ့နိုင်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The commands below are given for a local installation of this repository and its dependencies as well as for running them from a docker container. For more information on the docker usage see <a class="reference internal" href="../../doc/index.html#using-docker"><span class="std std-ref">Using Docker</span></a>.</p>
+<p>အောက်ပါ command များသည် ဤ repository နှင့် ယင်း၏ dependencies များကို local တွင် ထည့်သွင်းရန်နှင့် docker container မှ လုပ်ဆောင်ရန်အတွက် ဖြစ်သည်။ docker အသုံးပြုခြင်းအကြောင်း ပိုမိုသိရှိလိုပါက <span class="xref std std-ref">doc/ros2_control_demos/doc/index:using docker</span> ကို ကြည့်ပါ။</p>
 </div>
-<section id="tutorial-steps">
-<h2>Tutorial steps<a class="headerlink" href="#tutorial-steps" title="Link to this heading"></a></h2>
+<section id="id1">
+<h2>သင်တန်းအဆင့်များ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ol class="arabic">
-<li><p>(Optional) To check that <em>RRBot</em> descriptions are working properly use following launch commands</p>
+<li><p>(ချန်လှပ်နိုင်) <em>RRBot</em> ဖော်ပြချက်များ ကောင်းစွာလုပ်ဆောင်နေကြောင်း စစ်ရန် အောက်ပါ launch command များကို အသုံးပြုပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-0-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-0-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-0-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>view_robot.launch.py
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-0-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>Let’s start with the docker container by running the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>ros2_control_demos<span class="w"> </span>--net<span class="w"> </span>host<span class="w"> </span>ros2_control_demos<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>view_robot.launch.py<span class="w"> </span>gui:<span class="o">=</span><span class="nb">false</span>
+</div><div aria-labelledby="tab-0-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"></div></div>
+</li>
+</ol>
+<p>အောက်ပါ command ဖြင့် docker container ကို စတင်ကြပါစို့-</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>ros2_control_demos<span class="w"> </span>--net<span class="w"> </span>host<span class="w"> </span>ros2_control_demos<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>view_robot.launch.py<span class="w"> </span>gui:<span class="o">=</span><span class="nb">false</span>
 </pre></div>
 </div>
-<p>Now, we need to start <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> as well as <code class="docutils literal notranslate"><span class="pre">rviz2</span></code> to view the robot, each in their own terminals after sourcing our ROS 2 installation.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/setup.bash
+</div></blockquote>
+<p>ယခု ROS 2 installation ကို source လုပ်ပြီးနောက် ကိုယ်ပိုင် terminal တစ်ခုစီတွင် စက်ရုပ်ကြည့်ရန် <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">rviz2</span></code> ကို စတင်ရပါမည်။</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/setup.bash
 ros2<span class="w"> </span>run<span class="w"> </span>joint_state_publisher_gui<span class="w"> </span>joint_state_publisher_gui
 </pre></div>
 </div>
-<p>The <em>RViz</em> setup can be recreated following these steps:</p>
-<ul class="simple">
-<li><p>The robot models can be visualized using <code class="docutils literal notranslate"><span class="pre">RobotModel</span></code> display using <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> topic.</p></li>
-<li><p>Or you can simply open the configuration from <code class="docutils literal notranslate"><span class="pre">ros2_control_demo_description/rrbot/rviz</span></code> folder manually or directly by executing from another terminal</p></li>
+</div></blockquote>
+<p>အောက်ပါအဆင့်များဖြင့် <em>RViz</em> setup ကို ပြန်လည်ဖန်တီးနိုင်သည်-</p>
+<blockquote>
+<div><blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> topic ကို အသုံးပြုသော <code class="docutils literal notranslate"><span class="pre">RobotModel</span></code> display ဖြင့် စက်ရုပ်မော်ဒယ်များကို မြင်ယောင်ဖော်နိုင်သည်။</p></li>
+<li><p>သို့မဟုတ် အခြား terminal မှ အောက်ပါ command ဖြင့် သို့မဟုတ် လက်ဖြင့် <code class="docutils literal notranslate"><span class="pre">ros2_control_demo_description/rrbot/rviz</span></code> ဖိုင်တွဲရှိ configuration ကို ဖွင့်နိုင်သည်-</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/setup.bash
 rviz2<span class="w"> </span>-d<span class="w"> </span>src/ros2_control_demos/ros2_control_demo_description/rrbot/rviz/rrbot.rviz
 </pre></div>
 </div>
-</div></div>
+</div></blockquote>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Getting the following output in terminal is OK: <code class="docutils literal notranslate"><span class="pre">Warning:</span> <span class="pre">Invalid</span> <span class="pre">frame</span> <span class="pre">ID</span> <span class="pre">&quot;odom&quot;</span> <span class="pre">passed</span> <span class="pre">to</span> <span class="pre">canTransform</span> <span class="pre">argument</span> <span class="pre">target_frame</span> <span class="pre">-</span> <span class="pre">frame</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>.
-This happens because <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> node need some time to start.</p>
+<p>Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- <code class="docutils literal notranslate"><span class="pre">Warning:</span> <span class="pre">Invalid</span> <span class="pre">frame</span> <span class="pre">ID</span> <span class="pre">&quot;odom&quot;</span> <span class="pre">passed</span> <span class="pre">to</span> <span class="pre">canTransform</span> <span class="pre">argument</span> <span class="pre">target_frame</span> <span class="pre">-</span> <span class="pre">frame</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>။
+၎င်းသည် <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။</p>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> provides a GUI to change the configuration for <em>RRbot</em>. It is immediately displayed in <em>RViz</em>.</p>
-<a class="reference internal image-reference" href="../../../../_images/rrbot.png"><img alt="Revolute-Revolute Manipulator Robot" src="../../../../_images/rrbot.png" style="width: 400px;" /></a>
-<p>Once it is working you can stop rviz using CTRL+C as the next launch file is starting RViz.</p>
-</li>
-<li><p>To start <em>RRBot</em> example open a terminal, source your ROS2-workspace and execute its launch file with</p>
+<p><code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> က <em>RRBot</em> configuration ပြောင်းရန် GUI ပေးသည်။ <em>RViz</em> တွင် ချက်ချင်း ပြသသည်။</p>
+<a class="reference internal image-reference" href="../../../../_images/rrbot.png"><img alt="လှည့်ပတ်အဆစ်နှစ်ခုပါဝင်သည့် လက်မောင်းစက်ရုပ်" src="../../../../_images/rrbot.png" style="width: 400px;" /></a>
+</div></blockquote>
+<p>လုပ်ဆောင်နေပြီဆိုပါက နောက် launch file က RViz ကို စတင်နေစဉ် CTRL+C ဖြင့် rviz ကို ရပ်နိုင်သည်။</p>
+<ol class="arabic" start="2">
+<li><p><em>RRBot</em> ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-1-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-1-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-1-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-1-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>rrbot.launch.py
 </pre></div>
 </div>
-<p>The launch file loads and starts the robot hardware, controllers and opens <em>RViz</em>.</p>
+<p>launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်ကာ <em>RViz</em> ကို ဖွင့်သည်။</p>
 </div><div aria-labelledby="tab-1-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>ros2_control_demos<span class="w"> </span>--net<span class="w"> </span>host<span class="w"> </span>ros2_control_demos<span class="w"> </span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>rrbot.launch.py<span class="w"> </span>gui:<span class="o">=</span><span class="nb">false</span>
 </pre></div>
 </div>
-<p>The launch file loads and starts the robot hardware and controllers. Open <em>RViz</em> in a new terminal
-as described above.</p>
+<p>launch file က စက်ရုပ် hardware နှင့် controller များကို ဖွင့်တင်ပြီး စတင်သည်။ အထက်တွင် ဖော်ပြသည့်အတိုင်း terminal အသစ်တွင် <em>RViz</em> ကို ဖွင့်ပါ။</p>
 </div></div>
-<p>In starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-This is only of exemplary purposes and should be avoided as much as possible in a hardware interface implementation.</p>
-<p>If you can see two orange and one yellow rectangle in <em>RViz</em> everything has started properly.
-Still, to be sure, let’s introspect the control system before moving <em>RRBot</em>.</p>
+<p>စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာ ရှိသည်။
+ထိုအရာများသည် ဥပမာသက်သက်သာဖြစ်ပြီး hardware interface implementation တွင် လျော့ပါးအောင် ရှောင်သင့်သည်။</p>
+<p><em>RViz</em> တွင် လိမ္မော်ရောင်စတုဂံနှစ်ခုနှင့် အဝါရောင်စတုဂံတစ်ခု မြင်ရပါက အားလုံး ကောင်းစွာ စတင်ထားသည်။
+သေချာစေရန် <em>RRBot</em> မရွေ့မီ control system ကို စစ်ဆေးကြပါစို့။</p>
 </li>
-<li><p>Check if the hardware interface loaded properly, by opening another terminal and executing</p>
+<li><p>terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-2-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-2-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-2-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-2-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-2-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>Open a bash terminal inside the already running docker container by</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>ros2_control_demos<span class="w"> </span>./entrypoint.sh<span class="w"> </span>bash
+</div><div aria-labelledby="tab-2-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"></div></div>
+</li>
+</ol>
+<p>လုပ်ဆောင်နေသော docker container အတွင်း bash terminal ဖွင့်ရန်-</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>ros2_control_demos<span class="w"> </span>./entrypoint.sh<span class="w"> </span>bash
 </pre></div>
 </div>
-<p>and run the command</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
+</div></blockquote>
+<p>ထို့နောက် အောက်ပါ command ကို လုပ်ဆောင်ပါ-</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
 </pre></div>
 </div>
-</div></div>
-<p>If everything started nominally, you should see the output</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>interfaces
+</div></blockquote>
+<p>အားလုံး ပုံမှန်စတင်ထားပါက အောက်ပါ output ကို ရှိမည်-</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>interfaces
 <span class="w">      </span>joint1/position<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 <span class="w">      </span>joint2/position<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 state<span class="w"> </span>interfaces
@@ -228,27 +243,32 @@ state<span class="w"> </span>interfaces
 <span class="w">      </span>joint2/position
 </pre></div>
 </div>
-<p>Marker <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> by command interfaces means that a controller has access to command <em>RRBot</em>.</p>
-</li>
-<li><p>Check if controllers are running by</p>
+</div></blockquote>
+<p>command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> သည် controller တွင် <em>RRBot</em> ကို ထိန်းချုပ်ရန် အသုံးပြုခွင့်ရှိကြောင်း ဖော်ပြသည်။</p>
+<ol class="arabic" start="4">
+<li><p>controller များ လုပ်ဆောင်နေကြောင်း အောက်ပါ command ဖြင့် စစ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-3-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-3-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-3-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-3-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-3-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-3-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
 </div></div>
-<p>You will see the two controllers in active state</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStateBroadcaster<span class="o">]</span><span class="w"> </span>active
+</li>
+</ol>
+<p>active အခြေအနေနှင့် controller နှစ်ခုကို မြင်ရမည်-</p>
+<blockquote>
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStateBroadcaster<span class="o">]</span><span class="w"> </span>active
 forward_position_controller<span class="o">[</span>forward_command_controller/ForwardCommandController<span class="o">]</span><span class="w"> </span>active
 </pre></div>
 </div>
-</li>
-<li><p>If you get output from above you can send commands to <em>Forward Command Controller</em>, either:</p>
+</div></blockquote>
+<ol class="arabic" start="5">
+<li><p>အထက်ပါ output ရပါက <em>Forward Command Controller</em> သို့ command ပို့နိုင်သည်။ နည်းလမ်းမှာ-</p>
 <ol class="loweralpha simple">
-<li><p>Manually using ROS 2 CLI interface:</p></li>
+<li><p>ROS 2 CLI interface ဖြင့် လက်ဖြင့်-</p></li>
 </ol>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-4-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-4-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-4-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-4-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-4-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-4-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/forward_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data:</span>
@@ -256,217 +276,217 @@ forward_position_controller<span class="o">[</span>forward_command_controller/Fo
 <span class="s2">- 0.5"</span>
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-4-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>Inside the docker terminal from above, run the command</p>
+</div><div aria-labelledby="tab-4-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>အထက်ပါ docker terminal အတွင်း အောက်ပါ command ကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>/forward_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"data:</span>
 <span class="s2">- 0.5</span>
 <span class="s2">- 0.5"</span>
 </pre></div>
 </div>
 </div></div>
-<ol class="upperalpha simple" start="2">
-<li><p>Or you can start a demo node which sends two goals every 5 seconds in a loop:</p></li>
+<ol class="loweralpha simple" start="2">
+<li><p>သို့မဟုတ် ၅ စက္ကန့်တစ်ကြိမ် ပန်းတိုင်နှစ်ခုကို loop ဖြင့် ပို့သော demo node ကို စတင်နိုင်သည်-</p></li>
 </ol>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-5-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-5-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-5-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-5-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-5-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-5-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>test_forward_position_controller.launch.py
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-5-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>Inside the docker terminal from above, run the command</p>
+</div><div aria-labelledby="tab-5-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>အထက်ပါ docker terminal အတွင်း အောက်ပါ command ကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>test_forward_position_controller.launch.py
 </pre></div>
 </div>
 </div></div>
-<p>You should now see orange and yellow blocks moving in <em>RViz</em>.
-Also, you should see changing states in the terminal where launch file is started, e.g.</p>
+<p><em>RViz</em> တွင် လိမ္မော်နှင့် အဝါရောင်အကွက်များ ရွေ့လျားနေသည်ကို မြင်ရမည်။
+ထို့ပြင် launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည် (ဥပမာ)-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w"> </span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">1721763082</span>.437870177<span class="o">]</span><span class="w"> </span><span class="o">[</span>controller_manager.resource_manager.hardware_component.system.RRBot<span class="o">]</span>:<span class="w"> </span>Writing<span class="w"> </span>commands:
 <span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w">   </span><span class="m">0</span>.50<span class="w"> </span><span class="k">for</span><span class="w"> </span>joint<span class="w"> </span><span class="s1">'joint2/position'</span>
 <span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w">   </span><span class="m">0</span>.50<span class="w"> </span><span class="k">for</span><span class="w"> </span>joint<span class="w"> </span><span class="s1">'joint1/position'</span>
 </pre></div>
 </div>
-<p>If you echo the <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> topic you should now get similar values, namely the simulated states of the robot</p>
+<p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> topic ကို echo လုပ်ပါက စက်ရုပ်၏ simulated state များဖြစ်သော အလားတူတန်ဖိုးများကို ရရှိမည်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-6-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-6-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-6-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-6-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-6-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-6-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-6-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>Inside the docker terminal from above, run the command</p>
+</div><div aria-labelledby="tab-6-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>အထက်ပါ docker terminal အတွင်း အောက်ပါ command ကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
 </pre></div>
 </div>
 </div></div>
 </li>
-<li><p>Let’s switch to a different controller, the <code class="docutils literal notranslate"><span class="pre">Joint</span> <span class="pre">Trajectory</span> <span class="pre">Controller</span></code>.
-Load the controller manually by</p>
+<li><p>အခြား controller ဖြစ်သော <code class="docutils literal notranslate"><span class="pre">Joint</span> <span class="pre">Trajectory</span> <span class="pre">Controller</span></code> သို့ ပြောင်းကြပါစို့။
+controller ကို လက်ဖြင့် load လုပ်ရန်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-7-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-7-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-7-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-7-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-7-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-7-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>load_controller<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>--share<span class="k">)</span>/config/rrbot_jtc.yaml
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-7-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-7-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-7-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-7-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>load_controller<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>--share<span class="k">)</span>/config/rrbot_jtc.yaml
 </pre></div>
 </div>
 </div></div>
-<p>what should return <code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">loaded</span> <span class="pre">controller</span> <span class="pre">joint_trajectory_position_controller</span></code>. Check the status with</p>
+<p>ဤအရာသည် <code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">loaded</span> <span class="pre">controller</span> <span class="pre">joint_trajectory_position_controller</span></code> ဟု ပြန်ပေးမည်။ အခြေအနေကို အောက်ပါအတိုင်း စစ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-8-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-8-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-8-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-8-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-8-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-8-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-8-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-8-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-8-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-8-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
 </div></div>
-<p>what shows you that the controller is loaded but unconfigured.</p>
+<p>controller က ဖွင့်တင်ထားသော်လည်း configure မလုပ်ရသေးကြောင်း ပြသည်။</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStateBroadcaster<span class="o">]</span><span class="w"> </span>active
 forward_position_controller<span class="o">[</span>forward_command_controller/ForwardCommandController<span class="o">]</span><span class="w"> </span>active
 joint_trajectory_position_controller<span class="o">[</span>joint_trajectory_controller/JointTrajectoryController<span class="o">]</span><span class="w"> </span>unconfigured
 </pre></div>
 </div>
-<p>Configure the controller by setting it <code class="docutils literal notranslate"><span class="pre">inactive</span></code> by</p>
+<p>controller ကို <code class="docutils literal notranslate"><span class="pre">inactive</span></code> အဖြစ် သတ်မှတ်၍ configure လုပ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-9-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-9-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-9-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-9-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-9-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-9-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>set_controller_state<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>inactive
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-9-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-9-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-9-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-9-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>set_controller_state<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>inactive
 </pre></div>
 </div>
 </div></div>
-<p>what should give <code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">configured</span> <span class="pre">joint_trajectory_position_controller</span></code>.</p>
-<p>As an alternative, you can load the controller directly in <code class="docutils literal notranslate"><span class="pre">inactive</span></code>-state by means of the option for <code class="docutils literal notranslate"><span class="pre">load_controller</span></code> with</p>
+<p><code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">configured</span> <span class="pre">joint_trajectory_position_controller</span></code> ဟု ပြန်ပေးမည်။</p>
+<p>နောက်နည်းတစ်ခုအနေဖြင့် <code class="docutils literal notranslate"><span class="pre">load_controller</span></code> ရှိ ရွေးချယ်မှုကို အသုံးပြု၍ controller ကို တိုက်ရိုက် <code class="docutils literal notranslate"><span class="pre">inactive</span></code> အခြေအနေဖြင့် load လုပ်နိုင်သည်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-10-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-10-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-10-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-10-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-10-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-10-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>load_controller<span class="w"> </span>--set-state<span class="w"> </span>inactive<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>--share<span class="k">)</span>/config/rrbot_jtc.yaml
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-10-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-10-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-10-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-10-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>load_controller<span class="w"> </span>--set-state<span class="w"> </span>inactive<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>--share<span class="k">)</span>/config/rrbot_jtc.yaml
 </pre></div>
 </div>
 </div></div>
-<p>You should get the result <code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">loaded</span> <span class="pre">controller</span> <span class="pre">joint_trajectory_position_controller</span> <span class="pre">into</span> <span class="pre">state</span> <span class="pre">inactive</span></code>.</p>
-<p>See if it loaded properly with</p>
+<p><code class="docutils literal notranslate"><span class="pre">Successfully</span> <span class="pre">loaded</span> <span class="pre">controller</span> <span class="pre">joint_trajectory_position_controller</span> <span class="pre">into</span> <span class="pre">state</span> <span class="pre">inactive</span></code> ဟု ရလဒ်ရမည်။</p>
+<p>ကောင်းစွာ load လုပ်ထားကြောင်း အောက်ပါအတိုင်း စစ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-11-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-11-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-11-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-11-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-11-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-11-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-11-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-11-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-11-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-11-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
 </div></div>
-<p>what should now return</p>
+<p>ယခု အောက်ပါအတိုင်း ပြန်ပေးမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStateBroadcaster<span class="o">]</span><span class="w"> </span>active
 forward_position_controller<span class="o">[</span>forward_command_controller/ForwardCommandController<span class="o">]</span><span class="w"> </span>active
 joint_trajectory_position_controller<span class="o">[</span>joint_trajectory_controller/JointTrajectoryController<span class="o">]</span><span class="w"> </span>inactive
 </pre></div>
 </div>
-<p>Note that the controller is loaded but still <code class="docutils literal notranslate"><span class="pre">inactive</span></code>. Now you can switch the controller by</p>
+<p>controller ကို load လုပ်ထားသော်လည်း <code class="docutils literal notranslate"><span class="pre">inactive</span></code> ဖြစ်နေသည်ကို သတိပြုပါ။ ယခု controller ကို အောက်ပါအတိုင်း ပြောင်းနိုင်သည်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-12-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-12-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-12-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-12-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-12-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-12-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>set_controller_state<span class="w"> </span>forward_position_controller<span class="w"> </span>inactive
 ros2<span class="w"> </span>control<span class="w"> </span>set_controller_state<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>active
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-12-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-12-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-12-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-12-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>set_controller_state<span class="w"> </span>forward_position_controller<span class="w"> </span>inactive
 ros2<span class="w"> </span>control<span class="w"> </span>set_controller_state<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>active
 </pre></div>
 </div>
 </div></div>
-<p>or simply via this one-line command</p>
+<p>သို့မဟုတ် အောက်ပါ တစ်ကြောင်းတည်းသော command ဖြင့် ပြောင်းနိုင်သည်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-13-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-13-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-13-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-13-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-13-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-13-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>switch_controllers<span class="w"> </span>--activate<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>--deactivate<span class="w"> </span>forward_position_controller
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-13-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-13-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-13-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-13-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>switch_controllers<span class="w"> </span>--activate<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>--deactivate<span class="w"> </span>forward_position_controller
 </pre></div>
 </div>
 </div></div>
-<p>Again, check via</p>
+<p>နောက်တစ်ကြိမ် အောက်ပါအတိုင်း စစ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-14-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-14-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-14-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-14-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-14-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-14-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-14-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-14-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-14-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-14-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
 </div></div>
-<p>what should now return</p>
+<p>ယခု အောက်ပါအတိုင်း ပြန်ပေးမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStateBroadcaster<span class="o">]</span><span class="w"> </span>active
 forward_position_controller<span class="o">[</span>forward_command_controller/ForwardCommandController<span class="o">]</span><span class="w"> </span>inactive
 joint_trajectory_position_controller<span class="o">[</span>joint_trajectory_controller/JointTrajectoryController<span class="o">]</span><span class="w"> </span>active
 </pre></div>
 </div>
-<p>Send a command to the controller using demo node, which sends four goals every 6 seconds in a loop with</p>
+<p>၆ စက္ကန့်တစ်ကြိမ် ပန်းတိုင်လေးခုကို loop ဖြင့် ပို့သော demo node အသုံးပြုပြီး controller သို့ command ပို့ရန်-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-15-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-15-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-15-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-15-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-15-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-15-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>test_joint_trajectory_controller.launch.py
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-15-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-15-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-15-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-15-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>test_joint_trajectory_controller.launch.py
 </pre></div>
 </div>
 </div></div>
-<p>You can adjust the goals in <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_joint_trajectory_publisher.yaml">rrbot_joint_trajectory_publisher</a>.</p>
+<p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_joint_trajectory_publisher.yaml">rrbot_joint_trajectory_publisher</a> တွင် ပန်းတိုင်များကို ပြင်ဆင်နိုင်သည်။</p>
 </li>
-<li><p>Alternatively, you can use the <a class="reference internal" href="../../../ros2_controllers/rqt_joint_trajectory_controller/doc/userdoc.html#rqt-joint-trajectory-controller-userdoc"><span class="std std-ref">rqt_joint_trajectory_controller</span></a> GUI to control the robot. First, load and switch to the Joint Trajectory Controller with a single command:</p>
+<li><p>နောက်တစ်နည်းအနေဖြင့် စက်ရုပ်ကို ထိန်းချုပ်ရန် <a class="reference internal" href="../../../ros2_controllers/rqt_joint_trajectory_controller/doc/userdoc.html#rqt-joint-trajectory-controller-userdoc"><span class="std std-ref">rqt_joint_trajectory_controller</span></a> GUI ကို အသုံးပြုနိုင်သည်။ ဦးစွာ command တစ်ကြောင်းတည်းဖြင့် Joint Trajectory Controller ကို load ပြီး ပြောင်းပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-16-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-16-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-16-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-16-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-16-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-16-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>load_controller<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>ros2_control_demo_example_1<span class="w"> </span>--share<span class="k">)</span>/config/rrbot_jtc.yaml<span class="w"> </span>--set-state<span class="w"> </span>inactive<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ros2<span class="w"> </span>control<span class="w"> </span>switch_controllers<span class="w"> </span>--activate<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>--deactivate<span class="w"> </span>forward_position_controller
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-16-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-16-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-16-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-16-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>load_controller<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>--set-state<span class="w"> </span>inactive<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ros2<span class="w"> </span>control<span class="w"> </span>switch_controllers<span class="w"> </span>--activate<span class="w"> </span>joint_trajectory_position_controller<span class="w"> </span>--deactivate<span class="w"> </span>forward_position_controller
 </pre></div>
 </div>
 </div></div>
-<p>Then, launch the rqt_joint_trajectory_controller GUI:</p>
+<p>ထို့နောက် rqt_joint_trajectory_controller GUI ကို launch လုပ်ပါ-</p>
 <div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-17-TG9jYWw=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-17-TG9jYWw=" name="TG9jYWw=" role="tab" tabindex="0">Local</button><button aria-controls="panel-17-RG9ja2Vy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-17-RG9ja2Vy" name="RG9ja2Vy" role="tab" tabindex="-1">Docker</button></div><div aria-labelledby="tab-17-TG9jYWw=" class="sphinx-tabs-panel group-tab" id="panel-17-TG9jYWw=" name="TG9jYWw=" role="tabpanel" tabindex="0"><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_joint_trajectory_controller<span class="w"> </span>rqt_joint_trajectory_controller
 </pre></div>
 </div>
-</div><div aria-labelledby="tab-17-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-17-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(from the docker terminal, see above)</p>
+</div><div aria-labelledby="tab-17-RG9ja2Vy" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-17-RG9ja2Vy" name="RG9ja2Vy" role="tabpanel" tabindex="0"><p>(အထက်ပါ docker terminal မှ)</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>rqt_joint_trajectory_controller<span class="w"> </span>rqt_joint_trajectory_controller
 </pre></div>
 </div>
 </div></div>
-<p>This will open a graphical interface that allows you to:</p>
+<p>၎င်းသည် အောက်ပါလုပ်ဆောင်ချက်များ ပြုနိုင်သော graphical interface ကို ဖွင့်ပေးမည်-</p>
 <ul class="simple">
-<li><p>Select the controller from a dropdown menu</p></li>
-<li><p>Set target positions for each joint using sliders</p></li>
-<li><p>Control the execution time of trajectories</p></li>
-<li><p>Send the trajectory commands to the robot</p></li>
+<li><p>dropdown menu မှ controller ကို ရွေးခြင်း</p></li>
+<li><p>slider များအသုံးပြုပြီး joint တစ်ခုစီ၏ ပန်းတိုင်နေရာကို သတ်မှတ်ခြင်း</p></li>
+<li><p>trajectory များ၏ လုပ်ဆောင်ချိန်ကို ထိန်းချုပ်ခြင်း</p></li>
+<li><p>trajectory command များကို စက်ရုပ်သို့ ပို့ခြင်း</p></li>
 </ul>
-<p>The rqt_joint_trajectory_controller provides an intuitive way to test different joint positions without having to manually construct trajectory messages.</p>
+<p>rqt_joint_trajectory_controller သည် trajectory message များကို လက်ဖြင့် မတည်ဆောက်ဘဲ joint နေရာအမျိုးမျိုးကို စမ်းသပ်ရန် လွယ်ကူသောနည်းလမ်း ပေးသည်။</p>
 </li>
 </ol>
 </section>
-<section id="files-used-for-this-demos">
-<h2>Files used for this demos<a class="headerlink" href="#files-used-for-this-demos" title="Link to this heading"></a></h2>
+<section id="demo">
+<h2>ဤ demo တွင် အသုံးပြုသော ဖိုင်များ<a class="headerlink" href="#demo" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Launch file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/launch/rrbot.launch.py">rrbot.launch.py</a></p></li>
-<li><p>Controllers yaml:</p>
+<li><p>Launch ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/launch/rrbot.launch.py">rrbot.launch.py</a></p></li>
+<li><p>Controller များ၏ YAML ဖိုင်:</p>
 <ul>
 <li><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_controllers.yaml">rrbot_controllers.yaml</a></p></li>
 <li><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_jtc.yaml">rrbot_jtc.yaml</a></p></li>
 </ul>
 </li>
-<li><p>URDF file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/description/urdf/rrbot.urdf.xacro">rrbot.urdf.xacro</a></p>
+<li><p>URDF ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/description/urdf/rrbot.urdf.xacro">rrbot.urdf.xacro</a></p>
 <ul>
-<li><p>Description: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro">rrbot_description.urdf.xacro</a></p></li>
+<li><p>ဖော်ပြချက်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/urdf/rrbot_description.urdf.xacro">rrbot_description.urdf.xacro</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/description/ros2_control/rrbot.ros2_control.xacro">rrbot.ros2_control.xacro</a></p></li>
 </ul>
 </li>
-<li><p>RViz configuration: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/rviz/rrbot.rviz">rrbot.rviz</a></p></li>
-<li><p>Test nodes goals configuration:</p>
+<li><p>RViz ပြင်ဆင်သတ်မှတ်မှု: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/rrbot/rviz/rrbot.rviz">rrbot.rviz</a></p></li>
+<li><p>စမ်းသပ် node များ၏ ပန်းတိုင် configuration:</p>
 <ul>
 <li><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_forward_position_publisher.yaml">rrbot_forward_position_publisher</a></p></li>
 <li><p><a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/bringup/config/rrbot_joint_trajectory_publisher.yaml">rrbot_joint_trajectory_publisher</a></p></li>
 </ul>
 </li>
-<li><p>Hardware interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/hardware/rrbot.cpp">rrbot.cpp</a></p></li>
+<li><p>ဟာ့ဒ်ဝဲ interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_1/hardware/rrbot.cpp">rrbot.cpp</a></p></li>
 </ul>
 </section>
-<section id="controllers-from-this-demo">
-<h2>Controllers from this demo<a class="headerlink" href="#controllers-from-this-demo" title="Link to this heading"></a></h2>
+<section id="demo-controller">
+<h2>ဤ demo မှ controller များ<a class="headerlink" href="#demo-controller" title="Link to this heading"></a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Joint</span> <span class="pre">State</span> <span class="pre">Broadcaster</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/tree/master/joint_state_broadcaster">ros2_controllers repository</a>): <a class="reference internal" href="../../../ros2_controllers/joint_state_broadcaster/doc/userdoc.html#joint-state-broadcaster-userdoc"><span class="std std-ref">doc</span></a></p></li>
@@ -482,14 +502,14 @@ joint_trajectory_position_controller<span class="o">[</span>joint_trajectory_con
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../doc/index.html" class="btn btn-neutral float-left" title="Demos" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../doc/index.html" class="btn btn-neutral float-left" title="သရုပ်ပြများ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../../example_2/doc/userdoc.html" class="btn btn-neutral float-right" title="DiffBot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

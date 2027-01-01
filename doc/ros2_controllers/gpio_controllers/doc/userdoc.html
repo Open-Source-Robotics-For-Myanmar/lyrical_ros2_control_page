@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gpio_controllers &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>gpio_controllers &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/gpio_controllers/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/gpio_controllers/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,19 +53,19 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../forward_command_controller/doc/userdoc.html">Forward Command Controller</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Gpio Command Controller</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#gpio-command-controller">gpio_command_controller</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller’s interfaces</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller's interfaces</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#parameters">Parameters</a></li>
 </ul>
 </li>
@@ -82,20 +82,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -128,20 +129,20 @@
 
   <section id="gpio-controllers">
 <span id="gpio-controllers-userdoc"></span><h1>gpio_controllers<a class="headerlink" href="#gpio-controllers" title="Link to this heading"></a></h1>
-<p>This is a collection of controllers for hardware interfaces of type GPIO (<code class="docutils literal notranslate"><span class="pre">&lt;gpio&gt;</span></code> tag in the URDF).</p>
+<p>ဤသည်မှာ URDF 内 <code class="docutils literal notranslate"><span class="pre">&lt;gpio&gt;</span></code> tag ပါသော GPIO အမျိုးအစား hardware interfaces အတွက် controllers စုစည်းမှုဖြစ်သည်။</p>
 <section id="gpio-command-controller">
 <h2>gpio_command_controller<a class="headerlink" href="#gpio-command-controller" title="Link to this heading"></a></h2>
-<p>gpio_command_controller let the user expose command interfaces of given GPIO interfaces and publishes state interfaces of the configured command interfaces.</p>
+<p>gpio_command_controller က အသုံးပြုသူအား ပေးထားသော GPIO interfaces の command interfaces များကို ထုတ်ဖော်ခွင့်ပေးပြီး configured command interfaces の state interfaces များကို publish လုပ်သည်။</p>
 <section id="description-of-controller-s-interfaces">
-<h3>Description of controller’s interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h3>
+<h3>Description of controller's interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">/&lt;controller_name&gt;/gpio_states</span></code> [<code class="docutils literal notranslate"><span class="pre">control_msgs/msg/DynamicInterfaceGroupValues</span></code>]: Publishes all state interfaces of the given GPIO interfaces.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/&lt;controller_name&gt;/commands</span></code> [<code class="docutils literal notranslate"><span class="pre">control_msgs/msg/DynamicInterfaceGroupValues</span></code>]:  A subscriber for configured command interfaces.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/&lt;controller_name&gt;/gpio_states</span></code> [<code class="docutils literal notranslate"><span class="pre">control_msgs/msg/DynamicInterfaceGroupValues</span></code>]: ပေးထားသော GPIO interfaces の state interfaces အားလုံးကို publish လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/&lt;controller_name&gt;/commands</span></code> [<code class="docutils literal notranslate"><span class="pre">control_msgs/msg/DynamicInterfaceGroupValues</span></code>]: configured command interfaces အတွက် subscriber။</p></li>
 </ul>
 </section>
 <section id="parameters">
 <h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters. The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/gpio_controllers/src/gpio_command_controller_parameters.yaml">definition file located in the src folder</a> contains descriptions for all the parameters used by the controller.</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">src</span></code> ဖိုင်တွဲရှိ parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/gpio_controllers/src/gpio_command_controller_parameters.yaml">definition file</a> တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။</p>
 <dl>
 <dt>gpios (string_array)</dt><dd><p>List of gpios</p>
 <p>Read only: True</p>
@@ -163,7 +164,7 @@
 </ul>
 </div></blockquote>
 </dd>
-<dt>state_interfaces.&lt;gpios&gt;.interfaces (string_array)</dt><dd><p>List of state interfaces for each gpio. If empty all available gpios’ states are used.</p>
+<dt>state_interfaces.&lt;gpios&gt;.interfaces (string_array)</dt><dd><p>List of state interfaces for each gpio. If empty all available gpios' states are used.</p>
 <p>Read only: True</p>
 <p>Default:  {}</p>
 <p>Constraints:</p>
@@ -174,11 +175,11 @@
 </div></blockquote>
 </dd>
 </dl>
-<p>The controller expects at least one GPIO interface and the corresponding command interface names or state interface. However, these Command and State interfaces are optional. The controller behaves as a broadcaster when no Command Interface is present, thereby publishing the configured GPIO state interfaces if set, else the one present in the URDF.</p>
+<p>controller သည် အနည်းဆုံး GPIO interface တစ်ခုနှင့် ဆက်စပ်သော command interface names သို့မဟုတ် state interface များကို မျှော်မှန်းသည်။ Command နှင့် State interfaces များသည် မဖြစ်မနေမဟုတ်ပါ။ Command Interface မပါပါက controller သည် broadcaster အဖြစ် လုပ်ဆောင်ပြီး configured GPIO state interfaces များကို set ထားပါက publish လုပ်သည်၊ မဟုတ်ပါက URDF 内ရှိ interface ကို publish လုပ်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When no state interface is provided in the param file, the controller will try to use state_interfaces from ros2_control’s config placed in the URDF for configured gpio interfaces.
-However, command interfaces will not be configured based on the available URDF setup.</p>
+<p>param file 内 state interface မပေးထားပါက controller သည် configured gpio interfaces အတွက် URDF 内ရှိ ros2_control config の state_interfaces ကို အသုံးပြုရန် ကြိုးစားမည်။
+သို့သော် URDF setup ရရှိမှုအပေါ် မူတည်၍ command interfaces များကို configure မလုပ်ပါ။</p>
 </div>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">gpio_command_controller</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
@@ -203,7 +204,7 @@ However, command interfaces will not be configured based on the available URDF s
 <span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ana.2</span>
 </pre></div>
 </div>
-<p>With the above-defined controller configuration, the controller will accept commands for all gpios’ interfaces and will only publish the state of Gpio2.</p>
+<p>အထက်ပါ controller configuration ဖြင့် controller သည် gpios の interfaces အားလုံး၏ commands ကို လက်ခံပြီး Gpio2 の state ကိုသာ publish လုပ်မည်။</p>
 </section>
 </section>
 </section>
@@ -220,7 +221,7 @@ However, command interfaces will not be configured based on the available URDF s
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

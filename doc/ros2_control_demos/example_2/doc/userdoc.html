@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DiffBot &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>DiffBot &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control_demos/example_2/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control_demos/example_2/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Example 3: Robots with multiple interfaces" href="../../example_3/doc/userdoc.html" />
-    <link rel="prev" title="Example 1: RRBot" href="../../example_1/doc/userdoc.html" /> 
+    <link rel="next" title="ဥပမာ ၃: interface များစွာပါသော စက်ရုပ်များ" href="../../example_3/doc/userdoc.html" />
+    <link rel="prev" title="ဥပမာ ၁: RRBot" href="../../example_1/doc/userdoc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,57 +53,58 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">Demos</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#what-you-can-find-in-this-repository">What you can find in this repository</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#goals">Goals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#examples-overview">Examples Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#quick-hints">Quick Hints</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#examples">Examples</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">Example 1: RRBot</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Example 2: DiffBot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#tutorial-steps">Tutorial steps</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#files-used-for-this-demos">Files used for this demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#controllers-from-this-demo">Controllers from this demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">သရုပ်ပြများ</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#repository">ဤ repository တွင် တွေ့နိုင်သောအရာများ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id2">ပန်းတိုင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id3">ဥပမာများ အနှစ်ချုပ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#ros2-control-demos-install">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id6">အမြန်အကြံပြုချက်များ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#id7">ဥပမာများ</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">ဥပမာ ၁: RRBot</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ဥပမာ ၂: DiffBot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">သင်တန်းအဆင့်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo">ဤ demo တွင် အသုံးပြုသော ဖိုင်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#demo-controller">ဤ demo မှ controller များ</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">Example 3: RRBot with multiple interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">Example 4: Industrial robot with integrated sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">Example 5: Industrial robots with externally connected sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">Example 6: Modular robots with separate communication to each actuator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">Example 7: Full tutorial with a 6DOF robot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">Example 8: Using transmissions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">Example 9: Gazebo</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">Example 10: Industrial robot with GPIO interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">Example 11: CarlikeBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">Example 12: Controller chaining</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">Example 13: Multiple robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">Example 14: Modular robots with actuators not providing states</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">Example 15: Using multiple controller managers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">Example 16: DiffBot with chained controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">Example 17: RRBot with Hardware Component that publishes diagnostics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">Example 18: Open Duck Mini in MuJoCo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">ဥပမာ ၃: interface များစွာပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">ဥပမာ ၈: transmission အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">ဥပမာ ၉: Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">ဥပမာ ၁၀: GPIO interface ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">ဥပမာ ၁၁: CarlikeBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">ဥပမာ ၁၂: Controller chaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">ဥပမာ ၁၃: စက်ရုပ်များစွာ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">ဥပမာ ၁၄: state မပေးသော actuator ပါသော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">ဥပမာ ၁၅: controller manager များစွာ အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">ဥပမာ ၁၆: chain ချထားသော controller ပါသော DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">ဥပမာ ၁၇: diagnostics ထုတ်ပြန်သော Hardware Component ပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_18/doc/userdoc.html">ဥပမာ ၁၈: MuJoCo တွင် Open Duck Mini</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -120,7 +121,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../doc/index.html">Demos</a></li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">သရုပ်ပြများ</a></li>
       <li class="breadcrumb-item active">DiffBot</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
@@ -136,57 +137,57 @@
 
   <section id="diffbot">
 <span id="ros2-control-demos-example-2-userdoc"></span><h1>DiffBot<a class="headerlink" href="#diffbot" title="Link to this heading"></a></h1>
-<p><em>DiffBot</em>, or ‘’Differential Mobile Robot’’, is a simple mobile base with differential drive.
-The robot is basically a box moving according to differential drive kinematics.</p>
-<p>For <em>example_2</em>, the hardware interface plugin is implemented having only one interface.</p>
+<p><em>DiffBot</em> (''Differential Mobile Robot'') သည် differential drive ပါသော ရိုးရှင်းသော mobile base ဖြစ်သည်။
+စက်ရုပ်သည် differential drive kinematics အတိုင်း ရွေ့လျားသော အိမ်ရာတစ်ခုပုံသဏ္ဍာန် ဖြစ်သည်။</p>
+<p><em>example_2</em> အတွက် hardware interface plugin တွင် interface တစ်ခုသာ ပါဝင်အကောင်အထည်ဖော်ထားသည်။</p>
 <ul class="simple">
-<li><p>The communication is done using proprietary API to communicate with the robot control box.</p></li>
-<li><p>Data for all joints is exchanged at once.</p></li>
+<li><p>ဆက်သွယ်မှုကို robot control box နှင့် ဆက်သွယ်ရန် proprietary API ဖြင့် လုပ်ဆောင်သည်။</p></li>
+<li><p>joint အားလုံး၏ ဒေတာကို တစ်ပြိုင်နက် ဖလှယ်သည်။</p></li>
 </ul>
-<p>The <em>DiffBot</em> URDF files can be found in <code class="docutils literal notranslate"><span class="pre">description/urdf</span></code> folder.</p>
+<p><em>DiffBot</em> URDF ဖိုင်များကို <code class="docutils literal notranslate"><span class="pre">description/urdf</span></code> ဖိုင်တွဲတွင် တွေ့နိုင်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The commands below are given for a local installation of this repository and its dependencies as well as for running them from a docker container. For more information on the docker usage see <a class="reference internal" href="../../doc/index.html#using-docker"><span class="std std-ref">Using Docker</span></a>.</p>
+<p>အောက်ပါ command များသည် ဤ repository နှင့် ယင်း၏ dependencies များကို local တွင် ထည့်သွင်းရန်နှင့် docker container မှ လုပ်ဆောင်ရန်အတွက် ဖြစ်သည်။ docker အသုံးပြုခြင်းအကြောင်း ပိုမိုသိရှိလိုပါက <span class="xref std std-ref">doc/ros2_control_demos/doc/index:using docker</span> ကို ကြည့်ပါ။</p>
 </div>
-<p>This demo shows also how you can use custom controller manager name and simplify your configuration. Besided that provides also <code class="docutils literal notranslate"><span class="pre">.launch.xml</span></code> version of the launch file to directly compare it with the <code class="docutils literal notranslate"><span class="pre">.launch.py</span></code> version.</p>
-<p>You can rename the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> node, e.g., when want to separate the hardware management on the same machine. Check the <code class="docutils literal notranslate"><span class="pre">launch.py</span></code> to see the name set to default name and <code class="docutils literal notranslate"><span class="pre">launch.xml</span></code> to see how to set a custom name.</p>
+<p>ဤ demo တွင် custom controller manager name အသုံးပြုပြီး configuration ကို ရိုးရှင်းစွာ မည်သို့လုပ်ရမည်ကိုလည်း ပြသသည်။ ထို့ပြင် <code class="docutils literal notranslate"><span class="pre">.launch.py</span></code> ဗားရှင်းနှင့် တိုက်ရိုက်နှိုင်းယှဉ်နိုင်ရန် launch file အတွက် <code class="docutils literal notranslate"><span class="pre">.launch.xml</span></code> ဗားရှင်းကိုလည်း ပေးထားသည်။</p>
+<p>တူညီသော machine ပေါ်တွင် hardware စီမံခန့်ခွဲမှုကို ခွဲထုတ်လိုသည့်အခါ စသည်ဖြင့် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> node ကို အမည်ပြောင်းနိုင်သည်။ default name သတ်မှတ်နည်းကို <code class="docutils literal notranslate"><span class="pre">launch.py</span></code> တွင်လည်းကောင်း၊ custom name သတ်မှတ်နည်းကို <code class="docutils literal notranslate"><span class="pre">launch.xml</span></code> တွင်လည်းကောင်း ကြည့်ပါ။</p>
 <blockquote>
 <div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>diffbot
 </pre></div>
 </div>
-<p>You should see the manager <code class="docutils literal notranslate"><span class="pre">/my_diffbot_manager</span></code> and the hardware node <code class="docutils literal notranslate"><span class="pre">/diffbot</span></code> (or similar, based on your URDF name).</p>
+<p>manager <code class="docutils literal notranslate"><span class="pre">/my_diffbot_manager</span></code> နှင့် hardware node <code class="docutils literal notranslate"><span class="pre">/diffbot</span></code> (သို့မဟုတ် URDF name အပေါ်မူတည်၍ တူညီသောအမည်) ကို မြင်ရမည်။</p>
 </div></blockquote>
-<p><strong>Configuration Note</strong>:
-The <code class="docutils literal notranslate"><span class="pre">diffbot_controllers.yaml</span></code> file demonstrates that you do not need to nest controller parameters under a <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> namespace. Since the spawner loads parameters directly for each controller, the YAML file can simply list the controllers at the root level. This makes the configuration more flexible and easier to reuse.</p>
-<section id="tutorial-steps">
-<h2>Tutorial steps<a class="headerlink" href="#tutorial-steps" title="Link to this heading"></a></h2>
+<p><strong>Configuration မှတ်ချက်</strong>:
+<code class="docutils literal notranslate"><span class="pre">diffbot_controllers.yaml</span></code> ဖိုင်သည် controller parameter များကို <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> namespace အောက်တွင် nest မလုပ်ရကြောင်း ပြသသည်။ spawner သည် controller တစ်ခုစီအတွက် parameter များကို တိုက်ရိုက်ဖွင့်တင်သဖြင့် YAML ဖိုင်တွင် controller များကို root level တွင် ရိုးရှင်းစွာ စာရင်းပြုနိုင်သည်။ ၎င်းက configuration ကို ပိုမိုပြောင်းလွယ်ပြင်လွယ်ပြီး ပြန်အသုံးပြုရပိုလွယ်စေသည်။</p>
+<section id="id1">
+<h2>သင်တန်းအဆင့်များ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <ol class="arabic">
-<li><p>To check that <em>DiffBot</em> description is working properly use following launch commands</p>
+<li><p><em>DiffBot</em> ဖော်ပြချက် ကောင်းစွာလုပ်ဆောင်နေကြောင်း စစ်ရန် အောက်ပါ launch command ကို အသုံးပြုပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_2<span class="w"> </span>view_robot.launch.py
 </pre></div>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Getting the following output in terminal is OK: <code class="docutils literal notranslate"><span class="pre">Warning:</span> <span class="pre">Invalid</span> <span class="pre">frame</span> <span class="pre">ID</span> <span class="pre">&quot;odom&quot;</span> <span class="pre">passed</span> <span class="pre">to</span> <span class="pre">canTransform</span> <span class="pre">argument</span> <span class="pre">target_frame</span> <span class="pre">-</span> <span class="pre">frame</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>.
-This happens because <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> node need some time to start.</p>
+<p>Terminal တွင် အောက်ပါ output ရခြင်းသည် ပုံမှန်ဖြစ်သည်- <code class="docutils literal notranslate"><span class="pre">Warning:</span> <span class="pre">Invalid</span> <span class="pre">frame</span> <span class="pre">ID</span> <span class="pre">&quot;odom&quot;</span> <span class="pre">passed</span> <span class="pre">to</span> <span class="pre">canTransform</span> <span class="pre">argument</span> <span class="pre">target_frame</span> <span class="pre">-</span> <span class="pre">frame</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">exist</span></code>။
+၎င်းသည် <code class="docutils literal notranslate"><span class="pre">joint_state_publisher_gui</span></code> node စတင်ရန် အချိန်အနည်းငယ်လိုအပ်သောကြောင့် ဖြစ်သည်။</p>
 </div>
-<a class="reference internal image-reference" href="../../../../_images/diffbot.png"><img alt="Differential Mobile Robot" src="../../../../_images/diffbot.png" style="width: 400px;" /></a>
+<a class="reference internal image-reference" href="../../../../_images/diffbot.png"><img alt="Differential drive အသုံးပြုသော မိုဘိုင်းစက်ရုပ်" src="../../../../_images/diffbot.png" style="width: 400px;" /></a>
 </li>
-<li><p>To start <em>DiffBot</em> example open a terminal, source your ROS2-workspace and execute its launch file with</p>
+<li><p><em>DiffBot</em> ဥပမာကို စတင်ရန် terminal ဖွင့်ပြီး ROS2 workspace ကို source လုပ်ကာ launch file ကို အောက်ပါအတိုင်း လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_2<span class="w"> </span>diffbot.launch.py
 </pre></div>
 </div>
-<p>The launch file loads and starts the robot hardware, controllers and opens <em>RViz</em>.
-In the starting terminal you will see a lot of output from the hardware implementation showing its internal states.
-This excessive printing is only added for demonstration. In general, printing to the terminal should be avoided as much as possible in a hardware interface implementation.</p>
-<p>If you can see an orange box in <em>RViz</em> everything has started properly.
-Still, to be sure, let’s introspect the control system before moving <em>DiffBot</em>.</p>
+<p>launch file က စက်ရုပ် hardware၊ controller များကို ဖွင့်တင်ပြီး စတင်ကာ <em>RViz</em> ကို ဖွင့်သည်။
+စတင်သည့် terminal တွင် hardware implementation မှ internal state များကို ပြသသော output များစွာရှိမည်။
+အပိုထုတ်ယူမှုကို demo အတွက်သာ ထည့်ထားခြင်းဖြစ်သည်။ hardware interface implementation တွင် terminal ထုတ်ယူခြင်းကို အတတ်နိုင်ဆုံး ရှောင်သင့်သည်။</p>
+<p><em>RViz</em> တွင် လိမ္မော်ရောင်အိမ်ရာမြင်ရပါက အားလုံးကောင်းစွာ စတင်ထားသည်။
+သေချာစေရန် <em>DiffBot</em> မရွေ့မီ control system ကို စစ်ဆေးကြပါစို့။</p>
 </li>
-<li><p>Check if the hardware interface loaded properly, by opening another terminal and executing</p>
+<li><p>terminal အသစ်ဖွင့်ပြီး အောက်ပါတို့ကို လုပ်ဆောင်၍ hardware interface က ကောင်းစွာဖွင့်တင်ထားကြောင်း စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_interfaces
 </pre></div>
 </div>
-<p>You should get</p>
+<p>အောက်ပါအတိုင်း ရမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>interfaces
 <span class="w">      </span>left_wheel_joint/velocity<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 <span class="w">      </span>right_wheel_joint/velocity<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
@@ -197,20 +198,20 @@ state<span class="w"> </span>interfaces
 <span class="w">      </span>right_wheel_joint/velocity
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> marker on command interfaces means that a controller has access to command <em>DiffBot</em>.</p>
-<p>Furthermore, we can see that the command interface is of type <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, which is typical for a differential drive robot.</p>
+<p>command interface ရှိ <code class="docutils literal notranslate"><span class="pre">[claimed]</span></code> marker က controller တွင် <em>DiffBot</em> ကို ထိန်းချုပ်ခွင့်ရှိကြောင်း ဖော်ပြသည်။</p>
+<p>ထို့ပြင် ယင်း command interface က differential drive စက်ရုပ်တွင် ပုံမှန်ဖြစ်သော <code class="docutils literal notranslate"><span class="pre">velocity</span></code> အမျိုးအစားဖြစ်ကြောင်း တွေ့ရသည်။</p>
 </li>
-<li><p>Check if controllers are running</p>
+<li><p>controller များ လုပ်ဆောင်နေကြောင်း စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 </pre></div>
 </div>
-<p>You should get</p>
+<p>အောက်ပါအတိုင်း ရမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>diffbot_base_controller<span class="o">[</span>diff_drive_controller/DiffDriveController<span class="o">]</span><span class="w"> </span>active
 joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStateBroadcaster<span class="o">]</span><span class="w"> </span>active
 </pre></div>
 </div>
 </li>
-<li><p>If everything is fine, now you can send a command to <em>Diff Drive Controller</em> using ROS 2 CLI interface:</p>
+<li><p>အားလုံးပုံမှန်ပါက ROS 2 CLI interface ဖြင့် <em>Diff Drive Controller</em> သို့ command ပို့နိုင်သည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--rate<span class="w"> </span><span class="m">10</span><span class="w"> </span>/cmd_vel<span class="w"> </span>geometry_msgs/msg/TwistStamped<span class="w"> </span><span class="s2">"</span>
 <span class="s2">  header: auto</span>
 <span class="s2">  twist:</span>
@@ -224,21 +225,21 @@ joint_state_broadcaster<span class="o">[</span>joint_state_broadcaster/JointStat
 <span class="s2">      z: 1.0"</span>
 </pre></div>
 </div>
-<p>You should now see an orange box circling in <em>RViz</em>.
-Also, you should see changing states in the terminal where launch file is started.</p>
+<p><em>RViz</em> တွင် လိမ္မော်ရောင်အိမ်ရာ အဝိုင်းပတ်ရွေ့နေသည်ကို မြင်ရမည်။
+launch file စတင်ထားသော terminal တွင် ပြောင်းလဲနေသော state များကိုလည်း မြင်ရမည်။</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w"> </span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="m">1721762311</span>.808415917<span class="o">]</span><span class="w"> </span><span class="o">[</span>controller_manager.resource_manager.hardware_component.system.DiffBot<span class="o">]</span>:<span class="w"> </span>Writing<span class="w"> </span>commands:
 <span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w">   </span><span class="nb">command</span><span class="w"> </span><span class="m">43</span>.33<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'left_wheel_joint'</span>!
 <span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w">   </span><span class="nb">command</span><span class="w"> </span><span class="m">50</span>.00<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="s1">'right_wheel_joint'</span>!
 </pre></div>
 </div>
 </li>
-<li><p>Let’s introspect the ros2_control hardware component. Calling</p></li>
+<li><p>ros2_control hardware component ကို စစ်ဆေးကြပါစို့။ အောက်ပါတို့ကို လုပ်ဆောင်ပါ-</p></li>
 </ol>
 <blockquote>
 <div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_components
 </pre></div>
 </div>
-<p>should give you</p>
+<p>အောက်ပါအတိုင်း ရမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Hardware<span class="w"> </span>Component<span class="w"> </span><span class="m">1</span>
 <span class="w">        </span>name:<span class="w"> </span>DiffBot
 <span class="w">        </span>type:<span class="w"> </span>system
@@ -249,18 +250,15 @@ Also, you should see changing states in the terminal where launch file is starte
 <span class="w">                </span>right_wheel_joint/velocity<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 </pre></div>
 </div>
-<p>This shows that the custom hardware interface plugin is loaded and running. If you work on a real
-robot and don’t have a simulator running, it is often faster to use the <code class="docutils literal notranslate"><span class="pre">mock_components/GenericSystem</span></code>
-hardware component instead of writing a custom one. Stop the launch file and start it again with
-an additional parameter</p>
+<p>၎င်းသည် custom hardware interface plugin ကို ဖွင့်တင်ပြီး လုပ်ဆောင်နေကြောင်း ပြသည်။ စက်ရုပ်အစစ်တစ်လုံးကို simulator မလုပ်ဆောင်ဘဲ အသုံးပြုသည့်အခါ custom hardware မရေးဘဲ <code class="docutils literal notranslate"><span class="pre">mock_components/GenericSystem</span></code> hardware component ကို အသုံးပြုခြင်းက များသောအားဖြင့် ပိုမြန်သည်။ launch file ကို ရပ်ပြီး parameter ထပ်တိုး၍ ထပ်မံစတင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_2<span class="w"> </span>diffbot.launch.py<span class="w"> </span>use_mock_hardware:<span class="o">=</span>True
 </pre></div>
 </div>
-<p>Calling</p>
+<p>အောက်ပါတို့ကို လုပ်ဆောင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_hardware_components
 </pre></div>
 </div>
-<p>now should give you</p>
+<p>ယခု အောက်ပါအတိုင်း ရမည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Hardware<span class="w"> </span>Component<span class="w"> </span><span class="m">1</span>
 <span class="w">    </span>name:<span class="w"> </span>DiffBot
 <span class="w">    </span>type:<span class="w"> </span>system
@@ -271,35 +269,32 @@ an additional parameter</p>
 <span class="w">            </span>right_wheel_joint/velocity<span class="w"> </span><span class="o">[</span>available<span class="o">]</span><span class="w"> </span><span class="o">[</span>claimed<span class="o">]</span>
 </pre></div>
 </div>
-<p>You see that a different plugin was loaded. Having a look into the <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/ros2_control/diffbot.ros2_control.xacro">diffbot.ros2_control.xacro</a>, one can find the
-instructions to load this plugin together with the parameter <code class="docutils literal notranslate"><span class="pre">calculate_dynamics</span></code>.</p>
+<p>plugin တစ်မျိုးကို ဖွင့်တင်ထားသည်ကို တွေ့ရမည်။ <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/ros2_control/diffbot.ros2_control.xacro">diffbot.ros2_control.xacro</a> တွင် plugin ကို <code class="docutils literal notranslate"><span class="pre">calculate_dynamics</span></code> parameter နှင့်အတူ ဖွင့်တင်နည်းကို ရှာဖွေနိုင်သည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">  </span><span class="nt">&lt;plugin&gt;</span>mock_components/GenericSystem<span class="nt">&lt;/plugin&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"calculate_dynamics"</span><span class="nt">&gt;</span>true<span class="nt">&lt;/param&gt;</span>
 <span class="nt">&lt;/hardware&gt;</span>
 </pre></div>
 </div>
-<p>This enables the integration of the velocity commands to the position state interface, which can be
-checked by means of <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/joint_states</span></code>: The position values are increasing over time if the robot is moving.
-You now can test the setup with the commands from above, it should work identically as the custom hardware component plugin.</p>
-<p>Another parameter of <code class="docutils literal notranslate"><span class="pre">mock_components/GenericSystem</span></code> is <code class="docutils literal notranslate"><span class="pre">disable_commands</span></code>.
-When set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the hardware plugin stops mirroring commanded values to the state interfaces.
-This simulates a disconnected driver scenario — commands are sent to the hardware successfully,
-but no feedback signal is received back, as would happen with a broken encoder cable or a dropped network connection.</p>
-<p>Stop the launch file and restart with an additional parameter:</p>
+<p>၎င်းသည် velocity command များကို position state interface သို့ ပေါင်းစည်းခွင့်ပေးသည်။ စက်ရုပ်ရွေ့နေပါက position တန်ဖိုးများ အချိန်နှင့်အမျှ တိုးလာကြောင်း <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/joint_states</span></code> ဖြင့် စစ်နိုင်သည်။
+အထက်ပါ command များဖြင့် setup ကို ယခု စမ်းသပ်နိုင်ပြီး custom hardware component plugin နှင့် တူညီစွာ လုပ်ဆောင်မည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">mock_components/GenericSystem</span></code> ရှိ နောက် parameter တစ်ခုမှာ <code class="docutils literal notranslate"><span class="pre">disable_commands</span></code> ဖြစ်သည်။
+<code class="docutils literal notranslate"><span class="pre">true</span></code> သတ်မှတ်ပါက hardware plugin က command တန်ဖိုးများကို state interface များသို့ mirror မလုပ်တော့ပါ။
+၎င်းသည် driver ချိတ်ဆက်မထားသော အခြေအနေကို simulation ပြုသည်—command ပို့နိုင်သော်လည်း encoder cable ကျိုးခြင်း သို့မဟုတ် network ပြတ်ခြင်းကဲ့သို့ feedback signal ပြန်မရပါ။</p>
+<p>launch file ကို ရပ်ပြီး parameter ထပ်တိုး၍ ပြန်စတင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_2<span class="w"> </span>diffbot.launch.py<span class="w"> </span>use_mock_hardware:<span class="o">=</span>True<span class="w"> </span>disable_commands:<span class="o">=</span>True
 </pre></div>
 </div>
-<p>Send velocity commands as before. Then check joint states:</p>
+<p>ယခင်အတိုင်း velocity command ပို့ပါ။ ထို့နောက် joint state များကို စစ်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/joint_states
 </pre></div>
 </div>
-<p>You will notice that the position and velocity values <strong>do not change</strong> over time, even though commands are actively being published.
-This is confirmed by the warning in the controller manager terminal:</p>
+<p>command များ active ဖြစ်စွာ ထုတ်ပြန်နေသော်လည်း position နှင့် velocity တန်ဖိုးများ အချိန်နှင့်အမျှ <a href="#id2"><span class="problematic" id="id3">**</span></a>ပြောင်းလဲမနေ**ကြောင်း တွေ့ရမည်။
+controller manager terminal ရှိ warning ဖြင့် ၎င်းကို အတည်ပြုသည်-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>ros2_control_node-1<span class="o">]</span><span class="w"> </span><span class="o">[</span>WARN<span class="o">]</span><span class="w"> </span><span class="o">[</span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>controller_manager.hardware_component.system.DiffBot<span class="o">]</span>:<span class="w"> </span>Command<span class="w"> </span>propagation<span class="w"> </span>is<span class="w"> </span>disabled<span class="w"> </span>-<span class="w"> </span>no<span class="w"> </span>values<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>returned!
 </pre></div>
 </div>
-<p>The relevant configuration in <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/ros2_control/diffbot.ros2_control.xacro">diffbot.ros2_control.xacro</a> is:</p>
+<p>ဆက်စပ် configuration ကို <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/ros2_control/diffbot.ros2_control.xacro">diffbot.ros2_control.xacro</a> တွင် တွေ့ရသည်-</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;hardware&gt;</span>
 <span class="w">  </span><span class="nt">&lt;plugin&gt;</span>mock_components/GenericSystem<span class="nt">&lt;/plugin&gt;</span>
 <span class="w">  </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">"calculate_dynamics"</span><span class="nt">&gt;</span>true<span class="nt">&lt;/param&gt;</span>
@@ -307,26 +302,26 @@ This is confirmed by the warning in the controller manager terminal:</p>
 <span class="nt">&lt;/hardware&gt;</span>
 </pre></div>
 </div>
-<p>More information on mock_components can be found in the <a class="reference internal" href="../../../ros2_control/hardware_interface/doc/mock_components_userdoc.html#mock-components-userdoc"><span class="std std-ref">ros2_control documentation</span></a>.</p>
+<p>mock_components အကြောင်း ပိုမိုသိလိုပါက <a class="reference internal" href="../../../ros2_control/hardware_interface/doc/mock_components_userdoc.html#mock-components-userdoc"><span class="std std-ref">ros2_control documentation</span></a> တွင် ကြည့်ပါ။</p>
 </div></blockquote>
 </section>
-<section id="files-used-for-this-demos">
-<h2>Files used for this demos<a class="headerlink" href="#files-used-for-this-demos" title="Link to this heading"></a></h2>
+<section id="demo">
+<h2>ဤ demo တွင် အသုံးပြုသော ဖိုင်များ<a class="headerlink" href="#demo" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Launch file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/bringup/launch/diffbot.launch.py">diffbot.launch.py</a></p></li>
-<li><p>Controllers yaml: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/bringup/config/diffbot_controllers.yaml">diffbot_controllers.yaml</a></p></li>
-<li><p>URDF file: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/urdf/diffbot.urdf.xacro">diffbot.urdf.xacro</a></p>
+<li><p>Launch ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/bringup/launch/diffbot.launch.py">diffbot.launch.py</a></p></li>
+<li><p>Controller များ၏ YAML ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/bringup/config/diffbot_controllers.yaml">diffbot_controllers.yaml</a></p></li>
+<li><p>URDF ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/urdf/diffbot.urdf.xacro">diffbot.urdf.xacro</a></p>
 <ul>
-<li><p>Description: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/diffbot/urdf/diffbot_description.urdf.xacro">diffbot_description.urdf.xacro</a></p></li>
+<li><p>ဖော်ပြချက်: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/diffbot/urdf/diffbot_description.urdf.xacro">diffbot_description.urdf.xacro</a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/description/ros2_control/diffbot.ros2_control.xacro">diffbot.ros2_control.xacro</a></p></li>
 </ul>
 </li>
-<li><p>RViz configuration: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/diffbot/rviz/diffbot.rviz">diffbot.rviz</a></p></li>
-<li><p>Hardware interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/hardware/diffbot_system.cpp">diffbot_system.cpp</a></p></li>
+<li><p>RViz ပြင်ဆင်သတ်မှတ်မှု: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/diffbot/rviz/diffbot.rviz">diffbot.rviz</a></p></li>
+<li><p>ဟာ့ဒ်ဝဲ interface plugin: <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/example_2/hardware/diffbot_system.cpp">diffbot_system.cpp</a></p></li>
 </ul>
 </section>
-<section id="controllers-from-this-demo">
-<h2>Controllers from this demo<a class="headerlink" href="#controllers-from-this-demo" title="Link to this heading"></a></h2>
+<section id="demo-controller">
+<h2>ဤ demo မှ controller များ<a class="headerlink" href="#demo-controller" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Joint</span> <span class="pre">State</span> <span class="pre">Broadcaster</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/tree/master/joint_state_broadcaster">ros2_controllers repository</a>): <a class="reference internal" href="../../../ros2_controllers/joint_state_broadcaster/doc/userdoc.html#joint-state-broadcaster-userdoc"><span class="std std-ref">doc</span></a></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Diff</span> <span class="pre">Drive</span> <span class="pre">Controller</span></code> (<a class="reference external" href="https://github.com/ros-controls/ros2_controllers/tree/master/diff_drive_controller">ros2_controllers repository</a>): <a class="reference internal" href="../../../ros2_controllers/diff_drive_controller/doc/userdoc.html#diff-drive-controller-userdoc"><span class="std std-ref">doc</span></a></p></li>
@@ -339,14 +334,14 @@ This is confirmed by the warning in the controller manager terminal:</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../example_1/doc/userdoc.html" class="btn btn-neutral float-left" title="Example 1: RRBot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../example_3/doc/userdoc.html" class="btn btn-neutral float-right" title="Example 3: Robots with multiple interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../example_1/doc/userdoc.html" class="btn btn-neutral float-left" title="ဥပမာ ၁: RRBot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../example_3/doc/userdoc.html" class="btn btn-neutral float-right" title="ဥပမာ ၃: interface များစွာပါသော စက်ရုပ်များ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controller Chaining / Cascade Control &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Controller ချိတ်ဆက်ခြင်း / Cascade ထိန်းချုပ်မှု &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/controller_chaining.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/controller_chaining.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Joint Kinematics for ros2_control" href="../../hardware_interface/doc/joints_userdoc.html" />
-    <link rel="prev" title="Concepts" href="../../doc/concepts.html" /> 
+    <link rel="next" title="ros2_control အတွက် အဆစ် Kinematics" href="../../hardware_interface/doc/joints_userdoc.html" />
+    <link rel="prev" title="အယူအဆများ" href="../../doc/concepts.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,50 +53,51 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="userdoc.html">Controller manager</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/concepts.html">အယူအဆများ</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Controller Chaining / Cascade Control</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#scope-of-the-document-and-background-knowledge">Scope of the Document and Background Knowledge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">စာတမ်း၏ ကဏ္ဍနှင့် နောက်ခံအကြောင်းအရာ</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#motivation-purpose-and-use">Motivation, Purpose and Use</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#implementation">Implementation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#a-controller-base-class-chainablecontroller">A Controller Base-Class: ChainableController</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#nomenclature">Nomenclature</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#inner-resource-management">Inner Resource Management</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#activation-and-deactivation-chained-controllers">Activation and Deactivation Chained Controllers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">အကောင်အထည်ဖော်မှု</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#controller-base-class-chainablecontroller">Controller Base-Class: ChainableController</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#id3">အမည်နာမသတ်မှတ်ချက်</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#resource">အတွင်းပိုင်း Resource စီမံခန့်ခွဲမှု</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#chain-controller-activate-deactivate">Chain Controller များကို Activate နှင့် Deactivate လုပ်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="#debugging-outputs">Debugging outputs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#closing-remarks">Closing remarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#debugging">Debugging အထွက်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">အထွေထွေမှတ်ချက်</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_interface/doc/joints_userdoc.html">Joint Kinematics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_interface/doc/joint_limiting.html">Joint Limiting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="async_updates.html">Support for Asynchronous Updates</a></li>
-<li class="toctree-l3"><a class="reference internal" href="clocks.html">Different Clocks used by Controller Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="async_updates.html">Asynchronous Updates အတွက် ပံ့ပိုးမှု</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clocks.html">Controller Manager အသုံးပြုသော Clock များကွာခြားမှု</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../hardware_interface/doc/hardware_components_userdoc.html">Hardware Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -114,8 +115,8 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">ros2_control</a></li>
-          <li class="breadcrumb-item"><a href="../../doc/concepts.html">Concepts</a></li>
-      <li class="breadcrumb-item active">Controller Chaining / Cascade Control</li>
+          <li class="breadcrumb-item"><a href="../../doc/concepts.html">အယူအဆများ</a></li>
+      <li class="breadcrumb-item active">Controller ချိတ်ဆက်ခြင်း / Cascade ထိန်းချုပ်မှု</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control/blob/master/controller_manager/doc/controller_chaining.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -128,109 +129,109 @@
              
 
 
-  <section id="controller-chaining-cascade-control">
-<span id="controller-chaining"></span><h1>Controller Chaining / Cascade Control<a class="headerlink" href="#controller-chaining-cascade-control" title="Link to this heading"></a></h1>
-<p>This document proposes a minimal-viable-implementation of serial controller chaining as described in <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md">Chaining Controllers design document</a>.
-Cascade control is a specific type of controller chaining.</p>
-<section id="scope-of-the-document-and-background-knowledge">
-<h2>Scope of the Document and Background Knowledge<a class="headerlink" href="#scope-of-the-document-and-background-knowledge" title="Link to this heading"></a></h2>
-<p>This approach focuses only on serial chaining of controllers and tries to reuse existing mechanisms for it.
-It focuses on <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#input--outputs-of-a-controller">inputs and outputs of a controller</a> and their management in the controller manager.
-The concept of <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#controller-group">controller groups</a> will be introduced only for clarity reasons, and its only meaning is that controllers in that group can be updated in arbitrary order.
-This doesn’t mean that the controller groups as described <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#controller-group">in the controller chaining document</a> will not be introduced and used in the future.
-Nevertheless, the author is convinced that this would add only unnecessary complexity at this stage, although in the long term they <em>could</em> provide clearer structure and interfaces.</p>
-<p>The controller manager updates preceding controllers before their following controllers.
-Controllers without chain relationships keep the order in which they were loaded.</p>
+  <section id="controller-cascade">
+<span id="controller-chaining"></span><h1>Controller ချိတ်ဆက်ခြင်း / Cascade ထိန်းချုပ်မှု<a class="headerlink" href="#controller-cascade" title="Link to this heading"></a></h1>
+<p>ဤစာတမ်းသည် <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md">Chaining Controllers ဒီဇိုင်းစာတမ်း</a> တွင် ဖော်ပြထားသည့် serial controller chaining အတွက် အနည်းဆုံး လုပ်ဆောင်နိုင်သည့် အကောင်အထည်ဖော်ပုံ (minimal-viable implementation) ကို အဆိုပြုသည်။
+Cascade ထိန်းချုပ်မှုသည် controller chaining အမျိုးအစားတစ်ခုဖြစ်သည်။</p>
+<section id="id1">
+<h2>စာတမ်း၏ ကဏ္ဍနှင့် နောက်ခံအကြောင်းအရာ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>ဤနည်းလမ်းသည် controller တို့ကို serial အနေဖြင့် ချိတ်ဆက်ခြင်းကိုသာ အဓိကထားပြီး ရှိပြီးသားလုပ်ဆောင်ပုံများကို ပြန်လည်အသုံးပြုရန် ကြိုးစားသည်။
+၎င်းသည် <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#input--outputs-of-a-controller">controller တစ်ခု၏ inputs နှင့် outputs</a> နှင့် controller manager အတွင်း၌ ထို interfaces ကို စီမံခန့်ခွဲပုံတို့ကို အာရုံစိုက်သည်။
+<a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#controller-group">controller groups</a> အယူအဆကို ရှင်းလင်းပြသနိုင်ရန်အတွက်သာ မိတ်ဆက်မည်ဖြစ်ပြီး၊ ထိုအဖွဲ့အတွင်းရှိ controller များကို မည်သည့်အစဉ်ဖြင့်မဆို update လုပ်နိုင်ခြင်းသာ တန်ဖိုးရှိသည်။
+ဒါဟာ <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#controller-group">controller chaining စာတမ်း</a> တွင် ဖော်ပြထားသည့် controller group များကို အနာဂတ်တွင် မိတ်ဆက်မည် မဟုတ်ဟု မဆိုလိုပါ။
+သို့သော် စာရေးသူက လက်ရှိအဆင့်တွင် ၎င်းတို့ကို ထည့်သွင်းခြင်းသည် မလိုအပ်သော ရှုပ်ထွေးမှုသာ ဖြစ်စေပြီး၊ အနာဂတ်တွင်ပိုမိုရှင်းလင်းသော ဖွဲ့စည်းပုံနှင့် interface များကို ပေးနိုင်မည်ဟု ယူဆသည်။</p>
+<p>Controller manager သည် following controller များမတိုင်မီ preceding controller များကို update လုပ်သည်။
+Chain ဆက်နွယ်မှုမရှိသော controller များသည် load လုပ်ခဲ့သည့် အစဉ်ကို ဆက်ထိန်းထားသည်။</p>
 </section>
 <section id="motivation-purpose-and-use">
 <h2>Motivation, Purpose and Use<a class="headerlink" href="#motivation-purpose-and-use" title="Link to this heading"></a></h2>
-<p>To describe the intent of this document, lets focus on the simple yet sufficient example <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#example-2">Example 2 from ‘controllers_chaining’ design docs</a>:</p>
+<p>ဤစာတမ်း၏ ရည်ရွယ်ချက်ကို ဖော်ပြရန် <a class="reference external" href="https://github.com/ros-controls/roadmap/blob/master/design_drafts/controller_chaining.md#example-2">controllers_chaining ဒီဇိုင်းစာတမ်းမှ Example 2</a> ကို ရှင်းလင်းလုံလောက်သော နမူနာအဖြစ် အာရုံစိုက်ကြည့်ပါ။</p>
 <img alt="Example2" src="../../../../_images/chaining_example2.png" />
-<p>In this example, we want to chain ‘position_tracking’ controller with ‘diff_drive_controller’ and two PID controllers as well as the ‘robot_localization’ controller.
-Let’s now imagine a use-case where we don’t only want to run all those controllers as a group, but also flexibly add preceding steps.
-This means the following:</p>
+<p>ဤနမူနာတွင် 'position_tracking' controller ကို 'diff_drive_controller'၊ PID controller နှစ်ခုနှင့် 'robot_localization' controller တို့နှင့် chain ချိတ်လိုသည်။
+ထို controller အားလုံးကို အဖွဲ့လိုက် လည်ပတ်ရုံသာမက အလယ်အလတ်ထပ်မံထည့်နိုင်ရန် ပြောင်းလွယ်ပြင်လွယ်သော use-case ကို စဉ်းစားကြည့်ပါ။
+အဓိပ္ပါယ်မှာ အောက်ပါအတိုင်းဖြစ်သည်။</p>
 <blockquote>
 <div><ol class="arabic simple">
-<li><p>When a robot is started, we want to check if motor velocity control is working properly and therefore only PID controllers are activated.
-At this stage we can control the input of PID controller also externally using topics.
-However, these controllers also provide virtual interfaces, so we can chain them.</p></li>
-<li><p>Then “diff_drive_controller” is activated and attaches itself to the virtual input interfaces of PID controllers.
-PID controllers also get informed that they are working in chained mode and therefore disable their external interface through subscriber.
-Now we check if kinematics of differential robot is running properly.</p></li>
-<li><p>Once the ‘diff_drive_controller’ is activated, it exposes the ‘odom’ state interfaces that is used by ‘odom_publisher’ as well as ‘sensor_fusion’ controllers.
-The ‘odom_publisher’ controller is activated and attaches itself to the exported ‘odom’ state interfaces of ‘diff_drive_controller’.
-The ‘sensor_fusion’ controller is activated and attaches itself to the exported ‘odom’ state interfaces of ‘diff_drive_controller’ along with the ‘imu’ state interfaces.</p></li>
-<li><p>Once the ‘sensor_fusion’ controller is activated, it exposes the ‘odom’ state interfaces that is used by ‘robot_localization’ controller.
-The ‘robot_localization’ controller is activated and attaches itself to the ‘odom’ state interfaces of ‘sensor_fusion’ controller.
-Once activated, the ‘robot_localization’ controller exposes the ‘actual_pose’ state interfaces that is used by ‘position_tracking’ controller.</p></li>
-<li><p>After that, “position_tracking” can be activated and attached to “diff_drive_controller” that disables its external interfaces and to the ‘robot_localization’ controller which provides the ‘actual_pose’ state interface.</p></li>
-<li><p>If any of the controllers is deactivated, also all preceding controllers needs to be deactivated.</p></li>
+<li><p>Robot စတင်လည်ပတ်စဉ် motor velocity control အလုပ်လုပ်နေမှုကို စစ်ဆေးရန် PID controller များကိုသာ activate လုပ်သည်။
+ဤအဆင့်တွင် PID controller ရဲ့ input ကို topic များဖြင့် ပြင်ပမှလည်း ထိန်းချုပ်နိုင်သည်။
+သို့သော် ဤ controller များသည် virtual interface များကိုလည်း ပေးနိုင်သောကြောင့် ၎င်းတို့ကို chain ချိတ်နိုင်သည်။</p></li>
+<li><p>ထို့နောက် &quot;diff_drive_controller&quot; ကို activate လုပ်ပြီး PID controller များ၏ virtual input interface များနှင့် ချိတ်ဆက်သည်။
+PID controller များသည် chained mode တွင် ရှိနေကြောင်း သိရှိလာပြီး subscriber မှတစ်ဆင့် ပြင်ပ interface ကို ပိတ်သည်။
+ယခု differential robot ကinematics ကောင်းစွာ လည်ပတ်နေသည်ကို စစ်ဆေးနိုင်သည်။</p></li>
+<li><p>'diff_drive_controller' ကို activate လုပ်ပြီးနောက် ၎င်းက 'odom_publisher' နှင့် 'sensor_fusion' controller များအသုံးပြုမည့် 'odom' state interface များကို ထုတ်လွှတ်သည်။
+'odom_publisher' controller ကို activate လုပ်ပြီး 'diff_drive_controller' မှ ထုတ်လွှတ်ထားသည့် 'odom' state interface နှင့် ချိတ်ဆက်သည်။
+'sensor_fusion' controller ကို activate လုပ်ပြီး 'diff_drive_controller' မှ 'odom' state interface နှင့် 'imu' state interface များကို ချိတ်ဆက်သည်။</p></li>
+<li><p>'sensor_fusion' controller ကို activate လုပ်ပြီးနောက် ၎င်းက 'robot_localization' controller အသုံးပြုမည့် 'odom' state interface ကို ထုတ်လွှတ်သည်။
+'robot_localization' controller ကို activate လုပ်ပြီး 'sensor_fusion' controller မှ 'odom' state interface နှင့် ချိတ်ဆက်သည်။
+Activate လုပ်ပြီးနောက် 'robot_localization' controller က 'position_tracking' controller အသုံးပြုမည့် 'actual_pose' state interface ကို ထုတ်လွှတ်သည်။</p></li>
+<li><p>ထို့နောက် &quot;position_tracking&quot; ကို activate လုပ်၍ ပြင်ပ interface ကို ပိတ်မည့် &quot;diff_drive_controller&quot; နှင့် 'actual_pose' state interface ကို ပေးသည့် 'robot_localization' controller တို့နှင့် ချိတ်ဆက်နိုင်သည်။</p></li>
+<li><p>Controller တစ်ခုကို deactivate လုပ်ပါက ၎င်းမတိုင်မီရှိသော preceding controller အားလုံးကိုလည်း deactivate လုပ်ရမည်။</p></li>
 </ol>
 </div></blockquote>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Controllers that expose the reference interfaces are switched to chained mode only when their reference interfaces are used by other controllers. When their reference interfaces are not used by other controllers, they are switched back to get references from the subscriber.
-However, the controllers that expose the state interfaces are not triggered to chained mode when their state interfaces are used by other controllers.</p>
+<p>Reference interface များကို ထုတ်လွှတ်သော controller များကို အခြား controller များက ၎င်းတို့၏ reference interface များကို အသုံးပြုသောအခါ chained mode သို့ ပြောင်းသည်။ အခြား controller များက အသုံးမပြုတော့ပါက subscriber မှ reference များကို ပြန်လည်ရယူရန် chained mode မှ ပြန်လည်ပြောင်းသည်။
+သို့သော် ၎င်းတို့၏ state interface များကို အခြား controller များက အသုံးပြုသောအခါ state interface များကို ထုတ်လွှတ်သော controller များကို chained mode သို့ ပြောင်းခြင်း မလုပ်ပါ။</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This document uses terms <em>preceding</em> and <em>following</em> controller. These terms refer to such ordering of controllers that controller A <em>precedes</em> controller B if A claims (<em>connects its output to</em>) B’s reference interfaces (<em>inputs</em>). In the example diagram at the beginning of this section, ‘diff_drive_controller’ <em>precedes</em> ‘pid left wheel’ and ‘pid right wheel’. Consequently, ‘pid left wheel’ and ‘pid right wheel’ are controllers <em>following</em> after ‘diff_drive_controller’.</p>
+<p>ဤစာတမ်းတွင် <em>preceding</em> နှင့် <em>following</em> controller ဟူသော အသုံးအနှုန်းများကို အသုံးပြုသည်။ Controller A က controller B ရဲ့ reference interface (<em>inputs</em>) ကို claim လုပ်ခြင်း (<em>A ကို output ကို ချိတ်ဆက်ခြင်း</em>) ပြုလျှင် A သည် B မတိုင်မီ <em>preceding</em> ဖြစ်သည်ဟု ဆိုလိုသည်။ ဤကဏ္ဍ၏ အစပိုင်းရှိ နမူနာပုံတွင် 'diff_drive_controller' သည် 'pid left wheel' နှင့် 'pid right wheel' တို့မတိုင်မီ <em>preceding</em> controller ဖြစ်သည်။ ထို့ကြောင့် 'pid left wheel' နှင့် 'pid right wheel' တို့သည် 'diff_drive_controller' နောက်မှ လိုက်သော <em>following</em> controller များဖြစ်သည်။</p>
 </div>
 </section>
-<section id="implementation">
-<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
-<section id="a-controller-base-class-chainablecontroller">
-<h3>A Controller Base-Class: ChainableController<a class="headerlink" href="#a-controller-base-class-chainablecontroller" title="Link to this heading"></a></h3>
-<p>A <code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> extends <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class with <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">std::vector&lt;hardware_interface::CommandInterface::SharedPtr&gt;</span> <span class="pre">on_export_reference_interfaces_list()</span> <span class="pre">=</span> <span class="pre">0</span></code> method as well as <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">std::vector&lt;hardware_interface::StateInterface::SharedPtr&gt;</span> <span class="pre">on_export_state_interfaces_list()</span></code> method.
-<code class="docutils literal notranslate"><span class="pre">on_export_reference_interfaces_list()</span></code> must be implemented by each controller that <strong>can be preceded</strong> by another controller, exporting all the reference interfaces; <code class="docutils literal notranslate"><span class="pre">on_export_state_interfaces_list()</span></code> is optional and only needs to be overridden if the controller exports state interfaces.
-For simplicity reasons, it is assumed for now that controller’s all reference interfaces are used by other controller. However, the state interfaces exported by the controller, can be used by multiple controllers at the same time and with the combination they want.
-Therefore, do not try to implement any exclusive combinations of reference interfaces, but rather write multiple controllers if you need exclusivity.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> base class implements <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">set_chained_mode(bool</span> <span class="pre">activate)</span></code> that sets an internal flag that a controller is used by another controller (in chained mode) and calls <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">void</span> <span class="pre">on_set_chained_mode(bool</span> <span class="pre">activate)</span> <span class="pre">=</span> <span class="pre">0</span></code> that implements controller’s specific actions when chained mode is activated or deactivated, e.g., deactivating subscribers.</p>
-<p>As an example, PID controllers export one virtual interface <code class="docutils literal notranslate"><span class="pre">pid_reference</span></code> and stop their subscriber <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/pid_reference</span></code> when used in chained mode.  ‘diff_drive_controller’ controller exports list of virtual interfaces  <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/v_x</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/v_y</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/w_z</span></code>, and stops subscribers from topics <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/cmd_vel</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/cmd_vel_unstamped</span></code>. Its publishers can continue running.</p>
+<section id="id2">
+<h2>အကောင်အထည်ဖော်မှု<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="controller-base-class-chainablecontroller">
+<h3>Controller Base-Class: ChainableController<a class="headerlink" href="#controller-base-class-chainablecontroller" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ChainableController``သည်</span> <span class="pre">``ControllerInterface</span></code> class ကို အခြေခံပြီး <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">std::vector&lt;hardware_interface::CommandInterface::SharedPtr&gt;</span> <span class="pre">on_export_reference_interfaces_list()</span> <span class="pre">=</span> <span class="pre">0</span></code> method နှင့် <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">std::vector&lt;hardware_interface::StateInterface::SharedPtr&gt;</span> <span class="pre">on_export_state_interfaces_list()</span></code> method ကို ပေါင်းထည့်သည်။
+အခြား controller များက <strong>precede လုပ်နိုင်သော</strong> controller တိုင်းသည် ၎င်းတို့၏ reference interface အားလုံးကို ထုတ်လွှတ်ရန် <code class="docutils literal notranslate"><span class="pre">on_export_reference_interfaces_list()</span></code> ကို implement လုပ်ရမည်။ <code class="docutils literal notranslate"><span class="pre">on_export_state_interfaces_list()</span></code> ကို state interface များကို ထုတ်လွှတ်သည့် controller သာ override လုပ်ရန်လိုပြီး၊ တစ်ခါတည်းမသတ်မှတ်လည်းရသည်။
+လွယ်ကူစေရန် အခုအတွက် controller တစ်ခု၏ reference interface အားလုံးကို အခြား controller များက အသုံးပြုမည်ဟု ယူဆသည်။ သို့သော် controller က ထုတ်လွှတ်သော state interface များကို controller အများအပြားက လိုအပ်သလို တစ်ကြိမ်တည်းတွင် အသုံးပြုနိုင်သည်။
+ဒါကြောင့် reference interface များကို exclusive combination ဖြင့် မလုပ်ဆောင်သင့်ပါ။ Exclusivity လိုအပ်ပါက controller များကို အမျိုးမျိုး ဖန်တီးပါ။</p>
+<p><code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> base class က အခြား controller မှ အသုံးပြုနေသည် (chained mode) ဟူသော internal flag ကို သတ်မှတ်ပြီး chained mode activate/deactivate ဖြစ်ချိန်တွင် controller သီးခြားလုပ်ဆောင်ချက်များကို implement လုပ်သည့် <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">void</span> <span class="pre">on_set_chained_mode(bool</span> <span class="pre">activate)</span> <span class="pre">=</span> <span class="pre">0</span></code> ကို ခေါ်သော <code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">set_chained_mode(bool</span> <span class="pre">activate)</span></code> ကို implement လုပ်ထားသည်။ ဥပမာ subscriber များကို deactivate လုပ်ခြင်းဖြစ်သည်။</p>
+<p>ဥပမာအားဖြင့် PID controller များသည် virtual interface တစ်ခုဖြစ်သော <code class="docutils literal notranslate"><span class="pre">pid_reference</span></code> ကို export လုပ်ပြီး chained mode တွင် ရှိလျှင် subscriber <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/pid_reference</span></code> ကို ရပ်သည်။ 'diff_drive_controller' controller သည် virtual interface စာရင်းများဖြစ်သော <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/v_x</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/v_y</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/w_z</span></code> ကို export လုပ်ပြီး topic <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/cmd_vel</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">&lt;controller_name&gt;/cmd_vel_unstamped</span></code> အတွက် subscriber များကို ရပ်သည်။ ၎င်း၏ publisher များကို ဆက်လက်လည်ပတ်စေနိုင်သည်။</p>
 </section>
-<section id="nomenclature">
-<h3>Nomenclature<a class="headerlink" href="#nomenclature" title="Link to this heading"></a></h3>
-<p>There are two types of interfaces within the context of <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code>: <code class="docutils literal notranslate"><span class="pre">CommandInterface</span></code> and <code class="docutils literal notranslate"><span class="pre">StateInterface</span></code>.</p>
+<section id="id3">
+<h3>အမည်နာမသတ်မှတ်ချက်<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> အတွင်း၌ interface နှစ်မျိုးရှိသည်။ ၎င်းတို့မှာ <code class="docutils literal notranslate"><span class="pre">CommandInterface</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">StateInterface</span></code> ဖြစ်သည်။</p>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">CommandInterface</span></code> is a Read-Write type of interface that can be used to get and set values. Its typical use-case is to set command values to the hardware.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">StateInterface</span></code> is a Read-Only type of interface that can be used to get values. Its typical use-case is to get actual state values from the hardware.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CommandInterface</span></code> ကို Read-Write အမျိုးအစား interface အဖြစ် သုံး၍ အဖိုးများကို ရယူရန်နှင့် သတ်မှတ်ရန် အသုံးပြုသည်။ ယင်း၏ အဓိကသုံးစွဲပုံမှာ hardware ကို command values ပို့ရန်ဖြစ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StateInterface</span></code> ကို Read-Only အမျိုးအစား interface အဖြစ် သုံး၍ အဖိုးများကို ရယူနိုင်သည်။ ယင်း၏ အဓိကသုံးစွဲပုံမှာ hardware မှ လက်ရှိ state အဖိုးများကို ရယူရန်ဖြစ်သည်။</p></li>
 </ul>
-<p>These interfaces are utilized in different places within the controller in order to have a functional controller or controller chain that commands the hardware.</p>
+<p>ဤ interface များကို hardware ကို command ပို့နိုင်သည့် functional controller သို့မဟုတ် controller chain အဖြစ် လုပ်ဆောင်ရန် controller အတွင်းရှိ ကွဲပြားသောနေရာများတွင် အသုံးပြုသည်။</p>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">InterfaceConfiguration</span> <span class="pre">command_interface_configuration()</span> <span class="pre">const</span></code> method defined in the <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class is used to define the command interfaces used by the controller. These interfaces are used to command the hardware or the exposed reference interfaces from another controller. The <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> uses this configuration to claim the command interfaces from the <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code>.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">InterfaceConfiguration</span> <span class="pre">state_interface_configuration()</span> <span class="pre">const</span></code> method defined in the <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class is used to define the state interfaces used by the controller. These interfaces are used to get the actual state values from the hardware or the exposed state interfaces from another controller. The <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> uses this configuration to claim the state interfaces from the <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code>.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">std::vector&lt;hardware_interface::CommandInterface::SharedPtr&gt;</span> <span class="pre">on_export_reference_interfaces_list()</span></code> method defined in the <code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> class is used to define the reference interfaces exposed by the controller. These interfaces are used to command the controller from other controllers.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">std::vector&lt;hardware_interface::StateInterface::SharedPtr&gt;</span> <span class="pre">on_export_state_interfaces_list()</span></code> method defined in the <code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> class is used to define the state interfaces exposed by the controller. These interfaces are used to get the actual state values from the controller by other controllers.</p></li>
-</ul>
-</section>
-<section id="inner-resource-management">
-<h3>Inner Resource Management<a class="headerlink" href="#inner-resource-management" title="Link to this heading"></a></h3>
-<p>After configuring a chainable controller, controller manager calls <code class="docutils literal notranslate"><span class="pre">export_reference_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">export_state_interfaces</span></code> method and takes ownership over controller’s exported reference/state interfaces.
-This is the same process as done by <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code> and hardware interfaces.
-Controller manager maintains “claimed” status of interface in a vector (the same as done in <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code>).</p>
-</section>
-<section id="activation-and-deactivation-chained-controllers">
-<h3>Activation and Deactivation Chained Controllers<a class="headerlink" href="#activation-and-deactivation-chained-controllers" title="Link to this heading"></a></h3>
-<p>Chained controllers must be activated and deactivated together or in the proper order.
-This means you must first activate all following controllers to have the preceding one activated.
-For the deactivation there is the inverse rule - all preceding controllers have to be deactivated before the following controller is deactivated.
-One can also think of it as an actual chain, you can not add a chain link or break the chain in the middle.
-The chained controllers can also be activated when parsed as in a single list through the fields <code class="docutils literal notranslate"><span class="pre">activate_controllers</span></code> or <code class="docutils literal notranslate"><span class="pre">deactivate_controllers</span></code> in the <code class="docutils literal notranslate"><span class="pre">switch_controllers</span></code> service provided by the controller_manager.
-The controller_manager <code class="docutils literal notranslate"><span class="pre">spawner</span></code> can also be used to activate all the controllers of the chain in a single call, by parsing the argument <code class="docutils literal notranslate"><span class="pre">--activate-as-group</span></code>.</p>
-</section>
-</section>
-<section id="debugging-outputs">
-<h2>Debugging outputs<a class="headerlink" href="#debugging-outputs" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>The reference interfaces are <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> and <code class="docutils literal notranslate"><span class="pre">unclaimed</span></code>, when the controller exporting them is in inactive state</p></li>
-<li><p>The reference interfaces are <code class="docutils literal notranslate"><span class="pre">available</span></code> and  <code class="docutils literal notranslate"><span class="pre">unclaimed</span></code>, when the controller exporting them is in an active state but is not in chained mode with any other controller (The controllers gets its references from the subscriber)</p></li>
-<li><p>The reference interfaces are <code class="docutils literal notranslate"><span class="pre">available</span></code> and  <code class="docutils literal notranslate"><span class="pre">claimed</span></code>, when the controller exporting them is in active state and also in chained mode with other controllers (The controller gets its references from the controllers it is chained with)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class တွင် သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">InterfaceConfiguration</span> <span class="pre">command_interface_configuration()</span> <span class="pre">const</span></code> method ကို controller အသုံးပြုသော command interface များကို သတ်မှတ်ရန် အသုံးပြုသည်။ ဤ interface များကို hardware ကို command ပို့ရန် သို့မဟုတ် အခြား controller ၏ exported reference interface ကို အသုံးပြုရန် အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> သည် ဤ configuration ကို အသုံးပြု၍ <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code> မှ command interface များကို claim လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class တွင် သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">virtual</span> <span class="pre">InterfaceConfiguration</span> <span class="pre">state_interface_configuration()</span> <span class="pre">const</span></code> method ကို controller အသုံးပြုသော state interface များကို သတ်မှတ်ရန် အသုံးပြုသည်။ ဤ interface များကို hardware မှ လက်ရှိ state အဖိုးများကို ရယူရန် သို့မဟုတ် အခြား controller မှ exported လုပ်ထားသည့် state interface များကို ရယူရန် အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> သည် ဤ configuration ကို အသုံးပြု၍ <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code> မှ state interface များကို claim လုပ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> class တွင် သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">std::vector&lt;hardware_interface::CommandInterface::SharedPtr&gt;</span> <span class="pre">on_export_reference_interfaces_list()</span></code> method ကို controller က ထုတ်လွှတ်သော reference interface များကို သတ်မှတ်ရန် အသုံးပြုသည်။ ဤ interface များကို အခြား controller များက controller ကို command ပို့ရန် အသုံးပြုသည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> class တွင် သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">std::vector&lt;hardware_interface::StateInterface::SharedPtr&gt;</span> <span class="pre">on_export_state_interfaces_list()</span></code> method ကို controller က ထုတ်လွှတ်သော state interface များကို သတ်မှတ်ရန် အသုံးပြုသည်။ ဤ interface များကို အခြား controller များက controller မှ လက်ရှိ state အဖိုးများကို ရယူရန် အသုံးပြုသည်။</p></li>
 </ul>
 </section>
-<section id="closing-remarks">
-<h2>Closing remarks<a class="headerlink" href="#closing-remarks" title="Link to this heading"></a></h2>
+<section id="resource">
+<h3>အတွင်းပိုင်း Resource စီမံခန့်ခွဲမှု<a class="headerlink" href="#resource" title="Link to this heading"></a></h3>
+<p>Chainable controller ကို configure လုပ်ပြီးနောက် controller manager က <code class="docutils literal notranslate"><span class="pre">export_reference_interfaces</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">export_state_interfaces</span></code> method ကို ခေါ်ပြီး controller မှ ထုတ်လွှတ်ထားသည့် reference/state interface များ၏ ownership ကို လက်ခံသည်။
+ဤလုပ်ငန်းစဉ်သည် <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code> နှင့် hardware interface တို့တွင် လုပ်ဆောင်သည့်ပုံစံနှင့် တူညီသည်။
+Controller manager က interface တစ်ခု၏ &quot;claimed&quot; အခြေအနေကို vector တစ်ခုတွင် ထိန်းသိမ်းထားသည် (<code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code> တွင် လုပ်သည့်ပုံစံနှင့် တူသည်)။</p>
+</section>
+<section id="chain-controller-activate-deactivate">
+<h3>Chain Controller များကို Activate နှင့် Deactivate လုပ်ခြင်း<a class="headerlink" href="#chain-controller-activate-deactivate" title="Link to this heading"></a></h3>
+<p>Chain လုပ်ထားသည့် controller များကို တစ်ပြိုင်နက် သို့မဟုတ် သင့်လျော်သော အစဉ်ဖြင့် activate/deactivate လုပ်ရမည်။
+နောက်တွင်ရှိသော following controller များကို precede controller activate ရန် မတိုင်မီ activate လုပ်ရမည်ဟု ဆိုလိုသည်။
+Deactivate လုပ်ရာတွင် inverse rule ကို အသုံးပြုရသည်။ following controller ကို deactivate မလုပ်မီ preceding controller အားလုံးကို deactivate လုပ်ရမည်။
+Chain တစ်ခု၏ လင့်ခ်အသစ်ကို ထည့်ခြင်း သို့မဟုတ် အလယ်ပိုင်းတွင် chain ကို ဖြတ်ခြင်း မပြုနိုင်သည့် အဓိပ္ပါယ်ဖြင့် စဉ်းစားနိုင်သည်။
+Chain controller များကို controller_manager မှ ပေးသော <code class="docutils literal notranslate"><span class="pre">switch_controllers</span></code> service အတွင်းရှိ <code class="docutils literal notranslate"><span class="pre">activate_controllers</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">deactivate_controllers</span></code> field များဖြင့် စာရင်းတစ်ခုအဖြစ်သတ်မှတ်၍လည်း activate/deactivate လုပ်နိုင်သည်။
+Controller_manager ရဲ့ <code class="docutils literal notranslate"><span class="pre">spawner</span></code> ကို <code class="docutils literal notranslate"><span class="pre">--activate-as-group</span></code> argument ဖြင့် ခေါ်ပြီး chain ၏ controller အားလုံးကို တစ်ခေါ်တည်းတွင် activate လုပ်နိုင်သည်။</p>
+</section>
+</section>
+<section id="debugging">
+<h2>Debugging အထွက်များ<a class="headerlink" href="#debugging" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Maybe addition of the new controller’s type <code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> is not necessary. It would also be feasible to add implementation of <code class="docutils literal notranslate"><span class="pre">export_reference_interfaces()</span></code> and <code class="docutils literal notranslate"><span class="pre">export_state_interfaces()</span></code> method into <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class with default result <code class="docutils literal notranslate"><span class="pre">interface_configuration_type::NONE</span></code>.</p></li>
+<li><p>ထုတ်လွှတ်သော controller inactive အခြေအနေတွင် ရှိပါက reference interface များသည် <code class="docutils literal notranslate"><span class="pre">unavailable</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">unclaimed</span></code> ဖြစ်သည်။</p></li>
+<li><p>Controller active ဖြစ်သော်လည်း အခြား controller နှင့် chained mode မဟုတ်ပါက reference interface များသည် <code class="docutils literal notranslate"><span class="pre">available</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">unclaimed</span></code> ဖြစ်သည်။ (Controller သည် subscriber မှ reference များကို ရယူသည်။)</p></li>
+<li><p>Controller active ဖြစ်ပြီး အခြား controller များနှင့် chained mode တွင် ရှိပါက reference interface များသည် <code class="docutils literal notranslate"><span class="pre">available</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">claimed</span></code> ဖြစ်သည်။ (Controller သည် chain လုပ်ထားသော controller များမှ reference များကို ရယူသည်။)</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>အထွေထွေမှတ်ချက်<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Controller အမျိုးအစားအသစ်ဖြစ်သော <code class="docutils literal notranslate"><span class="pre">ChainableController</span></code> ကို ထည့်သွင်းရန် မလိုအပ်ဘူးဟု ထင်ရသည်။ <code class="docutils literal notranslate"><span class="pre">ControllerInterface</span></code> class အတွင်း <code class="docutils literal notranslate"><span class="pre">export_reference_interfaces()</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">export_state_interfaces()</span></code> method များကို default result <code class="docutils literal notranslate"><span class="pre">interface_configuration_type::NONE</span></code> ဖြင့် ထည့်သွင်းခြင်းလည်း ဖြစ်နိုင်သည်။</p></li>
 </ul>
 </section>
 </section>
@@ -240,14 +241,14 @@ The controller_manager <code class="docutils literal notranslate"><span class="p
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../doc/concepts.html" class="btn btn-neutral float-left" title="Concepts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../hardware_interface/doc/joints_userdoc.html" class="btn btn-neutral float-right" title="Joint Kinematics for ros2_control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../doc/concepts.html" class="btn btn-neutral float-left" title="အယူအဆများ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../hardware_interface/doc/joints_userdoc.html" class="btn btn-neutral float-right" title="ros2_control အတွက် အဆစ် Kinematics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

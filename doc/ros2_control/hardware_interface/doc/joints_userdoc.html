@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joint Kinematics for ros2_control &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ros2_control အတွက် အဆစ် Kinematics &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/joints_userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/joints_userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Joint Limiting for ros2_control" href="joint_limiting.html" />
-    <link rel="prev" title="Controller Chaining / Cascade Control" href="../../controller_manager/doc/controller_chaining.html" /> 
+    <link rel="next" title="ros2_control အတွက် Joint Limiting" href="joint_limiting.html" />
+    <link rel="prev" title="Controller ချိတ်ဆက်ခြင်း / Cascade ထိန်းချုပ်မှု" href="../../controller_manager/doc/controller_chaining.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,43 +53,44 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../controller_manager/doc/userdoc.html">Controller manager</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/concepts.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/concepts.html">အယူအဆများ</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../controller_manager/doc/controller_chaining.html">Controller Chaining / Cascade Control</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Joint Kinematics</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#nomenclature">Nomenclature</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">အမည်နာမသတ်မှတ်ချက်</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#urdf">URDF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#transmission-interface">Transmission Interface</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#simulating-closed-loop-kinematic-chains">Simulating Closed-Loop Kinematic Chains</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transmission-interface-transmission">Transmission Interface (Transmission အင်တာဖေ့စ်)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#closed-loop-kinematic-chain-simulation">Closed-Loop Kinematic Chain များကို simulation လုပ်ခြင်း</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="joint_limiting.html">Joint Limiting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../controller_manager/doc/async_updates.html">Support for Asynchronous Updates</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../controller_manager/doc/clocks.html">Different Clocks used by Controller Manager</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../controller_manager/doc/async_updates.html">Asynchronous Updates အတွက် ပံ့ပိုးမှု</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../controller_manager/doc/clocks.html">Controller Manager အသုံးပြုသော Clock များကွာခြားမှု</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="hardware_components_userdoc.html">Hardware Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -107,8 +108,8 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">ros2_control</a></li>
-          <li class="breadcrumb-item"><a href="../../doc/concepts.html">Concepts</a></li>
-      <li class="breadcrumb-item active">Joint Kinematics for ros2_control</li>
+          <li class="breadcrumb-item"><a href="../../doc/concepts.html">အယူအဆများ</a></li>
+      <li class="breadcrumb-item active">ros2_control အတွက် အဆစ် Kinematics</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control/blob/master/hardware_interface/doc/joints_userdoc.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -121,33 +122,33 @@
              
 
 
-  <section id="joint-kinematics-for-ros2-control">
-<span id="joints-userdoc"></span><h1>Joint Kinematics for ros2_control<a class="headerlink" href="#joint-kinematics-for-ros2-control" title="Link to this heading"></a></h1>
-<p>This page should give an overview of the joint kinematics in the context of ros2_control. It is intended to give a brief introduction to the topic and to explain the current implementation in ros2_control.</p>
-<section id="nomenclature">
-<h2>Nomenclature<a class="headerlink" href="#nomenclature" title="Link to this heading"></a></h2>
+  <section id="ros2-control-kinematics">
+<span id="joints-userdoc"></span><h1>ros2_control အတွက် အဆစ် Kinematics<a class="headerlink" href="#ros2-control-kinematics" title="Link to this heading"></a></h1>
+<p>ဤစာမျက်နှာသည် ros2_control အကြောင်းအရာအတွင်းရှိ joint kinematics အားပုံစံပြအကျဉ်းချုပ်ပေးရန်ဖြစ်သည်။ ထိုအကြောင်းအရာကို မိတ်ဆက်ဖော်ပြခြင်းနှင့် ros2_control အတွင်းရှိ လက်ရှိအကောင်အထည်ဖော်မှုကို ရှင်းလင်းပြသရန် ရည်ရွယ်သည်။</p>
+<section id="id1">
+<h2>အမည်နာမသတ်မှတ်ချက်<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <dl>
-<dt>Degrees of Freedom (DoF)</dt><dd><p>From <a class="reference external" href="https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)">wikipedia</a>:</p>
+<dt>လွတ်လပ်စွာလှုပ်ရှားနိုင်သော အတိုင်းအတာ (Degrees of Freedom, DoF)</dt><dd><p><a class="reference external" href="https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)">wikipedia</a> အရ:</p>
 <blockquote>
-<div><p>In physics, the degrees of freedom (DoF) of a mechanical system is the number of independent parameters that define its configuration or state.</p>
+<div><p>ရူပဗေဒတွင် စက်ပိုင်းဆိုင်ရာစနစ်တစ်ခု၏ လွတ်လပ်စွာလှုပ်ရှားနိုင်သော အတိုင်းအတာ (DoF) ဆိုသည်မှာ ထိုစနစ်၏ ပုံစံ သို့မဟုတ် အခြေအနေကို သတ်မှတ်သော independent parameter အရေအတွက်ဖြစ်သည်။</p>
 </div></blockquote>
 </dd>
-<dt>Joint</dt><dd><p>A joint is a connection between two links. In the ROS ecosystem, three types are more typical: Revolute (A hinge joint with position limits), Continuous (A continuous hinge without any position limits) or Prismatic (A sliding joint that moves along the axis).</p>
-<p>In general, a joint can be actuated or non-actuated, also called passive. Passive joints are joints that do not have their own actuation mechanism but instead allow movement by external forces or by being passively moved by other joints. A passive joint can have a DoF of one, such as a pendulum, or it can be part of a parallel kinematic mechanism with zero DoF.</p>
+<dt>အဆစ် (Joint)</dt><dd><p>Joint ဆိုသည်မှာ link နှစ်ခုကို ဆက်ပေးသည့် ဆက်စပ်ပုံစံဖြစ်သည်။ ROS ecosystem တွင် အများဆုံးတွေ့ရသော type သုံးမျိုးမှာ Revolute (အနေအထားကန့်သတ်ချက်ရှိသော hinge joint)၊ Continuous (အနေအထားကန့်သတ်ချက်မရှိသော continuous hinge) နှင့် Prismatic (ဝင်ရိုးတစ်လျှောက် ရွေ့လျားနိုင်သော sliding joint) တို့ဖြစ်သည်။</p>
+<p>အထွေထွေအားဖြင့် joint များကို actuated သို့မဟုတ် non-actuated (passive) အဖြစ် ခွဲခြားနိုင်သည်။ Passive joint ဆိုသည်မှာ ကိုယ်ပိုင် actuation စနစ်မရှိဘဲ ပြင်ပ အားတစ်ခုခု သို့မဟုတ် အခြား joint တို့၏ လှုပ်ရှားမှုကြောင့် ရွေ့လျားသော joint ဖြစ်သည်။ Pendulum ကဲ့သို့ passive joint တစ်ခုတွင် DoF တစ်ခု ရှိနိုင်သည်။ တစ်နည်းအားဖြင့် ၎င်းသည် DoF သုညရှိသော parallel kinematic mechanism တစ်ခု၏ အစိတ်အပိုင်းလည်း ဖြစ်နိုင်သည်။</p>
 </dd>
-<dt>Serial Kinematics</dt><dd><p>Serial kinematics refers to the arrangement of joints in a robotic manipulator where each joint is independent of the others, and the number of joints is equal to the DoF of the kinematic chain.</p>
-<p>A typical example is an industrial robot with six revolute joints, having 6-DoF. Each joint can be actuated independently, and the end-effector can be moved to any position and orientation in the workspace.</p>
+<dt>Serial Kinematics (အစဉ်လိုက် Kinematics)</dt><dd><p>Serial kinematics ဆိုသည်မှာ manipulator တစ်ခု၏ joint တစ်ခုစီသည် တစ်ခုနှင့်တစ်ခု အပြန်အလှန် လွတ်လပ်စွာ လှုပ်ရှားနိုင်ပြီး joint အရေအတွက်နှင့် kinematic chain၏ DoF အရေအတွက် တူညီသည့် joint အစီအစဉ်ကို ဆိုလိုသည်။</p>
+<p>ယင်း၏ အများသိသော နမူနာမှာ revolute joint ခြောက်ခုပါရှိသော industrial robot ဖြစ်ပြီး 6-DoF ရှိသည်။ Joint တစ်ခုစီကို သီးခြား actuate လုပ်နိုင်သောကြောင့် end-effector ကို workspace အတွင်းရှိ မည်သည့်နေရာနှင့် မည်သည့် orientation သို့မဆို ရွှေ့နိုင်သည်။</p>
 </dd>
-<dt>Kinematic Loops</dt><dd><p>On the other hand, kinematic loops, also known as closed-loop mechanisms, involve several joints that are connected in a kinematic chain and being actuated together. This means that the joints are coupled and cannot be moved independently: In general, the number of DoFs is smaller than the number of joints.
-This structure is typical for parallel kinematic mechanisms, where the end-effector is connected to the base by several kinematic chains.</p>
-<p>An example is the four-bar linkage, which consists of four links and four joints. It can have one or two actuators and consequently one or two DoFs, despite having four joints. Furthermore, we can say that we have one (two) actuated joint and three (two) passive joints, which must satisfy the kinematic constraints of the mechanism.</p>
+<dt>Kinematic Loop (ပိတ်ကွင်း Kinematics)</dt><dd><p>ကွဲပြားသောအနေဖြင့် closed-loop mechanism ဟုလည်း ခေါ်သော kinematic loop တွင် kinematic chain တစ်ခုအတွင်း ချိတ်ဆက်ထားသော joint အများအပြားကို ပေါင်းစည်း၍ actuate လုပ်သည်။ ဒါဟာ joint များသည် တစ်ဦးနှင့်တစ်ဦး ဆက်နွယ်နေပြီး တစ်ခုချင်း လွတ်လပ်စွာ မရွေ့နိုင်သည့်အဓိပ္ပါယ်ဖြစ်သည်။ အထွေထွေအားဖြင့် DoF အရေအတွက်သည် joint အရေအတွက်ထက် နည်းသည်။
+ဤဖွဲ့စည်းပုံသည် end-effector ကို kinematic chain အများဖြင့် base သို့ ချိတ်ဆက်ထားသည့် parallel kinematic mechanism များတွင် တွေ့ရလေ့ရှိသည်။</p>
+<p>နမူနာတစ်ခုမှာ link လေးခုနှင့် joint လေးခုပါသော four-bar linkage ဖြစ်သည်။ ဤစနစ်တွင် joint လေးခုရှိသော်လည်း actuator တစ်ခု သို့မဟုတ် နှစ်ခုသာရှိ၍ DoF တစ်ခု သို့မဟုတ် နှစ်ခုသာ ရှိနိုင်သည်။ ထို့အပြင် actuated joint တစ်ခု (သို့မဟုတ် နှစ်ခု) နှင့် passive joint သုံးခု (သို့မဟုတ် နှစ်ခု) ပါဝင်ပြီး စက်၏ kinematic constraint များကို လိုက်နာရသည်ဟု ဆိုနိုင်သည်။</p>
 </dd>
 </dl>
 </section>
 <section id="urdf">
 <h2>URDF<a class="headerlink" href="#urdf" title="Link to this heading"></a></h2>
-<p>URDF is the default format to describe robot kinematics in ROS. However, only serial kinematic chains are supported, except for the so-called mimic joints. See the <a class="reference external" href="http://wiki.ros.org/urdf/XML/joint">URDF specification</a> for more details.</p>
-<p>Mimic joints can be defined in the following way in the URDF</p>
+<p>URDFသည် ROS တွင် robot kinematics ကို ဖော်ပြရန် အဓိကအသုံးပြုသည့် format ဖြစ်သည်။ သို့သော် mimic joint ကို ခြွင်းချက်ထားပြီး serial kinematic chain များကိုသာ ပံ့ပိုးသည်။ အသေးစိတ်အတွက် <a class="reference external" href="http://wiki.ros.org/urdf/XML/joint">URDF specification</a> ကို ကြည့်ပါ။</p>
+<p>URDF တွင် mimic joint ကို အောက်ပါပုံစံဖြင့် သတ်မှတ်နိုင်သည်။</p>
 <blockquote>
 <div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"right_finger_joint"</span><span class="w"> </span><span class="na">type=</span><span class="s">"prismatic"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;axis</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 1 0"</span><span class="nt">/&gt;</span>
@@ -167,14 +168,14 @@ This structure is typical for parallel kinematic mechanisms, where the end-effec
 </pre></div>
 </div>
 </div></blockquote>
-<p>Mimic joints are an abstraction of the real world. For example, they can be used to describe</p>
+<p>Mimic joint များသည် လက်တွေ့ကမ္ဘာကို abstract လုပ်ထားသည့် ဖော်ပြချက်များဖြစ်သည်။ ဥပမာအားဖြင့် အောက်ပါအရာများကို ဖော်ပြရန် အသုံးပြုနိုင်သည်။</p>
 <ul class="simple">
-<li><p>simple closed-loop kinematics with linear dependencies of the joint positions and velocities</p></li>
-<li><p>links connected with belts, like belt and pulley systems or telescope arms</p></li>
-<li><p>a simplified model of passive joints, e.g. a pendulum at the end-effector always pointing downwards</p></li>
-<li><p>abstract complex groups of actuated joints, where several joints are directly controlled by low-level control loops and move synchronously. Without giving a real-world example, this could be several motors with their individual power electronics but commanded with the same setpoint.</p></li>
+<li><p>Joint position နှင့် velocity များအကြား linear ဆက်နွယ်မှုရှိသော ရိုးရှင်းသည့် closed-loop kinematics</p></li>
+<li><p>Belt နှင့် pulley system သို့မဟုတ် telescope arm ကဲ့သို့ belt ဖြင့် ချိတ်ဆက်ထားသော link များ</p></li>
+<li><p>Passive joint တို့၏ ရိုးရှင်းသော မော်ဒယ်၊ ဥပမာ end-effector မှာ အမြဲအောက်သို့ ညွှန်နေသော pendulum</p></li>
+<li><p>Actuated joint အုပ်စုအတော်ကြီးကို abstract လုပ်ထားသော ဖော်ပြချက်။ Joint အများအပြားကို low-level control loop များဖြင့် တိုက်ရိုက်ထိန်းချုပ်ပြီး တစ်ပြိုင်တည်းလှုပ်ရှားစေသည်။ လက်တွေ့ဥပမာမပေးဘဲဆိုလျှင် ကိုယ်စီ၏ power electronics ပါရှိသော်လည်း setpoint တစ်ခုတည်းဖြင့် command လုပ်သော motor အများအပြားကို ဆိုလိုသည်။</p></li>
 </ul>
-<p>Mimic joints defined in the URDF are parsed from the resource manager and stored in a class variable of type <code class="docutils literal notranslate"><span class="pre">HardwareInfo</span></code>, which can be accessed by the hardware components. The mimic joints must not have command interfaces but can have state interfaces.</p>
+<p>URDF တွင် သတ်မှတ်ထားသော mimic joint များကို resource manager က parse လုပ်ပြီး hardware component များက အသုံးပြုနိုင်သော <code class="docutils literal notranslate"><span class="pre">HardwareInfo</span></code> type ရှိ class variable တွင် သိမ်းဆည်းသည်။ Mimic joint များတွင် command interface မရှိရသော်လည်း state interface ရှိနိုင်သည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control&gt;</span>
 <span class="w">  </span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"right_finger_joint"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;command_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"effort"</span><span class="nt">/&gt;</span>
@@ -190,17 +191,17 @@ This structure is typical for parallel kinematic mechanisms, where the end-effec
 <span class="nt">&lt;/ros2_control&gt;</span>
 </pre></div>
 </div>
-<p>From the officially released packages, the following packages are already using this information:</p>
+<p>တရားဝင် ဖြန့်ချိထားသော package များအနက် အောက်ပါ package များသည် ဤအချက်အလက်ကို အသုံးပြုနေပြီဖြစ်သည်။</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="mock_components_userdoc.html#mock-components-userdoc"><span class="std std-ref">mock_components (generic system)</span></a></p></li>
 <li><p><a class="reference internal" href="../../../gz_ros2_control/doc/index.html#gz-ros2-control"><span class="std std-ref">gz_ros2_control</span></a></p></li>
 </ul>
-<p>As the URDF specifies only the kinematics, the mimic tag has to be independent of the hardware interface type used in ros2_control. This means that we interpret this info in the following way:</p>
+<p>URDF သည် kinematics ကိုသာ သတ်မှတ်သောကြောင့် mimic tag ကို ros2_control တွင် အသုံးပြုသည့် hardware interface type မှ လွတ်လပ်စေရမည်။ ဆိုလိုသည်မှာ ဤအချက်အလက်ကို အောက်ပါအတိုင်း အဓိပ္ပါယ်ဖွင့်ဆိုသည်။</p>
 <ul class="simple">
 <li><p><strong>position = multiplier * other_joint_position + offset</strong></p></li>
 <li><p><strong>velocity = multiplier * other_joint_velocity</strong></p></li>
 </ul>
-<p>If someone wants to deactivate the mimic joint behavior for whatever reason without changing the URDF, it can be done by setting the attribute <code class="docutils literal notranslate"><span class="pre">mimic=false</span></code> of the joint tag in the <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> section of the XML.</p>
+<p>URDF ကို မပြင်ဘဲ mimic joint behavior ကို မည်သည့်အကြောင်းပြချက်ဖြင့်မဆို deactivate လုပ်လိုပါက XML ရဲ့ <code class="docutils literal notranslate"><span class="pre">&lt;ros2_control&gt;</span></code> section အတွင်းရှိ joint tag မှာ <code class="docutils literal notranslate"><span class="pre">mimic=false</span></code> attribute ကို သတ်မှတ်နိုင်သည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;joint</span><span class="w"> </span><span class="na">name=</span><span class="s">"left_finger_joint"</span><span class="w"> </span><span class="na">mimic=</span><span class="s">"false"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"position"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;state_interface</span><span class="w"> </span><span class="na">name=</span><span class="s">"velocity"</span><span class="nt">/&gt;</span>
@@ -209,31 +210,31 @@ This structure is typical for parallel kinematic mechanisms, where the end-effec
 </pre></div>
 </div>
 </section>
-<section id="transmission-interface">
-<h2>Transmission Interface<a class="headerlink" href="#transmission-interface" title="Link to this heading"></a></h2>
-<p>Mechanical transmissions transform effort/flow variables such that their product (power) remains constant. Effort variables for linear and rotational domains are force and torque; while the flow variables are respectively linear velocity and angular velocity.</p>
-<p>In robotics it is customary to place transmissions between actuators and joints. This interface adheres to this naming to identify the input and output spaces of the transformation. The provided interfaces allow bidirectional mappings between actuator and joint spaces for effort, velocity and position. Position is not a power variable, but the mappings can be implemented using the velocity map plus an integration constant representing the offset between actuator and joint zeros.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">transmission_interface</span></code> provides a base class and some implementations for plugins, which can be integrated and loaded by custom hardware components. They are not automatically loaded by any hardware component or the gazebo plugins, each hardware component is responsible for loading the appropriate transmission interface to map the actuator readings to joint readings.</p>
-<p>Currently the following implementations are available:</p>
+<section id="transmission-interface-transmission">
+<h2>Transmission Interface (Transmission အင်တာဖေ့စ်)<a class="headerlink" href="#transmission-interface-transmission" title="Link to this heading"></a></h2>
+<p>စက်ပိုင်းဆိုင်ရာ transmission များသည် effort/flow variable များကို ၎င်းတို့၏ မြှောက်လဒ် (power) က လှိုင်းမပြောင်းမီဖြစ်စေရန် ပြောင်းလဲပေးသည်။ Linear နှင့် rotational domain များအတွက် effort variable များမှာ force နှင့် torque ဖြစ်သည်။ flow variable များမှာ linear velocity နှင့် angular velocity တို့ဖြစ်သည်။</p>
+<p>Robotics တွင် actuator နှင့် joint များအကြား transmission ကို ထည့်သွင်းခြင်းသည် သာမန်ဖြစ်သည်။ ၎င်း interface တွင် transformation ရဲ့ input နှင့် output space ကို ခွဲခြားသိရှိရန် အမည်သတ်မှတ်ချက်ကို လိုက်နာထားသည်။ ပေးထားသော interface များသည် actuator နှင့် joint space များအကြား effort, velocity နှင့် position တို့အတွက် bidirectional mapping ကို လုပ်ဆောင်သည်။ Position သည် power variable မဟုတ်သော်လည်း actuator နှင့် joint တို့၏ zero position ကွာဟမှုကို ပြသည့် integration constant တစ်ခုနှင့် velocity map ကို အသုံးပြု၍ mapping ကို အကောင်အထည်ဖော်နိုင်သည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">transmission_interface</span></code> က custom hardware component များက integrate လုပ်၍ load လုပ်နိုင်သော base class နှင့် plugin implementation အချို့ကို ပေးသည်။ ၎င်းတို့ကို hardware component သို့မဟုတ် gazebo plugin တစ်ခုခုက အလိုအလျောက် မload လုပ်ပါ။ Actuator reading ကို joint reading သို့ map လုပ်ရန် သင့်လျော်သော transmission interface ကို hardware component တစ်ခုစီက လိုက်အပ်လုပ်ရမည်။</p>
+<p>လက်ရှိတွင် အောက်ပါ implementation များကို အသုံးပြုနိုင်သည်။</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">SimpleTransmission</span></code>: A simple transmission with a constant reduction ratio and no additional dynamics.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">DifferentialTransmission</span></code>: A differential transmission with two actuators and two joints.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FourBarLinkageTransmission</span></code>: A four-bar-linkage transmission with two actuators and two joints.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SimpleTransmission</span></code>: reduction ratio ကိန်းသေရှိပြီး dynamics အပိုမပါသော ရိုးရှင်းသည့် transmission။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DifferentialTransmission</span></code>: actuator နှစ်ခုနှင့် joint နှစ်ခုပါသော differential transmission။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FourBarLinkageTransmission</span></code>: actuator နှစ်ခုနှင့် joint နှစ်ခုပါသော four-bar-linkage transmission။</p></li>
 </ul>
-<p>For more information, see <a class="reference internal" href="../../../ros2_control_demos/example_8/doc/userdoc.html#ros2-control-demos-example-8-userdoc"><span class="std std-ref">example_8</span></a> or the <a class="reference external" href="http://docs.ros.org/en/lyrical/p/transmission_interface/index.html">transmission_interface</a> documentation.</p>
+<p>အသေးစိတ်သိလိုပါက <a class="reference internal" href="../../../ros2_control_demos/example_8/doc/userdoc.html#ros2-control-demos-example-8-userdoc"><span class="std std-ref">example_8</span></a> သို့မဟုတ် <a class="reference external" href="http://docs.ros.org/en/rolling/p/transmission_interface/index.html">transmission_interface</a> documentation ကို ကြည့်ပါ။</p>
 </section>
-<section id="simulating-closed-loop-kinematic-chains">
-<h2>Simulating Closed-Loop Kinematic Chains<a class="headerlink" href="#simulating-closed-loop-kinematic-chains" title="Link to this heading"></a></h2>
-<p>Depending on the simulation plugin, different approaches can be used to simulate closed-loop kinematic chains. The following list gives an overview of the available simulation plugins and their capabilities:</p>
+<section id="closed-loop-kinematic-chain-simulation">
+<h2>Closed-Loop Kinematic Chain များကို simulation လုပ်ခြင်း<a class="headerlink" href="#closed-loop-kinematic-chain-simulation" title="Link to this heading"></a></h2>
+<p>Closed-loop kinematic chain ကို simulation လုပ်ရန် simulation plugin အပေါ်မူတည်၍ မတူညီသော နည်းလမ်းများကို အသုံးပြုနိုင်သည်။ အောက်ပါစာရင်းသည် အသုံးပြုနိုင်သော simulation plugin များနှင့် ၎င်းတို့၏ စွမ်းရည်ကို အကျဉ်းချုပ်ဖော်ပြသည်။</p>
 <dl class="simple">
 <dt>gazebo_ros2_control:</dt><dd><ul class="simple">
-<li><p>mimic joints</p></li>
-<li><p>closed-loop kinematics are supported with <code class="docutils literal notranslate"><span class="pre">&lt;gazebo&gt;</span></code> tags in the URDF, see, e.g., <a class="reference external" href="http://classic.gazebosim.org/tutorials?tut=kinematic_loop">here</a>.</p></li>
+<li><p>mimic joint</p></li>
+<li><p>URDF အတွင်းရှိ <code class="docutils literal notranslate"><span class="pre">&lt;gazebo&gt;</span></code> tag များဖြင့် closed-loop kinematics ကို ပံ့ပိုးသည်။ ဥပမာ <a class="reference external" href="http://classic.gazebosim.org/tutorials?tut=kinematic_loop">ဒီနေရာ</a> တွင် ကြည့်ပါ။</p></li>
 </ul>
 </dd>
 <dt>gz_ros2_control:</dt><dd><ul class="simple">
-<li><p>mimic joints</p></li>
-<li><p>closed-loop kinematics are not directly supported yet, but can be implemented by using a <code class="docutils literal notranslate"><span class="pre">DetachableJoint</span></code> via custom plugins. Follow <a class="reference external" href="https://github.com/gazebosim/gz-physics/issues/25">this issue</a> for updates on this topic.</p></li>
+<li><p>mimic joint</p></li>
+<li><p>Closed-loop kinematics ကို တိုက်ရိုက် မပံ့ပိုးရသေးသော်လည်း custom plugin တစ်ခုတွင် <code class="docutils literal notranslate"><span class="pre">DetachableJoint</span></code> ကို အသုံးပြု၍ အကောင်အထည်ဖော်နိုင်သည်။ ဤအကြောင်းအရာ၏ နောက်ဆုံးအခြေအနေကို <a class="reference external" href="https://github.com/gazebosim/gz-physics/issues/25">ဒီ issue</a> တွင် လိုက်ပါနိုင်သည်။</p></li>
 </ul>
 </dd>
 </dl>
@@ -245,14 +246,14 @@ This structure is typical for parallel kinematic mechanisms, where the end-effec
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../controller_manager/doc/controller_chaining.html" class="btn btn-neutral float-left" title="Controller Chaining / Cascade Control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="joint_limiting.html" class="btn btn-neutral float-right" title="Joint Limiting for ros2_control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../controller_manager/doc/controller_chaining.html" class="btn btn-neutral float-left" title="Controller ချိတ်ဆက်ခြင်း / Cascade ထိန်းချုပ်မှု" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="joint_limiting.html" class="btn btn-neutral float-right" title="ros2_control အတွက် Joint Limiting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

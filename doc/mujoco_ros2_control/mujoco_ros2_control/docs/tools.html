@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>URDF to MJCF Conversion &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>URDF မှ MJCF ပြောင်းလဲခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/mujoco_ros2_control/docs/tools.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/mujoco_ros2_control/mujoco_ros2_control/docs/tools.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,7 +28,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Tips for Modeling Complex Geometries" href="modeling_tips.html" />
+    <link rel="next" title="ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ" href="modeling_tips.html" />
     <link rel="prev" title="Hardware Interface Configuration" href="hardware_interface.html" /> 
 </head>
 
@@ -53,51 +53,51 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls က ပံ့ပိုးထားသော</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../gz_ros2_control/doc/index.html">Gazebo</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html">MuJoCo</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#quick-start">Quick Start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id1">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id2">မြန်ဆန်စတင်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-ros2-control-tag">URDF ထဲသို့ ros2_control tag ထည့်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-mjcf-tool">URDF မှ MJCF ပြောင်းလဲမှု Tool</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id3">အထောက်အပံ့ဇယား</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#documentation">နောက်ထပ် Documentation</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="hardware_interface.html">Hardware Interface Configuration</a></li>
-<li class="toctree-l5"><a class="reference internal" href="hardware_interface.html#simulation-topics-and-services">Simulation Topics and Services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="hardware_interface.html#simulation-topic-service">Simulation Topic နှင့် Service များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="hardware_interface.html#debugging">Debugging</a></li>
-<li class="toctree-l5 current"><a class="current reference internal" href="#">URDF to MJCF Conversion</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#conversion-tool-usage">Conversion Tool Usage</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#notes">Notes</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="#rough-outline-of-the-automated-conversion-process">Rough outline of the automated conversion process</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">URDF မှ MJCF ပြောင်းလဲခြင်း</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#tool">ပြောင်းလဲမှု Tool အသုံးပြုခြင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#id1">မှတ်စုများ</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="#id2">အလိုအလျောက်ပြောင်းလဲမှုလုပ်ငန်းစဉ်၏ ကြမ်းကြမ်းတမ်းတမ်း အစီအစဉ်</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#embedding-mujoco-inputs-inside-urdf">Embedding MuJoCo Inputs inside URDF</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#urdf-mujoco-input-embed">URDF အတွင်း MuJoCo Input များ Embed လုပ်ခြင်း</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="#top-level-container">Top-level container</a><ul>
-<li class="toctree-l8"><a class="reference internal" href="#main-sub-elements">Main sub-elements</a></li>
+<li class="toctree-l8"><a class="reference internal" href="#sub-element">အဓိက sub-element များ</a></li>
 </ul>
 </li>
-<li class="toctree-l7"><a class="reference internal" href="#sensor-and-ros-mapping">Sensor and ROS mapping</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#practical-tips-and-conventions">Practical tips and conventions</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#minimal-example-camera-lidar">Minimal example (camera + lidar)</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#processed-inputs-attribute-reference">Processed inputs attribute reference</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#sensor-ros-mapping">Sensor နှင့် ROS mapping</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#id4">လက်တွေ့ အကြံပြုချက်များနှင့် စည်းမျဉ်းများ</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#camera-lidar">အနည်းဆုံး နမူနာ (camera + lidar)</a></li>
+<li class="toctree-l7"><a class="reference internal" href="#processed-inputs-attribute">Processed inputs attribute အညွှန်း</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="modeling_tips.html">မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_demos/doc/tutorials.html">Tutorials</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html">Plugins</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extensions</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">Developers Guide</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extension များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">တီထွင်သူများ လမ်းညွှန်</a></li>
 </ul>
 </li>
 </ul>
@@ -105,19 +105,20 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#id2">အသိုင်းအဝိုင်းမှ ပံ့ပိုးမှုများ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -134,9 +135,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">mujoco_ros2_control</a></li>
-      <li class="breadcrumb-item active">URDF to MJCF Conversion</li>
+      <li class="breadcrumb-item active">URDF မှ MJCF ပြောင်းလဲခြင်း</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/mujoco_ros2_control/mujoco_ros2_control/docs/tools.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -148,36 +149,36 @@
              
 
 
-  <section id="urdf-to-mjcf-conversion">
-<h1>URDF to MJCF Conversion<a class="headerlink" href="#urdf-to-mjcf-conversion" title="Link to this heading"></a></h1>
+  <section id="urdf-mjcf">
+<h1>URDF မှ MJCF ပြောင်းလဲခြင်း<a class="headerlink" href="#urdf-mjcf" title="Link to this heading"></a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>This tool is hacky and <em>highly</em> experimental!
-Expect things to be broken.</p>
+<p>ဤtool သည် hacky ဖြစ်ပြီး <em>အလွန်</em> စမ်းသပ်ဆိုင်ရာဖြစ်သည်။
+အလုပ်မလုပ်သောအရာများ ရှိနိုင်ကြောင်း မျှော်လင့်ပါ။</p>
 </div>
-<p>As MuJoCo does not ingest URDFs, we have written a helper tool for converting URDF to MJCF to assist with converting a robot description to an MJCF.
-This can either be done offline or at runtime; refer to
+<p>MuJoCo က URDF များကို တိုက်ရိုက်မဖတ်နိုင်သောကြောင့် robot description ကို MJCF အဖြစ် ပြောင်းလဲရာတွင် ကူညီရန် URDF မှ MJCF ပြောင်းလဲသည့် helper tool ကို ရေးထားသည်။
+၎င်းကို offline သို့မဟုတ် runtime တွင် လုပ်ဆောင်နိုင်သည်။ နမူနာအတွက်
 <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/launch/02_mjcf_generation.launch.py">demo 2</a>
-for an example.</p>
-<p>As noted in the warning above, but reiterating here, these tools are highly experimental!
-They are intended to be used for assistance and getting started, but do not expect things to work for all possible inputs, nor to work immediately out of the box.</p>
-<p>Additional cleanup, documentation, and tips and tricks are a work in progress.</p>
-<section id="conversion-tool-usage">
-<h2>Conversion Tool Usage<a class="headerlink" href="#conversion-tool-usage" title="Link to this heading"></a></h2>
-<p>The current tool that is available is <code class="docutils literal notranslate"><span class="pre">make_mjcf_from_robot_description</span></code>, which is runnable with:</p>
+ကို ကြည့်ပါ။</p>
+<p>အထက်ပါ သတိပေးချက်တွင် ဖော်ပြထားသည့်အတိုင်း ထပ်မံပြောပါမည်ဆိုလျှင် ဤtool များသည် အလွန်စမ်းသပ်ဆိုင်ရာဖြစ်သည်။
+ၤင်းတို့ကို ကူညီမှုနှင့် စတင်လေ့ကျင့်ရန်အတွက်သာ ရည်ရွယ်ထားပြီး input အားလုံးတွင် တိကျစွာ အလုပ်လုပ်မည် သို့မဟုတ် အသင့်တော်တော် အလုပ်လုပ်မည် မဟုတ်ပါ။</p>
+<p>နောက်ထပ် ရှင်းလင်းမှု၊ documentation နှင့် အကြံပြုချက်များကို ဆက်လက်ပြင်ဆင်နေဆဲဖြစ်သည်။</p>
+<section id="tool">
+<h2>ပြောင်းလဲမှု Tool အသုံးပြုခြင်း<a class="headerlink" href="#tool" title="Link to this heading"></a></h2>
+<p>လက်ရှိရရှိနိုင်သော tool မှာ <code class="docutils literal notranslate"><span class="pre">make_mjcf_from_robot_description</span></code> ဖြစ်ပြီး အောက်ပါနည်းဖြင့် လုပ်ဆောင်နိုင်သည်:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>make_mjcf_from_robot_description.py
 </pre></div>
 </div>
-<p>(or)</p>
+<p>(သို့မဟုတ်)</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>robot_description_to_mjcf.sh
 </pre></div>
 </div>
-<p>When <code class="docutils literal notranslate"><span class="pre">robot_description_to_mjcf.sh</span></code> is first executed, it creates a Python virtual environment at <code class="docutils literal notranslate"><span class="pre">$ROS_HOME/ros2_control</span></code> and installs all necessary dependencies.
-Once set up, the script sources the environment and runs <code class="docutils literal notranslate"><span class="pre">make_mjcf_from_robot_description.py</span></code>.
-On subsequent runs, it reuses the existing virtual environment.</p>
-<p>By default, the tool will pull a URDF from the <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> topic.
-However, this is configurable at execution time.
-A complete list of options is available from the argument parser:</p>
+<p><code class="docutils literal notranslate"><span class="pre">robot_description_to_mjcf.sh</span></code> ကို ပထမဆုံးလုပ်ဆောင်သည့်အခါ <code class="docutils literal notranslate"><span class="pre">$ROS_HOME/ros2_control</span></code> တွင် Python virtual environment ဖန်တီးပြီး လိုအပ်သော dependency အားလုံးကို ထည့်သွင်းသည်။
+တပ်ဆင်ပြီးသည်နှင့် script က environment ကို source လုပ်ပြီး <code class="docutils literal notranslate"><span class="pre">make_mjcf_from_robot_description.py</span></code> ကို လုပ်ဆောင်သည်။
+နောက်တစ်ကြိမ်များတွင် ရှိနေသော virtual environment ကို ပြန်လည်အသုံးပြုသည်။</p>
+<p>မူလအနေဖြင့် tool က <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> topic မှ URDF ကို ယူသည်။
+သို့သော် လုပ်ဆောင်ချိန်တွင် configuration ပြုလုပ်နိုင်သည်။
+option အပြည့်အစုံကို argument parser ထဲမှ ကြည့်နိုင်သည်:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>make_mjcf_from_robot_description.py<span class="w"> </span>-h
 usage:<span class="w"> </span>make_mjcf_from_robot_description.py<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span><span class="o">[</span>-u<span class="w"> </span>URDF<span class="o">]</span><span class="w"> </span><span class="o">[</span>-r<span class="w"> </span>ROBOT_DESCRIPTION<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>MUJOCO_INPUTS<span class="o">]</span><span class="w"> </span><span class="o">[</span>-o<span class="w"> </span>OUTPUT<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p<span class="w"> </span>PUBLISH_TOPIC<span class="o">]</span><span class="w"> </span><span class="o">[</span>-c<span class="o">]</span><span class="w"> </span><span class="o">[</span>-s<span class="o">]</span><span class="w"> </span><span class="o">[</span>-f<span class="o">]</span>
 <span class="w">                                           </span><span class="o">[</span>--fuse<span class="w"> </span><span class="p">|</span><span class="w"> </span>--no-fuse<span class="o">]</span><span class="w"> </span><span class="o">[</span>-a<span class="w"> </span>ASSET_DIR<span class="o">]</span><span class="w"> </span><span class="o">[</span>--scene<span class="w"> </span>SCENE<span class="o">]</span>
@@ -205,12 +206,12 @@ options:
 <span class="w">  </span>--scene<span class="w"> </span>SCENE<span class="w">         </span>Optionally<span class="w"> </span>pass<span class="w"> </span>an<span class="w"> </span>existing<span class="w"> </span>xml<span class="w"> </span><span class="k">for</span><span class="w"> </span>the<span class="w"> </span>scene<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span>None<span class="o">)</span>
 </pre></div>
 </div>
-<p>A sample URDF and inputs file are provided in
+<p>နမူနာ URDF နှင့် inputs ဖိုင်ကို
 <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/robot/test_robot.urdf">test_robot.urdf</a>
-and
+နှင့်
 <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/mjcf_generation/test_inputs.xml">test_inputs.xml</a>.</p>
-<p>To convert the URDF, run the following from the repo root:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dependencies are installed on the fly, if needed</span>
+<p>URDF ကို ပြောင်းလဲရန် repository root မှ အောက်ပါတို့ကို လုပ်ဆောင်ပါ:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># လိုအပ်သည့်အခါ dependency များကို လျှင်မြန်စွာ ထည့်သွင်းသည်</span>
 ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span class="w"> </span>robot_description_to_mjcf.sh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--save_only<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-u<span class="w"> </span>mujoco_ros2_control_demos/demo_resources/robot/test_robot.urdf<span class="w"> </span><span class="se">\</span>
@@ -218,224 +219,224 @@ ros2<span class="w"> </span>run<span class="w"> </span>mujoco_ros2_control<span 
 <span class="w">  </span>-o<span class="w"> </span>/tmp/output/
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">/tmp/output/</span></code> directory will contain all necessary assets and MJCF files that can be copied into the relevant locations in a config package.
-They can also be adjusted as needed after the fact.</p>
+<p><code class="docutils literal notranslate"><span class="pre">/tmp/output/</span></code> directory တွင် config package ရှိ သင့်တော်ရာတည်နေရာများသို့ ကူးယူနိုင်သော လိုအပ် asset နှင့် MJCF ဖိုင်များ ပါဝင်မည်။
+နောက်ပိုင်းတွင် လိုအပ်သလို ပြင်ဆင်နိုင်သည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>mujoco_vendor<span class="w"> </span>simulate<span class="w"> </span>/tmp/output/mujoco_description_formatted.xml
 </pre></div>
 </div>
-<p>Of note, the test robot has a good chunk of supported functionality, and we recommend using it as a guide.</p>
+<p>စမ်းသပ် robot တွင် အထောက်အပံ့ပြုလုပ်ဆောင်ချက်များစွာ ပါဝင်သည်။ ၎င်းကို လမ်းညွှန်အဖြစ် အသုံးပြုရန် အကြံပြုပါသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">make_mjcf_from_robot_description.py</span></code> script requires <code class="docutils literal notranslate"><span class="pre">trimesh</span></code>, <code class="docutils literal notranslate"><span class="pre">mujoco</span></code>, <code class="docutils literal notranslate"><span class="pre">coacd</span></code>, and <code class="docutils literal notranslate"><span class="pre">obj2mjcf</span></code>.
-These must either be installed system-wide or available within a virtual environment that is sourced before running the command.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make_mjcf_from_robot_description.py</span></code> script က <code class="docutils literal notranslate"><span class="pre">trimesh</span></code>, <code class="docutils literal notranslate"><span class="pre">mujoco</span></code>, <code class="docutils literal notranslate"><span class="pre">coacd</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">obj2mjcf</span></code> ကို လိုအပ်သည်။
+၎င်းတို့ကို စနစ်တစ်ခုလုံးတွင် ထည့်သွင်းထားသင့်သည် သို့မဟုတ် command မလုပ်မီ source လုပ်ထားသော virtual environment တွင် ရရှိသင့်သည်။</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This page focuses on generating MJCFs for robots.
-Please see additional documentation on <a class="reference internal" href="modeling_tips.html"><span class="doc">modeling and generating MJCFs for objects</span></a>.</p>
+<p>ဤစာမျက်နှာသည် robot များအတွက် MJCF ဖန်တီးမှုကို အဓိကထားသည်။
+အရာဝတ္ထုများအတွက် MJCF ကို <a class="reference internal" href="modeling_tips.html"><span class="doc">မော်ဒယ်ပြုလုပ်ခြင်းနှင့် ဖန်တီးခြင်း</span></a> documentation တွင် ကြည့်ပါ။</p>
 </div>
 </section>
-<section id="notes">
-<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This has some heavy non-ROS dependencies that could probably be cleaned up:</p>
-</div>
+<section id="id1">
+<h2>မှတ်စုများ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>၎င်းတွင် အကြောင်းပြန်ရှင်းနိုင်သော အလေးချိန်မြင့် non-ROS dependency များစွာ ပါဝင်သည်:</p>
 <ul class="simple">
 <li><p>MuJoCo Python API</p></li>
-<li><p>trimesh — Python library for loading and using triangular meshes.</p></li>
-<li><p>obj2mjcf — A tool for converting Wavefront OBJ files to multiple MuJoCo meshes grouped by material.</p></li>
-<li><p>xml.dom (not sure if this is already available)</p></li>
+<li><p>trimesh — တြိကောဏ mesh များကို load လုပ်သုံးသော Python library။</p></li>
+<li><p>obj2mjcf — Wavefront OBJ ဖိုင်များကို material အလိုက် MuJoCo mesh အများအပြားအဖြစ် ပြောင်းလဲသည့် tool။</p></li>
+<li><p>xml.dom (လက်ရှိရနိုင်မရနိုင် မသေချာ)</p></li>
 </ul>
-<section id="rough-outline-of-the-automated-conversion-process">
-<h3>Rough outline of the automated conversion process<a class="headerlink" href="#rough-outline-of-the-automated-conversion-process" title="Link to this heading"></a></h3>
+<section id="id2">
+<h3>အလိုအလျောက်ပြောင်းလဲမှုလုပ်ငန်းစဉ်၏ ကြမ်းကြမ်းတမ်းတမ်း အစီအစဉ်<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
 <ul>
-<li><p>Reads a robot description URDF.</p></li>
-<li><p>Adds in mujoco tag that provides necessary info for conversion.</p></li>
-<li><p>Replaces package names from <code class="docutils literal notranslate"><span class="pre">package://</span></code> to absolute filepaths.</p>
+<li><p>robot description URDF ကို ဖတ်သည်။</p></li>
+<li><p>ပြောင်းလဲမှုအတွက် လိုအပ်သော အချက်အလက်ပေးသည့် mujoco tag ကို ထည့်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">package://</span></code> ရှိ package name များကို absolute filepath များသို့ အစားထိုးသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Duplicate mesh files will have an <code class="docutils literal notranslate"><span class="pre">_N</span></code> appended to them to avoid conflicts in the output <code class="docutils literal notranslate"><span class="pre">assets</span></code> folder.
-For instance, if running multiple types of UR robots in one sim, there will be multiple <code class="docutils literal notranslate"><span class="pre">shoulder.dae</span></code> files.</p>
+<p>ထပ်တူ mesh ဖိုင်များသည် output <code class="docutils literal notranslate"><span class="pre">assets</span></code> folder ထဲတွင် ပဋိပက္ခမဖြစ်စေရန် <code class="docutils literal notranslate"><span class="pre">_N</span></code> နောက်ဆက်ခံရမည်။
+ဥပမာ၊ sim တစ်ခုတည်းတွင် UR robot အမျိုးမျိုး လုပ်ဆောင်ပါက <code class="docutils literal notranslate"><span class="pre">shoulder.dae</span></code> ဖိုင်များစွာ ရှိမည်။</p>
 </div>
 </li>
-<li><p>Reads absolute filepaths of all meshes (from both <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tags) and
-materializes them into an <code class="docutils literal notranslate"><span class="pre">assets/</span></code> folder under <code class="docutils literal notranslate"><span class="pre">mjcf_data/</span></code> relative to the current
-working dir, rewriting the URDF mesh paths to point there.</p></li>
-<li><p>Handles visual and collision geometry independently:</p>
+<li><p>mesh အားလုံး၏ absolute filepath (<code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tag နှစ်ခုစလုံးမှ) ကို ဖတ်ပြီး
+လက်ရှိ working directory နှင့် ဆက်စပ်၍ <code class="docutils literal notranslate"><span class="pre">mjcf_data/</span></code> အောက်ရှိ <code class="docutils literal notranslate"><span class="pre">assets/</span></code> folder တွင် ဖိုင်တည်ဆောက်ကာ
+URDF mesh path များကို ထိုတည်နေရာကို ညွှန်ရန် ပြန်ရေးသည်။</p></li>
+<li><p>visual နှင့် collision ပုံသဏ္ဍာန်ကို သီးခြားစီ ကိုင်တွယ်သည်:</p>
 <ul class="simple">
-<li><p><strong>Visual</strong> geometry is used purely for rendering (the <code class="docutils literal notranslate"><span class="pre">visual</span></code> class). Visual meshes are
-plain references - <code class="docutils literal notranslate"><span class="pre">.stl</span></code>/<code class="docutils literal notranslate"><span class="pre">.obj</span></code> are kept as-is and only <code class="docutils literal notranslate"><span class="pre">.dae</span></code> is converted to <code class="docutils literal notranslate"><span class="pre">.obj</span></code>
-(MuJoCo cannot load DAE). They live under <code class="docutils literal notranslate"><span class="pre">assets/visual/</span></code> and are <strong>never decomposed</strong>; their
-color is applied as the geom’s <code class="docutils literal notranslate"><span class="pre">rgba</span></code>.</p></li>
-<li><p><strong>Collision</strong> geometry drives physics (the <code class="docutils literal notranslate"><span class="pre">collision</span></code> class). Collision <em>primitives</em>
-(box/sphere/cylinder/capsule) are used directly. Collision <em>meshes</em> are also used directly
-(as a single whole-mesh collision geom) <strong>unless</strong> their link is named in a <code class="docutils literal notranslate"><span class="pre">decompose_mesh</span></code>
-input, in which case they are convex-decomposed with obj2mjcf (coacd) under
-<code class="docutils literal notranslate"><span class="pre">assets/decomposed/</span></code> at the requested threshold. So decomposition is opt-in per link.</p></li>
-<li><p>When a link defines no <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code>, one is synthesized from its <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> so the visual
-mesh is reused as the collision shape. This synthesis happens at the URDF level, so it stays
-correct per link even when MuJoCo fuses fixed-jointed bodies together. A mesh shared by a visual
-and a collision is converted once and reused for both (and, if that link requests decomposition,
-the whole mesh renders while its decomposed pieces collide).</p></li>
-<li><p>A link named in a <code class="docutils literal notranslate"><span class="pre">replace_collision</span></code> input (default <code class="docutils literal notranslate"><span class="pre">stage=&quot;mjcf&quot;</span></code>) skips all of the
-above: its collision geometry (authored or synthesized) is dropped entirely and never
-converted, and a user-authored MJCF fragment (one or more primitives, optionally grouped under
-nested sub-bodies) is inserted in its place. With <code class="docutils literal notranslate"><span class="pre">stage=&quot;urdf&quot;</span></code> the link’s <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code>
-tags are instead swapped for user-authored URDF ones before any of the above runs, so they are
-converted and fused like authored collisions. See the
+<li><p><strong>Visual</strong> ပုံသဏ္ဍာန်ကို rendering အတွက်သာ အသုံးပြုသည် (<code class="docutils literal notranslate"><span class="pre">visual</span></code> class)။ Visual mesh များသည်
+ရိုးရိုး reference ဖြစ်ပြီး <code class="docutils literal notranslate"><span class="pre">.stl</span></code>/<code class="docutils literal notranslate"><span class="pre">.obj</span></code> ကို အတိုင်းထားကာ <code class="docutils literal notranslate"><span class="pre">.dae</span></code> ကိုသာ <code class="docutils literal notranslate"><span class="pre">.obj</span></code> သို့ ပြောင်းသည်
+(MuJoCo က DAE ဖတ်မရပါ)။ ၎င်းတို့သည် <code class="docutils literal notranslate"><span class="pre">assets/visual/</span></code> အောက်တွင် ရှိပြီး <strong>မခွဲဘဲ</strong> ဖြစ်သည်။ အရောင်ကို geom の <code class="docutils literal notranslate"><span class="pre">rgba</span></code> အဖြစ် သက်ရောက်စေသည်။</p></li>
+<li><p><strong>Collision</strong> ပုံသဏ္ဍာန်က physics ကို မောင်းနှင်သည် (<code class="docutils literal notranslate"><span class="pre">collision</span></code> class)။ Collision <em>primitive</em>
+(box/sphere/cylinder/capsule) များကို တိုက်ရိုက် အသုံးပြုသည်။ Collision <em>mesh</em> များကိုလည်း
+(whole-mesh collision geom တစ်ခုအဖြစ်) တိုက်ရိုက်အသုံးပြုသည်။ <strong>သို့သော်</strong> ၎င်းတို့၏ link ကို
+<code class="docutils literal notranslate"><span class="pre">decompose_mesh</span></code> input တွင် သတ်မှတ်ထားပါက ၎င်းကို obj2mjcf (coacd) ဖြင့်
+တောင်းဆို threshold အရ <code class="docutils literal notranslate"><span class="pre">assets/decomposed/</span></code> အောက်တွင် convex-decompose လုပ်သည်။
+၎င်းကြောင့် decomposition ကို link တစ်ခုစီအတွက် ရွေးချယ်ဖြစ်သည်။</p></li>
+<li><p>Link က <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> မသတ်မှတ်ထားပါက ၎င်း၏ <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> မှ collision တစ်ခုကို ဖန်တီးသည်။
+visual mesh ကို collision shape အဖြစ် ပြန်အသုံးပြုသည်။ ဤ synthesis က URDF level တွင် ဖြစ်ပြီး
+MuJoCo က fixed-jointed body များကို ပေါင်းစည်းထားသော်လည်း link တစ်ခုစီအတွက် မှန်ကန်စွာ ရှိမည်။
+visual နှင့် collision တစ်ခုတည်းအသုံးပြုသော mesh ကို တစ်ကြိမ်သာ ပြောင်းပြီး နှစ်ခုလုံးအတွက် ပြန်အသုံးပြုသည်။
+(ထို link က decomposition တောင်းဆိုပါက whole mesh ကို render လုပ်ပြီး decomposed piece များကို collision လုပ်သည်)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replace_collision</span></code> input (မူလ <code class="docutils literal notranslate"><span class="pre">stage=&quot;mjcf&quot;</span></code>) တွင် နာမည်တပ် link က အထက်ဖော်ပြထားသော
+အားလုံးကို ကျော်ပြီး ၎င်း၏ collision ပုံသဏ္ဍာန် (ရေးသားထား သို့မဟုတ် synthesized) ကို လုံးဝဖယ်ပြီး
+ပြောင်းလဲမည် မဟုတ်ပါ။ အသုံးပြုသူရေးသားသော MJCF fragment (primitive တစ်ခု သို့မဟုတ် အများ၊
+nested sub-body အောက်တွင် အုပ်စုဖွဲ့နိုင်) ကို ၎င်းနေရာတွင် ထည့်သည်။ <code class="docutils literal notranslate"><span class="pre">stage=&quot;urdf&quot;</span></code> တွင်
+ထို link の <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tag များကို အထက်လုပ်ဆောင်မှုမတိုင်မီ အသုံးပြုသူရေး URDF နေရာများဖြင့်
+အစားထိုးသည်။ ၤင်းတို့ကို conversion ပြီး authored collision အတိုင်း ပေါင်းသည်။ အသေးစိတ်ကို
 <a class="reference internal" href="#threshold-attribute"><span class="std std-ref">replace_collision attribute reference</span></a>.</p></li>
-<li><p>Both kinds of geom get explicit attributes written directly onto them, so visual/collision
-separation does not depend on a user-supplied <code class="docutils literal notranslate"><span class="pre">&lt;default</span> <span class="pre">class=&quot;...&quot;&gt;</span></code> block:</p>
+<li><p>geom နှစ်မျိုးစလုံးတွင် explicit attribute များကို တိုက်ရိုက် ရေးသည်။ ၤင်းကြောင့် visual/collision
+ခွဲပုံက အသုံးပြုသူပေးသော <code class="docutils literal notranslate"><span class="pre">&lt;default</span> <span class="pre">class=&quot;...&quot;&gt;</span></code> block ပေါ် မူတည်မနေပါ:</p>
 <ul>
-<li><p><strong>Visual</strong> geoms (<code class="docutils literal notranslate"><span class="pre">class=&quot;visual&quot;</span></code>) are render-only: they never collide and keep
-their own material or <code class="docutils literal notranslate"><span class="pre">rgba</span></code>.</p></li>
-<li><p><strong>Collision</strong> geoms (<code class="docutils literal notranslate"><span class="pre">class=&quot;collision&quot;</span></code>), i.e. primitives and whole meshes, do the
-colliding and are tinted with the <code class="docutils literal notranslate"><span class="pre">bright_orange</span></code> material so they are easy to spot in
-the viewer by toggling their group. The material is added to the <code class="docutils literal notranslate"><span class="pre">&lt;asset&gt;</span></code> automatically
-when not already defined (an existing definition, e.g. from <code class="docutils literal notranslate"><span class="pre">mujoco_inputs</span></code>, is left
-untouched).</p></li>
-<li><p><strong>Decomposed collision</strong> pieces (<code class="docutils literal notranslate"><span class="pre">class=&quot;decomposed_collision&quot;</span></code>) collide like any other
-collision geom but live in their own viewer group, so the convex decomposition can be
-toggled independently of the other collisions. They are not tinted: they keep obj2mjcf’s
-per-piece colors so the individual convex hulls stay distinguishable.</p></li>
+<li><p><strong>Visual</strong> geom (<code class="docutils literal notranslate"><span class="pre">class=&quot;visual&quot;</span></code>) က render-only ဖြစ်ပြီး လုံးဝမတိုးမိဘဲ မိမိ material သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">rgba</span></code> ကို ထိန်းထားသည်။</p></li>
+<li><p><strong>Collision</strong> geom (<code class="docutils literal notranslate"><span class="pre">class=&quot;collision&quot;</span></code>)၊ primitive နှင့် whole mesh များသည်
+collision လုပ်ပြီး viewer တွင် group toggle ဖြင့် မြင်ရလွယ်စေရန် <code class="docutils literal notranslate"><span class="pre">bright_orange</span></code> material ဖြင့် အရောင်ထိုးသည်။
+material ကို ကြိုတင်မသတ်မှတ်ထားပါက <code class="docutils literal notranslate"><span class="pre">&lt;asset&gt;</span></code> တွင် အလိုအလျောက် ထည့်သည်။
+ရှိပြီးသားအဓိပ္ပါယ်ဖွင့်ဆိုချက် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">mujoco_inputs</span></code> မှ) ကို မပြောင်းပါ။</p></li>
+<li><p><strong>Decomposed collision</strong> piece (<code class="docutils literal notranslate"><span class="pre">class=&quot;decomposed_collision&quot;</span></code>) က အခြား collision geom အတိုင်း collide လုပ်သော်လည်း
+မိမိ viewer group တွင် ရှိပြီး convex decomposition ကို အခြား collision များနှင့် လွတ်လပ်စွာ toggle လုပ်နိုင်သည်။
+အရောင်မထိုးဘဲ obj2mjcf の piece တစ်ခုစီအရောင်ကို ထိန်းထားသဖြင့် individual convex hull များကို ခွဲခြားနိုင်သည်။</p></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><p>Handles visual and collision geometry independently:</p>
+<li><p>visual နှင့် collision ပုံသဏ္ဍာန်ကို သီးခြားစီ ကိုင်တွယ်သည်:</p>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> geometry is used purely for rendering (the <code class="docutils literal notranslate"><span class="pre">visual</span></code> class).</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> geometry drives physics (the <code class="docutils literal notranslate"><span class="pre">collision</span></code> class). When a link defines no
-<code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code>, a collision is synthesized from its <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> so the visual mesh is reused
-as the collision shape (the previous behaviour). This synthesis happens at the URDF level, so it
-stays correct per link even when MuJoCo fuses fixed-jointed bodies together.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> ပုံသဏ္ဍာန်ကို rendering အတွက်သာ အသုံးပြုသည် (<code class="docutils literal notranslate"><span class="pre">visual</span></code> class)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> ပုံသဏ္ဍာန်က physics ကို မောင်းနှင်သည် (<code class="docutils literal notranslate"><span class="pre">collision</span></code> class)။ Link က
+<code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> မသတ်မှတ်ထားပါက ၎င်း၏ <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> မှ collision ကို synthesized လုပ်ပြီး
+visual mesh ကို collision shape အဖြစ် ပြန်အသုံးပြုသည် (ယခင်အပြုအမူ)။
+ဤ synthesis က URDF level တွင် ဖြစ်ပြီး MuJoCo က fixed-jointed body များကို ပေါင်းထားသော်လည်း
+link တစ်ခုစီအတွက် မှန်ကန်စွာ ရှိနေမည်။</p></li>
 </ul>
 </li>
-<li><p>Publishes the new formatted robot description XML file that can be used for conversion.</p></li>
-<li><p>Converts the new robot description URDF file.</p></li>
-<li><p>Runs the MuJoCo conversion tool to get the MJCF version.</p></li>
-<li><p>Copies in a default <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> file which gives better camera and scene info.</p></li>
-<li><p>Adds remaining sites, items, and any other custom inputs.</p></li>
+<li><p>ပြောင်းလဲမှုအတွက် အသုံးပြုနိုင်သော အသစ် format လုပ်ထားသည့် robot description XML ဖိုင်ကို publish လုပ်သည်။</p></li>
+<li><p>အသစ်သော robot description URDF ဖိုင်ကို ပြောင်းလဲသည်။</p></li>
+<li><p>MJCF ဗားရှင်းရရှိရန် MuJoCo ပြောင်းလဲမှု tool ကို လုပ်ဆောင်သည်။</p></li>
+<li><p>ပိုမိုကောင်းမွန်သော camera နှင့် scene အချက်အလက်ပေးသော မူလ <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> ဖိုင်ကို ကူးယူထည့်သည်။</p></li>
+<li><p>ကျန်ရှိသော site၊ item နှင့် အခြား စိတ်ကြိုက် input များကို ထည့်သည်။</p></li>
 </ul>
 </section>
 </section>
-<section id="embedding-mujoco-inputs-inside-urdf">
-<h2>Embedding MuJoCo Inputs inside URDF<a class="headerlink" href="#embedding-mujoco-inputs-inside-urdf" title="Link to this heading"></a></h2>
-<p>You can embed MuJoCo-specific information directly inside a URDF (typically inside a xacro)
-so the URDF → MJCF conversion script can pick it up and inject the corresponding tags into
-the generated MJCF. See
+<section id="urdf-mujoco-input-embed">
+<h2>URDF အတွင်း MuJoCo Input များ Embed လုပ်ခြင်း<a class="headerlink" href="#urdf-mujoco-input-embed" title="Link to this heading"></a></h2>
+<p>MuJoCo သီးသန့်အချက်အလက်ကို URDF အတွင်း (ယေဘုယျအားဖြင့် xacro အတွင်း) တိုက်ရိုက် embed လုပ်နိုင်သည်။
+ထို့ကြောင့် URDF → MJCF ပြောင်းလဲမှု script က ၎င်းကို ဖတ်ယူပြီး သက်ဆိုင်သော tag များကို
+ဖန်တီးထားသော MJCF ထဲသို့ ထည့်သွင်းနိုင်သည်။ အသေးစိတ်အတွက်
 <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/robot/test_robot.urdf">test_robot.urdf</a>
-for a complete example.</p>
+ကို ကြည့်ပါ။</p>
 <section id="top-level-container">
 <h3>Top-level container<a class="headerlink" href="#top-level-container" title="Link to this heading"></a></h3>
-<p>Use a <code class="docutils literal notranslate"><span class="pre">&lt;mujoco_inputs&gt;</span></code> element inside your xacro/URDF. The converter looks for this element
-and copies or processes its children into the MJCF.</p>
-<section id="main-sub-elements">
-<h4>Main sub-elements<a class="headerlink" href="#main-sub-elements" title="Link to this heading"></a></h4>
+<p>သင့် xacro/URDF အတွင်း <code class="docutils literal notranslate"><span class="pre">&lt;mujoco_inputs&gt;</span></code> element ကို အသုံးပြုပါ။ converter က ဤ element ကို ရှာဖွေပြီး
+၎င်း၏ child များကို MJCF အဖြစ် ကူးယူ သို့မဟုတ် လုပ်ဆောင်သည်။</p>
+<section id="sub-element">
+<h4>အဓိက sub-element များ<a class="headerlink" href="#sub-element" title="Link to this heading"></a></h4>
 <dl>
-<dt><code class="docutils literal notranslate"><span class="pre">raw_inputs</span></code></dt><dd><p>Arbitrary MJCF XML fragments that will get copied verbatim into the generated MJCF.
-Use this for elements that don’t require conversion (for example <code class="docutils literal notranslate"><span class="pre">option</span></code>, <code class="docutils literal notranslate"><span class="pre">default</span></code>,
-<code class="docutils literal notranslate"><span class="pre">actuator</span></code>, <code class="docutils literal notranslate"><span class="pre">tendon</span></code>, <code class="docutils literal notranslate"><span class="pre">equality</span></code>, simple <code class="docutils literal notranslate"><span class="pre">sensor</span></code> definitions, etc.).
+<dt><code class="docutils literal notranslate"><span class="pre">raw_inputs</span></code></dt><dd><p>ဖန်တီးထားသော MJCF ထဲသို့ အပြည့်အဝ ကူးယူမည့် မည်သည့် MJCF XML fragment မဆို။
+ပြောင်းလဲမှုမလိုသော element များအတွက် အသုံးပြုပါ (ဥပမာ <code class="docutils literal notranslate"><span class="pre">option</span></code>, <code class="docutils literal notranslate"><span class="pre">default</span></code>,
+<code class="docutils literal notranslate"><span class="pre">actuator</span></code>, <code class="docutils literal notranslate"><span class="pre">tendon</span></code>, <code class="docutils literal notranslate"><span class="pre">equality</span></code>, ရိုးရှင်းသော <code class="docutils literal notranslate"><span class="pre">sensor</span></code> အဓိပ္ပါယ်ဖွင့်ဆိုချက်များ စသည်)။
 See <code class="docutils literal notranslate"><span class="pre">test_robot.urdf</span></code>.</p>
-<p>Can also exclude contacts between bodies using the
+<p>အောက်ပါ
+body များအကြား contact ကို ဖယ်ရှားနိုင်သည်:
 <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#contact-exclude">contact/exclude tag</a>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code></dt><dd><p>Convenience tags that the converter understands and processes into valid MJCF entries.
-Use these when the converter must transform or generate MJCF elements (for example,
-cameras, lidar rangefinders, mesh decomposition hints, or targeted modifications).
-Common processed tags (supported by the demo converter):</p>
+<dt><code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code></dt><dd><p>converter က နားလည်ပြီး တရားဝင် MJCF entry များအဖြစ် လုပ်ဆောင်သည့် အဆင်ပြေသော tag များ။
+converter က MJCF element များကို ပြောင်းလဲ သို့မဟုတ် ဖန်တီးရသည့်အခါ အသုံးပြုပါ (ဥပမာ
+camera၊ lidar rangefinder၊ mesh decomposition hint သို့မဟုတ် ရည်ရွယ်ချက်ပြင်ဆင်မှုများ)။
+အဖြစ်များသော processed tag များ (demo converter အထောက်အပံ့):</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">decompose_mesh</span></code> (attributes: <code class="docutils literal notranslate"><span class="pre">mesh_name</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code>) — requests mesh decomposition
-when running the <code class="docutils literal notranslate"><span class="pre">obj2mjcf</span></code>/decompose step; useful when large meshes must be split for more
-robust collision hull generation. Particularly useful for gripper fingers and anything a robot
-will interact with, like object handles.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">camera</span></code> (attributes: <code class="docutils literal notranslate"><span class="pre">site</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">fovy</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">resolution</span></code>) — instructs
-the converter to add a camera in the MJCF attached to the given URDF site (frame). The
-converter will fill position/quaternion from the URDF link pose. <code class="docutils literal notranslate"><span class="pre">resolution</span></code> is two integers
-separated by a space (e.g. <code class="docutils literal notranslate"><span class="pre">640</span> <span class="pre">480</span></code>). The <code class="docutils literal notranslate"><span class="pre">name</span></code> must match the <code class="docutils literal notranslate"><span class="pre">sensor</span></code> name declared
-in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> block if you plan to publish images to ROS topics.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">lidar</span></code> (attributes: <code class="docutils literal notranslate"><span class="pre">ref_site</span></code>, <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code>, <code class="docutils literal notranslate"><span class="pre">min_angle</span></code>, <code class="docutils literal notranslate"><span class="pre">max_angle</span></code>,
-<code class="docutils literal notranslate"><span class="pre">angle_increment</span></code>) — generates a set of MJCF <code class="docutils literal notranslate"><span class="pre">rangefinder</span></code> sensors placed around
-<code class="docutils literal notranslate"><span class="pre">ref_site</span></code>. The converter rotates rangefinders about the replicate frame’s Y axis between
-<code class="docutils literal notranslate"><span class="pre">min_angle</span></code> and <code class="docutils literal notranslate"><span class="pre">max_angle</span></code> at the step size <code class="docutils literal notranslate"><span class="pre">angle_increment</span></code>. The generated
-rangefinders will be named by the <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code> base (e.g. <code class="docutils literal notranslate"><span class="pre">rf-01</span></code>, <code class="docutils literal notranslate"><span class="pre">rf-02</span></code>, …); ROS-facing
-<code class="docutils literal notranslate"><span class="pre">sensor</span></code> entries in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> section should use the same base name.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">modify_element</span></code> (attributes: <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code> or <code class="docutils literal notranslate"><span class="pre">mesh</span></code> + <code class="docutils literal notranslate"><span class="pre">class</span></code> for geom,
-…any MJCF attributes…) — finds the generated MJCF element by <code class="docutils literal notranslate"><span class="pre">type</span></code>
-(for example <code class="docutils literal notranslate"><span class="pre">joint</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code> or <code class="docutils literal notranslate"><span class="pre">geom</span></code>) and sets or overwrites the provided attributes.
-For <code class="docutils literal notranslate"><span class="pre">geom</span></code> type, elements are identified by <code class="docutils literal notranslate"><span class="pre">mesh</span></code> and <code class="docutils literal notranslate"><span class="pre">class</span></code> instead of <code class="docutils literal notranslate"><span class="pre">name</span></code>.
-Useful to tweak physics properties like <code class="docutils literal notranslate"><span class="pre">frictionloss</span></code>, <code class="docutils literal notranslate"><span class="pre">stiffness</span></code>, <code class="docutils literal notranslate"><span class="pre">damping</span></code>,
-<code class="docutils literal notranslate"><span class="pre">gravcomp</span></code>, etc.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">replace_collision</span></code> (attributes: <code class="docutils literal notranslate"><span class="pre">link</span></code>, optional <code class="docutils literal notranslate"><span class="pre">stage</span></code>; children: one or more
-<code class="docutils literal notranslate"><span class="pre">geom</span></code>/<code class="docutils literal notranslate"><span class="pre">body</span></code> elements, or <code class="docutils literal notranslate"><span class="pre">collision</span></code> elements with <code class="docutils literal notranslate"><span class="pre">stage=&quot;urdf&quot;</span></code>)
-— drops <strong>all</strong> of the named link’s collision geometry (authored or synthesized from its
-visual) and replaces it with the given MJCF fragment, copied verbatim into that link’s
-<code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> (or, with <code class="docutils literal notranslate"><span class="pre">stage=&quot;urdf&quot;</span></code>, with the given URDF collisions before conversion). Useful for swapping an expensive collision mesh for cheap primitives (for
-example capsules), including several primitives, or grouping them under nested named
-sub-bodies. See the <a class="reference internal" href="#threshold-attribute"><span class="std std-ref">replace_collision attribute reference</span></a> below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decompose_mesh</span></code> (attribute များ: <code class="docutils literal notranslate"><span class="pre">mesh_name</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code>) — <code class="docutils literal notranslate"><span class="pre">obj2mjcf</span></code>/decompose step
+လုပ်ဆောင်စဉ် mesh decomposition တောင်းဆိုသည်။ mesh ကြီးများကို collision hull ခိုင်မာစွာဖန်တီးရန်
+ခွဲရသည့်အခါ အသုံးဝင်သည်။ gripper finger နှင့် robot က ထိတွေ့မည့် object handle များကဲ့သို့
+အရာများအတွက် အထူးအသုံးဝင်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">camera</span></code> (attribute များ: <code class="docutils literal notranslate"><span class="pre">site</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">fovy</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">resolution</span></code>) —
+ပေးထားသော URDF site (frame) တွင် တပ်ဆင်ထားသည့် camera ကို MJCF ထဲသို့ ထည့်ရန် converter ကို ညွှန်သည်။
+converter က URDF link pose မှ position/quaternion ကို ဖြည့်မည်။ <code class="docutils literal notranslate"><span class="pre">resolution</span></code> သည်
+space ဖြင့် ခွဲထားသော ကိန်းပြည့်နှစ်ခု ဖြစ်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">640</span> <span class="pre">480</span></code>)။
+ROS topic သို့ image များ publish လုပ်မည့်အခါ <code class="docutils literal notranslate"><span class="pre">name</span></code> က <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> block ရှိ
+ကြေညာထားသော <code class="docutils literal notranslate"><span class="pre">sensor</span></code> name နှင့် တူညီရမည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lidar</span></code> (attribute များ: <code class="docutils literal notranslate"><span class="pre">ref_site</span></code>, <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code>, <code class="docutils literal notranslate"><span class="pre">min_angle</span></code>, <code class="docutils literal notranslate"><span class="pre">max_angle</span></code>,
+<code class="docutils literal notranslate"><span class="pre">angle_increment</span></code>) — <code class="docutils literal notranslate"><span class="pre">ref_site</span></code> ပတ်ဝန်းကျင်တွင် MJCF <code class="docutils literal notranslate"><span class="pre">rangefinder</span></code> sensor အစုကို ဖန်တီးသည်။
+converter က replicate frame အ Y axis ပတ်လည်တွင် rangefinder များကို <code class="docutils literal notranslate"><span class="pre">min_angle</span></code> မှ
+<code class="docutils literal notranslate"><span class="pre">max_angle</span></code> အတွင်း <code class="docutils literal notranslate"><span class="pre">angle_increment</span></code> စတင်ချက်ဖြင့် လှည့်သည်။ ဖန်တီးထားသော rangefinder များကို
+<code class="docutils literal notranslate"><span class="pre">sensor_name</span></code> base ဖြင့် အမည်ပေးမည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">rf-01</span></code>, <code class="docutils literal notranslate"><span class="pre">rf-02</span></code>, ...)। <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> အပိုင်းရှိ
+ROS မျက်နှာမူ <code class="docutils literal notranslate"><span class="pre">sensor</span></code> entry များကလည်း အမည် base တစ်မျိုးကို အသုံးပြုသင့်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">modify_element</span></code> (attribute များ: geom အတွက် <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">mesh</span></code> + <code class="docutils literal notranslate"><span class="pre">class</span></code>,
+...မည်သည့် MJCF attribute မဆို...) — ဖန်တီးထားသော MJCF element ကို <code class="docutils literal notranslate"><span class="pre">type</span></code>
+(ဥပမာ <code class="docutils literal notranslate"><span class="pre">joint</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">geom</span></code>) ဖြင့် ရှာပြီး ပေးထားသော attribute များကို
+သတ်မှတ် သို့မဟုတ် အစားထိုးသည်။ <code class="docutils literal notranslate"><span class="pre">geom</span></code> အမျိုးအစားအတွက် element များကို <code class="docutils literal notranslate"><span class="pre">name</span></code> အစား
+<code class="docutils literal notranslate"><span class="pre">mesh</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">class</span></code> ဖြင့် သတ်မှတ်သည်။ <code class="docutils literal notranslate"><span class="pre">frictionloss</span></code>, <code class="docutils literal notranslate"><span class="pre">stiffness</span></code>, <code class="docutils literal notranslate"><span class="pre">damping</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gravcomp</span></code> စသည့် physics property များကို ပြင်ဆင်ရာတွင် အသုံးဝင်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replace_collision</span></code> (attribute များ: <code class="docutils literal notranslate"><span class="pre">link</span></code>, မလိုပါက <code class="docutils literal notranslate"><span class="pre">stage</span></code>; child:
+<code class="docutils literal notranslate"><span class="pre">geom</span></code>/<code class="docutils literal notranslate"><span class="pre">body</span></code> element တစ်ခု သို့မဟုတ် အများအပြား၊ သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">stage=&quot;urdf&quot;</span></code> ပါသော
+<code class="docutils literal notranslate"><span class="pre">collision</span></code> element များ)
+— နာမည်တပ် link ရှိ collision ပုံသဏ္ဍာန် <strong>အားလုံး</strong> (ရေးသားထားသော သို့မဟုတ် visual မှ
+ဖန်တီးထားသော) ကို ဖယ်ရှားပြီး ပေးထားသော MJCF fragment ဖြင့် အစားထိုးသည်။ fragment ကို
+ထို link ရှိ <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> ထဲသို့ အပြည့်အဝ ကူးယူမည် (သို့မဟုတ် ပြောင်းလဲမှုမတိုင်မီ
+<code class="docutils literal notranslate"><span class="pre">stage=&quot;urdf&quot;</span></code> တွင် ပေးထားသော URDF collision များဖြင့်)။ capsule ကဲ့သို့ အားဖြန့်
+primitive များဖြင့် အထူး high-cost collision mesh ကို အစားထိုးရန် အသုံးဝင်သည်။
+အောက်တွင် <a class="reference internal" href="#threshold-attribute"><span class="std std-ref">replace_collision attribute အညွှန်း</span></a> ကို ကြည့်ပါ။</p></li>
 </ul>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">scene</span></code></dt><dd><p>Scene-level MJCF fragments such as <code class="docutils literal notranslate"><span class="pre">asset</span></code>, <code class="docutils literal notranslate"><span class="pre">worldbody</span></code>, <code class="docutils literal notranslate"><span class="pre">visual</span></code>, and small scene
-parameters. If present the converter will merge/insert it into the MJCF scene (camera lighting,
-ground textures, skybox definitions, etc.). A <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> can also be passed to the script using
-the <code class="docutils literal notranslate"><span class="pre">--scene</span></code> argument to generate the model including the scene configuration.</p>
-<p>Gravity can also be changed in the MuJoCo <code class="docutils literal notranslate"><span class="pre">scene</span></code>. For example:</p>
-<p>Earth gravity:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;option</span><span class="w"> </span><span class="na">gravity=</span><span class="s">"0 0 -9.81"</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;flag</span><span class="w"> </span><span class="na">contact=</span><span class="s">"enable"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="nt">&lt;/option&gt;</span>
-</pre></div>
-</div>
-<p>Lunar gravity (one-sixth Earth gravity):</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;option</span><span class="w"> </span><span class="na">gravity=</span><span class="s">"0 0 -1.63"</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;flag</span><span class="w"> </span><span class="na">contact=</span><span class="s">"enable"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="nt">&lt;/option&gt;</span>
-</pre></div>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Changing the simulated gravity does not affect gravity compensation in the <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> described above.</p>
-</div>
+<dt><code class="docutils literal notranslate"><span class="pre">scene</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">asset</span></code>, <code class="docutils literal notranslate"><span class="pre">worldbody</span></code>, <code class="docutils literal notranslate"><span class="pre">visual</span></code> နှင့် scene parameter အသေးစားများကဲ့သို့
+scene-level MJCF fragment များ။ ရှိပါက converter က MJCF scene (camera lighting,
+ground texture၊ skybox အဓိပ္ပါယ်ဖွင့်ဆိုချက် စသည်) ထဲသို့ ပေါင်းထည့်မည်။
+scene configuration ပါသော မော်ဒယ်ဖန်တီးရန် <code class="docutils literal notranslate"><span class="pre">--scene</span></code> argument ဖြင့် <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> ကို script ထံ ပို့နိုင်သည်။</p>
 </dd>
 </dl>
+<p>MuJoCo <code class="docutils literal notranslate"><span class="pre">scene</span></code> တွင် gravity ကိုလည်း ပြောင်းနိုင်သည်။ ဥပမာ:</p>
+<p>မြေ gravity:</p>
+<blockquote>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;option</span><span class="w"> </span><span class="na">gravity=</span><span class="s">"0 0 -9.81"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;flag</span><span class="w"> </span><span class="na">contact=</span><span class="s">"enable"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/option&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>လ Lunar gravity (မြေ gravity ၏ ခြောက်ပုံတစ်ပုံ):</p>
+<blockquote>
+<div><div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;option</span><span class="w"> </span><span class="na">gravity=</span><span class="s">"0 0 -1.63"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;flag</span><span class="w"> </span><span class="na">contact=</span><span class="s">"enable"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/option&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>simulation gravity ကို ပြောင်းခြင်းသည် အထက်တွင် ဖော်ပြထားသော <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> ရှိ gravity compensation ကို မထိခိုက်စေပါ။</p>
 </section>
 </section>
-<section id="sensor-and-ros-mapping">
-<h3>Sensor and ROS mapping<a class="headerlink" href="#sensor-and-ros-mapping" title="Link to this heading"></a></h3>
+<section id="sensor-ros-mapping">
+<h3>Sensor နှင့် ROS mapping<a class="headerlink" href="#sensor-ros-mapping" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Define ROS-facing sensors inside the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag (or anywhere in the URDF that your
-robot description consumers expect). For cameras, the <code class="docutils literal notranslate"><span class="pre">sensor</span></code> name in the URDF must match the
-<code class="docutils literal notranslate"><span class="pre">camera</span></code> <code class="docutils literal notranslate"><span class="pre">name</span></code> placed in <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> so the plugin can map the MJCF camera to a
-ROS topic (see <code class="docutils literal notranslate"><span class="pre">test_robot.urdf</span></code>).</p></li>
-<li><p>Lidar: the converter produces multiple MJCF <code class="docutils literal notranslate"><span class="pre">rangefinder</span></code> sensors. The URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> for
-the lidar should provide <code class="docutils literal notranslate"><span class="pre">angle_increment</span></code>, <code class="docutils literal notranslate"><span class="pre">min_angle</span></code>, <code class="docutils literal notranslate"><span class="pre">max_angle</span></code>, <code class="docutils literal notranslate"><span class="pre">range_min</span></code>,
-<code class="docutils literal notranslate"><span class="pre">range_max</span></code>, and <code class="docutils literal notranslate"><span class="pre">laserscan_topic</span></code> parameters. The hardware interface will combine the set of
-generated rangefinders into a single ROS <code class="docutils literal notranslate"><span class="pre">LaserScan</span></code> message.</p></li>
+<li><p>ROS မျက်နှာမူ sensor များကို <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag အတွင်း (သို့မဟုတ် robot description
+consumer များမှ မျှော်လင့်သော URDF နေရာမဆို) တွင် သတ်မှတ်ပါ။ camera အတွက် URDF ရှိ
+<code class="docutils literal notranslate"><span class="pre">sensor</span></code> name က <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> တွင် ထည့်ထားသော <code class="docutils literal notranslate"><span class="pre">camera</span></code> <code class="docutils literal notranslate"><span class="pre">name</span></code> နှင့် တူညီရမည်။
+ၤင်းမှ plugin က MJCF camera ကို ROS topic သို့ mapping လုပ်နိုင်မည် (<code class="docutils literal notranslate"><span class="pre">test_robot.urdf</span></code> ကို ကြည့်ပါ)။</p></li>
+<li><p>Lidar: converter က MJCF <code class="docutils literal notranslate"><span class="pre">rangefinder</span></code> sensor များစွာ ဖန်တီးသည်။ lidar အတွက် URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> က
+<code class="docutils literal notranslate"><span class="pre">angle_increment</span></code>, <code class="docutils literal notranslate"><span class="pre">min_angle</span></code>, <code class="docutils literal notranslate"><span class="pre">max_angle</span></code>, <code class="docutils literal notranslate"><span class="pre">range_min</span></code>,
+<code class="docutils literal notranslate"><span class="pre">range_max</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">laserscan_topic</span></code> parameter များကို ပေးသင့်သည်။ hardware interface က
+ဖန်တီးထားသော rangefinder အစုကို ROS <code class="docutils literal notranslate"><span class="pre">LaserScan</span></code> message တစ်ခုအဖြစ် ပေါင်းစည်းမည်။</p></li>
 </ul>
 </section>
-<section id="practical-tips-and-conventions">
-<h3>Practical tips and conventions<a class="headerlink" href="#practical-tips-and-conventions" title="Link to this heading"></a></h3>
+<section id="id4">
+<h3>လက်တွေ့ အကြံပြုချက်များနှင့် စည်းမျဉ်းများ<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Use URDF/xacro frames (links) as reference <code class="docutils literal notranslate"><span class="pre">site</span></code> locations for cameras and sensors; the
-converter will read the link pose and attach MJCF objects accordingly.</p></li>
-<li><p>Keep <code class="docutils literal notranslate"><span class="pre">raw_inputs</span></code> minimal and prefer <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> for things that need conversion or
-generation (meshes, cameras, rangefinders) — processed inputs document intent and are easier to
-maintain than dropping raw MJCF fragments into the URDF.</p></li>
-<li><p>When matching sensors: make sure MJCF sensor names and URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> names align — this is
-how runtime mapping and topics are resolved.</p></li>
+<li><p>camera နှင့် sensor အတွက် အညွှန်း <code class="docutils literal notranslate"><span class="pre">site</span></code> တည်နေရာအဖြစ် URDF/xacro frame (link) များကို အသုံးပြုပါ။
+converter က link pose ကို ဖတ်ပြီး သင့်တော်သလို MJCF object များကို တပ်ဆင်မည်။</p></li>
+<li><p>ပြောင်းလဲမှု သို့မဟုတ် ဖန်တီးမှု လိုအပ်သော (mesh၊ camera၊ rangefinder) အရာများအတွက်
+<code class="docutils literal notranslate"><span class="pre">raw_inputs</span></code> ကို အနည်းဆုံးထားပြီး <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> ကို ပိုနှစ်သက်ပါ။ processed input က ရည်ရွယ်ချက်ကို
+မှတ်တမ်းပြုပြီး raw MJCF fragment ကို URDF ထဲသို့ ထည့်ခြင်းထက် ထိန်းသိမ်းရန် ပိုလွယ်သည်။</p></li>
+<li><p>sensor တူညီစီမံရာတွင် MJCF sensor name နှင့် URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> name တို့ ကိုက်ညီကြောင်း သေချာပါ။
+၎င်းနည်းဖြင် runtime mapping နှင့် topic များကို ဖြေရှင်းသည်။</p></li>
 </ul>
-<p>Where to look:</p>
+<p>ကြည့်ရန်နေရာ:</p>
 <ul class="simple">
-<li><p>Example usage in repo: <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/robot/test_robot.urdf">test_robot.urdf</a>.</p></li>
-<li><p>The conversion inputs file used by the demo: <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/mjcf_generation/test_inputs.xml">test_inputs.xml</a>.</p></li>
+<li><p>repository အတွင်း နမူနာအသုံးပြုမှု: <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/robot/test_robot.urdf">test_robot.urdf</a>။</p></li>
+<li><p>demo တွင် အသုံးပြုသော conversion inputs ဖိုင်: <a class="reference external" href="https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_demos/demo_resources/mjcf_generation/test_inputs.xml">test_inputs.xml</a>။</p></li>
 </ul>
 </section>
-<section id="minimal-example-camera-lidar">
-<h3>Minimal example (camera + lidar)<a class="headerlink" href="#minimal-example-camera-lidar" title="Link to this heading"></a></h3>
-<p>Insert the following snippet inside a xacro/URDF where you want to describe MuJoCo inputs. It
-demonstrates a small <code class="docutils literal notranslate"><span class="pre">mujoco_inputs</span></code> block plus the matching <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor entries that
-map MJCF sensors to ROS topics.</p>
+<section id="camera-lidar">
+<h3>အနည်းဆုံး နမူနာ (camera + lidar)<a class="headerlink" href="#camera-lidar" title="Link to this heading"></a></h3>
+<p>MuJoCo input များကို ဖော်ပြလိုသော xacro/URDF နေရာတွင် အောက်ပါ snippet ကို ထည့်ပါ။
+ၤင်းက အနည်းငယ်သော <code class="docutils literal notranslate"><span class="pre">mujoco_inputs</span></code> block နှင့် MJCF sensor များကို ROS topic သို့ mapping လုပ်သော
+ကိုက်ညီသော <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> sensor entry များကို ပြသသည်။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- MuJoCo inputs embedded in URDF/xacro --&gt;</span>
 <span class="nt">&lt;mujoco_inputs&gt;</span>
 <span class="w">  </span><span class="nt">&lt;raw_inputs&gt;</span>
@@ -477,77 +478,77 @@ map MJCF sensors to ROS topics.</p>
 </pre></div>
 </div>
 </section>
-<section id="processed-inputs-attribute-reference">
-<span id="threshold-attribute"></span><h3>Processed inputs attribute reference<a class="headerlink" href="#processed-inputs-attribute-reference" title="Link to this heading"></a></h3>
-<p>The following lists the supported <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> tags and their attributes. These are the
-attributes the demo converter recognizes; converters may extend this list.</p>
+<section id="processed-inputs-attribute">
+<span id="threshold-attribute"></span><h3>Processed inputs attribute အညွှန်း<a class="headerlink" href="#processed-inputs-attribute" title="Link to this heading"></a></h3>
+<p>အောက်တွင် အထောက်အပံ့ပြု <code class="docutils literal notranslate"><span class="pre">processed_inputs</span></code> tag များနှင့် ၎င်းတို့၏ attribute များကို ဖော်ပြသည်။
+ဤattribute များကို demo converter က သိရှိသည်။ converter များက ဤစာရင်းကို ချဲ့နိုင်သည်။</p>
 <p><code class="docutils literal notranslate"><span class="pre">decompose_mesh</span></code></p>
 <ul class="simple">
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">mesh_name</span></code> (string)</p></li>
-<li><p>Optional: <code class="docutils literal notranslate"><span class="pre">threshold</span></code> (float) — convex decomposition threshold; smaller values produce finer
-decomposition. Example: <code class="docutils literal notranslate"><span class="pre">&lt;decompose_mesh</span> <span class="pre">mesh_name=&quot;shoulder_link&quot;</span> <span class="pre">threshold=&quot;0.05&quot;/&gt;</span></code>.</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">mesh_name</span></code> (string)</p></li>
+<li><p>မလိုအပ်: <code class="docutils literal notranslate"><span class="pre">threshold</span></code> (float) — convex decomposition threshold; တန်ဖိုးအသေးက decomposition ပိုကျဉ်းစေသည်။
+ဥပမာ: <code class="docutils literal notranslate"><span class="pre">&lt;decompose_mesh</span> <span class="pre">mesh_name=&quot;shoulder_link&quot;</span> <span class="pre">threshold=&quot;0.05&quot;/&gt;</span></code>။</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">camera</span></code></p>
 <ul class="simple">
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">site</span></code> (string) — URDF link/frame name to attach the camera to.</p></li>
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">name</span></code> (string) — camera name in MJCF; must match URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> name used for ROS mapping.</p></li>
-<li><p>Optional: <code class="docutils literal notranslate"><span class="pre">fovy</span></code> (int/float) — vertical field of view in degrees (example: <code class="docutils literal notranslate"><span class="pre">58</span></code>).</p></li>
-<li><p>Optional: <code class="docutils literal notranslate"><span class="pre">mode</span></code> (string) — MJCF camera mode (commonly <code class="docutils literal notranslate"><span class="pre">fixed</span></code>).</p></li>
-<li><p>Optional: <code class="docutils literal notranslate"><span class="pre">resolution</span></code> (string) — two integers <code class="docutils literal notranslate"><span class="pre">&quot;&lt;width&gt;</span> <span class="pre">&lt;height&gt;&quot;</span></code> (example: <code class="docutils literal notranslate"><span class="pre">640</span> <span class="pre">480</span></code>).</p></li>
-<li><p>Optional: any other args supported by the MJCF <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-camera">camera tag</a>.</p></li>
-<li><p>Notes: Converter fills transform (position + quaternion) from the URDF link pose.</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">site</span></code> (string) — camera တပ်ဆင်မည့် URDF link/frame name။</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">name</span></code> (string) — MJCF camera name; ROS mapping အတွက် အသုံးပြုသော URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> name နှင့် တူရမည်။</p></li>
+<li><p>မလိုအပ်: <code class="docutils literal notranslate"><span class="pre">fovy</span></code> (int/float) — degrees ဖြင့် ဒေါင်လိုက် field of view (ဥပမာ <code class="docutils literal notranslate"><span class="pre">58</span></code>)။</p></li>
+<li><p>မလိုအပ်: <code class="docutils literal notranslate"><span class="pre">mode</span></code> (string) — MJCF camera mode (ပုံမှန်အားဖြင့် <code class="docutils literal notranslate"><span class="pre">fixed</span></code>)။</p></li>
+<li><p>မလိုအပ်: <code class="docutils literal notranslate"><span class="pre">resolution</span></code> (string) — ကိန်းပြည့်နှစ်ခု <code class="docutils literal notranslate"><span class="pre">&quot;&lt;width&gt;</span> <span class="pre">&lt;height&gt;&quot;</span></code> (ဥပမာ <code class="docutils literal notranslate"><span class="pre">640</span> <span class="pre">480</span></code>)။</p></li>
+<li><p>မလိုအပ်: MJCF <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-camera">camera tag</a> က အထောက်အပံ့ပြုသော အခြား argument များ။</p></li>
+<li><p>မှတ်စု: converter က URDF link pose မှ transform (position + quaternion) ကို ဖြည့်သည်။</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">lidar</span></code></p>
 <ul class="simple">
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">ref_site</span></code> (string) — URDF frame used as reference for placing rangefinders.</p></li>
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code> (string) — base name for generated MJCF rangefinders (e.g. <code class="docutils literal notranslate"><span class="pre">rf</span></code> will
-produce <code class="docutils literal notranslate"><span class="pre">rf-01</span></code>, <code class="docutils literal notranslate"><span class="pre">rf-02</span></code>, …). URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> entries and ROS mapping should reference the same base name.</p></li>
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">min_angle</span></code> (float) — start angle in radians.</p></li>
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">max_angle</span></code> (float) — end angle in radians.</p></li>
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">angle_increment</span></code> (float) — angular step between generated rangefinders.</p></li>
-<li><p>Notes: The converter creates multiple MJCF <code class="docutils literal notranslate"><span class="pre">rangefinder</span></code> sensors across the angle range; the hardware interface merges them into a single ROS <code class="docutils literal notranslate"><span class="pre">LaserScan</span></code>.</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">ref_site</span></code> (string) — rangefinder များတည်နေရာသတ်မှတ်ရန် အသုံးပြုသော URDF frame။</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code> (string) — ဖန်တီးထားသော MJCF rangefinder များ၏ base name (ဥပမာ <code class="docutils literal notranslate"><span class="pre">rf</span></code> က
+<code class="docutils literal notranslate"><span class="pre">rf-01</span></code>, <code class="docutils literal notranslate"><span class="pre">rf-02</span></code>, ... ကို ဖန်တီးမည်)။ URDF <code class="docutils literal notranslate"><span class="pre">sensor</span></code> entry နှင့် ROS mapping များက အမည် base တစ်မျိုးကို ညွှန်သင့်သည်။</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">min_angle</span></code> (float) — radians ဖြင့် စတင်ထောင့်။</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">max_angle</span></code> (float) — radians ဖြင့် ပြီးဆုံးထောင့်။</p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">angle_increment</span></code> (float) — ဖန်တီးထားသော rangefinder များအကြား ထောင့်ပေါက်။</p></li>
+<li><p>မှတ်စု: converter က ထောင့်အကွာအဝေးတစ်လျှောက် MJCF <code class="docutils literal notranslate"><span class="pre">rangefinder</span></code> sensor များစွာ ဖန်တီးသည်။ hardware interface က ၎င်းတို့ကို ROS <code class="docutils literal notranslate"><span class="pre">LaserScan</span></code> တစ်ခုအဖြစ် ပေါင်းသည်။</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">modify_element</span></code></p>
 <ul class="simple">
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">type</span></code> (string) — MJCF element type to target (e.g. <code class="docutils literal notranslate"><span class="pre">joint</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code>, <code class="docutils literal notranslate"><span class="pre">geom</span></code>).</p></li>
-<li><p>Required for non-geom elements: <code class="docutils literal notranslate"><span class="pre">name</span></code> (string) — name attribute of the MJCF element to modify.</p></li>
-<li><p>Required for <code class="docutils literal notranslate"><span class="pre">geom</span></code> elements: <code class="docutils literal notranslate"><span class="pre">mesh</span></code> (string) and <code class="docutils literal notranslate"><span class="pre">class</span></code> (string) — used together to uniquely identify the geom element.</p></li>
-<li><p>Additional attributes: any MJCF attributes you want to set or overwrite (for example <code class="docutils literal notranslate"><span class="pre">frictionloss</span></code>, <code class="docutils literal notranslate"><span class="pre">damping</span></code>, <code class="docutils literal notranslate"><span class="pre">gravcomp</span></code>, <code class="docutils literal notranslate"><span class="pre">solimp</span></code>, <code class="docutils literal notranslate"><span class="pre">solref</span></code>, …).</p></li>
-<li><p>Example: <code class="docutils literal notranslate"><span class="pre">&lt;modify_element</span> <span class="pre">type=&quot;joint&quot;</span> <span class="pre">name=&quot;joint1&quot;</span> <span class="pre">frictionloss=&quot;1.0&quot;</span> <span class="pre">damping=&quot;2.0&quot;/&gt;</span></code>.</p></li>
-<li><p>Example: <code class="docutils literal notranslate"><span class="pre">&lt;modify_element</span> <span class="pre">type=&quot;geom&quot;</span> <span class="pre">mesh=&quot;link1_mesh&quot;</span> <span class="pre">class=&quot;collision&quot;</span> <span class="pre">friction</span> <span class="pre">=</span> <span class="pre">&quot;0.1</span> <span class="pre">0.005</span> <span class="pre">0.0001&quot;/&gt;</span></code></p></li>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">type</span></code> (string) — ဦးတည်မည့် MJCF element အမျိုးအစား (ဥပမာ <code class="docutils literal notranslate"><span class="pre">joint</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code>, <code class="docutils literal notranslate"><span class="pre">geom</span></code>)။</p></li>
+<li><p>geom မဟုတ်သော element များအတွက် လိုအပ်: <code class="docutils literal notranslate"><span class="pre">name</span></code> (string) — ပြင်ဆင်မည့် MJCF element ရှိ name attribute။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">geom</span></code> element များအတွက် လိုအပ်: <code class="docutils literal notranslate"><span class="pre">mesh</span></code> (string) နှင့် <code class="docutils literal notranslate"><span class="pre">class</span></code> (string) — geom element ကို တစ်မူတည်း သတ်မှတ်ရန် ပေါင်းအသုံးပြုသည်။</p></li>
+<li><p>အပို attribute: သတ်မှတ် သို့မဟုတ် အစားထိုးလိုသော MJCF attribute များ (ဥပမာ <code class="docutils literal notranslate"><span class="pre">frictionloss</span></code>, <code class="docutils literal notranslate"><span class="pre">damping</span></code>, <code class="docutils literal notranslate"><span class="pre">gravcomp</span></code>, <code class="docutils literal notranslate"><span class="pre">solimp</span></code>, <code class="docutils literal notranslate"><span class="pre">solref</span></code>, ... )။</p></li>
+<li><p>ဥပမာ: <code class="docutils literal notranslate"><span class="pre">&lt;modify_element</span> <span class="pre">type=&quot;joint&quot;</span> <span class="pre">name=&quot;joint1&quot;</span> <span class="pre">frictionloss=&quot;1.0&quot;</span> <span class="pre">damping=&quot;2.0&quot;/&gt;</span></code>။</p></li>
+<li><p>ဥပမာ: <code class="docutils literal notranslate"><span class="pre">&lt;modify_element</span> <span class="pre">type=&quot;geom&quot;</span> <span class="pre">mesh=&quot;link1_mesh&quot;</span> <span class="pre">class=&quot;collision&quot;</span> <span class="pre">friction</span> <span class="pre">=</span> <span class="pre">&quot;0.1</span> <span class="pre">0.005</span> <span class="pre">0.0001&quot;/&gt;</span></code></p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">replace_collision</span></code></p>
 <ul>
-<li><p>Required: <code class="docutils literal notranslate"><span class="pre">link</span></code> (string) — the URDF link name whose collision geometry should be replaced.</p></li>
-<li><p>Optional: <code class="docutils literal notranslate"><span class="pre">stage</span></code> (<code class="docutils literal notranslate"><span class="pre">mjcf</span></code> | <code class="docutils literal notranslate"><span class="pre">urdf</span></code>, default <code class="docutils literal notranslate"><span class="pre">mjcf</span></code>) — when the replacement happens:</p>
+<li><p>လိုအပ်: <code class="docutils literal notranslate"><span class="pre">link</span></code> (string) — collision ပုံသဏ္ဍာန် အစားထိုးမည့် URDF link name။</p></li>
+<li><p>မလိုအပ်: <code class="docutils literal notranslate"><span class="pre">stage</span></code> (<code class="docutils literal notranslate"><span class="pre">mjcf</span></code> | <code class="docutils literal notranslate"><span class="pre">urdf</span></code>, မူလ <code class="docutils literal notranslate"><span class="pre">mjcf</span></code>) — အစားထိုးမည့်အဆင့်:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">mjcf</span></code>: after the MJCF is generated. Children are MJCF <code class="docutils literal notranslate"><span class="pre">geom</span></code>/<code class="docutils literal notranslate"><span class="pre">body</span></code> elements (see
-below). A link on a fixed joint that MuJoCo fused into its parent (the default <code class="docutils literal notranslate"><span class="pre">--fuse</span></code>)
-is still supported: the fragment is wrapped in a <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> named after the link, placed at
-the fixed-joint pose inside the body that absorbed it, so it stays authored in the link’s own
-frame. Only a root link fused into the world (no free joint) can’t be targeted; use
-<code class="docutils literal notranslate"><span class="pre">--no-fuse</span></code> for that.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">urdf</span></code>: directly in the URDF, before any further processing. Children are one or more URDF
-<code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> elements (<code class="docutils literal notranslate"><span class="pre">origin</span></code> + <code class="docutils literal notranslate"><span class="pre">geometry</span></code> with <code class="docutils literal notranslate"><span class="pre">box</span></code>/<code class="docutils literal notranslate"><span class="pre">sphere</span></code>/<code class="docutils literal notranslate"><span class="pre">cylinder</span></code>/
-<code class="docutils literal notranslate"><span class="pre">mesh</span></code>) that replace all of the link’s <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tags. Meshes are converted like any
-authored collision, and fixed links are fused normally. Only applies with
-<code class="docutils literal notranslate"><span class="pre">--use_collision_tags</span></code>; without it the tag is ignored (a note is printed), since all
-authored collisions are dropped anyway.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mjcf</span></code>: MJCF ဖန်တီးပြီးနောက်။ Child များမှာ MJCF <code class="docutils literal notranslate"><span class="pre">geom</span></code>/<code class="docutils literal notranslate"><span class="pre">body</span></code> element များ ဖြစ်သည်။
+MuJoCo က parent ထဲသို့ ပေါင်းစည်းထားသော fixed joint ရှိ link (မူလ <code class="docutils literal notranslate"><span class="pre">--fuse</span></code>) ကိုလည်း
+အထောက်အပံ့ပြုသည်။ fragment ကို link နာမည်ဖြင့် သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> ထဲတွင် ထည့်၍
+ထို fixed joint pose သို့ fixed-joint pose အတွင်း တည်နေရာချသည်။ root link ကို world
+ထဲသို့ ပေါင်းစည်းထားပါက (free joint မပါ) ဦးတည်၍ မလုပ်နိုင်သည်။ ၎င်းအတွက် <code class="docutils literal notranslate"><span class="pre">--no-fuse</span></code> အသုံးပြုပါ။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">urdf</span></code>: နောက်ထပ်လုပ်ဆောင်မှုမတိုင်မီ URDF အတွင်း တိုက်ရိုက်။ Child များမှာ URDF
+<code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> element တစ်ခု သို့မဟုတ် အများအပြား (<code class="docutils literal notranslate"><span class="pre">origin</span></code> + <code class="docutils literal notranslate"><span class="pre">geometry</span></code> ပါဝင်သော
+<code class="docutils literal notranslate"><span class="pre">box</span></code>/<code class="docutils literal notranslate"><span class="pre">sphere</span></code>/<code class="docutils literal notranslate"><span class="pre">cylinder</span></code>/<code class="docutils literal notranslate"><span class="pre">mesh</span></code>) ဖြစ်ပြီး link ရှိ <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tag အားလုံးကို
+အစားထိုးသည်။ Mesh ကို အခြား collision အတိုင်း ပြောင်းလဲပြီး fixed link များကို ပုံမှန်ပေါင်းသည်။
+ၤင်းက <code class="docutils literal notranslate"><span class="pre">--use_collision_tags</span></code> ပါမှသာ အသုံးဝင်သည်။ မပါပါက tag ကို မလျှော့လိုက်ပြီး
+မှတ်စုတစ်ချက် ပြသမည်။ ရေးသားထားသော collision အားလုံးကို ဖယ်ပစ်သည့်အတွက်ဖြစ်သည်။</p></li>
 </ul>
-<p>A tag never mixes the two: every child must match its <code class="docutils literal notranslate"><span class="pre">stage</span></code>, otherwise conversion fails.
-A link can appear in only one <code class="docutils literal notranslate"><span class="pre">replace_collision</span></code> tag.</p>
+<p>tag တစ်ခုက အဆင့်နှစ်မျိုးကို အပြန်အလှန် မပေါင်းစပ်ပါ။ child တစ်ခုချင်းစီက ၎င်း၏ <code class="docutils literal notranslate"><span class="pre">stage</span></code> နှင့်
+တူညီရမည်။ မတူပါက ပြောင်းလဲမှု မအောင်မြင်ပါ။ link တစ်ခုက <code class="docutils literal notranslate"><span class="pre">replace_collision</span></code> tag တစ်ခုတွင်သာ
+ပါဝင်နိုင်သည်။</p>
 </li>
-<li><p>Required (<code class="docutils literal notranslate"><span class="pre">stage=&quot;mjcf&quot;</span></code>): one or more child <code class="docutils literal notranslate"><span class="pre">geom</span></code> and/or <code class="docutils literal notranslate"><span class="pre">body</span></code> elements, using plain MJCF attribute
-syntax (<code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code>/<code class="docutils literal notranslate"><span class="pre">quat</span></code>, or <code class="docutils literal notranslate"><span class="pre">fromto</span></code> for capsules/cylinders). A nested
-<code class="docutils literal notranslate"><span class="pre">body</span></code> is a fixed sub-body used to group its own geoms under a name; it is copied verbatim,
-including any <code class="docutils literal notranslate"><span class="pre">joint</span></code> it contains.</p></li>
-<li><p>Every child <code class="docutils literal notranslate"><span class="pre">geom</span></code> (including those inside a nested <code class="docutils literal notranslate"><span class="pre">body</span></code>) is copied into the link’s
-MJCF <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> exactly as written; the only attribute the converter injects is
-<code class="docutils literal notranslate"><span class="pre">class=&quot;collision&quot;</span></code>, and only when the <code class="docutils literal notranslate"><span class="pre">geom</span></code> does not already specify a <code class="docutils literal notranslate"><span class="pre">class</span></code>.</p></li>
-<li><p>With <code class="docutils literal notranslate"><span class="pre">stage=&quot;mjcf&quot;</span></code>, all of the link’s original collision geometry (authored
-<code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tags, or one synthesized from its <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code>) is dropped and never
-converted, regardless of <code class="docutils literal notranslate"><span class="pre">--use_collision_tags</span></code>.</p></li>
-<li><p>Example — replace a link’s collision with two capsules:</p>
+<li><p>လိုအပ် (<code class="docutils literal notranslate"><span class="pre">stage=&quot;mjcf&quot;</span></code>): plain MJCF attribute syntax အသုံးပြုသော child <code class="docutils literal notranslate"><span class="pre">geom</span></code> နှင့်/သို့မဟုတ်
+<code class="docutils literal notranslate"><span class="pre">body</span></code> element တစ်ခု သို့မဟုတ် အများအပြား (<code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">pos</span></code>/<code class="docutils literal notranslate"><span class="pre">quat</span></code>,
+သို့မဟုတ် capsule/cylinder အတွက် <code class="docutils literal notranslate"><span class="pre">fromto</span></code>)။ nested <code class="docutils literal notranslate"><span class="pre">body</span></code> က မိမိ geom များကို
+နာမည်ဖြင့် အုပ်စုဖွဲ့ရန် fixed sub-body ဖြစ်ပြီး ပါဝင်သော <code class="docutils literal notranslate"><span class="pre">joint</span></code> အပါအဝင် အပြည့်အဝ ကူးယူသည်။</p></li>
+<li><p>child <code class="docutils literal notranslate"><span class="pre">geom</span></code> တစ်ခုချင်းစီ (nested <code class="docutils literal notranslate"><span class="pre">body</span></code> အတွင်းပါဝင်သော) ကို link ရှိ MJCF <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> ထဲသို့
+အတိုင်းအတာ အပြည့်အဝ ကူးယူသည်။ converter က ထည့်သော attribute တစ်ခုတည်းမှာ
+<code class="docutils literal notranslate"><span class="pre">geom</span></code> ကလည်း တစ်ခုမထားသေးမှသာ <code class="docutils literal notranslate"><span class="pre">class=&quot;collision&quot;</span></code> ဖြစ်သည်။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stage=&quot;mjcf&quot;</span></code> တွင် link ရှိ မူရင်း collision ပုံသဏ္ဍာန် (ရေးသားထားသော <code class="docutils literal notranslate"><span class="pre">&lt;collision&gt;</span></code> tag
+သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">&lt;visual&gt;</span></code> မှ ဖန်တီးထားသော) အားလုံးကို ဖယ်ရှားပြီး ပြောင်းလဲမည် မဟုတ်ပါ၊
+<code class="docutils literal notranslate"><span class="pre">--use_collision_tags</span></code> ရှိမရှိ မထည့်ပါ။</p></li>
+<li><p>ဥပမာ — link collision ကို capsule နှစ်ခုဖြင့် အစားထိုးခြင်း:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;replace_collision</span><span class="w"> </span><span class="na">link=</span><span class="s">"forearm"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;geom</span><span class="w"> </span><span class="na">type=</span><span class="s">"capsule"</span><span class="w"> </span><span class="na">fromto=</span><span class="s">"0 0 0 0 0 0.3"</span><span class="w"> </span><span class="na">size=</span><span class="s">"0.04"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;geom</span><span class="w"> </span><span class="na">type=</span><span class="s">"capsule"</span><span class="w"> </span><span class="na">fromto=</span><span class="s">"0 0 0.3 0.1 0 0.3"</span><span class="w"> </span><span class="na">size=</span><span class="s">"0.03"</span><span class="nt">/&gt;</span>
@@ -555,7 +556,7 @@ converted, regardless of <code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 </li>
-<li><p>Example — group geoms under a named nested sub-body:</p>
+<li><p>ဥပမာ — named nested sub-body အောက်တွင် geom များကို အုပ်စုဖွဲ့ခြင်း:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;replace_collision</span><span class="w"> </span><span class="na">link=</span><span class="s">"leg_left_1_link"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;geom</span><span class="w"> </span><span class="na">name=</span><span class="s">"left_foot6_collision"</span><span class="w"> </span><span class="na">class=</span><span class="s">"foot_capsule"</span><span class="w"> </span><span class="na">fromto=</span><span class="s">"-0.0985 0.007 0 0.122 0.0065 0"</span><span class="nt">/&gt;</span>
 <span class="w">  </span><span class="nt">&lt;body</span><span class="w"> </span><span class="na">name=</span><span class="s">"leg_left_ankle_link"</span><span class="nt">&gt;</span>
@@ -565,7 +566,7 @@ converted, regardless of <code class="docutils literal notranslate"><span class=
 </pre></div>
 </div>
 </li>
-<li><p>Example — replace a link’s collisions at the URDF stage (requires <code class="docutils literal notranslate"><span class="pre">--use_collision_tags</span></code>):</p>
+<li><p>ဥပမာ — URDF stage တွင် link collision များကို အစားထိုးခြင်း (<code class="docutils literal notranslate"><span class="pre">--use_collision_tags</span></code> လိုအပ်)။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;replace_collision</span><span class="w"> </span><span class="na">link=</span><span class="s">"forearm"</span><span class="w"> </span><span class="na">stage=</span><span class="s">"urdf"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;collision&gt;</span>
 <span class="w">    </span><span class="nt">&lt;origin</span><span class="w"> </span><span class="na">xyz=</span><span class="s">"0 0 0.15"</span><span class="nt">/&gt;</span>
@@ -589,13 +590,13 @@ converted, regardless of <code class="docutils literal notranslate"><span class=
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="hardware_interface.html" class="btn btn-neutral float-left" title="Hardware Interface Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="modeling_tips.html" class="btn btn-neutral float-right" title="Tips for Modeling Complex Geometries" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="modeling_tips.html" class="btn btn-neutral float-right" title="ရှုပ်ထွေးသော ပုံသဏ္ဍာန်များကို မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

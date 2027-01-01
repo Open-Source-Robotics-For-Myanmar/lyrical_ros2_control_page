@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ros2_control_demo_example_18 &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ros2_control_demo_example_18 &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control_demos/example_18/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control_demos/example_18/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="အသုံးဝင်သော ကိရိယာများ (Utilities)" href="../../../utilities.html" />
-    <link rel="prev" title="Example 17: RRBot with Hardware Component that publishes diagnostics and status messages" href="../../example_17/doc/userdoc.html" /> 
+    <link rel="next" title="အသုံးဝင်သော ကိရိယာများ" href="../../../utilities.html" />
+    <link rel="prev" title="ဥပမာ ၁၇: Diagnostics နှင့် status message ထုတ်ပြန်သော Hardware Component ပါသော RRBot" href="../../example_17/doc/userdoc.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,65 +53,66 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">Demos</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#what-you-can-find-in-this-repository">What you can find in this repository</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#goals">Goals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#examples-overview">Examples Overview</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#quick-hints">Quick Hints</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#examples">Examples</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">Example 1: RRBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">Example 2: DiffBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">Example 3: RRBot with multiple interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">Example 4: Industrial robot with integrated sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">Example 5: Industrial robots with externally connected sensor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">Example 6: Modular robots with separate communication to each actuator</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">Example 7: Full tutorial with a 6DOF robot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">Example 8: Using transmissions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">Example 9: Gazebo</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">Example 10: Industrial robot with GPIO interfaces</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">Example 11: CarlikeBot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">Example 12: Controller chaining</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">Example 13: Multiple robots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">Example 14: Modular robots with actuators not providing states</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">Example 15: Using multiple controller managers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">Example 16: DiffBot with chained controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">Example 17: RRBot with Hardware Component that publishes diagnostics</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Example 18: Open Duck Mini in MuJoCo</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#robot-description">Robot description</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#prerequisites">Prerequisites</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#dependencies">Dependencies</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#model-and-workspace">Model and workspace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../doc/index.html">သရုပ်ပြများ</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#repository">ဤ repository တွင် တွေ့နိုင်သောအရာများ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id2">ပန်းတိုင်များ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id3">ဥပမာများ အနှစ်ချုပ်</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#ros2-control-demos-install">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/index.html#id6">အမြန်အကြံပြုချက်များ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/index.html#id7">ဥပမာများ</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../example_1/doc/userdoc.html">ဥပမာ ၁: RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_2/doc/userdoc.html">ဥပမာ ၂: DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_3/doc/userdoc.html">ဥပမာ ၃: interface များစွာပါသော RRBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_4/doc/userdoc.html">ဥပမာ ၄: sensor ပေါင်းစည်းထားသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_5/doc/userdoc.html">ဥပမာ ၅: ပြင်ပမှချိတ်ဆက်ထားသော sensor ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_6/doc/userdoc.html">ဥပမာ ၆: actuator တစ်ခုစီနှင့် သီးခြားဆက်သွယ်သော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_7/doc/userdoc.html">ဥပမာ ၇: ၆ DOF စက်ရုပ်အတွက် ပြည့်စုံသော သင်တန်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_8/doc/userdoc.html">ဥပမာ ၈: transmission အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_9/doc/userdoc.html">ဥပမာ ၉: Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_10/doc/userdoc.html">ဥပမာ ၁၀: GPIO interface ပါသော စက်မှုစက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_11/doc/userdoc.html">ဥပမာ ၁၁: CarlikeBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_12/doc/userdoc.html">ဥပမာ ၁၂: Controller chaining</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_13/doc/userdoc.html">ဥပမာ ၁၃: စက်ရုပ်များစွာ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_14/doc/userdoc.html">ဥပမာ ၁၄: state မပေးသော actuator ပါသော modular စက်ရုပ်</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_15/doc/userdoc.html">ဥပမာ ၁၅: controller manager များစွာ အသုံးပြုခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_16/doc/userdoc.html">ဥပမာ ၁၆: chain ချထားသော controller ပါသော DiffBot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example_17/doc/userdoc.html">ဥပမာ ၁၇: diagnostics ထုတ်ပြန်သော Hardware Component ပါသော RRBot</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ဥပမာ ၁၈: MuJoCo တွင် Open Duck Mini</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">စက်ရုပ်ဖော်ပြချက်</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">ကြိုတင်လိုအပ်ချက်များ</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#id3">မှီခိုလိုအပ်ချက်များ</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#model-workspace">Model နှင့် workspace</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="#build">Build</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#run">Run</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#design-overview">Design overview</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#onnx-integration">ONNX integration</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#current-limitations">Current Limitations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">တည်ဆောက်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">လုပ်ဆောင်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#design">Design အနှစ်ချုပ်</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#onnx">ONNX ပေါင်းစည်းမှု</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">လက်ရှိကန့်သတ်ချက်များ</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -128,7 +129,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../doc/index.html">Demos</a></li>
+          <li class="breadcrumb-item"><a href="../../doc/index.html">သရုပ်ပြများ</a></li>
       <li class="breadcrumb-item active">ros2_control_demo_example_18</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
@@ -144,56 +145,56 @@
 
   <section id="ros2-control-demo-example-18">
 <span id="ros2-control-demos-example-18-userdoc"></span><h1>ros2_control_demo_example_18<a class="headerlink" href="#ros2-control-demo-example-18" title="Link to this heading"></a></h1>
-<a class="reference internal image-reference" href="../../../../_images/open_duck_mini.png"><img alt="Open Duck Mini in MuJoCo" class="align-center" src="../../../../_images/open_duck_mini.png" style="width: 400px;" /></a>
-<p>This demo runs a policy-driven <a class="reference external" href="https://github.com/apirrone/Open_Duck_Mini/tree/v2/mini_bdx/robots/open_duck_mini_v2">Open Duck Mini v2</a> in MuJoCo, using ONNX inference for locomotion and streaming observations via <code class="docutils literal notranslate"><span class="pre">state_interfaces_broadcaster</span></code>.</p>
-<p>You need: <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code>, the <a class="reference external" href="https://index.ros.org/p/onnxruntime_vendor/">onnxruntime_vendor</a> package (vendors ONNX Runtime for ROS 2), a trained ONNX model, and ROS 2 (tested on Jazzy).</p>
-<section id="robot-description">
-<h2>Robot description<a class="headerlink" href="#robot-description" title="Link to this heading"></a></h2>
-<p>The demo uses URDF, MuJoCo XML models, and ros2_control configuration from <code class="docutils literal notranslate"><span class="pre">description/</span></code>.</p>
+<a class="reference internal image-reference" href="../../../../_images/open_duck_mini.png"><img alt="MuJoCo အတွင်းရှိ Open Duck Mini" class="align-center" src="../../../../_images/open_duck_mini.png" style="width: 400px;" /></a>
+<p>ဤ demo သည် MuJoCo တွင် policy-driven <a class="reference external" href="https://github.com/apirrone/Open_Duck_Mini/tree/v2/mini_bdx/robots/open_duck_mini_v2">Open Duck Mini v2</a> ကို လုပ်ဆောင်ပြီး locomotion အတွက် ONNX inference ကိုအသုံးပြုပြီး observation များကို <code class="docutils literal notranslate"><span class="pre">state_interfaces_broadcaster</span></code> မှတဆင့် စီးဆင်းပေးသည်။</p>
+<p>လိုအပ်ချက်များ- <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code>၊ ROS 2 အတွက် ONNX Runtime ကို ပံ့ပိုးသော <a class="reference external" href="https://index.ros.org/p/onnxruntime_vendor/">onnxruntime_vendor</a> package၊ သင်ကြားထားသော ONNX model နှင့် ROS 2 (Jazzy တွင် စမ်းသပ်ပြီး)။</p>
+<section id="id1">
+<h2>စက်ရုပ်ဖော်ပြချက်<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>ဤ demo က <code class="docutils literal notranslate"><span class="pre">description/</span></code> မှ URDF၊ MuJoCo XML model နှင့် ros2_control configuration ကို အသုံးပြုသည်။</p>
 <ul class="simple">
-<li><p>The meshes come from <a class="reference external" href="https://github.com/apirrone/Open_Duck_Mini/tree/v2/mini_bdx/robots/open_duck_mini_v2">Open_Duck_Mini</a>.</p></li>
-<li><p>The MuJoCo model (open_duck_mini_v2.xml, scene.xml) is adapted from Open_Duck_Playground with BAM-tuned actuator parameters.</p></li>
+<li><p>Mesh များကို <a class="reference external" href="https://github.com/apirrone/Open_Duck_Mini/tree/v2/mini_bdx/robots/open_duck_mini_v2">Open_Duck_Mini</a> မှ ရယူသည်။</p></li>
+<li><p>MuJoCo model (open_duck_mini_v2.xml၊ scene.xml) ကို BAM-tuned actuator parameter များဖြင့် Open_Duck_Playground မှ ပြောင်းလဲအသုံးပြုထားသည်။</p></li>
 </ul>
-<p>A custom hardware interface adds foot contact detection via <code class="docutils literal notranslate"><span class="pre">mjData-&gt;contact[]</span></code>.</p>
-<p>See <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/openduckmini/README.md">ros2_control_demo_description/openduckmini/README.md</a> for sources, structure, and modifications.</p>
+<p>Custom hardware interface က <code class="docutils literal notranslate"><span class="pre">mjData-&gt;contact[]</span></code> မှတဆင့် ခြေထောက်ထိတွေ့မှု detection ကို ထည့်သည်။</p>
+<p>အရင်းအမြစ်၊ ဖွဲ့စည်းပုံနှင့် ပြုပြင်မှုများအတွက် <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/tree/master/ros2_control_demo_description/openduckmini/README.md">ros2_control_demo_description/openduckmini/README.md</a> ကို ကြည့်ပါ။</p>
 </section>
-<section id="prerequisites">
-<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
-<section id="dependencies">
-<h3>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
-<p>Install MuJoCo and onnxruntime_vendor packages from apt:</p>
+<section id="id2">
+<h2>ကြိုတင်လိုအပ်ချက်များ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>မှီခိုလိုအပ်ချက်များ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>apt မှ MuJoCo နှင့် onnxruntime_vendor package များကို ထည့်သွင်းပါ-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-<span class="nv">$ROS_DISTRO</span>-mujoco-ros2-control<span class="w"> </span>ros-<span class="nv">$ROS_DISTRO</span>-mujoco-ros2-control-msgs<span class="w"> </span>ros-<span class="nv">$ROS_DISTRO</span>-onnxruntime-vendor
 </pre></div>
 </div>
-<p>or simply</p>
+<p>သို့မဟုတ် ရိုးရှင်းစွာ-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
 <span class="nb">cd</span><span class="w"> </span>~/ros2_ws<span class="w"> </span><span class="c1"># where your ROS 2 workspace is located</span>
 rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-r<span class="w"> </span>-y
 </pre></div>
 </div>
 </section>
-<section id="model-and-workspace">
-<h3>Model and workspace<a class="headerlink" href="#model-and-workspace" title="Link to this heading"></a></h3>
-<p>The ONNX model from <code class="docutils literal notranslate"><span class="pre">model_path</span></code> in <code class="docutils literal notranslate"><span class="pre">bringup/config/open_duck_mini_controllers.yaml</span></code> (Default: <code class="docutils literal notranslate"><span class="pre">onnx_model/open_duck_mini_policy.onnx</span></code>) will be used. There are several options:</p>
+<section id="model-workspace">
+<h3>Model နှင့် workspace<a class="headerlink" href="#model-workspace" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">bringup/config/open_duck_mini_controllers.yaml</span></code> ရှိ <code class="docutils literal notranslate"><span class="pre">model_path</span></code> မှ ONNX model ကို အသုံးပြုမည် (မူလ: <code class="docutils literal notranslate"><span class="pre">onnx_model/open_duck_mini_policy.onnx</span></code>)။ ရွေးချယ်မှုများစွာရှိသည်-</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">onnx_model/open_duck_mini_policy.onnx</span></code>: The bundled model was trained via <a class="reference external" href="https://github.com/apirrone/Open_Duck_Playground">Open_Duck_Playground</a> for MuJoCo-to-MuJoCo+ros2_control transfer. we have validated the model trained in MuJoCo via Python reference (direct ONNX inference in MuJoCo) walks forward successfully.</p></li>
-<li><p>A custom policy. Place your ONNX model in <code class="docutils literal notranslate"><span class="pre">onnx_model/</span></code>, then build and source your ROS 2 workspace before running.</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">onnx_model/open_duck_mini_policy.onnx</span></code>: bundled model ကို MuJoCo-to-MuJoCo+ros2_control transfer အတွက် <a class="reference external" href="https://github.com/apirrone/Open_Duck_Playground">Open_Duck_Playground</a> ဖြင့် သင်ကြားထားသည်။ Python reference (MuJoCo တွင် တိုက်ရိုက် ONNX inference) ဖြင့် validated လုပ်ထားသော model က ရှေ့သို့ အောင်မြင်စွာ လျှောက်သွားသည်။</p></li>
+<li><p>Custom policy။ ONNX model ကို <code class="docutils literal notranslate"><span class="pre">onnx_model/</span></code> တွင် ထည့်ပြီးမှ ROS 2 workspace ကို build လုပ်ကာ source လုပ်ပြီးမှ လုပ်ဆောင်ပါ။</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>You can use a baseline model from <a class="reference external" href="https://github.com/apirrone/Open_Duck_Mini">Open_Duck_Mini</a> (e.g. <code class="docutils literal notranslate"><span class="pre">BEST_WALK_ONNX_2.onnx</span></code>).</p></li>
-<li><p>If you want to create your own: clone <a class="reference external" href="https://github.com/apirrone/Open_Duck_Playground">Open_Duck_Playground</a>, run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">playground/open_duck_mini_v2/runner.py</span></code>. The <code class="docutils literal notranslate"><span class="pre">policy_params_fn</span></code> in <code class="docutils literal notranslate"><span class="pre">playground/common/runner.py</span></code> exports ONNX at each checkpoint.</p></li>
+<li><p><a class="reference external" href="https://github.com/apirrone/Open_Duck_Mini">Open_Duck_Mini</a> မှ baseline model ကို အသုံးပြုနိုင်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">BEST_WALK_ONNX_2.onnx</span></code>)။</p></li>
+<li><p>ကိုယ်ပိုင်တစ်ခု ဖန်တီးလိုပါက <a class="reference external" href="https://github.com/apirrone/Open_Duck_Playground">Open_Duck_Playground</a> ကို clone လုပ်ပြီး <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">playground/open_duck_mini_v2/runner.py</span></code> ကို လုပ်ဆောင်ပါ။ <code class="docutils literal notranslate"><span class="pre">playground/common/runner.py</span></code> ရှိ <code class="docutils literal notranslate"><span class="pre">policy_params_fn</span></code> က checkpoint တစ်ခုစီတွင် ONNX ထုတ်ပေးသည်။</p></li>
 </ul>
 </div></blockquote>
 </li>
 </ul>
 </section>
 </section>
-<section id="build">
-<h2>Build<a class="headerlink" href="#build" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>တည်ဆောက်ခြင်း<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
-<li><p>Install the dependencies described above and source your ROS 2 underlay and workspace.</p></li>
-<li><p>Build example_18:</p></li>
+<li><p>အထက်တွင် ဖော်ပြထားသော dependencies များကို ထည့်သွင်းပြီး ROS 2 underlay နှင့် workspace ကို source လုပ်ပါ။</p></li>
+<li><p>example_18 ကို build လုပ်ပါ-</p></li>
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/ros2_ws
 colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install<span class="w"> </span>--packages-select<span class="w"> </span>ros2_control_demo_description<span class="w"> </span>ros2_control_demo_example_18
@@ -201,42 +202,42 @@ colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install<spa
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
-<li><p>(Optional) Verify the URDF in RViz:</p></li>
+<li><p>(ချန်လှပ်နိုင်) RViz တွင် URDF ကို အတည်ပြုပါ-</p></li>
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_18<span class="w"> </span>view_robot.launch.py<span class="w"> </span>gui:<span class="o">=</span><span class="nb">true</span>
 </pre></div>
 </div>
 </section>
-<section id="run">
-<h2>Run<a class="headerlink" href="#run" title="Link to this heading"></a></h2>
+<section id="id6">
+<h2>လုပ်ဆောင်ခြင်း<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>ros2_control_demo_example_18<span class="w"> </span>example_18_mujoco.launch.py
 </pre></div>
 </div>
-<p>In another terminal (source your workspace first):</p>
+<p>အခြား terminal တစ်ခုတွင် (workspace ကို ဦးစွာ source လုပ်ပါ)-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>control<span class="w"> </span>list_controllers
 python3<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>ros2_control_demo_example_18<span class="k">)</span>/share/ros2_control_demo_example_18/launch/test_motions.py
 </pre></div>
 </div>
-<p>The test script publishes <code class="docutils literal notranslate"><span class="pre">VelocityCommandWithHead</span></code> messages (<code class="docutils literal notranslate"><span class="pre">base_velocity</span></code> + <code class="docutils literal notranslate"><span class="pre">neck_pitch</span></code>, <code class="docutils literal notranslate"><span class="pre">head_pitch</span></code>, <code class="docutils literal notranslate"><span class="pre">head_yaw</span></code>, <code class="docutils literal notranslate"><span class="pre">head_roll</span></code>) to <code class="docutils literal notranslate"><span class="pre">/onnx_policy_controller/cmd_velocity_with_head</span></code> at 50 Hz. You should see the duck walk forward.</p>
-<p>Timing: 0.002s sim timestep in <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code>, 50 Hz controller. Each control update spans 10 simulation steps, matching the reference training setup.</p>
+<p>စမ်းသပ် script က <code class="docutils literal notranslate"><span class="pre">VelocityCommandWithHead</span></code> message များ (<code class="docutils literal notranslate"><span class="pre">base_velocity</span></code> + <code class="docutils literal notranslate"><span class="pre">neck_pitch</span></code>၊ <code class="docutils literal notranslate"><span class="pre">head_pitch</span></code>၊ <code class="docutils literal notranslate"><span class="pre">head_yaw</span></code>၊ <code class="docutils literal notranslate"><span class="pre">head_roll</span></code>) ကို 50 Hz ဖြင့် <code class="docutils literal notranslate"><span class="pre">/onnx_policy_controller/cmd_velocity_with_head</span></code> သို့ ထုတ်ပြန်သည်။ ဘဲသည် ရှေ့သို့ လျှောက်သွားသည်ကို မြင်ရမည်။</p>
+<p>အချိန်သတ်မှတ်ချက်: <code class="docutils literal notranslate"><span class="pre">scene.xml</span></code> တွင် 0.002s sim timestep၊ 50 Hz controller။ control update တစ်ခုစီသည် simulation step 10 ခုကို ကျော်ပြီး ရည်ညွှန်းသင်ကြားမှု setup နှင့် ကိုက်ညီသည်။</p>
 </section>
-<section id="design-overview">
-<h2>Design overview<a class="headerlink" href="#design-overview" title="Link to this heading"></a></h2>
-<p>At a high level, the demo uses the following control structure.</p>
+<section id="design">
+<h2>Design အနှစ်ချုပ်<a class="headerlink" href="#design" title="Link to this heading"></a></h2>
+<p>အဆင့်မြင့်ပုံစံအရ ဤ demo တွင် အောက်ပါ control structure ကို အသုံးပြုသည်-</p>
 <ul class="simple">
-<li><p>Control pipeline: (1) Observation formatter — sensor data (IMU, joint states, velocity commands, foot contacts) into the model’s observation vector; (2) ONNX inference — policy outputs raw actions; (3) Action formatter — scale, clamp to joint limits, rate limit, then write to hardware.</p></li>
-<li><p>Data flow: MuJoCo → hardware interface (joint states, IMU, contact sensors) → state_interfaces_broadcaster → <code class="docutils literal notranslate"><span class="pre">/state_interfaces_broadcaster/values</span></code> → OnnxPolicyController (subscribes and runs ONNX) → command interfaces → hardware → MuJoCo. User commands: <code class="docutils literal notranslate"><span class="pre">/onnx_policy_controller/cmd_velocity_with_head</span></code> (VelocityCommandWithHead: <code class="docutils literal notranslate"><span class="pre">base_velocity</span></code> + head joint positions).</p></li>
-<li><p>Hardware: <code class="docutils literal notranslate"><span class="pre">DuckMiniMujocoSystemInterface</span></code> adds foot contact detection via <code class="docutils literal notranslate"><span class="pre">mjData-&gt;contact[]</span></code>; sensors with <code class="docutils literal notranslate"><span class="pre">mujoco_type=&quot;contact&quot;</span></code> expose <code class="docutils literal notranslate"><span class="pre">contact_raw</span></code>. MuJoCo model uses BAM-tuned actuator parameters and built-in position actuators.</p></li>
-<li><p>Observation vector (matches training): gyro, accelerometer, velocity commands (7D), joint positions/velocities, last three actions, motor targets, feet contacts (2), imitation phase (cos/sin). Total size 17 + 6*N (N=14). Imitation phase must match training (e.g. period 27 steps).</p></li>
+<li><p>Control လုပ်ငန်းစဉ်: (1) Observation formatter — sensor data (IMU၊ joint state၊ velocity command၊ foot contact) ကို model observation vector သို့ ပြောင်းခြင်း၊ (2) ONNX inference — policy က raw action ထုတ်ခြင်း၊ (3) Action formatter — scale လုပ်၊ joint limit အတွင်း clamp လုပ်၊ rate limit လုပ်ပြီး hardware သို့ ရေးခြင်း။</p></li>
+<li><p>ဒေတာစီးဆင်းပုံ: MuJoCo → hardware interface (joint state၊ IMU၊ contact sensor) → state_interfaces_broadcaster → <code class="docutils literal notranslate"><span class="pre">/state_interfaces_broadcaster/values</span></code> → OnnxPolicyController (subscribe လုပ်၍ ONNX လုပ်ဆောင်) → command interface → hardware → MuJoCo။ အသုံးပြုသူ command: <code class="docutils literal notranslate"><span class="pre">/onnx_policy_controller/cmd_velocity_with_head</span></code> (VelocityCommandWithHead: <code class="docutils literal notranslate"><span class="pre">base_velocity</span></code> + head joint position)။</p></li>
+<li><p>ဟာ့ဒ်ဝဲ: <code class="docutils literal notranslate"><span class="pre">DuckMiniMujocoSystemInterface</span></code> က <code class="docutils literal notranslate"><span class="pre">mjData-&gt;contact[]</span></code> မှတဆင့် ခြေထောက်ထိတွေ့မှုကို ရှာဖွေသည်။ <code class="docutils literal notranslate"><span class="pre">mujoco_type=&quot;contact&quot;</span></code> ပါသော sensor များက <code class="docutils literal notranslate"><span class="pre">contact_raw</span></code> ကို ဖော်ထုတ်သည်။ MuJoCo model က BAM-tuned actuator parameter နှင့် built-in position actuator များကို အသုံးပြုသည်။</p></li>
+<li><p>Observation vector (သင်ကြားမှုနှင့်ကိုက်ညီ): gyro၊ accelerometer၊ velocity command (7D)، joint position/velocity၊ နောက်ဆုံး action သုံးခု၊ motor target၊ ခြေထောက် contact (၂)၊ imitation phase (cos/sin)။ စုစုပေါင်းအရွယ် 17 + 6*N (N=14)။ Imitation phase က သင်ကြားမှုနှင့် ကိုက်ညီရမည် (ဥပမာ period 27 step)။</p></li>
 </ul>
 </section>
-<section id="onnx-integration">
-<h2>ONNX integration<a class="headerlink" href="#onnx-integration" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">OnnxPolicyController</span></code> uses ONNX Runtime (via the <code class="docutils literal notranslate"><span class="pre">onnxruntime_vendor</span></code> package) to turn the observation vector into joint commands. The observation (floats) is wrapped into an <code class="docutils literal notranslate"><span class="pre">Ort::Value</span></code> tensor and passed to the ONNX session, which returns an output tensor. The model outputs relative joint positions as floats; these are converted to doubles, then ActionProcessor scales them by <code class="docutils literal notranslate"><span class="pre">action_scale</span></code> (default 0.25), adds default joint positions, and sends the resulting absolute positions to the hardware. Default positions are taken from the first sensor read, or from <code class="docutils literal notranslate"><span class="pre">default_joint_positions</span></code> in the controller configuration.</p>
+<section id="onnx">
+<h2>ONNX ပေါင်းစည်းမှု<a class="headerlink" href="#onnx" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OnnxPolicyController</span></code> က observation vector ကို joint command သို့ ပြောင်းရန် ONNX Runtime (<code class="docutils literal notranslate"><span class="pre">onnxruntime_vendor</span></code> package မှတဆင့်) ကို အသုံးပြုသည်။ Observation (float) ကို <code class="docutils literal notranslate"><span class="pre">Ort::Value</span></code> tensor သို့ ထည့်ပြီး ONNX session သို့ ပေးပို့ကာ output tensor ရယူသည်။ Model က relative joint position ကို float အဖြစ် ထုတ်သည်။ ၎င်းတို့ကို double သို့ ပြောင်းပြီး ActionProcessor က <code class="docutils literal notranslate"><span class="pre">action_scale</span></code> (မူလ 0.25) ဖြင့် scale လုပ်၊ မူလ joint position ထပ်ပေါင်းပြီး ရလာသော absolute position ကို hardware သို့ ပို့သည်။ မူလ position ကို ပထမဆုံး sensor read မှ သို့မဟုတ် controller configuration ရှိ <code class="docutils literal notranslate"><span class="pre">default_joint_positions</span></code> မှ ရယူသည်။</p>
 </section>
-<section id="current-limitations">
-<h2>Current Limitations<a class="headerlink" href="#current-limitations" title="Link to this heading"></a></h2>
-<p>Occasionally, the robot may fall over. Further model fine-tuning or domain randomization can help improve robustness.</p>
+<section id="id7">
+<h2>လက်ရှိကန့်သတ်ချက်များ<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>အခါအားလျော်စွာ စက်ရုပ် ပြိုကျနိုင်သည်။ နောက်ထပ် model fine-tuning သို့မဟုတ် domain randomization ဖြင့် ခိုင်မာမှုကို မြှင့်နိုင်သည်။</p>
 </section>
 </section>
 
@@ -245,14 +246,14 @@ python3<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </s
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../example_17/doc/userdoc.html" class="btn btn-neutral float-left" title="Example 17: RRBot with Hardware Component that publishes diagnostics and status messages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../../utilities.html" class="btn btn-neutral float-right" title="အသုံးဝင်သော ကိရိယာများ (Utilities)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../example_17/doc/userdoc.html" class="btn btn-neutral float-left" title="ဥပမာ ၁၇: Diagnostics နှင့် status message ထုတ်ပြန်သော Hardware Component ပါသော RRBot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../utilities.html" class="btn btn-neutral float-right" title="အသုံးဝင်သော ကိရိယာများ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

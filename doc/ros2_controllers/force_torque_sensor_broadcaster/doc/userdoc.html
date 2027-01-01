@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Force Torque Sensor Broadcaster &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Force Torque Sensor Broadcaster &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/force_torque_sensor_broadcaster/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/force_torque_sensor_broadcaster/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,13 +53,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#broadcasters">Broadcasters</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Force Torque Sensor Broadcaster</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#parameters">Parameters</a></li>
@@ -85,20 +85,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -131,27 +132,25 @@
 
   <section id="force-torque-sensor-broadcaster">
 <span id="force-torque-sensor-broadcaster-userdoc"></span><h1>Force Torque Sensor Broadcaster<a class="headerlink" href="#force-torque-sensor-broadcaster" title="Link to this heading"></a></h1>
-<p>Broadcaster of messages from force/torque state interfaces of a robot or sensor.
-The published message type is <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/WrenchStamped</span></code>.</p>
-<p>The broadcaster also supports filtering the force/torque readings using a filter chain, enabling the sequential application of multiple filters. In this case, an additional topic with the
-<code class="docutils literal notranslate"><span class="pre">_filtered</span></code> suffix will be published containing the final result. For more details on filters, refer to the <a class="reference external" href="https://github.com/ros/filters">filters package repository</a>.
-See the parameter section for instructions on configuring a filter chain with an arbitrary number of filters.</p>
-<p>The controller is a wrapper around <code class="docutils literal notranslate"><span class="pre">ForceTorqueSensor</span></code> semantic component (see <code class="docutils literal notranslate"><span class="pre">controller_interface</span></code> package).</p>
-<p>The broadcaster is chainable: it exports a state interface for each configured force/torque axis, which is updated every cycle with the same values as the unfiltered <code class="docutils literal notranslate"><span class="pre">wrench</span></code> topic (i.e., after applying <code class="docutils literal notranslate"><span class="pre">offset</span></code> and <code class="docutils literal notranslate"><span class="pre">multiplier</span></code>, but before the filter chain).</p>
+<p>robot သို့မဟုတ် sensor の force/torque state interfaces မှ message များကို publish လုပ်သော broadcaster။
+publish လုပ်သော message type မှာ <code class="docutils literal notranslate"><span class="pre">geometry_msgs/msg/WrenchStamped</span></code> ဖြစ်သည်။</p>
+<p>broadcaster သည် filter chain အသုံးပြု၍ force/torque readings များကို filter လုပ်ခြင်းကိုလည်း ထောက်ပံ့ပြီး filter များစွာကို တစ်ဆင့်ပြီးတစ်ဆင့် အသုံးပြုနိုင်သည်။ ဤကိစ္စတွင် နောက်ဆုံးရလဒ်ပါဝင်သော <code class="docutils literal notranslate"><span class="pre">_filtered</span></code> suffix ပါသော topic အပိုကို publish လုပ်မည်။ filters အကြောင်း အသေးစိတ်အတွက် <a class="reference external" href="https://github.com/ros/filters">filters package repository</a> ကို ကြည့်ပါ။
+filter မည်မျှပါသော်လည်း filter chain ပြင်ဆင်နည်းအတွက် parameters အပိုင်းကို ကြည့်ပါ။</p>
+<p>controller သည် <code class="docutils literal notranslate"><span class="pre">ForceTorqueSensor</span></code> semantic component を ထုပ်ပိုးထားသည့် wrapper ဖြစ်သည် (<code class="docutils literal notranslate"><span class="pre">controller_interface</span></code> package ကို ကြည့်ပါ)။</p>
+<p>broadcaster သည် chainable ဖြစ်သည်- configured force/torque axis တစ်ခုစီအတွက် state interface ကို export လုပ်ပြီး filter မလုပ်ထားသော <code class="docutils literal notranslate"><span class="pre">wrench</span></code> topic と同じ values ဖြင့် control cycle တိုင်း update လုပ်သည် (ဆိုလိုသည်မှာ <code class="docutils literal notranslate"><span class="pre">offset</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">multiplier</span></code> အသုံးပြုပြီးနောက် filter chain မတိုင်မီ)။</p>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters. The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster_parameters.yaml">definition file located in the src folder</a> contains descriptions for all the parameters used by the controller.</p>
-<p>The interfaces can be defined in two ways, using the <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code> or the <code class="docutils literal notranslate"><span class="pre">interface_names</span></code> parameter:
-Those two parameters cannot be defined at the same time.</p>
-<p>The filter chain is configured as a sequential list of filters under the <code class="docutils literal notranslate"><span class="pre">sensor_filter_chain</span></code> parameter, where each filter is identified by the key <code class="docutils literal notranslate"><span class="pre">filterN</span></code>, with <code class="docutils literal notranslate"><span class="pre">N</span></code> representing its position in the chain (e.g., <code class="docutils literal notranslate"><span class="pre">filter1</span></code>, <code class="docutils literal notranslate"><span class="pre">filter2</span></code>, etc.).
-Each filter entry must specify the <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code> of the plugin, along with any additional parameters required by that specific filter plugin. The chain will use the <a class="reference external" href="https://github.com/ros/pluginlib">pluginlib</a> library to load each filter at runtime,
-passing the specified parameters.</p>
-<p>The chain processes the data sequentially, passing the output of one filter as the input to the next.</p>
-<p>Full list of parameters:</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">src</span></code> ဖိုင်တွဲရှိ parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/force_torque_sensor_broadcaster/src/force_torque_sensor_broadcaster_parameters.yaml">definition file</a> တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။</p>
+<p>interfaces များကို <code class="docutils literal notranslate"><span class="pre">sensor_name</span></code> သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">interface_names</span></code> parameter အသုံးပြု၍ နည်းလမ်းနှစ်မျိုးဖြင့် သတ်မှတ်နိုင်သည်။
+ဤ parameter နှစ်မျိုးကို တစ်ပြိုင်နက် သတ်မှတ်၍မရပါ။</p>
+<p>filter chain ကို <code class="docutils literal notranslate"><span class="pre">sensor_filter_chain</span></code> parameter အောက်ရှိ filter စာရင်းအဖြစ် အစဉ်လိုက် သတ်မှတ်ပြီး filter တစ်ခုစီကို <code class="docutils literal notranslate"><span class="pre">filterN</span></code> key ဖြင့် ခွဲခြားသည်။ ဒီတွင် <code class="docutils literal notranslate"><span class="pre">N</span></code> သည် chain 内ရှိ အနေအထားကို ကိုယ်စားပြုသည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">filter1</span></code>, <code class="docutils literal notranslate"><span class="pre">filter2</span></code> စသည်)။
+filter entry တစ်ခုစီတွင် plugin の <code class="docutils literal notranslate"><span class="pre">name</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">type</span></code>၊ ထို့အပြင် filter plugin တစ်ခုစီလိုအပ်သော နောက်ထပ် parameters များပါ ရှိရမည်။ chain သည် runtime တွင် filter တိုင်းကို load ရန် <a class="reference external" href="https://github.com/ros/pluginlib">pluginlib</a> library ကို အသုံးပြုပြီး သတ်မှတ် parameters များကို ပေးပို့သည်။</p>
+<p>chain သည် data ကို အစဉ်လိုက် စီမံပြီး filter တစ်ခု၏ output ကို နောက် filter の input အဖြစ် ပေးပို့သည်။</p>
+<p>Parameters အပြည့်အစုံ-</p>
 <dl>
-<dt>frame_id (string)</dt><dd><p>Sensor’s frame_id in which values are published.</p>
+<dt>frame_id (string)</dt><dd><p>Sensor's frame_id in which values are published.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -160,7 +159,7 @@ passing the specified parameters.</p>
 </div></blockquote>
 </dd>
 <dt>sensor_name (string)</dt><dd><p>Name of the sensor used as prefix for interfaces if there are no individual interface names defined. If used, standard interface names for a 6D FTS will be used: <code class="docutils literal notranslate"><span class="pre">&lt;sensor_name&gt;/force.x,</span> <span class="pre">...,</span> <span class="pre">&lt;sensor_name&gt;/torque.z</span></code></p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>interface_names</dt><dd><p>(optional) Defines custom, per axis interface names.
 This is used if different prefixes, i.e., sensor name, or non-standard interface names are used.
@@ -173,64 +172,64 @@ An example definition is:</p>
 </pre></div>
 </div>
 </dd>
-<dt>interface_names.force.x (string)</dt><dd><p>Name of the state interface with force values on ‘x’ axis.</p>
-<p>Default:  “”</p>
+<dt>interface_names.force.x (string)</dt><dd><p>Name of the state interface with force values on 'x' axis.</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>interface_names.force.y (string)</dt><dd><p>Name of the state interface with force values on ‘y’ axis.</p>
-<p>Default:  “”</p>
+<dt>interface_names.force.y (string)</dt><dd><p>Name of the state interface with force values on 'y' axis.</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>interface_names.force.z (string)</dt><dd><p>Name of the state interface with force values on ‘z’ axis.</p>
-<p>Default:  “”</p>
+<dt>interface_names.force.z (string)</dt><dd><p>Name of the state interface with force values on 'z' axis.</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>interface_names.torque.x (string)</dt><dd><p>Name of the state interface with torque values around ‘x’ axis.</p>
-<p>Default:  “”</p>
+<dt>interface_names.torque.x (string)</dt><dd><p>Name of the state interface with torque values around 'x' axis.</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>interface_names.torque.y (string)</dt><dd><p>Name of the state interface with torque values around ‘y’ axis.</p>
-<p>Default:  “”</p>
+<dt>interface_names.torque.y (string)</dt><dd><p>Name of the state interface with torque values around 'y' axis.</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>interface_names.torque.z (string)</dt><dd><p>Name of the state interface with torque values around ‘z’ axis.</p>
-<p>Default:  “”</p>
+<dt>interface_names.torque.z (string)</dt><dd><p>Name of the state interface with torque values around 'z' axis.</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
-<dt>offset.force.x (double)</dt><dd><p>The offset of force values on ‘x’ axis.</p>
+<dt>offset.force.x (double)</dt><dd><p>The offset of force values on 'x' axis.</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>offset.force.y (double)</dt><dd><p>The offset of force values on ‘y’ axis.</p>
+<dt>offset.force.y (double)</dt><dd><p>The offset of force values on 'y' axis.</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>offset.force.z (double)</dt><dd><p>The offset of force values on ‘z’ axis.</p>
+<dt>offset.force.z (double)</dt><dd><p>The offset of force values on 'z' axis.</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>offset.torque.x (double)</dt><dd><p>The offset of torque values around ‘x’ axis.</p>
+<dt>offset.torque.x (double)</dt><dd><p>The offset of torque values around 'x' axis.</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>offset.torque.y (double)</dt><dd><p>The offset of torque values around ‘y’ axis.</p>
+<dt>offset.torque.y (double)</dt><dd><p>The offset of torque values around 'y' axis.</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>offset.torque.z (double)</dt><dd><p>The offset of torque values around ‘z’ axis.</p>
+<dt>offset.torque.z (double)</dt><dd><p>The offset of torque values around 'z' axis.</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>multiplier.force.x (double)</dt><dd><p>The multiplier of force value on ‘x’ axis.</p>
+<dt>multiplier.force.x (double)</dt><dd><p>The multiplier of force value on 'x' axis.</p>
 <p>Default:  1.0</p>
 </dd>
-<dt>multiplier.force.y (double)</dt><dd><p>The multiplier of force value on ‘y’ axis.</p>
+<dt>multiplier.force.y (double)</dt><dd><p>The multiplier of force value on 'y' axis.</p>
 <p>Default:  1.0</p>
 </dd>
-<dt>multiplier.force.z (double)</dt><dd><p>The multiplier of force value on ‘z’ axis.</p>
+<dt>multiplier.force.z (double)</dt><dd><p>The multiplier of force value on 'z' axis.</p>
 <p>Default:  1.0</p>
 </dd>
-<dt>multiplier.torque.x (double)</dt><dd><p>The multiplier of torque value around ‘x’ axis.</p>
+<dt>multiplier.torque.x (double)</dt><dd><p>The multiplier of torque value around 'x' axis.</p>
 <p>Default:  1.0</p>
 </dd>
-<dt>multiplier.torque.y (double)</dt><dd><p>The multiplier of torque value around ‘y’ axis.</p>
+<dt>multiplier.torque.y (double)</dt><dd><p>The multiplier of torque value around 'y' axis.</p>
 <p>Default:  1.0</p>
 </dd>
-<dt>multiplier.torque.z (double)</dt><dd><p>The multiplier of torque value around ‘z’ axis.</p>
+<dt>multiplier.torque.z (double)</dt><dd><p>The multiplier of torque value around 'z' axis.</p>
 <p>Default:  1.0</p>
 </dd>
 <dt>sensor_filter_chain</dt><dd><p>Map of parameters that defines a filter chain, containing filterN as key. The fields for each filter are: type: The filter plugin to be loaded name: Actual name semantically describing the filter, e.g., low_pass_filter params: And underlying map of parameters needed for a specific filter, refer to the specific filter documentation.</p>
 </dd>
 </dl>
-<p>An example parameter file for this controller can be found in <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/force_torque_sensor_broadcaster/test/force_torque_sensor_broadcaster_params.yaml">the test directory</a>:</p>
+<p>ဤ controller အတွက် နမူနာ parameter file ကို <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/force_torque_sensor_broadcaster/test/force_torque_sensor_broadcaster_params.yaml">test directory</a> တွင် ရှာတွေ့နိုင်သည်-</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test_force_torque_sensor_broadcaster</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">frame_id</span><span class="p">:</span><span class="w">  </span><span class="s">"fts_sensor_frame"</span>
@@ -257,25 +256,25 @@ An example definition is:</p>
 </section>
 <section id="wrench-transformer-node">
 <h1>Wrench Transformer Node<a class="headerlink" href="#wrench-transformer-node" title="Link to this heading"></a></h1>
-<p>The package provides a standalone ROS 2 node <code class="docutils literal notranslate"><span class="pre">wrench_transformer_node</span></code> that transforms wrench messages published by the <code class="docutils literal notranslate"><span class="pre">ForceTorqueSensorBroadcaster</span></code> controller to different target frames using TF2. This is useful when applications need force/torque data in coordinate frames other than the sensor frame.</p>
-<p>The node subscribes to wrench messages from the broadcaster (either raw or filtered) and publishes transformed versions to separate topics for each target frame.</p>
+<p>package သည် standalone ROS 2 node <code class="docutils literal notranslate"><span class="pre">wrench_transformer_node</span></code> ကို ပေးပြီး ၎င်းက <code class="docutils literal notranslate"><span class="pre">ForceTorqueSensorBroadcaster</span></code> controller မှ publish လုပ်သော wrench messages များကို TF2 အသုံးပြု၍ target frames များသို့ ပြောင်းလဲသည်။ application များက sensor frame မဟုတ်သော coordinate frames 内ရှိ force/torque data လိုအပ်ပါက အသုံးဝင်သည်။</p>
+<p>node သည် broadcaster မှ wrench messages (raw သို့မဟုတ် filtered) ကို subscribe လုပ်ပြီး ပြောင်းလဲထားသော များကို target frame တစ်ခုစီအတွက် သီးခြား topics များသို့ publish လုပ်သည်။</p>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
-<p>The wrench transformer can be launched with target frames passed directly as positional arguments:</p>
+<p>target frames များကို positional arguments အဖြစ် တိုက်ရိုက်ပေး၍ wrench transformer ကို launch နိုင်သည်-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>force_torque_sensor_broadcaster<span class="w"> </span>wrench_transformer_node<span class="w"> </span>frame1<span class="w"> </span>frame2
 </pre></div>
 </div>
-<p>Target frames may also be set via the <code class="docutils literal notranslate"><span class="pre">target_frames</span></code> parameter:</p>
+<p>target frames များကို <code class="docutils literal notranslate"><span class="pre">target_frames</span></code> parameter ဖြင့်လည်း သတ်မှတ်နိုင်သည်-</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>force_torque_sensor_broadcaster<span class="w"> </span>wrench_transformer_node<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>target_frames:<span class="o">=</span><span class="s2">"['frame1','frame2']"</span>
 </pre></div>
 </div>
-<p>Positional arguments override the parameter value when both are provided.</p>
+<p>နှစ်မျိုးလုံးပေးထားပါက positional arguments က parameter value ကို override လုပ်သည်။</p>
 </section>
 <section id="wrench-transformer-parameters">
 <h2>Wrench Transformer Parameters<a class="headerlink" href="#wrench-transformer-parameters" title="Link to this heading"></a></h2>
-<p>The wrench transformer uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters. The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/force_torque_sensor_broadcaster/src/wrench_transformer_parameters.yaml">definition file for the wrench transformer</a> contains descriptions for all the parameters.</p>
-<p>Full list of parameters:</p>
+<p>wrench transformer သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။ wrench transformer の <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/force_torque_sensor_broadcaster/src/wrench_transformer_parameters.yaml">parameter definition file</a> တွင် parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။</p>
+<p>Parameters အပြည့်အစုံ-</p>
 <dl>
 <dt>target_frames (string_array)</dt><dd><p>Array of target frame names to transform the input wrench to. For each frame, a separate output topic will be published.</p>
 <p>Default:  {}</p>
@@ -293,17 +292,17 @@ An example definition is:</p>
 </section>
 <section id="topics">
 <h2>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h2>
-<p>The node subscribes to:</p>
+<p>node က အောက်ပါအရာကို subscribe လုပ်သည်-</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">~/wrench</span></code> (raw wrench messages). To subscribe to filtered wrench messages, use topic remapping: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">...</span> <span class="pre">--ros-args</span> <span class="pre">-r</span> <span class="pre">~/wrench:=&lt;namespace&gt;/wrench_filtered</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">~/wrench</span></code> (raw wrench messages)။ filtered wrench messages ကို subscribe လုပ်ရန် topic remapping အသုံးပြုပါ- <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">...</span> <span class="pre">--ros-args</span> <span class="pre">-r</span> <span class="pre">~/wrench:=&lt;namespace&gt;/wrench_filtered</span></code></p></li>
 </ul>
-<p>The node publishes:</p>
+<p>node က publish လုပ်သည်-</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;/&lt;target_frame&gt;/wrench</span></code> for each target frame specified in <code class="docutils literal notranslate"><span class="pre">target_frames</span></code></p>
 <ul>
-<li><p>If the node is in the root namespace (<code class="docutils literal notranslate"><span class="pre">/</span></code>), the namespace defaults to the node name (e.g., <code class="docutils literal notranslate"><span class="pre">/fts_wrench_transformer/&lt;target_frame&gt;/wrench</span></code>)</p></li>
-<li><p>If the input topic is remapped to a filtered topic (contains “filtered” in the name), the output topics automatically append <code class="docutils literal notranslate"><span class="pre">_filtered</span></code> suffix (e.g., <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;/&lt;target_frame&gt;/wrench_filtered</span></code>)</p></li>
-<li><p>This allows users to distinguish between transformed raw wrench data and transformed filtered wrench data</p></li>
+<li><p>node が root namespace (<code class="docutils literal notranslate"><span class="pre">/</span></code>) 内ရှိပါက namespace ကို node name အဖြစ် default သတ်မှတ်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">/fts_wrench_transformer/&lt;target_frame&gt;/wrench</span></code>)</p></li>
+<li><p>input topic ကို filtered topic သို့ remap လုပ်ထားပါက (name 内တွင် &quot;filtered&quot; ပါဝင်) output topics သည် <code class="docutils literal notranslate"><span class="pre">_filtered</span></code> suffix ကို အလိုအလျောက် ပေါင်းထည့်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;/&lt;target_frame&gt;/wrench_filtered</span></code>)</p></li>
+<li><p>ဒါက users ကို ပြောင်းလဲထားသော raw wrench data နှင့် ပြောင်းလဲထားသော filtered wrench data ကို ခွဲခြားနိုင်စေသည်</p></li>
 </ul>
 </li>
 </ul>
@@ -322,7 +321,7 @@ An example definition is:</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ackermann_steering_controller &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ackermann_steering_controller &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/ackermann_steering_controller/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/ackermann_steering_controller/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,18 +53,18 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../diff_drive_controller/doc/userdoc.html">Differential Drive Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../mecanum_drive_controller/doc/userdoc.html">Mecanum Drive Controllers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../omni_wheel_drive_controller/doc/userdoc.html">Omni Wheel Drive Controller</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html">Steering Controllers Library</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#execution-logic-of-the-controller">Execution logic of the controller</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#currently-implemented-kinematics">Currently implemented kinematics</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#kinematics">လက်ရှိအကောင်အထည်ဖော်ထားသော kinematics များ</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="../../bicycle_steering_controller/doc/userdoc.html">Bicycle</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../tricycle_steering_controller/doc/userdoc.html">Tricycle</a></li>
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Ackermann</a><ul>
@@ -73,32 +73,33 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#description-of-controller-s-interfaces">Description of controller’s interfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#description-of-controller-s-interfaces">Description of controller's interfaces</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../../tricycle_controller/doc/userdoc.html">Tricycle Controller</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#broadcasters">Broadcasters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#filters">Filters</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -132,16 +133,16 @@
 
   <section id="ackermann-steering-controller">
 <span id="ackermann-steering-controller-userdoc"></span><h1>ackermann_steering_controller<a class="headerlink" href="#ackermann-steering-controller" title="Link to this heading"></a></h1>
-<p>This controller implements the kinematics with two axes and four wheels, where the wheels on one axis are fixed (traction/drive) wheels, and the wheels on the other axis are steerable.</p>
-<p>The controller expects to have two commanding joints for traction, one for each fixed wheel and two commanding joints for steering, one for each wheel.</p>
-<p>For more details on controller’s execution and interfaces check the <a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#steering-controllers-library-userdoc"><span class="std std-ref">Steering Controller Library</span></a>.</p>
+<p>ဤ controller သည် axis နှစ်ခုနှင့် ဘီးလေးလုံးပါသော kinematics ကို အကောင်အထည်ဖော်သည်။ axis တစ်ခုရှိ ဘီးများသည် fixed (traction/drive) ဘီးများဖြစ်ပြီး အခြား axis ရှိ ဘီးများသည် လှည့်နိုင်သည်။</p>
+<p>controller တွင် traction အတွက် fixed wheel တစ်လုံးစီအတွက် commanding joint နှစ်ခု၊ steering အတွက် wheel တစ်လုံးစီအတွက် commanding joint နှစ်ခု ပါရမည်။</p>
+<p>controller အလုပ်လည်ပတ်မှုနှင့် interfaces အကြောင်း အသေးစိတ်အတွက် <a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#steering-controllers-library-userdoc"><span class="std std-ref">Steering Controller Library</span></a> ကို ကြည့်ပါ။</p>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters.</p>
-<p>For an exemplary parameterization see the <code class="docutils literal notranslate"><span class="pre">test</span></code> folder of the controller’s package.</p>
-<p>Additionally to the parameters of the <a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#parameters"><span class="std std-ref">Steering Controller Library</span></a>, this controller adds the following parameters:</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။</p>
+<p>parameterization နမူနာအတွက် controller ပါကေ့၏ <code class="docutils literal notranslate"><span class="pre">test</span></code> ဖိုင်တွဲကို ကြည့်ပါ။</p>
+<p><a class="reference internal" href="../../steering_controllers_library/doc/userdoc.html#parameters"><span class="std std-ref">Steering Controller Library</span></a> parameters များအပြင် ဤ controller သည် အောက်ပါ parameters များကိုလည်း ထပ်မံပေးသည်-</p>
 <dl>
-<dt>steering_track_width (double)</dt><dd><p>(Optional) Steering wheel track length. If not set, ‘traction_track_width’ will be used.</p>
+<dt>steering_track_width (double)</dt><dd><p>(Optional) Steering wheel track length. If not set, 'traction_track_width' will be used.</p>
 <p>Default:  0.0</p>
 </dd>
 <dt>traction_track_width (double)</dt><dd><p>Traction wheel track length. For details see: <a class="reference external" href="https://en.wikipedia.org/wiki/Wheelbase">https://en.wikipedia.org/wiki/Wheelbase</a></p>
@@ -187,7 +188,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

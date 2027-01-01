@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trajectory Representation &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Trajectory Representation &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/joint_trajectory_controller/doc/trajectory.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/trajectory.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,7 +28,7 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Decelerate on cancel" href="decelerate_on_cancel.html" />
+    <link rel="next" title="Cancel 時 decelerate လုပ်ခြင်း" href="decelerate_on_cancel.html" />
     <link rel="prev" title="joint_trajectory_controller" href="userdoc.html" /> 
 </head>
 
@@ -53,13 +53,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../forward_command_controller/doc/userdoc.html">Forward Command Controller</a></li>
@@ -67,12 +67,12 @@
 <li class="toctree-l3 current"><a class="reference internal" href="userdoc.html">Joint Trajectory Controller</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#hardware-interface-types">Hardware interface types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#other-features">Other features</a></li>
-<li class="toctree-l4"><a class="reference internal" href="userdoc.html#using-joint-trajectory-controller-s">Using Joint Trajectory Controller(s)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="userdoc.html#joint-trajectory-controller-s">Joint Trajectory Controller(s) အသုံးပြုခြင်း</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="userdoc.html#further-information">Further information</a><ul class="current">
 <li class="toctree-l5 current"><a class="current reference internal" href="#">Trajectory Representation</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#interpolation-method-none">Interpolation Method <code class="docutils literal notranslate"><span class="pre">none</span></code></a></li>
 <li class="toctree-l6"><a class="reference internal" href="#interpolation-method-spline">Interpolation Method <code class="docutils literal notranslate"><span class="pre">spline</span></code></a></li>
-<li class="toctree-l6"><a class="reference internal" href="#visualized-examples">Visualized Examples</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#id1">မြင်ယောင်ပြဥပမာများ</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="#trajectory-replacement">Trajectory Replacement</a></li>
@@ -94,20 +94,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -141,66 +142,59 @@
 
   <section id="trajectory-representation">
 <span id="joint-trajectory-controller-trajectory-representation"></span><h1>Trajectory Representation<a class="headerlink" href="#trajectory-representation" title="Link to this heading"></a></h1>
-<p>Trajectories are represented internally with <code class="docutils literal notranslate"><span class="pre">trajectory_msgs/msg/JointTrajectory</span></code> data structure.</p>
-<p>Currently, two interpolation methods are implemented: <code class="docutils literal notranslate"><span class="pre">none</span></code> and <code class="docutils literal notranslate"><span class="pre">spline</span></code>.
-By default, a spline interpolator is provided, but it’s possible to support other representations.</p>
+<p>Trajectories များကို အတွင်းပိုင်းတွင် <code class="docutils literal notranslate"><span class="pre">trajectory_msgs/msg/JointTrajectory</span></code> data structure ဖြင့် ဖော်ပြသည်။</p>
+<p>လက်ရှိ interpolation methods နှစ်မျိုး ဖြစ်သော <code class="docutils literal notranslate"><span class="pre">none</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">spline</span></code> ကို အကောင်အထည်ဖော်ထားသည်။
+default အားဖြင့် spline interpolator ပေးပြီး အခြား representations များလည်း ထောက်ပံ့နိုင်သည်။</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The user has to ensure that the correct inputs are provided for the trajectory, which are needed
-by the controller’s setup of command interfaces and PID configuration. There is no sanity check and
-missing fields in the sampled trajectory might cause segmentation faults.</p>
+<p>controller の command interfaces setup နှင့် PID configuration လိုအပ်သော trajectory အတွက် inputs မှန်များပေးရန် အသုံးပြုသူက သေချာရမည်။ sanity check မရှိသောကြောင့် sampled trajectory 内 fields ပျောက်ပါက segmentation faults ဖြစ်နိုင်သည်။</p>
 </div>
 <section id="interpolation-method-none">
 <h2>Interpolation Method <code class="docutils literal notranslate"><span class="pre">none</span></code><a class="headerlink" href="#interpolation-method-none" title="Link to this heading"></a></h2>
-<p>It returns the initial point until the time for the first trajectory data point is reached. Then, it simply takes the next given datapoint.</p>
+<p>ပထမ trajectory data point の အချိန်မရောက်မချင်း initial point ကို ပြန်ပေးသည်။ ထို့နောက် ပေးထားသော နောက် datapoint ကို ယူသည်။</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>It does not deduce (integrate) trajectory from derivatives, nor does it calculate derivatives.
-I.e., one has to provide position and its derivatives as needed.</p>
+<p>Derivatives မှ trajectory ကို deduce (integrate) မလုပ်သလို derivatives ကိုလည်း မတွက်ပါ။
+သို့ဖြစ်၍ လိုအပ်သလို position နှင့် ၎င်း၏ derivatives များပေးရမည်။</p>
 </div>
 </section>
 <section id="interpolation-method-spline">
 <h2>Interpolation Method <code class="docutils literal notranslate"><span class="pre">spline</span></code><a class="headerlink" href="#interpolation-method-spline" title="Link to this heading"></a></h2>
-<p>The spline interpolator uses the following interpolation strategies depending on the waypoint specification:</p>
+<p>spline interpolator သည် waypoint specification အပေါ်မူတည်၍ အောက်ပါ interpolation strategies အသုံးပြုသည်-</p>
 <ul class="simple">
 <li><p>Linear:</p>
 <ul>
-<li><p>Used, if only position is specified.</p></li>
-<li><p>Returns position and velocity</p></li>
-<li><p>Guarantees continuity at the position level.</p></li>
-<li><p>Discouraged because it yields trajectories with discontinuous velocities at the waypoints.</p></li>
+<li><p>position တစ်ခုသာ သတ်မှတ်ပါက အသုံးပြု</p></li>
+<li><p>position နှင့် velocity ပြန်ပေး</p></li>
+<li><p>position level continuity အာမခံ</p></li>
+<li><p>waypoints 内 discontinuous velocities ဖြစ်စေသောကြောင့် မသုံးစေလို</p></li>
 </ul>
 </li>
 <li><p>Cubic:</p>
 <ul>
-<li><p>Used, if position and velocity are specified.</p></li>
-<li><p>Returns position, velocity, and acceleration.</p></li>
-<li><p>Guarantees continuity at the velocity level.</p></li>
+<li><p>position နှင့် velocity သတ်မှတ်ပါက အသုံးပြု</p></li>
+<li><p>position, velocity, acceleration ပြန်ပေး</p></li>
+<li><p>velocity level continuity အာမခံ</p></li>
 </ul>
 </li>
 <li><p>Quintic:</p>
 <ul>
-<li><p>Used, if position, velocity and acceleration are specified</p></li>
-<li><p>Returns position, velocity, and acceleration.</p></li>
-<li><p>Guarantees continuity at the acceleration level.</p></li>
+<li><p>position, velocity, acceleration သတ်မှတ်ပါက အသုံးပြု</p></li>
+<li><p>position, velocity, acceleration ပြန်ပေး</p></li>
+<li><p>acceleration level continuity အာမခံ</p></li>
 </ul>
 </li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The linear case above is discouraged because positions-only waypoints yield discontinuous
-velocities. Enabling <code class="docutils literal notranslate"><span class="pre">positions_upsampling</span></code> avoids this for positions-only inputs: the controller
-pre-solves the knot velocities of a global cubic spline (<code class="docutils literal notranslate"><span class="pre">fill_cubic_spline_velocities</span></code>) and
-writes them into the trajectory, so the cubic strategy is used instead and the sampled motion is
-continuous in acceleration from the last commanded state onwards. See <a class="reference internal" href="userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">Ingesting
-positions-only action chunks</span></a>.</p>
+<p>အထက်ရှိ linear case ကို မသုံးစေလိုပါ။ positions-only waypoints များကြောင့် discontinuous velocities ဖြစ်သည်။ <code class="docutils literal notranslate"><span class="pre">positions_upsampling</span></code> enable လုပ်ပါက positions-only inputs အတွက် ကွာဟမှုကို ရှောင်နိုင်သည်- controller က global cubic spline の knot velocities ကို ကြိုဖြေရှင်း (<code class="docutils literal notranslate"><span class="pre">fill_cubic_spline_velocities</span></code>) ပြီး trajectory 内ရေးသွင်းသောကြောင့် cubic strategy အသုံးပြုမည်။ sampled motion သည် နောက်ဆုံး command state မှစ၍ acceleration continuity ရှိမည်။ <a class="reference internal" href="userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">Ingesting positions-only action chunks</span></a> ကို ကြည့်ပါ။</p>
 </div>
-<p>Trajectories with velocity fields only, velocity and acceleration only, or acceleration fields only can be processed and are accepted, if <code class="docutils literal notranslate"><span class="pre">allow_integration_in_goal_trajectories</span></code> is true. Position (and velocity) is then integrated from velocity (or acceleration, respectively) by Heun’s method.</p>
-<p>Effort trajectories are allowed for controllers that claim the <code class="docutils literal notranslate"><span class="pre">effort</span></code> command interface and they are treated as feed-forward effort that is added to the position feedback. Effort is handled separately from position, velocity and acceleration. We use linear interpolation for effort when the <code class="docutils literal notranslate"><span class="pre">spline</span></code> interpolation method is selected.</p>
+<p><code class="docutils literal notranslate"><span class="pre">allow_integration_in_goal_trajectories=true</span></code> ဖြစ်ပါက velocity fields သာ၊ velocity+acceleration သာ သို့မဟုတ် acceleration fields သာပါသော trajectories များကို လက်ခံနိုင်သည်။ Position (နှင့် velocity) ကို velocity (သို့မဟုတ် acceleration) မှ Heun's method ဖြင့် integrate လုပ်သည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">effort</span></code> command interface claim လုပ်သော controllers များအတွက် effort trajectories ကို ခွင့်ပြုပြီး position feedback に ထပ်ဖြည့်သော feed-forward effort အဖြစ် သတ်မှတ်သည်။ Effort ကို position, velocity, acceleration များနှင့် သီးခြား စီမံသည်။ <code class="docutils literal notranslate"><span class="pre">spline</span></code> interpolation method ရွေးထားပါက effort အတွက် linear interpolation အသုံးပြုသည်။</p>
 </section>
-<section id="visualized-examples">
-<h2>Visualized Examples<a class="headerlink" href="#visualized-examples" title="Link to this heading"></a></h2>
-<p>To visualize the difference of the different interpolation methods and their inputs, different trajectories defined at a 0.5s grid and are sampled at a rate of 10ms.</p>
+<section id="id1">
+<h2>မြင်ယောင်ပြဥပမာများ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>Interpolation methods များနှင့် ၎င်းတို့၏ inputs အကြားကွာခြားချက်ကို မြင်ယောင်ရန် 0.5s grid ဖြင့်သတ်မှတ် trajectory များကို 10ms rate ဖြင့် sample လုပ်ထားသည်။</p>
 <ul class="simple">
 <li><p>Sampled trajectory with linear spline if position is given only:</p></li>
 </ul>
@@ -210,9 +204,7 @@ positions-only action chunks</span></a>.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The linear strategy reports no acceleration, so only the enabled series is drawn in the bottom
-plot. The last commanded state joins the solve as a waypoint at <code class="docutils literal notranslate"><span class="pre">t=0</span></code>, so the motion leaves the
-initial point without a step in acceleration.</p>
+<p>Linear strategy သည် acceleration မပေးသောကြောင့် enabled series ကိုသာ bottom plot 内ရေးသည်။ နောက်ဆုံး command state ကို <code class="docutils literal notranslate"><span class="pre">t=0</span></code> waypoint အဖြစ် solve 内ပေါင်းထည့်ပြီး motion は acceleration step မပါဘဲ initial point မှ ထွက်သွားသည်။</p>
 </div>
 <img alt="Sampled trajectory with positions-only points, with and without positions_upsampling" src="../../../../_images/spline_position_upsampling.png" />
 <ul class="simple">
@@ -224,7 +216,7 @@ initial point without a step in acceleration.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If the same integration method was used (<code class="docutils literal notranslate"><span class="pre">Trajectory</span></code> class uses Heun’s method), then the <code class="docutils literal notranslate"><span class="pre">spline</span></code> method this gives identical results as above where velocity only was given as input.</p>
+<p>Integration method အတူတူ အသုံးပြုပါက (<code class="docutils literal notranslate"><span class="pre">Trajectory</span></code> class သည် Heun's method) <code class="docutils literal notranslate"><span class="pre">spline</span></code> method は velocity-only input case နှင့် တူညီသော ရလဒ်ပေးသည်။</p>
 </div>
 <img alt="Sampled trajectory if position and velocity is given" src="../../../../_images/spline_position_velocity.png" />
 <ul class="simple">
@@ -236,7 +228,7 @@ initial point without a step in acceleration.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If the same integration method was used (<code class="docutils literal notranslate"><span class="pre">Trajectory</span></code> class uses Heun’s method), then the <code class="docutils literal notranslate"><span class="pre">spline</span></code> method this gives identical results as above where acceleration only was given as input.</p>
+<p>Integration method အတူတူ အသုံးပြုပါက (<code class="docutils literal notranslate"><span class="pre">Trajectory</span></code> class သည် Heun's method) <code class="docutils literal notranslate"><span class="pre">spline</span></code> method は acceleration-only input case နှင့် တူညီသော ရလဒ်ပေးသည်။</p>
 </div>
 <img alt="Sampled trajectory with splines if position, velocity, and acceleration is given" src="../../../../_images/spline_position_velocity_acceleration.png" />
 <ul class="simple">
@@ -248,7 +240,7 @@ initial point without a step in acceleration.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If the first point is starting at <code class="docutils literal notranslate"><span class="pre">t=0</span></code>, there is no interpolation from the initial point to the trajectory.</p>
+<p>ပထမ point ကို <code class="docutils literal notranslate"><span class="pre">t=0</span></code> မှစပါက initial point မှ trajectory သို့ interpolation မရှိပါ။</p>
 </div>
 <img alt="Sampled trajectory with splines if position, velocity, and acceleration is given with nonzero initial point and first point starting at ``t=0``" src="../../../../_images/spline_position_velocity_acceleration_initialpoint_notime.png" />
 <ul class="simple">
@@ -263,51 +255,42 @@ initial point without a step in acceleration.</p>
 </section>
 <section id="trajectory-replacement">
 <span id="joint-trajectory-controller-trajectory-replacement"></span><h1>Trajectory Replacement<a class="headerlink" href="#trajectory-replacement" title="Link to this heading"></a></h1>
-<p><em>Parts of this documentation were originally published in the ROS 1 wiki under the</em> <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0 license</a>. <a class="footnote-reference brackets" href="#f1" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
-<p>Joint trajectory messages allow to specify the time at which a new trajectory should start executing by means of the header timestamp, where zero time (the default) means “start now”.</p>
+<p><em>Parts of this documentation were originally published in the ROS 1 wiki under the</em> <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0 license</a>. <a class="footnote-reference brackets" href="#f1" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
+<p>Joint trajectory messages များတွင် header timestamp ဖြင့် trajectory အသစ် စတင်လုပ်ဆောင်ရမည့်အချိန်ကို သတ်မှတ်နိုင်ပြီး default zero time သည် &quot;ယခုစတင်&quot; ဟု ဆိုလိုသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This behavior is implemented in ROS 2 via the <code class="docutils literal notranslate"><span class="pre">allow_trajectory_replacement</span></code> parameter
-(default <code class="docutils literal notranslate"><span class="pre">true</span></code>).
-When enabled, a newly arriving trajectory is spliced into the active one exactly as described below,
-rather than discarding it. <code class="docutils literal notranslate"><span class="pre">speed_scaling</span></code> continues to govern how fast the trajectory is
-executed, while the header timestamp still selects <em>when</em> the handoff occurs: it is honoured as a
-wall-clock instant whatever the scaling factor. The handoff anchor is sampled from the active
-trajectory at that instant, so the transition is velocity-continuous and free of position jumps.</p>
+<p>ဤ behavior ကို ROS 2 内 <code class="docutils literal notranslate"><span class="pre">allow_trajectory_replacement</span></code> parameter (default <code class="docutils literal notranslate"><span class="pre">true</span></code>) ဖြင့် အကောင်အထည်ဖော်သည်။
+Enable ဖြစ်ပါက trajectory အသစ်သည် discard မခံဘဲ အောက်တွင်ဖော်ပြထားသည့်အတိုင်း active trajectory 内 splice လုပ်မည်။ <code class="docutils literal notranslate"><span class="pre">speed_scaling</span></code> သည် trajectory の speed ကို ဆက်စဉ်းစားပြီး header timestamp က handoff ဖြစ်မည့်အချိန်ကို သတ်မှတ်သည်။ scaling factor မည်သို့ရှိစေကာမူ wall-clock instant အဖြစ် လေးစားသည်။ Handoff anchor ကို active trajectory မှ ထို instant တွင် sample လုပ်သောကြောင့် transition は velocity-continuous ဖြစ်ပြီး position jumps မရှိ။</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>One difference from ROS 1 remains: because ROS 2 uses a single monolithic trajectory, joints
-omitted from a partial goal are re-sampled onto the new trajectory’s time grid. With sparse new
-waypoints, this re-interpolation may deviate slightly from the omitted joint’s original path.</p>
+<p>ROS 1 မှ ကွာခြားမှုတစ်ခု ရှိနေသေးသည်- ROS 2 သည် monolithic trajectory တစ်ခုသာ အသုံးပြုသောကြောင့် partial goal 内မပါသော joints များကို trajectory အသစ်၏ time grid 上 re-sample လုပ်သည်။ sparse new waypoints များရှိပါက re-interpolation は မပါသော joint の မူလလမ်းကြောင်းမှ အနည်းငယ် ကွာနိုင်သည်။</p>
 </div>
-<p>The arrival of a new trajectory command does not necessarily mean that the controller will completely discard the currently running trajectory and substitute it with the new one.
-Rather, the controller will take the useful parts of both and combine them appropriately, yielding a smarter trajectory replacement strategy.</p>
-<p>The steps followed by the controller for trajectory replacement are as follows:</p>
+<p>trajectory command အသစ်ရောက်လာခြင်းသည် လက်ရှိ executeနေသော trajectory ကို အပြည့်အဝဖျက်ပြီး အသစ်ဖြင့် အစားထိုးသည် မဟုတ်ပါ။
+controller သည် နှစ်ခုစလုံး၏ အသုံးဝင်သော အစိတ်အပိုင်းများကိုယူပြီး သင့်တင့်စွာ ပေါင်းစပ်ကာ ပိုမိုထိရောက်သော replacement strategy ဖြစ်စေသည်။</p>
+<p>trajectory replacement အတွက် controller လုပ်ဆောင်သော အဆင့်များမှာ-</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>Get useful parts of the new trajectory: Preserve all waypoints whose time to be reached is in the future, and discard those with times in the past.
-If there are no useful parts (ie. all waypoints are in the past) the new trajectory is rejected and the current one continues execution without changes.</p></li>
+အသုံးဝင်သော အစိတ်အပိုင်းမရှိပါက (waypoints အားလုံးအတိတ်内) trajectory အသစ်ကို ပယ်ချပြီး လက်ရှိ trajectory ကို ပြင်မဲ့ ဆက် execute လုပ်သည်။</p></li>
 <li><p>Get useful parts of the current trajectory: Preserve the current trajectory up to the start time of the new trajectory, discard the later parts.</p></li>
 <li><p>Combine the useful parts of the current and new trajectories.</p></li>
 </ul>
 </div></blockquote>
-<p>The following examples describe this behavior in detail.</p>
-<p>The first example shows a joint which is in hold position mode (flat grey line labeled <em>pos hold</em> in the figure below).
-A new trajectory (shown in red) arrives at the current time (now), which contains three waypoints and a start time in the future (<em>traj start</em>).
-The time at which waypoints should be reached (<code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> member of <code class="docutils literal notranslate"><span class="pre">trajectory_msgs/JointTrajectoryPoint</span></code>) is relative to the trajectory start time.</p>
-<p>The controller splices the current hold trajectory at time <em>traj start</em> and appends the three waypoints.
-Notice that between now and <em>traj start</em> the previous position hold is still maintained, as the new trajectory is not supposed to start yet.
-After the last waypoint is reached, its position is held until new commands arrive.</p>
+<p>အောက်ပါဥပမာများတွင် ဤ behavior ကို အသေးစိတ် ရှင်းပြသည်။</p>
+<p>ပထမဥပမာသည် hold position mode 内ရှိ joint ကို ပြသည် (အောက်ပုံ内 <em>pos hold</em> ဟုညွှန်ထားသော flat grey line)။
+အနာဂတ် (<em>traj start</em>) start time နှင့် waypoints သုံးခုပါသော trajectory အသစ် (အနီ) ကို လက်ရှိအချိန်တွင် ရောက်လာသည်။
+waypoints ရောက်ရမည့်အချိန် (<code class="docutils literal notranslate"><span class="pre">trajectory_msgs/JointTrajectoryPoint</span></code> の <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> member)သည် trajectory start time နှင့်နှိုင်းစဉ်ဖြစ်သည်။</p>
+<p>controller သည် လက်ရှိ hold trajectory ကို <em>traj start</em> အချိန်တွင် splice လုပ်ပြီး waypoints သုံးခုကို ပေါင်းထည့်သည်။
+ယခုနှင့် <em>traj start</em> ကြားတွင် trajectory အသစ် မစတင်သေးသောကြောင့် ယခင် position hold ကို ဆက်ထားသည်။
+နောက်ဆုံး waypoint ရောက်ပြီးနောက် trajectory အသစ် command မရမချင်း position ကို hold လုပ်သည်။</p>
 <img alt="Receiving a new trajectory." src="../../../../_images/new_trajectory.png" />
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>The controller guarantees that the transition between the current and new trajectories will be smooth. Longer times to reach the first waypoint mean slower transitions.</p>
-<p>The next examples discuss the effect of sending the same trajectory to the controller with different start times.
-The scenario is that of a controller executing the trajectory from the previous example (shown in red),
-and receiving a new command (shown in green) with a trajectory start time set to either zero (start now),
-a future time, or a time in the past.</p>
+<p>controller သည် လက်ရှိနှင့် trajectory အသစ်အကြား transition ကို smooth ဖြစ်စေသည်။ ပထမ waypoint သို့ ရောက်ရန်အချိန်ရှည်ပါက transition ပိုနှေးသည်။</p>
+<p>နောက်ဥပမာများတွင် start time မတူညီသော trajectory တစ်ခုတည်းကို controller သို့ ပို့ခြင်း၏အကျိုးသက်ရောက်မှုကို ရှင်းပြသည်။
+အစောပိုင်းဥပမာ trajectory (အနီ) executeနေသော controller သည် start time ကို သုည (ယခုစ), အနာဂတ် သို့မဟုတ် အတိတ်အဖြစ်သတ်ထားသော command အသစ် (အစိမ်း) လက်ခံသည်။</p>
 <img alt="Trajectory start time in the future." src="../../../../_images/trajectory_replacement_future.png" />
 <div class="line-block">
 <div class="line"><br /></div>
@@ -332,7 +315,7 @@ commanded joints are held at their final new value with zero velocity, while omi
 <img alt="Structure of the merged trajectory message showing prefix, bridge, new points, and suffix regions." src="../../../../_images/trajectory_blending.png" />
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="f1" role="note">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
 <p>Adolfo Rodriguez: <a class="reference external" href="http://wiki.ros.org/joint_trajectory_controller/UnderstandingTrajectoryReplacement">Understanding trajectory replacement</a></p>
 </aside>
 </aside>
@@ -344,13 +327,13 @@ commanded joints are held at their final new value with zero velocity, while omi
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="userdoc.html" class="btn btn-neutral float-left" title="joint_trajectory_controller" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="decelerate_on_cancel.html" class="btn btn-neutral float-right" title="Decelerate on cancel" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="decelerate_on_cancel.html" class="btn btn-neutral float-right" title="Cancel 時 decelerate လုပ်ခြင်း" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

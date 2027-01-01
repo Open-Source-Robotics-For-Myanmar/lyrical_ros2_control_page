@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>forward_command_controller &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>forward_command_controller &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/forward_command_controller/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/forward_command_controller/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,13 +54,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Forward Command Controller</a><ul>
@@ -87,20 +87,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -133,26 +134,26 @@
 
   <section id="forward-command-controller">
 <span id="forward-command-controller-userdoc"></span><h1>forward_command_controller<a class="headerlink" href="#forward-command-controller" title="Link to this heading"></a></h1>
-<p>A selection of controllers that forward commands of different types.</p>
+<p>command မျိုးစုံကို forward လုပ်သော controllers များစုစည်းမှု။</p>
 <section id="forward-command-controller-and-multi-interface-forward-command-controller">
 <h2>forward_command_controller and multi_interface_forward_command_controller<a class="headerlink" href="#forward-command-controller-and-multi-interface-forward-command-controller" title="Link to this heading"></a></h2>
-<p>Both controllers forward <code class="docutils literal notranslate"><span class="pre">std_msgs::msg::Float64MultiArray</span></code> to a set of interfaces, which can be parameterized as follows: While <code class="docutils literal notranslate"><span class="pre">forward_command_controller/ForwardCommandController</span></code> only claims a single interface type per joint (<code class="docutils literal notranslate"><span class="pre">joint[i]</span> <span class="pre">+</span> <span class="pre">&quot;/&quot;</span> <span class="pre">+</span> <span class="pre">interface_name</span></code>), the <code class="docutils literal notranslate"><span class="pre">forward_command_controller/MultiInterfaceForwardCommandController</span></code> claims the combination of all interfaces specified in the <code class="docutils literal notranslate"><span class="pre">interface_names</span></code> parameter (<code class="docutils literal notranslate"><span class="pre">joint[i]</span> <span class="pre">+</span> <span class="pre">&quot;/&quot;</span> <span class="pre">+</span> <span class="pre">interface_names[j]</span></code>).</p>
+<p>controller နှစ်မျိုးစလုံးသည် <code class="docutils literal notranslate"><span class="pre">std_msgs::msg::Float64MultiArray</span></code> ကို interfaces စုတစ်စုသို့ forward လုပ်သည်။ parameterize နည်းမှာ အောက်ပါအတိုင်း ဖြစ်သည်- <code class="docutils literal notranslate"><span class="pre">forward_command_controller/ForwardCommandController</span></code> က joint တစ်ခုစီအတွက် interface type တစ်မျိုးသာ claim လုပ်သော်လည်း (<code class="docutils literal notranslate"><span class="pre">joint[i]</span> <span class="pre">+</span> <span class="pre">&quot;/&quot;</span> <span class="pre">+</span> <span class="pre">interface_name</span></code>)၊ <code class="docutils literal notranslate"><span class="pre">forward_command_controller/MultiInterfaceForwardCommandController</span></code> က <code class="docutils literal notranslate"><span class="pre">interface_names</span></code> parameter 内 သတ်မှတ်ထားသော interfaces အားလုံး၏ ပေါင်းစပ်ကို claim လုပ်သည် (<code class="docutils literal notranslate"><span class="pre">joint[i]</span> <span class="pre">+</span> <span class="pre">&quot;/&quot;</span> <span class="pre">+</span> <span class="pre">interface_names[j]</span></code>)။</p>
 <section id="hardware-interface-type">
 <h3>Hardware interface type<a class="headerlink" href="#hardware-interface-type" title="Link to this heading"></a></h3>
-<p>This controller can be used for every type of command interface, not only limited to joints.</p>
+<p>ဤ controller ကို joints အထိသာမက မည်သည့် command interface အမျိုးအစားအတွက်မဆို အသုံးပြုနိုင်သည်။</p>
 </section>
 <section id="ros-2-interface-of-the-controller">
 <h3>ROS 2 interface of the controller<a class="headerlink" href="#ros-2-interface-of-the-controller" title="Link to this heading"></a></h3>
 <section id="topics">
 <h4>Topics<a class="headerlink" href="#topics" title="Link to this heading"></a></h4>
 <dl class="simple">
-<dt>~/commands (input topic) [std_msgs::msg::Float64MultiArray]</dt><dd><p>Target joint commands</p>
+<dt>~/commands (input topic) [std_msgs::msg::Float64MultiArray]</dt><dd><p>ပစ်မှတ် joint commands</p>
 </dd>
 </dl>
 </section>
 <section id="parameters">
 <h4>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h4>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters.</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။</p>
 <blockquote>
 <div><div class="sphinx-tabs docutils container">
 <div aria-label="Tabbed content" role="tablist"><button aria-controls="panel-0-Zm9yd2FyZF9jb21tYW5kX2NvbnRyb2xsZXI=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-Zm9yd2FyZF9jb21tYW5kX2NvbnRyb2xsZXI=" name="Zm9yd2FyZF9jb21tYW5kX2NvbnRyb2xsZXI=" role="tab" tabindex="0">forward_command_controller</button><button aria-controls="panel-0-bXVsdGlfaW50ZXJmYWNlX2ZvcndhcmRfY29tbWFuZF9jb250cm9sbGVy" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-bXVsdGlfaW50ZXJmYWNlX2ZvcndhcmRfY29tbWFuZF9jb250cm9sbGVy" name="bXVsdGlfaW50ZXJmYWNlX2ZvcndhcmRfY29tbWFuZF9jb250cm9sbGVy" role="tab" tabindex="-1">multi_interface_forward_command_controller</button></div><div aria-labelledby="tab-0-Zm9yd2FyZF9jb21tYW5kX2NvbnRyb2xsZXI=" class="sphinx-tabs-panel group-tab" id="panel-0-Zm9yd2FyZF9jb21tYW5kX2NvbnRyb2xsZXI=" name="Zm9yd2FyZF9jb21tYW5kX2NvbnRyb2xsZXI=" role="tabpanel" tabindex="0"><dl>
@@ -214,7 +215,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

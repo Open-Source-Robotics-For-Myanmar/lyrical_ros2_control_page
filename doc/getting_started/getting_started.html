@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
+<html class="writer-html5" lang="my" data-content_root="../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>စတင်အသုံးပြုခြင်း &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>စတင်အသုံးပြုခြင်း &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/getting_started/getting_started.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/getting_started/getting_started.html" />
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="ros2_control" href="../ros2_control/doc/index.html" />
-    <link rel="prev" title="ROSCon 2026 Workshop" href="../resources/roscon2026_workshop.html" /> 
+    <link rel="prev" title="ROSCon 2026 လက်တွေ့သင်တန်း" href="../resources/roscon2026_workshop.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,14 +53,14 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">စတင်အသုံးပြုခြင်း</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#installation">Installation (တပ်ဆင်ခြင်း)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#binary-package">Binary package များ</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#source-build">Source မှ build လုပ်ခြင်း</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">တပ်ဆင်ခြင်း</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">ကြိုတင်တည်ဆောက်ထားသော ပက်ကေ့ချ်များ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#architecture">ဗိသုကာဖွဲ့စည်းပုံ (Architecture)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id5">ဗိသုကာဖွဲ့စည်းပုံ</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#controller-manager">Controller Manager</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resource-manager">Resource Manager</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#controller">Controller များ</a></li>
@@ -69,27 +69,28 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#component">ဟာ့ဒ်ဝဲ component များ</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#urdf">URDF အတွင်း ဟာ့ဒ်ဝဲ ဖော်ပြချက်</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">သင့်ရိုဘော့အတွက် ဖရိမ်းဝက်ကို လည်ပတ်စေခြင်း</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">သင့်ရိုဘော့အတွက် ဖရိမ်းဝက်ကို လည်ပတ်စေခြင်း</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -120,36 +121,36 @@
 
   <section id="getting-started">
 <span id="id1"></span><h1>စတင်အသုံးပြုခြင်း<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
-<section id="installation">
-<h2>Installation (တပ်ဆင်ခြင်း)<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<section id="binary-package">
-<h3>Binary package များ<a class="headerlink" href="#binary-package" title="Link to this heading"></a></h3>
-<p>ros2_control ဖရိမ်းဝက်ကို <a class="reference external" href="https://www.ros.org/reps/rep-2000.html">REP-2000</a> အရ Ubuntu နှင့် RHEL အတွက် ROS 2 lyrical အတွက် ထုတ်ဝေထားပါသည်။
-အသုံးပြုရန် <code class="docutils literal notranslate"><span class="pre">ros-lyrical-ros2-control</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">ros-lyrical-ros2-controllers</span></code> ပက်ကေ့ချ်များကို install လုပ်ရပါမည်၊ ဥပမာ အောက်ပါ command များဖြင့်-</p>
-<p>Ubuntu deb package များအတွက်</p>
+<section id="id2">
+<h2>တပ်ဆင်ခြင်း<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>ကြိုတင်တည်ဆောက်ထားသော ပက်ကေ့ချ်များ<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>ros2_control ဖရိမ်းဝက်ကို <a class="reference external" href="https://www.ros.org/reps/rep-2000.html">REP-2000</a> အရ Ubuntu နှင့် RHEL ပေါ်ရှိ ROS 2 rolling အတွက် ထုတ်ဝေထားပါသည်။
+အသုံးပြုရန် <code class="docutils literal notranslate"><span class="pre">ros-rolling-ros2-control</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">ros-rolling-ros2-controllers</span></code> ပက်ကေ့ချ်များကို တပ်ဆင်ရပါမည်။ ဥပမာ အောက်ပါ command များကို အသုံးပြုနိုင်ပါသည်-</p>
+<p>Ubuntu deb ပက်ကေ့ချ်များအတွက်</p>
 <blockquote>
-<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-lyrical-ros2-control<span class="w"> </span>ros-lyrical-ros2-controllers
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-rolling-ros2-control<span class="w"> </span>ros-rolling-ros2-controllers
 </pre></div>
 </div>
 </div></blockquote>
-<p>RHEL (RPM) package များအတွက်</p>
+<p>RHEL (RPM) ပက်ကေ့ချ်များအတွက်</p>
 <blockquote>
-<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>ros-lyrical-ros2-control<span class="w"> </span>ros-lyrical-ros2-controllers
+<div><div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>ros-rolling-ros2-control<span class="w"> </span>ros-rolling-ros2-controllers
 </pre></div>
 </div>
 </div></blockquote>
 </section>
-<section id="source-build">
-<h3>Source မှ build လုပ်ခြင်း<a class="headerlink" href="#source-build" title="Link to this heading"></a></h3>
-<p>rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ်ခုလုံးနှင့် လိုက်ဖက်ပါသည်။ ဤလိုက်ဖက်မှုအကြောင်း ပိုမိုသိရှိလိုပါက ဤစာမျက်နှာ၏ သက်ဆိုင်ရာ <a class="reference external" href="https://control.ros.org/humble/doc/getting_started/getting_started.html#building-from-source">Humble</a> နှင့် <a class="reference external" href="https://control.ros.org/jazzy/doc/getting_started/getting_started.html#building-from-source">Jazzy</a> version များတွင် ကြည့်ပါ။</p>
-<a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/lyrical-binary-build.yml">
-    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/lyrical-binary-build.yml/badge.svg" alt="lyrical Binary Build"/></a></br>
+<section id="id4">
+<h3>ရင်းမြစ်ကုဒ်မှ တည်ဆောက်ခြင်း<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>rolling branch သည် Humble နှင့် Jazzy ROS distribution နှစ်ခုစလုံးနှင့် လိုက်ဖက်ပါသည်။ ဤလိုက်ဖက်မှုအကြောင်း ပိုမိုသိရှိလိုပါက ဤစာမျက်နှာ၏ သက်ဆိုင်ရာ <a class="reference external" href="https://control.ros.org/humble/doc/getting_started/getting_started.html#building-from-source">Humble</a> နှင့် <a class="reference external" href="https://control.ros.org/jazzy/doc/getting_started/getting_started.html#building-from-source">Jazzy</a> မူကွဲများကို ကြည့်ပါ။</p>
+<a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-binary-build.yml">
+    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-binary-build.yml/badge.svg" alt="rolling Binary Build"/></a></br>
 <a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-jazzy-binary-build.yml">
     <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-jazzy-binary-build.yml/badge.svg" alt="Rolling Compatibility Jazzy"/></a>
 <a href="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml">
-    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml/badge.svg" alt="Rolling Compatibility Humble"/></a><p>ဖရိမ်းဝက်ကို source မှ install လုပ်လိုပါက (ဥပမာ ဖရိမ်းဝက်ကို ပံ့ပိုးရန်) အောက်ပါ command များကို အသုံးပြုပါ-</p>
+    <img src="https://github.com/ros-controls/ros2_control_ci/actions/workflows/rolling-compatibility-humble-binary-build.yml/badge.svg" alt="Rolling Compatibility Humble"/></a><p>ဖရိမ်းဝက်ကို ရင်းမြစ်ကုဒ်မှ တပ်ဆင်လိုပါက (ဥပမာ ဖရိမ်းဝက်ကို ပံ့ပိုးရန်) အောက်ပါ command များကို အသုံးပြုပါ-</p>
 <ul>
-<li><p>Repository အားလုံးကို download လုပ်ပါ-</p>
+<li><p>Repository အားလုံးကို ဒေါင်းလုဒ်ရယူပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/ros2_ws/src
 <span class="nb">cd</span><span class="w"> </span>~/ros2_ws/
 wget<span class="w"> </span>https://raw.githubusercontent.com/ros-controls/ros2_control_ci/master/ros_controls.<span class="nv">$ROS_DISTRO</span>.repos
@@ -157,25 +158,25 @@ vcs<span class="w"> </span>import<span class="w"> </span>src<span class="w"> </s
 </pre></div>
 </div>
 </li>
-<li><p>Dependency များကို install လုပ်ပါ-</p>
+<li><p>လိုအပ်သော မှီခိုပက်ကေ့ချ်များကို တပ်ဆင်ပါ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>rosdep<span class="w"> </span>update<span class="w"> </span>--rosdistro<span class="o">=</span><span class="nv">$ROS_DISTRO</span>
 sudo<span class="w"> </span>apt-get<span class="w"> </span>update
 rosdep<span class="w"> </span>install<span class="w"> </span>--from-paths<span class="w"> </span>src<span class="w"> </span>--ignore-src<span class="w"> </span>-r<span class="w"> </span>-y
 </pre></div>
 </div>
 </li>
-<li><p>အားလုံးကို build လုပ်ပါ၊ ဥပမာ-</p>
+<li><p>အားလုံးကို တည်ဆောက်ပါ၊ ဥပမာ-</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>.<span class="w"> </span>/opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/setup.sh
 colcon<span class="w"> </span>build<span class="w"> </span>--symlink-install
 </pre></div>
 </div>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">install</span></code> folder ထဲမှ <code class="docutils literal notranslate"><span class="pre">setup.bash</span></code> ကို source လုပ်ရန် မမေ့ပါနှင့်!</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">install</span></code> ဖိုင်တွဲထဲမှ <code class="docutils literal notranslate"><span class="pre">setup.bash</span></code> ကို source လုပ်ရန် မမေ့ပါနှင့်!</p></li>
 </ul>
 </section>
 </section>
-<section id="architecture">
-<h2>ဗိသုကာဖွဲ့စည်းပုံ (Architecture)<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
+<section id="id5">
+<h2>ဗိသုကာဖွဲ့စည်းပုံ<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>ros2_control ဖရိမ်းဝက်၏ source code ကို <a class="reference external" href="https://github.com/ros-controls/ros2_control">ros2_control</a> နှင့် <a class="reference external" href="https://github.com/ros-controls/ros2_controllers">ros2_controllers</a> GitHub repository များတွင် တွေ့နိုင်ပါသည်။ အောက်ပါပုံသည် ros2_control ဖရိမ်းဝက်၏ ဗိသုကာဖွဲ့စည်းပုံကို ပြသထားပါသည်။</p>
 <p><img alt="&quot;ros2_control Architecture&quot;" src="../../_images/components_architecture.png" /></p>
 <p>အောက်ပါ UML Class Diagram သည် ros2_control ဖရိမ်းဝက်၏ အတွင်းပိုင်း implementation ကို ဖော်ပြထားပါသည်။</p>
@@ -297,8 +298,8 @@ Actuator implementation တစ်ခုသည် joint တစ်ခုတည်�
 </pre></div>
 </div>
 </section>
-<section id="id2">
-<h3>သင့်ရိုဘော့အတွက် ဖရိမ်းဝက်ကို လည်ပတ်စေခြင်း<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<section id="id6">
+<h3>သင့်ရိုဘော့အတွက် ဖရိမ်းဝက်ကို လည်ပတ်စေခြင်း<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
 <p>ros2_control ဖရိမ်းဝက်ကို လည်ပတ်ရန် အောက်ပါအတိုင်း လုပ်ဆောင်ပါ။
 နမူနာဖိုင်များကို <a class="reference external" href="https://github.com/ros-controls/ros2_control_demos">ros2_control_demos</a> repository တွင် တွေ့နိုင်ပါသည်။</p>
 <ol class="arabic simple">
@@ -309,7 +310,7 @@ Actuator implementation တစ်ခုသည် joint တစ်ခုတည်�
 မူလ <a class="reference external" href="https://github.com/ros-controls/ros2_control/blob/master/controller_manager/src/ros2_control_node.cpp">ros2_control node</a> ကို အသုံးပြုနိုင်သည် (အကြံပြုထားသည်) သို့မဟုတ် controller manager ကို သင့် software stack ထဲသို့ ပေါင်းစပ်နိုင်ပါသည်။
 (<a class="reference external" href="https://github.com/ros-controls/ros2_control_demos/blob/master/example_1/bringup/launch/rrbot.launch.py">Example launch file for RRBot</a>)</p></li>
 </ol>
-<p><em>မှတ်ချက်:</em> ကျွန်ုပ်တို့၏ maintainer တစ်ဦးမှ ပံ့ပိုးထားသော <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_bringup_package.html">scripts</a> များကို အသုံးပြု၍ <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_bringup_package.html">“robot bringup” package ၏ အရိုးစု (skeleton)</a> ကို ဖန်တီးရန် script တစ်ခုကို အစားထိုးအသုံးပြုနိုင်ပါသည်။ ros2_control ဖိုင်အတွက် xacro တိုးချဲ့မှုကို <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_description_package.html">templates for “robot description” package</a> တွင် တွေ့နိုင်ပါသည်။</p>
+<p><em>မှတ်ချက်:</em> ကျွန်ုပ်တို့၏ maintainer တစ်ဦးမှ ပံ့ပိုးထားသော <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_bringup_package.html">scripts</a> များကို အသုံးပြု၍ <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_bringup_package.html">&quot;robot bringup&quot; package ၏ အရိုးစု (skeleton)</a> ကို ဖန်တီးရန် script တစ်ခုကို အစားထိုးအသုံးပြုနိုင်ပါသည်။ ros2_control ဖိုင်အတွက် xacro တိုးချဲ့မှုကို <a class="reference external" href="https://rtw.b-robotized.com/master/use-cases/ros_packages/setup_robot_description_package.html">templates for &quot;robot description&quot; package</a> တွင် တွေ့နိုင်ပါသည်။</p>
 </section>
 </section>
 </section>
@@ -319,14 +320,14 @@ Actuator implementation တစ်ခုသည် joint တစ်ခုတည်�
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../resources/roscon2026_workshop.html" class="btn btn-neutral float-left" title="ROSCon 2026 Workshop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../resources/roscon2026_workshop.html" class="btn btn-neutral float-left" title="ROSCon 2026 လက်တွေ့သင်တန်း" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../ros2_control/doc/index.html" class="btn btn-neutral float-right" title="ros2_control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

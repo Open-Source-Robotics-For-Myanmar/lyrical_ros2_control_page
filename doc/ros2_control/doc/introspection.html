@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Introspection of the ros2_control setup &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>ros2_control setup အတွက် Introspection &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_control/doc/introspection.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_control/doc/introspection.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,19 +53,19 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">ros2_control</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../controller_manager/doc/userdoc.html">Controller manager</a></li>
-<li class="toctree-l2"><a class="reference internal" href="concepts.html">Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">အယူအဆများ</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hardware_interface/doc/hardware_components_userdoc.html">Hardware Components</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="guidelines_and_best_practices.html">Guidelines and Best Practices</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="debugging.html">Debugging the Controller Manager and Plugins</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Introspection of the ros2_control setup</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#disabling-the-publishing">Disabling the publishing</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-to-introspect-internal-variables-of-controllers-and-hardware-components">How to introspect internal variables of controllers and hardware components</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="#how-to-register-a-variable-for-introspection">How to register a variable for introspection</a></li>
-<li class="toctree-l5"><a class="reference internal" href="#types-of-entities-that-can-be-introspected">Types of entities that can be introspected</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="debugging.html">Controller Manager နှင့် Plugins များကို Debugging လုပ်ခြင်း</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ros2_control setup အတွက် Introspection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#publishing">Publishing ကို ပိတ်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#controller-hardware-component-internal-variable-introspect">Controller နှင့် Hardware Component の Internal Variable များကို Introspect လုပ်နည်း</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#variable-introspection-register">Variable ကို Introspection အတွက် Register လုပ်နည်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#introspect-entity">Introspect လုပ်နိုင်သော Entity အမျိုးအစားများ</a></li>
 </ul>
 </li>
 </ul>
@@ -76,20 +76,21 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -107,8 +108,8 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">ros2_control</a></li>
-          <li class="breadcrumb-item"><a href="guidelines_and_best_practices.html">Guidelines and Best Practices</a></li>
-      <li class="breadcrumb-item active">Introspection of the ros2_control setup</li>
+          <li class="breadcrumb-item"><a href="guidelines_and_best_practices.html">လမ်းညွှန်များနှင့် အကောင်းဆုံးအလေ့အကျင့်များ</a></li>
+      <li class="breadcrumb-item active">ros2_control setup အတွက် Introspection</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_control/blob/master/doc/introspection.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -121,54 +122,54 @@
              
 
 
-  <section id="introspection-of-the-ros2-control-setup">
-<h1>Introspection of the ros2_control setup<a class="headerlink" href="#introspection-of-the-ros2-control-setup" title="Link to this heading"></a></h1>
-<p>With the integration of the <code class="docutils literal notranslate"><span class="pre">pal_statistics</span></code> package, the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> node publishes the registered variables within the same process to the <code class="docutils literal notranslate"><span class="pre">~/introspection_data</span></code> topics.
-By default, all <code class="docutils literal notranslate"><span class="pre">State</span></code> and <code class="docutils literal notranslate"><span class="pre">Command</span></code> interfaces in the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> are registered when they are added, and are unregistered when they are removed from the <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code>.
-The state of the all the registered entities are published at the end of every <code class="docutils literal notranslate"><span class="pre">update</span></code> cycle of the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code>. For instance, In a complete synchronous ros2_control setup (with synchronous controllers and hardware components), this data in the <code class="docutils literal notranslate"><span class="pre">Command</span></code> interface is the command used by the hardware components to command the hardware.</p>
-<p>All the registered variables are published over 3 topics: <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code>, <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code>, and <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code>.
-- The <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code> topic publishes the full introspection data along with names and values in a single message. This can be useful to track or view variables and information from command line.
-- The <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> topic publishes the names of the registered variables. This topic contains the names of the variables registered. This is only published every time a variables is registered and unregistered.
-- The <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> topic publishes the values of the registered variables. This topic contains the values of the variables registered.</p>
-<p>The topics <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code> and <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> are published on every update cycle asynchronously, provided that there is at least one subscriber to these topics (see <a class="reference internal" href="#disabling-introspection"><span class="std std-ref">Disabling the publishing</span></a> to turn this off).</p>
-<p>The topic <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code> can be used to integrate with your custom visualization tools or to track the variables from the command line. The topic <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> and <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> are to be used for visualization tools like <a class="reference external" href="https://github.com/PlotJuggler/PlotJuggler">PlotJuggler</a> or <a class="reference external" href="http://wiki.ros.org/rqt_plot">RQT plot</a> to visualize the data.</p>
+  <section id="ros2-control-setup-introspection">
+<h1>ros2_control setup အတွက် Introspection<a class="headerlink" href="#ros2-control-setup-introspection" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pal_statistics</span></code> package ကို ပေါင်းစပ်ထားသောကြောင့် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> node သည် process တစ်ခုအတွင်းရှိ register လုပ်ထားသော variable များကို <code class="docutils literal notranslate"><span class="pre">~/introspection_data</span></code> topic များသို့ publish လုပ်သည်။
+Default အားဖြင့် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> ထဲရှိ <code class="docutils literal notranslate"><span class="pre">State</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">Command</span></code> interface အားလုံးကို ထည့်သည့်အခါ register လုပ်ပြီး <code class="docutils literal notranslate"><span class="pre">ResourceManager</span></code> မှ ဖယ်ရှားသည့်အခါ unregister လုပ်သည်။
+Register လုပ်ထားသော entity အားလုံး၏ state ကို <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> の <code class="docutils literal notranslate"><span class="pre">update</span></code> cycle တိုင်း၏ အဆုံးတွင် publish လုပ်သည်။ ဥပမာအားဖြင့် synchronous controller/hardware component ပါသော စုံလင်သည့် synchronous ros2_control setup တွင် <code class="docutils literal notranslate"><span class="pre">Command</span></code> interface の data သည် hardware component များက hardware ကို command လုပ်ရန် အသုံးပြုသော command ဖြစ်သည်။</p>
+<p>Register လုပ်ထားသော variable အားလုံးကို topic သုံးခုဖြင့် publish လုပ်သည်။ <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code>, <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> ဖြစ်သည်။
+- <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code> topic သည် full introspection data နှင့် name/value များကို message တစ်ခုထဲတွင် publish လုပ်သည်။ Command line မှ variable နှင့် အချက်အလက်များကို စောင့်ကြည့်ရန် အသုံးဝင်သည်။
+- <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> topic သည် register လုပ်ထားသော variable 名များကို publish လုပ်သည်။ Variable ကို register/unregister လုပ်သည့်အချိန်တိုင်းသာ publish လုပ်သည်။
+- <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> topic သည် register လုပ်ထားသော variable တန်ဖိုးများကို publish လုပ်သည်။</p>
+<p>Subscriber အနည်းဆုံးတစ်ခုရှိပါက <code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> topic များကို update cycle တိုင်းတွင် asynchronously publish လုပ်သည် (ပိတ်ရန် <a class="reference internal" href="#disabling-introspection"><span class="std std-ref">Publishing ကို ပိတ်ခြင်း</span></a> ကို ကြည့်ပါ)။</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/introspection_data/full</span></code> topic ကို custom visualization tool ပေါင်းစပ်ရန် သို့မဟုတ် command line မှ variable များကို စောင့်ကြည့်ရန် အသုံးပြုနိုင်သည်။ <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> topic များကို data visualization အတွက် <a class="reference external" href="https://github.com/PlotJuggler/PlotJuggler">PlotJuggler</a> သို့မဟုတ် <a class="reference external" href="http://wiki.ros.org/rqt_plot">RQT plot</a> ကဲ့သို့ tool များတွင် အသုံးပြုသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If you have a high frequency of data, it is recommended to use the <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> and <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> topic. So, that the data transferred and stored is minimized.</p>
+<p>Data frequency မြင့်ပါက <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> topic ကို အသုံးပြုရန် အကြံပြုသည်။ ထို့ကြောင့် လွှဲပြောင်းပြီး သိမ်းဆည်းရမည့် data အရေအတွက်ကို လျှော့နိုင်သည်။</p>
 </div>
-<p id="monitoring-and-tuning">Along with the above introspection data, the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> also publishes the statistics of the execution time and periodicity of the read and write cycles of the hardware components and the update cycle of the controllers. This is done by registering the statistics of these variables and publishing them on the <code class="docutils literal notranslate"><span class="pre">~/statistics</span></code> topic, a summary is also published to the <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic.</p>
-<p>All the registered variables are published over 3 topics: <code class="docutils literal notranslate"><span class="pre">~/statistics/full</span></code>, <code class="docutils literal notranslate"><span class="pre">~/statistics/names</span></code>, and <code class="docutils literal notranslate"><span class="pre">~/statistics/values</span></code>.
-- The <code class="docutils literal notranslate"><span class="pre">~/statistics/full</span></code> topic publishes the full introspection data along with names and values in a single message. This can be useful to track or view variables and information from command line.
-- The <code class="docutils literal notranslate"><span class="pre">~/statistics/names</span></code> topic publishes the names of the registered variables. This topic contains the names of the variables registered. This is only published every time a variables is registered and unregistered.
-- The <code class="docutils literal notranslate"><span class="pre">~/statistics/values</span></code> topic publishes the values of the registered variables. This topic contains the values of the variables registered.</p>
-<p>This topic is mainly used to introspect the behaviour of the realtime loops. This is very crucial for hardware that needs to meet strict deadlines and also to understand which component of the ecosystem is consuming more time in the realtime loop.</p>
-<section id="disabling-the-publishing">
-<span id="disabling-introspection"></span><h2>Disabling the publishing<a class="headerlink" href="#disabling-the-publishing" title="Link to this heading"></a></h2>
-<p>Copying the registered values in every cycle takes time in the realtime loop, and each publisher thread uses some CPU even without subscribers. On small targets, turn off what you don’t need with the <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> parameters <code class="docutils literal notranslate"><span class="pre">publish_introspection_data</span></code> and <code class="docutils literal notranslate"><span class="pre">publish_statistics</span></code>. Both are <code class="docutils literal notranslate"><span class="pre">true</span></code> by default and can only be set at startup.</p>
+<p id="monitoring-and-tuning">အထက်ဖော်ပြပါ introspection data အပြင် <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> သည် hardware component များ၏ read/write cycle execution time နှင့် periodicity တို့နှင့် controller များ၏ update cycle statistic များကိုလည်း publish လုပ်သည်။ ၎င်း variable statistic များကို register လုပ်ပြီး <code class="docutils literal notranslate"><span class="pre">~/statistics</span></code> topic တွင် publish လုပ်ပြီး အကျဉ်းချုပ်ကို <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic တွင်လည်း publish လုပ်သည်။</p>
+<p>Register လုပ်ထားသော variable အားလုံးကို topic သုံးခုဖြင့် publish လုပ်သည်။ <code class="docutils literal notranslate"><span class="pre">~/statistics/full</span></code>, <code class="docutils literal notranslate"><span class="pre">~/statistics/names</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">~/statistics/values</span></code> ဖြစ်သည်။
+- <code class="docutils literal notranslate"><span class="pre">~/statistics/full</span></code> topic သည် full introspection data နှင့် name/value များကို message တစ်ခုထဲတွင် publish လုပ်သည်။ Command line မှ variable နှင့် အချက်အလက်များကို စောင့်ကြည့်ရန် အသုံးဝင်သည်။
+- <code class="docutils literal notranslate"><span class="pre">~/statistics/names</span></code> topic သည် register လုပ်ထားသော variable 名များကို publish လုပ်သည်။ Variable ကို register/unregister လုပ်သည့်အချိန်တိုင်းသာ publish လုပ်သည်။
+- <code class="docutils literal notranslate"><span class="pre">~/statistics/values</span></code> topic သည် register လုပ်ထားသော variable တန်ဖိုးများကို publish လုပ်သည်။</p>
+<p>ဤ topic ကို realtime loop の behavior ကို introspect လုပ်ရန် အဓိက အသုံးပြုသည်။ Deadline တင်းကျပ်စွာ မဖြည့်မရှောင်ပြုရသော hardware အတွက် အလွန်အရေးကြီးပြီး ecosystem အတွင်း မည်သည့် component က realtime loop တွင် အချိန်ပိုယူနေသည်ကို သိရှိရန်လည်း အသုံးဝင်သည်။</p>
+<section id="publishing">
+<span id="disabling-introspection"></span><h2>Publishing ကို ပိတ်ခြင်း<a class="headerlink" href="#publishing" title="Link to this heading"></a></h2>
+<p>Cycle တိုင်းတွင် register လုပ်ထားသော တန်ဖိုးများကို ကူးယူခြင်းသည် realtime loop တွင် အချိန်ယူပြီး publisher thread တစ်ခုစီသည် subscriber မရှိသော်လည်း CPU အနည်းငယ် အသုံးပြုသည်။ Resource ကန့်သတ်ထားသော target များတွင် မလိုသောအရာကို <code class="docutils literal notranslate"><span class="pre">controller_manager</span></code> parameter <code class="docutils literal notranslate"><span class="pre">publish_introspection_data</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">publish_statistics</span></code> ဖြင့် ပိတ်နိုင်သည်။ ၎င်းနှစ်ခုစလုံး၏ default တန်ဖိုးသည် <code class="docutils literal notranslate"><span class="pre">true</span></code> ဖြစ်ပြီး startup တွင်သာ သတ်မှတ်နိုင်သည်။</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">controller_manager</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">publish_introspection_data</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># ~/introspection_data topics</span>
 <span class="w">    </span><span class="nt">publish_statistics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">          </span><span class="c1"># ~/statistics topics</span>
 </pre></div>
 </div>
-<p>The topics are still advertised, but nothing is published on them. The <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic is not affected.</p>
+<p>Topic များသည် ထုတ်ပြန်ထားဆဲဖြစ်သော်လည်း မည်သည့် data ကိုမျှ publish မလုပ်ပါ။ <code class="docutils literal notranslate"><span class="pre">/diagnostics</span></code> topic ကို မထိခိုက်စေပါ။</p>
 </section>
-<section id="how-to-introspect-internal-variables-of-controllers-and-hardware-components">
-<h2>How to introspect internal variables of controllers and hardware components<a class="headerlink" href="#how-to-introspect-internal-variables-of-controllers-and-hardware-components" title="Link to this heading"></a></h2>
-<p>Any member variable of a controller or hardware component can be registered for the introspection. It is very important that the lifetime of this variable exists as long as the controller or hardware component is available.</p>
+<section id="controller-hardware-component-internal-variable-introspect">
+<h2>Controller နှင့် Hardware Component の Internal Variable များကို Introspect လုပ်နည်း<a class="headerlink" href="#controller-hardware-component-internal-variable-introspect" title="Link to this heading"></a></h2>
+<p>Controller သို့မဟုတ် hardware component の member variable မည်သည့်တစ်ခုကိုမဆို introspection အတွက် register လုပ်နိုင်သည်။ Controller သို့မဟုတ် hardware component အသုံးပြုနိုင်သရွေ့ variable の lifetime လည်း ရှိနေရမည်မှာ အလွန်အရေးကြီးသည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If a variable’s lifetime is not properly managed, it may be attempted to read, which in the worst case scenario will cause a segmentation fault.</p>
+<p>Variable の lifetime ကို မမှန်ကန်စွာ စီမံပါက ဖတ်ရန် ကြိုးစားချိန်တွင် အဆိုးဆုံးအခြေအနေနှင့် segmentation fault ဖြစ်နိုင်သည်။</p>
 </div>
-<section id="how-to-register-a-variable-for-introspection">
-<h3>How to register a variable for introspection<a class="headerlink" href="#how-to-register-a-variable-for-introspection" title="Link to this heading"></a></h3>
+<section id="variable-introspection-register">
+<h3>Variable ကို Introspection အတွက် Register လုပ်နည်း<a class="headerlink" href="#variable-introspection-register" title="Link to this heading"></a></h3>
 <ol class="arabic">
-<li><p>Include the necessary headers in the controller or hardware component header file.</p>
+<li><p>Controller သို့မဟုတ် hardware component header file တွင် လိုအပ်သော header များကို include လုပ်ပါ။</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hardware_interface/introspection.hpp&gt;</span>
 </pre></div>
 </div>
 </li>
-<li><p>Register the variable in the configure method of the controller or hardware component.</p>
+<li><p>Controller သို့မဟုတ် hardware component の configure method တွင် variable ကို register လုပ်ပါ။</p>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">MyController::on_configure</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">  </span><span class="p">...</span>
@@ -181,7 +182,7 @@ The state of the all the registered entities are published at the end of every <
 </pre></div>
 </div>
 </li>
-<li><p>By default, the introspection of all the registered variables of the controllers and the hardware components is only activated, when they are active and it is deactivated when the controller or hardware component is deactivated.</p>
+<li><p>Default အားဖြင့် controller/hardware component の register လုပ်ထားသော variable အားလုံး၏ introspection ကို active ဖြစ်သည့်အခါသာ ဖွင့်ပြီး controller/hardware component ကို deactivate လုပ်သည့်အခါ ပိတ်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If you want to keep the introspection active even when the controller or hardware component is not active, you can do that by calling <code class="docutils literal notranslate"><span class="pre">this-&gt;enable_introspection(true)</span></code> in the <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> and <code class="docutils literal notranslate"><span class="pre">on_deactivate</span></code> method of the controller or hardware component after registering the variables.</p>
@@ -189,16 +190,16 @@ The state of the all the registered entities are published at the end of every <
 </li>
 </ol>
 </section>
-<section id="types-of-entities-that-can-be-introspected">
-<h3>Types of entities that can be introspected<a class="headerlink" href="#types-of-entities-that-can-be-introspected" title="Link to this heading"></a></h3>
+<section id="introspect-entity">
+<h3>Introspect လုပ်နိုင်သော Entity အမျိုးအစားများ<a class="headerlink" href="#introspect-entity" title="Link to this heading"></a></h3>
 <ul>
-<li><p>Any variable that can be cast to a double is suitable for registration.</p></li>
-<li><p>A function that returns a value that can be cast to a double is also suitable for registration.</p></li>
-<li><p>Variables of complex structures can be registered by having defined introspection for their every internal variable.</p></li>
-<li><p>Introspection of custom types can be done by defining a <a class="reference external" href="https://github.com/pal-robotics/pal_statistics/blob/humble-devel/pal_statistics/include/pal_statistics/registration_utils.hpp">custom introspection function</a>.</p>
+<li><p>double သို့ cast လုပ်နိုင်သော variable မည်သည့်တစ်ခုမဆို register လုပ်ရန် သင့်တော်သည်။</p></li>
+<li><p>double သို့ cast လုပ်နိုင်သော တန်ဖိုးကို ပြန်လည်ပေးသော function လည်း register လုပ်ရန် သင့်တော်သည်။</p></li>
+<li><p>စာရင်းအင်းပုံစံရှိ variable များကို ၎င်းတို့၏ internal variable တိုင်းအတွက် introspection သတ်မှတ်ထားခြင်းဖြင့် register လုပ်နိုင်သည်။</p></li>
+<li><p>Custom type の introspection ကို <a class="reference external" href="https://github.com/pal-robotics/pal_statistics/blob/humble-devel/pal_statistics/include/pal_statistics/registration_utils.hpp">custom introspection function</a> သတ်မှတ်ခြင်းဖြင့် လုပ်နိုင်သည်။</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Registering the variables for introspection is not real-time safe. It is recommended to register the variables in the <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> method only.</p>
+<p>Variable များကို introspection အတွက် register လုပ်ခြင်းသည် real-time safe မဟုတ်ပါ။ Variable များကို <code class="docutils literal notranslate"><span class="pre">on_configure</span></code> method တွင်သာ register လုပ်ရန် အကြံပြုသည်။</p>
 </div>
 </li>
 </ul>
@@ -207,16 +208,16 @@ The state of the all the registered entities are published at the end of every <
 </section>
 <section id="data-visualization">
 <h1>Data Visualization<a class="headerlink" href="#data-visualization" title="Link to this heading"></a></h1>
-<p>Data can be visualized with any tools that display ROS topics, but we recommend <a class="reference external" href="https://github.com/PlotJuggler/PlotJuggler">PlotJuggler</a> for viewing high resolution live data, or data in bags.</p>
+<p>ROS topic များကို ပြသနိုင်သော tool မည်သည့်တစ်ခုမဆိုဖြင့် data ကို visualization လုပ်နိုင်သည်။ ထို့ကြားတွင် high-resolution live data သို့မဟုတ် bag data ကိုကြည့်ရန် <a class="reference external" href="https://github.com/PlotJuggler/PlotJuggler">PlotJuggler</a> ကို အကြံပြုသည်။</p>
 <ol class="arabic">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">PlotJuggler</span></code> by running <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">plotjuggler</span> <span class="pre">plotjuggler</span></code> from the command line.</p>
+<li><p>Command line မှ <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">plotjuggler</span> <span class="pre">plotjuggler</span></code> လုပ်၍ <code class="docutils literal notranslate"><span class="pre">PlotJuggler</span></code> ကို ဖွင့်ပါ။</p>
 <img alt="PlotJuggler" src="../../../_images/plotjuggler.png" />
 </li>
-<li><p>Visualize the data by importing from the ros2bag file or subscribing to the ROS2 topics live with the <code class="docutils literal notranslate"><span class="pre">ROS2</span> <span class="pre">Topic</span> <span class="pre">Subscriber</span></code> option under <code class="docutils literal notranslate"><span class="pre">Streaming</span></code> header.</p></li>
-<li><p>Choose the topics <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> and <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> from the popup window.</p>
+<li><p>ros2bag file မှ import လုပ်ခြင်း သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">Streaming</span></code> header အောက်ရှိ <code class="docutils literal notranslate"><span class="pre">ROS2</span> <span class="pre">Topic</span> <span class="pre">Subscriber</span></code> option ဖြင့် ROS2 topic ကို live subscribe လုပ်ခြင်းဖြင့် data ကို visualize လုပ်ပါ။</p></li>
+<li><p>Popup window မှ topic <code class="docutils literal notranslate"><span class="pre">~/introspection_data/names</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">~/introspection_data/values</span></code> ကို ရွေးပါ။</p>
 <img alt="PlotJuggler Select Topics" src="../../../_images/plotjuggler_select_topics.png" />
 </li>
-<li><p>Then, select the variables that are of your interest and drag them to the plot.</p>
+<li><p>ထို့နောက် စိတ်ဝင်စားသော variable များကို ရွေးပြီး plot ထဲသို့ drag လုပ်ပါ။</p>
 <img alt="PlotJuggler Visualizing Data" src="../../../_images/plotjuggler_visualizing_data.png" />
 </li>
 </ol>
@@ -234,7 +235,7 @@ The state of the all the registered entities are published at the end of every <
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

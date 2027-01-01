@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>cartesian_trajectory_controller &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>cartesian_trajectory_controller &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/cartesian_trajectory_controller/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/cartesian_trajectory_controller/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,23 +53,23 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Cartesian Trajectory Controller</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#how-the-controller-builds-a-trajectory">How the controller builds a trajectory</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#controller-trajectory">controller က trajectory ကို တည်ဆောက်ပုံ</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#timing">Timing</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#choosing-resample-dt">Choosing <code class="docutils literal notranslate"><span class="pre">resample_dt</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="#known-limitations">Known limitations</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#using-the-cartesian-trajectory-controller">Using the Cartesian Trajectory Controller</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#description-of-controller-s-interfaces">Description of controller’s interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#cartesian-trajectory-controller-limitations">သိထားရမည့် ကန့်သတ်ချက်များ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">Cartesian Trajectory Controller အသုံးပြုနည်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#controller-interfaces">Controller の interfaces ဖော်ပြချက်</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="#references">References</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#states">States</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#commands">Commands</a></li>
@@ -93,20 +93,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -139,64 +140,44 @@
 
   <section id="cartesian-trajectory-controller">
 <span id="cartesian-trajectory-controller-userdoc"></span><h1>cartesian_trajectory_controller<a class="headerlink" href="#cartesian-trajectory-controller" title="Link to this heading"></a></h1>
-<p>Controller for executing Cartesian motion on a serial manipulator.
-It accepts end-effector poses, interpolates between them in Cartesian space, and converts the result
-into an ordinary joint trajectory using inverse kinematics.
-The joint trajectory is then executed by the <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">joint_trajectory_controller</span></a>, which this controller derives from.</p>
-<p>The difference to the joint trajectory controller is where the interpolation happens.
-The joint trajectory controller interpolates between waypoints in <em>joint</em> space, so the tool center
-point does not travel along a straight line between two poses, it bows off the line by an amount that
-depends on the arm’s configuration.
-This controller interpolates in <em>Cartesian</em> space and solves the inverse kinematics for each
-interpolated pose, so the tool center point stays on the commanded path.
-That makes it suitable for the linear motions used in industrial applications, and for executing
-end-effector pose targets produced by a planner or a policy.</p>
-<p>The controller requires an external kinematics plugin.
-The <a class="reference external" href="https://github.com/ros-controls/kinematics_interface">kinematics_interface</a> repository
-provides the interface and a KDL based implementation, which is used by default.
-The plugin does not know the joint names, so it has to take and return joint vectors in chain
-order, from <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> to <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code>.
-The controller converts between that order and the order of <code class="docutils literal notranslate"><span class="pre">joints</span></code>.</p>
-<section id="how-the-controller-builds-a-trajectory">
-<h2>How the controller builds a trajectory<a class="headerlink" href="#how-the-controller-builds-a-trajectory" title="Link to this heading"></a></h2>
-<p>Each incoming message is converted into a joint trajectory in four steps:</p>
+<p>Serial manipulator 上 Cartesian motion ကို လုပ်ဆောင်ရန် controller။
+၎င်းသည် end-effector poses များကို လက်ခံပြီး Cartesian space 内တွင် အကြား interpolation ပြုလုပ်ကာ inverse kinematics အသုံးပြု၍ ရလဒ်ကို ပုံမှန် joint trajectory အဖြစ် ပြောင်းလဲသည်။
+ထို့နောက် joint trajectory ကို ဤ controller က ဆင်းသက်လာသော <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">joint_trajectory_controller</span></a> က execute လုပ်သည်။</p>
+<p>joint trajectory controller နှင့် ကွာခြားချက်မှာ interpolation ဖြစ်ပေါ်ရာနေရာဖြစ်သည်။
+joint trajectory controller သည် waypoints များအကြားကို <em>joint</em> space 内တွင် interpolate လုပ်သောကြောင့် tool center point သည် pose နှစ်ခုအကြား မျဉ်းဖြောင့်အတိုင်း မသွားဘဲ arm configuration အပေါ်မူတည်၍ မျဉ်းလမ်းမှ ကွေးထွက်နိုင်သည်။
+ဤ controller သည် <em>Cartesian</em> space 内တွင် interpolate လုပ်ပြီး interpolated pose တစ်ခုစီအတွက် inverse kinematics ကို ဖြေရှင်းသောကြောင့် tool center point သည် command လုပ်ထားသော လမ်းကြောင်းပေါ်တွင် ရှိနေသည်။
+၎င်းသည် industrial applications 内 linear motions နှင့် planner သို့မဟုတ် policy မှ ထုတ်လုပ်သော end-effector pose targets များကို လုပ်ဆောင်ရာတွင် သင့်တော်စေသည်။</p>
+<p>controller သည် external kinematics plugin လိုအပ်သည်။
+<a class="reference external" href="https://github.com/ros-controls/kinematics_interface">kinematics_interface</a> repository တွင် interface နှင့် default အသုံးပြုသော KDL based implementation ပါဝင်သည်။
+plugin သည် joint names မသိသောကြောင့် <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> မှ <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code> အထိ chain အစဉ်အတိုင်း joint vectors ကို လက်ခံ/ပြန်ပို့ရမည်။
+controller သည် ထိုအစဉ်နှင့် <code class="docutils literal notranslate"><span class="pre">joints</span></code> အစဉ်အကြား ပြောင်းလဲပေးသည်။</p>
+<section id="controller-trajectory">
+<h2>controller က trajectory ကို တည်ဆောက်ပုံ<a class="headerlink" href="#controller-trajectory" title="Link to this heading"></a></h2>
+<p>အဝင် message တစ်ခုစီကို အဆင့်လေးဆင့်ဖြင့် joint trajectory အဖြစ် ပြောင်းလဲသည်-</p>
 <ol class="arabic simple">
-<li><p>The current end-effector pose is prepended to the poses in the message, so the motion starts from
-where the robot currently is.</p></li>
-<li><p>The translation is interpolated with a cubic spline through the resulting waypoints, and the
-orientation with spherical linear interpolation (SLERP) between consecutive quaternions.
-Every segment rotates along the shorter arc, whatever the signs of the quaternions.</p></li>
-<li><p>The path is sampled every <code class="docutils literal notranslate"><span class="pre">resample_dt</span></code> seconds, and differential inverse kinematics is run at
-each sample to obtain the corresponding joint positions.</p></li>
-<li><p>The resulting joint trajectory is handed to the joint trajectory controller, which executes it in
-the real-time loop.</p></li>
+<li><p>လက်ရှိ end-effector pose ကို message 内ရှိ poses များ၏ ရှေ့တွင် ထည့်သွင်းသောကြောင့် motion ကို robot လက်ရှိရောက်နေရာမှ စတင်သည်။</p></li>
+<li><p>ရလဒ် waypoints များကြား translation ကို cubic spline ဖြင့် interpolate လုပ်ပြီး orientation ကို consecutive quaternions များကြား spherical linear interpolation (SLERP) ဖြင့် လုပ်သည်။ quaternions 的 signs မည်သို့ဖြစ်စေ segment တိုင်းကို arc အတိုတည်းဖြင့် လှည့်သည်။</p></li>
+<li><p>လမ်းကြောင်းကို <code class="docutils literal notranslate"><span class="pre">resample_dt</span></code> စက္ကန့်တိုင်း sample လုပ်ပြီး sample တိုင်းတွင် differential inverse kinematics ကို run၍ ဆက်စပ် joint positions ရယူသည်။</p></li>
+<li><p>ရလဒ် joint trajectory ကို joint trajectory controller သို့ လွှဲပေးပြီး ၎င်းက real-time loop 内 execute လုပ်သည်။</p></li>
 </ol>
-<p>The conversion runs once per message in the subscription callback, not in the control loop, so the
-real-time path is unchanged from the joint trajectory controller.</p>
+<p>ပြောင်းလဲမှုကို control loop 内မဟုတ်ဘဲ subscription callback 内 message တစ်ခုလျှင် တစ်ကြိမ် run သောကြောင့် real-time လမ်းကြောင်းသည် joint trajectory controller နှင့် မပြောင်းလဲပေ။</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Joint limits are not checked, see <a class="reference internal" href="#cartesian-trajectory-controller-limitations"><span class="std std-ref">Known limitations</span></a>.</p>
+<p>Joint limits မစစ်ဆေးပါ၊ <a class="reference internal" href="#cartesian-trajectory-controller-limitations"><span class="std std-ref">သိထားရမည့် ကန့်သတ်ချက်များ</span></a> ကို ကြည့်ပါ။</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Higher <code class="docutils literal notranslate"><span class="pre">kinematics.alpha</span></code> lags the path more; lower is less stable near singularities.</p>
+<p><code class="docutils literal notranslate"><span class="pre">kinematics.alpha</span></code> ပိုမြင့်ပါက လမ်းကြောင်းနောက်ကျသည်။ ပိုနိမ့်ပါက singularities အနီးတွင် မတည်ငြိမ်မှုရှိသည်။</p>
 </div>
 <section id="timing">
 <h3>Timing<a class="headerlink" href="#timing" title="Link to this heading"></a></h3>
-<p>If the incoming poses carry <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code>, that timing is used as given, and
-<code class="docutils literal notranslate"><span class="pre">max_cartesian_speed</span></code> and <code class="docutils literal notranslate"><span class="pre">max_angular_speed</span></code> are not applied.
-This is the usual case when the poses come from a planner or from a policy that knows its own output
-rate.
-The times have to be strictly increasing, otherwise the message is ignored.
-A first pose at <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">=</span> <span class="pre">0</span></code>, as planners send the start state, is taken to be the current
-pose and skipped.</p>
-<p>If the message carries no timing, the controller synthesizes it from <code class="docutils literal notranslate"><span class="pre">max_cartesian_speed</span></code> and
-<code class="docutils literal notranslate"><span class="pre">max_angular_speed</span></code>.
-Each segment is given the time it needs to stay within both limits when moving from rest to rest,
-with a floor of <code class="docutils literal notranslate"><span class="pre">resample_dt</span></code> so that coincident poses still advance in time.
-This is exact for a single target reached from rest; when the arm is already moving, or the message
-holds several poses, the limits can be exceeded, see
-<a class="reference internal" href="#cartesian-trajectory-controller-limitations"><span class="std std-ref">Known limitations</span></a>.</p>
+<p>အဝင် poses များတွင် <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> ပါပါက ပေးထားသော timing ကို အသုံးပြုပြီး <code class="docutils literal notranslate"><span class="pre">max_cartesian_speed</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">max_angular_speed</span></code> ကို မအသုံးပြုပါ။
+poses များသည် planner သို့မဟုတ် မိမိ output rate ကို သိသော policy မှ လာသည့် ပုံမှန်ကိစ္စဖြစ်သည်။
+times များသည် တိုးခိုင်ရမည်၊ မဟုတ်ပါက message ကို လျစ်လျူရှုမည်။
+planner များက start state ပို့သည့်အတိုင်း ပထမ pose の <code class="docutils literal notranslate"><span class="pre">time_from_start</span> <span class="pre">=</span> <span class="pre">0</span></code> ကို လက်ရှိ pose အဖြစ်ယူပြီး ကျော်မည်။</p>
+<p>message 内တွင် timing မပါပါက controller သည် <code class="docutils literal notranslate"><span class="pre">max_cartesian_speed</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">max_angular_speed</span></code> မှ စတင်ဖန်တီးသည်။
+segment တစ်ခုစီတွင် rest မှ rest သို့ သွားစဉ် limit နှစ်ခုလုံးအတွင်း ရှိရန်လိုအပ်သော အချိန်ကို ပေးပြီး တူညီသော poses များကို အချိန်ပြောင်းနိုင်ရန် အနည်းဆုံး <code class="docutils literal notranslate"><span class="pre">resample_dt</span></code> ဖြစ်သည်။
+rest မှ target တစ်ခုတည်းသို့ ရောက်ရာတွင် ပြည့်စုံသော်လည်း arm သည် ရှေ့ဆက်ရွေ့နေပါက သို့မဟုတ် message 内တွင် poses များပါပါက limits ကျော်နိုင်သည်၊ <a class="reference internal" href="#cartesian-trajectory-controller-limitations"><span class="std std-ref">သိထားရမည့် ကန့်သတ်ချက်များ</span></a> ကို ကြည့်ပါ။</p>
 </section>
 <section id="choosing-resample-dt">
 <h3>Choosing <code class="docutils literal notranslate"><span class="pre">resample_dt</span></code><a class="headerlink" href="#choosing-resample-dt" title="Link to this heading"></a></h3>
@@ -207,34 +188,25 @@ As a starting point, keep it below the spacing of the incoming poses, otherwise 
 samples the path more coarsely than it was given and some of the commanded poses are passed over.</p>
 </section>
 </section>
-<section id="known-limitations">
-<span id="cartesian-trajectory-controller-limitations"></span><h2>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading"></a></h2>
+<section id="cartesian-trajectory-controller-limitations">
+<span id="id1"></span><h2>သိထားရမည့် ကန့်သတ်ချက်များ<a class="headerlink" href="#cartesian-trajectory-controller-limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Only the <code class="docutils literal notranslate"><span class="pre">~/cartesian_reference</span></code> topic is handled; a Cartesian action interface is future work.</p></li>
-<li><p>Joint limits are not checked, so a joint clamped by the controller manager makes the end effector
-leave the path without an error.</p></li>
-<li><p>There is no redundancy resolution, singularity detection or inverse kinematics convergence check,
-so an unreachable pose is not rejected.</p></li>
-<li><p>A future <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> is rejected, since deferred start is not supported yet, see
+<li><p><code class="docutils literal notranslate"><span class="pre">~/cartesian_reference</span></code> topic တစ်ခုသာ လုပ်ဆောင်သည်။ Cartesian action interface မှာ အနာဂတ်အလုပ်ဖြစ်သည်။</p></li>
+<li><p>Joint limits မစစ်ဆေးသောကြောင့် controller manager က joint ကို ကန့်သတ်ထားလျှင် end effector သည် error မပေးဘဲ လမ်းကြောင်းမှ ထွက်သွားမည်။</p></li>
+<li><p>redundancy resolution၊ singularity detection သို့မဟုတ် inverse kinematics convergence check မရှိသောကြောင့် မရောက်နိုင်သော pose ကို မပယ်ချပါ။</p></li>
+<li><p>deferred start မထောက်ပံ့သေးသောကြောင့် အနာဂတ် <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> ကို ပယ်ချသည်၊ ကြည့်ပါ-
 <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/issues/2760">#2760</a>.</p></li>
-<li><p>If building the trajectory takes longer than the rest of the current control cycle, the handoff
-from the previous trajectory lags by the missed cycles, so the arm briefly stalls or steps back.</p></li>
-<li><p>The cubic spline can overshoot between waypoints whose segment durations differ a lot, in
-translation and rotation alike, and a message without timing can then exceed
-<code class="docutils literal notranslate"><span class="pre">max_cartesian_speed</span></code> and <code class="docutils literal notranslate"><span class="pre">max_angular_speed</span></code>.</p></li>
+<li><p>trajectory တည်ဆောက်မှုသည် လက်ရှိ control cycle の ကျန်ချိန်ထက် ပိုကြာပါက ယခင် trajectory မှ လွှဲပြောင်းမှုသည် လွဲချော်သွားသော cycles ကြောင့် နောက်ကျပြီး arm ကို ခဏရပ်ခြင်း သို့မဟုတ် နောက်ဆုတ်ခြင်း ဖြစ်စေနိုင်သည်။</p></li>
+<li><p>segment durations များ ကွာခြားသော waypoints အကြား cubic spline は translation နှင့် rotation နှစ်မျိုးလုံးတွင် overshoot ဖြစ်နိုင်ပြီး timing မပါသော message က <code class="docutils literal notranslate"><span class="pre">max_cartesian_speed</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">max_angular_speed</span></code> ကို ကျော်နိုင်သည်。</p></li>
 </ul>
 </section>
-<section id="using-the-cartesian-trajectory-controller">
-<h2>Using the Cartesian Trajectory Controller<a class="headerlink" href="#using-the-cartesian-trajectory-controller" title="Link to this heading"></a></h2>
-<p>The controller expects at least position feedback from the hardware, and a robot description that
-contains the chain between <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> and <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code>.
-<code class="docutils literal notranslate"><span class="pre">joints</span></code> has to list exactly the movable joints of that chain, in any order, so joints outside it,
-such as a gripper, need their own controller.
-Configuration fails if <code class="docutils literal notranslate"><span class="pre">joints</span></code> does not match the chain, and the error lists the expected joints.</p>
-<p>Because the controller inherits from the joint trajectory controller, it takes that controller’s
-parameters as well as its own.
-The <code class="docutils literal notranslate"><span class="pre">joints</span></code>, <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> and <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameters are used exactly as
-described in <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">its documentation</span></a>.</p>
+<section id="id2">
+<h2>Cartesian Trajectory Controller အသုံးပြုနည်း<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>controller သည် hardware မှ အနည်းဆုံး position feedback နှင့် <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> မှ <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code> အကြား chain ပါဝင်သော robot description ကို မျှော်မှန်းသည်။
+<code class="docutils literal notranslate"><span class="pre">joints</span></code> တွင် ထို chain の movable joints များကို မည်သည့်အစဉ်ဖြင့်မဆို အတိအကျ စာရင်းသွင်းရမည်။ ဂရစ်ပါးကဲ့သို့ chain အပြင် joint များအတွက် သီးခြား controller လိုသည်။
+<code class="docutils literal notranslate"><span class="pre">joints</span></code> က chain နှင့် မတိုက်ဆိုင်ပါက configuration မအောင်မြင်ပြီး error တွင် မျှော်မှန်းသော joints များကို စာရင်းပြသည်။</p>
+<p>controller သည် joint trajectory controller မှ ဆင်းသက်လာသောကြောင့် ထို controller の parameters များနှင့် မိမိ၏ parameters များကိုလည်း လက်ခံသည်။
+<code class="docutils literal notranslate"><span class="pre">joints</span></code>၊ <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameters များကို <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">၎င်း၏ documentation</span></a> တွင် ဖော်ပြထားသည့်အတိုင်း အသုံးပြုသည်။</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">cartesian_motion</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">joints</span><span class="p">:</span>
@@ -262,70 +234,59 @@ described in <a class="reference internal" href="../../joint_trajectory_controll
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The joint-space command inputs of the joint trajectory controller are disabled by this
-controller.
-The <code class="docutils literal notranslate"><span class="pre">~/joint_trajectory</span></code> topic and the <code class="docutils literal notranslate"><span class="pre">~/follow_joint_trajectory</span></code> action are not created, so
-the only way to command motion is the Cartesian reference topic described below.</p>
+<p>ဤ controller က joint trajectory controller の joint-space command inputs ကို disable လုပ်သည်။
+<code class="docutils literal notranslate"><span class="pre">~/joint_trajectory</span></code> topic နှင့် <code class="docutils literal notranslate"><span class="pre">~/follow_joint_trajectory</span></code> action ကို ဖန်တီးမထားသောကြောင့် motion ကို command လုပ်ရန် အောက်တွင်ဖော်ပြသော Cartesian reference topic တစ်ခုတည်းသာ ရှိသည်။</p>
 </div>
 </section>
-<section id="description-of-controller-s-interfaces">
-<h2>Description of controller’s interfaces<a class="headerlink" href="#description-of-controller-s-interfaces" title="Link to this heading"></a></h2>
+<section id="controller-interfaces">
+<h2>Controller の interfaces ဖော်ပြချက်<a class="headerlink" href="#controller-interfaces" title="Link to this heading"></a></h2>
 <section id="references">
 <h3>References<a class="headerlink" href="#references" title="Link to this heading"></a></h3>
-<p>(the controller is not yet implemented as chainable controller)</p>
+<p>(controller ကို chainable controller အဖြစ် မဖွံ့ဖြိုးရသေးပါ)</p>
 </section>
 <section id="states">
 <h3>States<a class="headerlink" href="#states" title="Link to this heading"></a></h3>
-<p>The state interfaces are defined with the <code class="docutils literal notranslate"><span class="pre">joints</span></code> and <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameters as follows:
+<p>state interfaces များကို <code class="docutils literal notranslate"><span class="pre">joints</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">state_interfaces</span></code> parameters ဖြင့် အောက်ပါအတိုင်း သတ်မှတ်သည်-
 <code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;/&lt;state_interface&gt;</span></code>.
-The controller reads joint positions to determine where the motion starts, so <code class="docutils literal notranslate"><span class="pre">position</span></code> has to be
-among them.</p>
+controller က motion စတင်ရာကို သတ်မှတ်ရန် joint positions ကို ဖတ်သောကြောင့် ၎င်းတို့အနက် <code class="docutils literal notranslate"><span class="pre">position</span></code> ပါရမည်။</p>
 </section>
 <section id="commands">
 <h3>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h3>
-<p>The command interfaces are defined with the <code class="docutils literal notranslate"><span class="pre">joints</span></code> and <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> parameters as
-follows: <code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;/&lt;command_interface&gt;</span></code>.
-The controller produces a joint trajectory, so the legal combinations are the same as for the
-<a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">joint trajectory controller</span></a>.</p>
+<p>command interfaces များကို <code class="docutils literal notranslate"><span class="pre">joints</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">command_interfaces</span></code> parameters ဖြင့် အောက်ပါအတိုင်း သတ်မှတ်သည်- <code class="docutils literal notranslate"><span class="pre">&lt;joint&gt;/&lt;command_interface&gt;</span></code>။
+controller သည် joint trajectory ကို ထုတ်လုပ်သောကြောင့် ခွင့်ပြုသော ပေါင်းစပ်ပုံစံများသည် <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">joint trajectory controller</span></a> နှင့် အတူတူဖြစ်သည်။</p>
 </section>
 <section id="subscriber">
 <h3>Subscriber<a class="headerlink" href="#subscriber" title="Link to this heading"></a></h3>
 <dl class="simple">
-<dt>&lt;controller_name&gt;/cartesian_reference [trajectory_msgs::msg::MultiDOFJointTrajectory]</dt><dd><p>Topic for commanding the controller.</p>
+<dt>&lt;controller_name&gt;/cartesian_reference [trajectory_msgs::msg::MultiDOFJointTrajectory]</dt><dd><p>controller ကို command လုပ်ရန် topic။</p>
 </dd>
 </dl>
-<p>Each point carries one transform, which is the target pose of <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code> expressed in
-<code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code>.
-Only the first transform of each point and its <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> are used; <code class="docutils literal notranslate"><span class="pre">joint_names</span></code>,
-velocities and accelerations are ignored.
-A message may hold a single pose or a sequence of them, so both a single target and a longer path
-can be sent the same way.
-The <code class="docutils literal notranslate"><span class="pre">header.frame_id</span></code> has to be either empty or equal to <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code>, otherwise the message
-is ignored.</p>
-<p>The trajectory is built from the state at arrival and starts right away.
-A zero or past <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> is ignored.
-A future <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> is not supported yet and the message is rejected, see
+<p>point တစ်ခုစီတွင် transform တစ်ခုပါဝင်ပြီး ၎င်းသည် <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> 内ဖော်ပြသော <code class="docutils literal notranslate"><span class="pre">kinematics.tip</span></code> の ပစ်မှတ် pose ဖြစ်သည်။
+point တစ်ခုစီ၏ ပထမ transform နှင့် <code class="docutils literal notranslate"><span class="pre">time_from_start</span></code> ကိုသာ အသုံးပြုပြီး <code class="docutils literal notranslate"><span class="pre">joint_names</span></code>၊ velocities နှင့် accelerations ကို လျစ်လျူရှုသည်။
+message တစ်ခုတွင် pose တစ်ခု သို့မဟုတ် အစဉ်လိုက် poses များ ပါနိုင်သောကြောင့် target တစ်ခုတည်းနှင့် လမ်းကြောင်းရှည်ကို အတူတူပို့နိုင်သည်။
+<code class="docutils literal notranslate"><span class="pre">header.frame_id</span></code> က အလွတ်ဖြစ်ရမည် သို့မဟုတ် <code class="docutils literal notranslate"><span class="pre">kinematics.base</span></code> နှင့် တူညီရမည်၊ မဟုတ်ပါက message ကို လျစ်လျူရှုမည်။</p>
+<p>trajectory ကို ရောက်ရှိချိန် state မှ တည်ဆောက်ပြီး ချက်ချင်းစတင်သည်။
+zero သို့မဟုတ် past <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> ကို လျစ်လျူရှုသည်။
+အနာဂတ် <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> ကို မထောက်ပံ့သေးဘဲ message ကို ပယ်ချသည်၊ ကြည့်ပါ-
 <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/issues/2760">#2760</a>.</p>
 </section>
 <section id="publishers">
 <h3>Publishers<a class="headerlink" href="#publishers" title="Link to this heading"></a></h3>
 <dl class="simple">
-<dt>&lt;controller_name&gt;/controller_state [control_msgs::msg::JointTrajectoryControllerState]</dt><dd><p>Topic publishing the internal state of the underlying joint trajectory controller, with the
-update rate of the controller manager.</p>
+<dt>&lt;controller_name&gt;/controller_state [control_msgs::msg::JointTrajectoryControllerState]</dt><dd><p>controller manager の update rate ဖြင့် underlying joint trajectory controller の အတွင်းပိုင်း state ကို publish လုပ်သော topic။</p>
 </dd>
 </dl>
 </section>
 </section>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters.
-The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/cartesian_trajectory_controller/src/cartesian_trajectory_controller_parameters.yaml">definition file located in the src folder</a>
-contains descriptions for all the parameters used by the controller.
-The parameters of the <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">joint trajectory controller</span></a> apply
-in addition to the ones listed here.</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။
+<code class="docutils literal notranslate"><span class="pre">src</span></code> ဖိုင်တွဲရှိ parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/cartesian_trajectory_controller/src/cartesian_trajectory_controller_parameters.yaml">definition file</a>
+တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။
+ဤနေရာတွင် စာရင်းပြထားသည်များအပြင် <a class="reference internal" href="../../joint_trajectory_controller/doc/userdoc.html#joint-trajectory-controller-userdoc"><span class="std std-ref">joint trajectory controller</span></a> の parameters များလည်း အကျုံးဝင်သည်။</p>
 <dl>
 <dt>kinematics.plugin_name (string)</dt><dd><p>Kinematics interface plugin used for forward kinematics and differential IK.</p>
-<p>Default:  “kinematics_interface_kdl/KinematicsInterfaceKDL”</p>
+<p>Default:  &quot;kinematics_interface_kdl/KinematicsInterfaceKDL&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -334,7 +295,7 @@ in addition to the ones listed here.</p>
 </div></blockquote>
 </dd>
 <dt>kinematics.plugin_package (string)</dt><dd><p>Package that exports the kinematics interface base class.</p>
-<p>Default:  “kinematics_interface”</p>
+<p>Default:  &quot;kinematics_interface&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
@@ -395,7 +356,7 @@ in addition to the ones listed here.</p>
 </div></blockquote>
 </dd>
 </dl>
-<p>An example parameter file for this controller can be found in <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/cartesian_trajectory_controller/test/cartesian_trajectory_controller_params.yaml">the test folder</a>:</p>
+<p>ဤ controller အတွက် နမူနာ parameter file ကို <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/cartesian_trajectory_controller/test/cartesian_trajectory_controller_params.yaml">test folder</a> တွင် ရှာတွေ့နိုင်သည်-</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">test_cartesian_trajectory_controller</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 
@@ -437,7 +398,7 @@ in addition to the ones listed here.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

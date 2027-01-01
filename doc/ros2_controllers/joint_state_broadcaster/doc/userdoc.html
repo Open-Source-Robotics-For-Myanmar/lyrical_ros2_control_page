@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>joint_state_broadcaster &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>joint_state_broadcaster &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/joint_state_broadcaster/doc/userdoc.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/joint_state_broadcaster/doc/userdoc.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,13 +53,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#broadcasters">Broadcasters</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../force_torque_sensor_broadcaster/doc/userdoc.html">Force Torque Sensor Broadcaster</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../force_torque_sensor_broadcaster/doc/userdoc.html#wrench-transformer-node">Wrench Transformer Node</a></li>
@@ -88,20 +88,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -134,37 +135,33 @@
 
   <section id="joint-state-broadcaster">
 <span id="joint-state-broadcaster-userdoc"></span><h1>joint_state_broadcaster<a class="headerlink" href="#joint-state-broadcaster" title="Link to this heading"></a></h1>
-<p>The broadcaster reads all state interfaces and reports them on <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>.</p>
+<p>broadcaster သည် state interfaces အားလုံးကို ဖတ်ပြီး <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> 上တွင် ဖော်ပြသည်။</p>
 <section id="commands">
 <h2>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h2>
-<p>Broadcasters are not real controllers, and therefore take no commands.</p>
+<p>Broadcasters များသည် controller မဟုတ်သောကြောင့် commands မလက်ခံပါ။</p>
 </section>
 <section id="hardware-interface-type">
 <h2>Hardware interface type<a class="headerlink" href="#hardware-interface-type" title="Link to this heading"></a></h2>
-<p>By default, all available <em>joint state interfaces</em> are used, unless configured otherwise.
-In the latter case, resulting interfaces is defined by a “matrix” of interfaces defined by the cross-product of the <code class="docutils literal notranslate"><span class="pre">joints</span></code> and <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameters.
-If some requested interfaces are missing, the controller will print a warning about that, but work for other interfaces.
-If none of the requested interface are not defined, the controller returns error on activation.</p>
+<p>default အားဖြင့် ပြင်ဆင်မထားပါက ရရှိနိုင်သော <em>joint state interfaces</em> အားလုံးကို အသုံးပြုသည်။
+ပြင်ဆင်ထားလျှင် ရလဒ် interfaces များကို <code class="docutils literal notranslate"><span class="pre">joints</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameters の cross-product ဖြင့် သတ်မှတ်သော interface &quot;matrix&quot; အဖြစ် ပေးသည်။
+တောင်းဆိုထားသော interfaces အချို့ ပျောက်ကွယ်ပါက controller သည် သတိပေး warning ထုတ်ပြီး အခြား interfaces များဖြင့် ဆက်လုပ်သည်။
+တောင်းဆိုထားသော interface များတစ်ခုမျှ မသတ်မှတ်ထားပါက controller သည် activation 時 error ပြန်ပေးသည်။</p>
 </section>
 <section id="published-topics">
 <h2>Published topics<a class="headerlink" href="#published-topics" title="Link to this heading"></a></h2>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">/joint_states</span></code> (<code class="docutils literal notranslate"><span class="pre">sensor_msgs/msg/JointState</span></code>):</p>
-<p>Publishes <em>movement-related</em> interfaces only — <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">effort</span></code> — for joints that provide them. If a joint does not expose a given
-movement interface, that field is omitted/left empty for that joint in the message.</p>
+<p>၎င်းတို့ကို ပေးသော joints အတွက် <em>movement-related</em> interfaces များသာ — <code class="docutils literal notranslate"><span class="pre">position</span></code>၊ <code class="docutils literal notranslate"><span class="pre">velocity</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">effort</span></code> — ကို publish လုပ်သည်။ joint တစ်ခုတွင် သတ်မှတ် movement interface မရှိပါက message 内 ထို joint の field ကို ချန်ထားပေးသည်။</p>
 </li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">use_local_topics</span></code> is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the topic is published in the
-controller’s namespace (e.g., <code class="docutils literal notranslate"><span class="pre">/my_state_broadcaster/joint_states</span></code>). If <code class="docutils literal notranslate"><span class="pre">false</span></code> (default),
-it is published at the root (e.g., <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">use_local_topics=true</span></code> ဖြစ်ပါက topic ကို controller の namespace 内 publish လုပ်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">/my_state_broadcaster/joint_states</span></code>)။ <code class="docutils literal notranslate"><span class="pre">false</span></code> (default) ဖြစ်ပါက root 上 publish လုပ်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code>)။</p>
 </div>
 </section>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h2>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters. The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/joint_state_broadcaster/src/joint_state_broadcaster_parameters.yaml">definition file located in the src folder</a> contains descriptions for all the parameters used by the controller.</p>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">src</span></code> ဖိုင်တွဲရှိ parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/joint_state_broadcaster/src/joint_state_broadcaster_parameters.yaml">definition file</a> တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။</p>
 <section id="list-of-parameters">
 <h3>List of parameters<a class="headerlink" href="#list-of-parameters" title="Link to this heading"></a></h3>
 <dl>
@@ -227,13 +224,13 @@ mapping value differs from the standard interface name.</p>
 </div>
 </dd>
 <dt>map_interface_to_joint_state.position (string)</dt><dd><p>Read only: True</p>
-<p>Default:  “position”</p>
+<p>Default:  &quot;position&quot;</p>
 </dd>
 <dt>map_interface_to_joint_state.velocity (string)</dt><dd><p>Read only: True</p>
-<p>Default:  “velocity”</p>
+<p>Default:  &quot;velocity&quot;</p>
 </dd>
 <dt>map_interface_to_joint_state.effort (string)</dt><dd><p>Read only: True</p>
-<p>Default:  “effort”</p>
+<p>Default:  &quot;effort&quot;</p>
 </dd>
 <dt>use_urdf_to_filter (bool)</dt><dd><p>Uses the robot_description to filter the <code class="docutils literal notranslate"><span class="pre">joint_states</span></code> topic. If true, the broadcaster will publish the data of the joints present in the URDF alone. If false, the broadcaster will publish the data of any interface that has type <code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code>, or <code class="docutils literal notranslate"><span class="pre">effort</span></code>.</p>
 <p>Read only: True</p>
@@ -241,7 +238,7 @@ mapping value differs from the standard interface name.</p>
 </dd>
 <dt>frame_id (string)</dt><dd><p>The frame_id to be used in the published joint states. This parameter allows rviz2 to visualize the effort of the joints.</p>
 <p>Read only: True</p>
-<p>Default:  “base_link”</p>
+<p>Default:  &quot;base_link&quot;</p>
 </dd>
 </dl>
 </section>
@@ -265,29 +262,29 @@ mapping value differs from the standard interface name.</p>
 </section>
 <section id="order-of-the-joints-in-the-message">
 <h2>Order of the joints in the message<a class="headerlink" href="#order-of-the-joints-in-the-message" title="Link to this heading"></a></h2>
-<p>The order of the joints in the message can determined by 3 different parameter settings:</p>
+<p>message 内 joints の အစဉ်ကို parameter settings သုံးမျိုးဖြင့် ဆုံးဖြတ်နိုင်သည်-</p>
 <ol class="arabic">
 <li><dl class="simple">
-<dt>No defined <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter and <code class="docutils literal notranslate"><span class="pre">use_urdf_to_filter</span></code> set to <code class="docutils literal notranslate"><span class="pre">false</span></code>:</dt><dd><p>The order of the joints in the message is the same as the order of the joints’ state interfaces registered in the resource manager. This is typically the order in which the hardware components are loaded and configured.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter မသတ်မှတ်ထားဘဲ <code class="docutils literal notranslate"><span class="pre">use_urdf_to_filter=false</span></code>:</dt><dd><p>message 内 joints の အစဉ်သည် resource manager 内 register လုပ်ထားသော joints の state interfaces အစဉ်နှင့် အတူတူဖြစ်သည်။ ၎င်းသည် ပုံမှန်အားဖြင့် hardware components များကို load/ configure လုပ်သော အစဉ်ဖြစ်သည်။</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>No defined <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter and <code class="docutils literal notranslate"><span class="pre">use_urdf_to_filter</span></code> set to <code class="docutils literal notranslate"><span class="pre">true</span></code>:</dt><dd><p>The joints in the message are ordered alphabetically by name, independent of their order in the URDF file and in the <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag. Set the <code class="docutils literal notranslate"><span class="pre">joints</span></code> and <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameters if you need a specific order.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter မသတ်မှတ်ထားဘဲ <code class="docutils literal notranslate"><span class="pre">use_urdf_to_filter=true</span></code>:</dt><dd><p>message 内 joints များကို အမည် alphabet အလိုက် စီထားပြီး URDF file နှင့် <code class="docutils literal notranslate"><span class="pre">ros2_control</span></code> tag 内အစဉ်နှင့် မသက်ဆိုင်ပါ။ အစဉ်အတိအကျလိုပါက <code class="docutils literal notranslate"><span class="pre">joints</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameters များကို သတ်မှတ်ပါ။</p>
 </dd>
 </dl>
 </li>
 <li><dl>
-<dt>Defined <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter along with <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameter:</dt><dd><p>The order of the joints in the message is the same as the order of the joints in the <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter.</p>
-<p>If the <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter is a subset of the total available joints in the URDF (or) the total available state interfaces, then only the joints in the <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter are published in the message.</p>
-<p>If any of the combinations of the defined <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter and <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameter are not in the available state interfaces, the controller will fail to activate.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter နှင့် <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> parameter ကို သတ်မှတ်ထားပါက-</dt><dd><p>message 内 joints の အစဉ်သည် <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter 内 joints の အစဉ်နှင့် အတူတူဖြစ်သည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter သည် URDF 内ရရှိနိုင်သော joints အားလုံး၏ subset သို့မဟုတ် ရရှိနိုင်သော state interfaces အားလုံး၏ subset ဖြစ်ပါက <code class="docutils literal notranslate"><span class="pre">joints</span></code> parameter 内 joints ကိုသာ message 内 publish လုပ်မည်။</p>
+<p>သတ်မှတ်ထားသော <code class="docutils literal notranslate"><span class="pre">joints</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">interfaces</span></code> ပေါင်းစပ်ပုံစံတစ်ခုမှမဖြစ်မနေ ရရှိနိုင်သော state interfaces 内မရှိပါက controller activation မအောင်မြင်ပါ။</p>
 </dd>
 </dl>
 </li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If the <code class="docutils literal notranslate"><span class="pre">extra_joints</span></code> parameter is set, the joints in the <code class="docutils literal notranslate"><span class="pre">extra_joints</span></code> parameter are appended to the end of the joint names in the message.</p>
+<p><code class="docutils literal notranslate"><span class="pre">extra_joints</span></code> parameter သတ်မှတ်ထားပါက ထို parameter 内 joints များကို message 内 joint names の အဆုံးတွင် ပေါင်းထည့်သည်။</p>
 </div>
 </section>
 </section>
@@ -304,7 +301,7 @@ mapping value differs from the standard interface name.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

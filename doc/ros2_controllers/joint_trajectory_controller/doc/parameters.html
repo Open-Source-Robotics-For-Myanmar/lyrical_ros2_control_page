@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Details about parameters &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>Parameters အကြောင်း အသေးစိတ် &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/ros2_controllers/joint_trajectory_controller/doc/parameters.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/ros2_controllers/joint_trajectory_controller/doc/parameters.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,13 +54,13 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../doc/controllers_index.html">ros2_controllers</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#guidelines-and-best-practices">Guidelines and Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-wheeled-mobile-robots">Controllers for Wheeled Mobile Robots</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#controllers-for-manipulators-and-other-robots">Controllers for Manipulators and Other Robots</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#id1">လမ်းညွှန်ချက်နှင့် အကောင်းဆုံးအလေ့အထ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#mobile-robots-controllers">ဘီးတပ် Mobile Robots အတွက် Controllers</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../doc/controllers_index.html#manipulators-robots-controllers">Manipulators နှင့် အခြား Robots အတွက် Controllers</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../admittance_controller/doc/userdoc.html">Admittance Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../cartesian_trajectory_controller/doc/userdoc.html">Cartesian Trajectory Controller</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../forward_command_controller/doc/userdoc.html">Forward Command Controller</a></li>
@@ -68,15 +68,15 @@
 <li class="toctree-l3 current"><a class="reference internal" href="userdoc.html">Joint Trajectory Controller</a><ul class="current">
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#hardware-interface-types">Hardware interface types</a></li>
 <li class="toctree-l4"><a class="reference internal" href="userdoc.html#other-features">Other features</a></li>
-<li class="toctree-l4"><a class="reference internal" href="userdoc.html#using-joint-trajectory-controller-s">Using Joint Trajectory Controller(s)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="userdoc.html#joint-trajectory-controller-s">Joint Trajectory Controller(s) အသုံးပြုခြင်း</a></li>
 <li class="toctree-l4 current"><a class="reference internal" href="userdoc.html#further-information">Further information</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="trajectory.html">Trajectory Representation</a></li>
 <li class="toctree-l5"><a class="reference internal" href="trajectory.html#trajectory-replacement">Trajectory Replacement</a></li>
 <li class="toctree-l5"><a class="reference internal" href="decelerate_on_cancel.html">Decelerate on cancel</a></li>
 <li class="toctree-l5"><a class="reference internal" href="speed_scaling.html">Speed scaling</a></li>
 <li class="toctree-l5 current"><a class="current reference internal" href="#">joint_trajectory_controller Parameters</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#list-of-parameters">List of parameters</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#an-example-parameter-file">An example parameter file</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#id2">Parameters စာရင်း</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#parameter-file">နမူနာ parameter file</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="../../rqt_joint_trajectory_controller/doc/userdoc.html">rqt_joint_trajectory_controller</a></li>
@@ -94,20 +94,21 @@
 <li class="toctree-l2"><a class="reference internal" href="../../doc/controllers_index.html#common-controller-parameters">Common Controller Parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -126,7 +127,7 @@
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../doc/controllers_index.html">ros2_controllers</a></li>
           <li class="breadcrumb-item"><a href="userdoc.html">joint_trajectory_controller</a></li>
-      <li class="breadcrumb-item active">Details about parameters</li>
+      <li class="breadcrumb-item active">Parameters အကြောင်း အသေးစိတ်</li>
       <li class="wy-breadcrumbs-aside">
               <!-- User defined GitHub URL -->
               <a href="https://github.com/ros-controls/ros2_controllers/blob/master/joint_trajectory_controller/doc/parameters.rst" class="fa fa-github"> Edit on GitHub</a>
@@ -139,11 +140,11 @@
              
 
 
-  <section id="details-about-parameters">
-<span id="parameters"></span><h1>Details about parameters<a class="headerlink" href="#details-about-parameters" title="Link to this heading"></a></h1>
-<p>This controller uses the <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> to handle its parameters. The parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/joint_trajectory_controller/src/joint_trajectory_controller_parameters.yaml">definition file located in the src folder</a> contains descriptions for all the parameters used by the controller.</p>
-<section id="list-of-parameters">
-<h2>List of parameters<a class="headerlink" href="#list-of-parameters" title="Link to this heading"></a></h2>
+  <section id="parameters">
+<span id="id1"></span><h1>Parameters အကြောင်း အသေးစိတ်<a class="headerlink" href="#parameters" title="Link to this heading"></a></h1>
+<p>ဤ controller သည် parameters များကို စီမံရန် <a class="reference external" href="https://github.com/PickNikRobotics/generate_parameter_library">generate_parameter_library</a> ကို အသုံးပြုသည်။ <code class="docutils literal notranslate"><span class="pre">src</span></code> ဖိုင်တွဲရှိ parameter <a class="reference external" href="https://github.com/ros-controls/ros2_controllers/blob/master/joint_trajectory_controller/src/joint_trajectory_controller_parameters.yaml">definition file</a> တွင် controller အသုံးပြုသော parameters အားလုံး၏ ဖော်ပြချက်များ ပါဝင်သည်။</p>
+<section id="id2">
+<h2>Parameters စာရင်း<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <dl>
 <dt>joints (string_array)</dt><dd><p>Joint names of the system</p>
 <p>Read only: True</p>
@@ -158,7 +159,7 @@
 </dd>
 <dt>command_joints (string_array)</dt><dd><p>Joint names to control. If left empty, <code class="docutils literal notranslate"><span class="pre">joints</span></code> will be used. This parameters can be used if:</p>
 <ul class="simple">
-<li><p>JTC is used in a controller chain where command and state interfaces don’t have same names.</p></li>
+<li><p>JTC is used in a controller chain where command and state interfaces don't have same names.</p></li>
 <li><p>If the number of command joints is smaller than the degrees-of-freedom. For example to track the state and error of passive joints. <code class="docutils literal notranslate"><span class="pre">command_joints</span></code> must then be a subset of <code class="docutils literal notranslate"><span class="pre">joints</span></code>.</p></li>
 </ul>
 <p>Read only: True</p>
@@ -178,7 +179,7 @@
 <div><ul class="simple">
 <li><p>contains no duplicates</p></li>
 <li><p>length is greater than 0</p></li>
-<li><p>every element is one of the list [‘position’, ‘velocity’, ‘acceleration’, ‘effort’]</p></li>
+<li><p>every element is one of the list ['position', 'velocity', 'acceleration', 'effort']</p></li>
 <li><p>Custom validator: joint_trajectory_controller::command_interface_type_combinations</p></li>
 </ul>
 </div></blockquote>
@@ -191,7 +192,7 @@
 <div><ul class="simple">
 <li><p>contains no duplicates</p></li>
 <li><p>length is greater than 0</p></li>
-<li><p>every element is one of the list [‘position’, ‘velocity’, ‘acceleration’]</p></li>
+<li><p>every element is one of the list ['position', 'velocity', 'acceleration']</p></li>
 <li><p>Custom validator: joint_trajectory_controller::state_interface_type_combinations</p></li>
 </ul>
 </div></blockquote>
@@ -208,11 +209,11 @@
 </dd>
 <dt>speed_scaling.state_interface (string)</dt><dd><p>Fully qualified name of the speed scaling state interface name</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>speed_scaling.command_interface (string)</dt><dd><p>Command interface name used for setting the speed scaling factor on the hardware.</p>
 <p>Read only: True</p>
-<p>Default:  “”</p>
+<p>Default:  &quot;&quot;</p>
 </dd>
 <dt>allow_partial_joints_goal (bool)</dt><dd><p>Allow joint goals defining trajectory for only some joints.</p>
 <p>Default:  false</p>
@@ -245,11 +246,11 @@
 </dd>
 <dt>interpolation_method (string)</dt><dd><p>The type of interpolation to use, if any</p>
 <p>Read only: True</p>
-<p>Default:  “splines”</p>
+<p>Default:  &quot;splines&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>one of the specified values: [‘splines’, ‘none’]</p></li>
+<li><p>one of the specified values: ['splines', 'none']</p></li>
 </ul>
 </div></blockquote>
 </dd>
@@ -272,7 +273,7 @@
 <dt>cmd_timeout (double)</dt><dd><p>Timeout after which the input command is considered stale. Timeout is counted from the end of the trajectory (the last point). <code class="docutils literal notranslate"><span class="pre">cmd_timeout</span></code> must be greater than <code class="docutils literal notranslate"><span class="pre">constraints.goal_time</span></code>, otherwise ignored. If zero, timeout is deactivated</p>
 <p>Default:  0.0</p>
 </dd>
-<dt>constraints</dt><dd><p>Default values for tolerances if no explicit values are set in the <code class="docutils literal notranslate"><span class="pre">JointTrajectory</span></code> message. Also contains the <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> option and per-joint <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> values for smooth stopping behavior (see <a class="reference internal" href="decelerate_on_cancel.html#joint-trajectory-controller-decelerate-on-cancel"><span class="std std-ref">Decelerate on cancel</span></a>).</p>
+<dt>constraints</dt><dd><p>Default values for tolerances if no explicit values are set in the <code class="docutils literal notranslate"><span class="pre">JointTrajectory</span></code> message. Also contains the <code class="docutils literal notranslate"><span class="pre">decelerate_on_cancel</span></code> option and per-joint <code class="docutils literal notranslate"><span class="pre">max_deceleration_on_cancel</span></code> values for smooth stopping behavior (see <a class="reference internal" href="decelerate_on_cancel.html#joint-trajectory-controller-decelerate-on-cancel"><span class="std std-ref">Cancel 時 decelerate လုပ်ခြင်း</span></a>).</p>
 </dd>
 <dt>constraints.stopped_velocity_tolerance (double)</dt><dd><p>Velocity tolerance at the end of the trajectory that indicates that the controlled system is stopped. Enforced whenever a velocity state interface is present, regardless of the configured command interfaces. Set to 0.0 to disable.</p>
 <p>Default:  0.01</p>
@@ -345,16 +346,16 @@ position <span class="math notranslate nohighlight">\(s\)</span> from the state 
 <dt>gains.&lt;joints&gt;.i_clamp_min (double)</dt><dd><p>Lower integral clamp.</p>
 <p>Default:  -std::numeric_limits&lt;double&gt;::infinity()</p>
 </dd>
-<dt>gains.&lt;joints&gt;.antiwindup_strategy (string)</dt><dd><p>Specifies the anti-windup strategy. Options: ‘back_calculation’, ‘conditional_integration’ or ‘none’. Note that the ‘back_calculation’ strategy use the tracking_time_constant parameter to tune the anti-windup behavior.</p>
-<p>Default:  “none”</p>
+<dt>gains.&lt;joints&gt;.antiwindup_strategy (string)</dt><dd><p>Specifies the anti-windup strategy. Options: 'back_calculation', 'conditional_integration' or 'none'. Note that the 'back_calculation' strategy use the tracking_time_constant parameter to tune the anti-windup behavior.</p>
+<p>Default:  &quot;none&quot;</p>
 <p>Constraints:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>one of the specified values: [‘back_calculation’, ‘conditional_integration’, ‘none’]</p></li>
+<li><p>one of the specified values: ['back_calculation', 'conditional_integration', 'none']</p></li>
 </ul>
 </div></blockquote>
 </dd>
-<dt>gains.&lt;joints&gt;.tracking_time_constant (double)</dt><dd><p>Specifies the tracking time constant for the ‘back_calculation’ strategy. If set to 0.0 when this strategy is selected, a recommended default value will be applied.</p>
+<dt>gains.&lt;joints&gt;.tracking_time_constant (double)</dt><dd><p>Specifies the tracking time constant for the 'back_calculation' strategy. If set to 0.0 when this strategy is selected, a recommended default value will be applied.</p>
 <p>Default:  0.0</p>
 </dd>
 <dt>gains.&lt;joints&gt;.error_deadband (double)</dt><dd><p>Is used to stop integration when the error is within the given range.</p>
@@ -362,8 +363,8 @@ position <span class="math notranslate nohighlight">\(s\)</span> from the state 
 </dd>
 </dl>
 </section>
-<section id="an-example-parameter-file">
-<h2>An example parameter file<a class="headerlink" href="#an-example-parameter-file" title="Link to this heading"></a></h2>
+<section id="parameter-file">
+<h2>နမူနာ parameter file<a class="headerlink" href="#parameter-file" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">joint_trajectory_controller</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ros__parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">action_monitor_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20.0</span>
@@ -424,7 +425,7 @@ position <span class="math notranslate nohighlight">\(s\)</span> from the state 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

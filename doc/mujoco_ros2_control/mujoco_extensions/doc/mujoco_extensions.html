@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom MuJoCo Extensions &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>စိတ်ကြိုက် MuJoCo Extension များ &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/mujoco_extensions/doc/mujoco_extensions.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/mujoco_ros2_control/mujoco_extensions/doc/mujoco_extensions.html" />
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -28,8 +28,8 @@
     <script src="../../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Developers Guide" href="../../doc/development.html" />
-    <link rel="prev" title="MuJoCo ROS 2 Control Plugins" href="../../mujoco_ros2_control_plugins/doc/plugins.html" /> 
+    <link rel="next" title="တီထွင်သူများ လမ်းညွှန်" href="../../doc/development.html" />
+    <link rel="prev" title="MuJoCo ROS 2 Control Plugin များ" href="../../mujoco_ros2_control_plugins/doc/plugins.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,44 +53,44 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../../simulators/simulators.html#ros-controls">ros-controls က ပံ့ပိုးထားသော</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../../gz_ros2_control/doc/index.html">Gazebo</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="../../doc/index.html">MuJoCo</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#installation">Installation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#quick-start">Quick Start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id1">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id2">မြန်ဆန်စတင်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-ros2-control-tag">URDF ထဲသို့ ros2_control tag ထည့်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#urdf-mjcf-tool">URDF မှ MJCF ပြောင်းလဲမှု Tool</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#support-matrix">Support Matrix</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../doc/index.html#id3">အထောက်အပံ့ဇယား</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../doc/index.html#documentation">နောက်ထပ် Documentation</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html">Hardware Interface Configuration</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#simulation-topics-and-services">Simulation Topics and Services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#simulation-topic-service">Simulation Topic နှင့် Service များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/hardware_interface.html#debugging">Debugging</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html">URDF to MJCF Conversion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/tools.html">URDF မှ MJCF ပြောင်းလဲခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control/docs/modeling_tips.html">မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_demos/doc/tutorials.html">Tutorials</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../mujoco_ros2_control_plugins/doc/plugins.html">Plugins</a></li>
-<li class="toctree-l5 current"><a class="current reference internal" href="#">MuJoCo Extensions</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#adding-extensions">Adding Extensions</a><ul>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">MuJoCo Extension များ</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#id1">Extension များ ထည့်ခြင်း</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="#cmakelists-txt">CMakeLists.txt</a></li>
-<li class="toctree-l7"><a class="reference internal" href="#using-with-simulate">Using with <code class="docutils literal notranslate"><span class="pre">simulate</span></code></a></li>
+<li class="toctree-l7"><a class="reference internal" href="#simulate"><code class="docutils literal notranslate"><span class="pre">simulate</span></code> နှင့် အသုံးပြုခြင်း</a></li>
 </ul>
 </li>
-<li class="toctree-l6"><a class="reference internal" href="#supported-extensions">Supported Extensions</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#id2">အထောက်အပံ့ပြု Extension များ</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="#d-lidar-mujoco-plugin-lidar">3D Lidar (<code class="docutils literal notranslate"><span class="pre">mujoco.plugin.lidar</span></code>)</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">Developers Guide</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../doc/development.html">တီထွင်သူများ လမ်းညွှန်</a></li>
 </ul>
 </li>
 </ul>
@@ -98,19 +98,20 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../simulators/simulators.html#id2">အသိုင်းအဝိုင်းမှ ပံ့ပိုးမှုများ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -127,9 +128,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
           <li class="breadcrumb-item"><a href="../../doc/index.html">mujoco_ros2_control</a></li>
-      <li class="breadcrumb-item active">Custom MuJoCo Extensions</li>
+      <li class="breadcrumb-item active">စိတ်ကြိုက် MuJoCo Extension များ</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/mujoco_ros2_control/mujoco_extensions/doc/mujoco_extensions.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -141,27 +142,27 @@
              
 
 
-  <section id="custom-mujoco-extensions">
-<span id="id1"></span><h1>Custom MuJoCo Extensions<a class="headerlink" href="#custom-mujoco-extensions" title="Link to this heading"></a></h1>
-<p>MuJoCo includes support for <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/programming/extension.html">custom extensions</a> that can be loaded directly into the application at runtime.
-This gives developers the ability to interact with the simulation at a very low level, and to connect custom applications that work directly with the <code class="docutils literal notranslate"><span class="pre">Simulate</span></code> application.
-To build custom extensions, follow the guide in the upstream documentation.</p>
-<section id="adding-extensions">
-<h2>Adding Extensions<a class="headerlink" href="#adding-extensions" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> automatically discovers and loads MuJoCo plugin libraries at runtime using the following mechanisms, in order:</p>
+  <section id="mujoco-extension">
+<span id="custom-mujoco-extensions"></span><h1>စိတ်ကြိုက် MuJoCo Extension များ<a class="headerlink" href="#mujoco-extension" title="Link to this heading"></a></h1>
+<p>MuJoCo တွင် runtime တွင် application ထဲသို့ တိုက်ရိုက် load လုပ်နိုင်သော <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/programming/extension.html">စိတ်ကြိုက် extension</a> အထောက်အပံ့ ပါဝင်သည်။
+၎င်းက တီထွင်သူများအား simulation ကို အလွန်နိမ့်သော level တွင် အပြန်အလှန်တုံ့ပြန်နိုင်စေပြီး <code class="docutils literal notranslate"><span class="pre">Simulate</span></code> application နှင့် တိုက်ရိုက်လုပ်ဆောင်သော စိတ်ကြိုက် application များကို ချိတ်ဆက်နိုင်စေသည်။
+စိတ်ကြိုက် extension များ တည်ဆောက်ရန် upstream documentation ရှိ လမ်းညွှန်ကို လိုက်နာပါ။</p>
+<section id="id1">
+<h2>Extension များ ထည့်ခြင်း<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> က runtime တွင် အောက်ပါ နည်းလမ်းများအတိုင်း MuJoCo plugin library များကို အလိုအလျောက် ရှာဖွေပြီး load လုပ်သည်:</p>
 <ol class="arabic simple">
-<li><p><strong>MUJOCO_PLUGIN_PATH</strong>: Any directory in the colon-separated <code class="docutils literal notranslate"><span class="pre">MUJOCO_PLUGIN_PATH</span></code> environment variable.</p></li>
-<li><p><strong>Ament resource index</strong>: Any ROS 2 package that registers itself as a <code class="docutils literal notranslate"><span class="pre">mujoco_plugins</span></code> resource provider.</p></li>
-<li><p><strong>Stock MuJoCo plugins</strong>: Any <code class="docutils literal notranslate"><span class="pre">.so</span></code> files in <code class="docutils literal notranslate"><span class="pre">mujoco_plugin/</span></code> next to <code class="docutils literal notranslate"><span class="pre">libmujoco.so</span></code> or in <code class="docutils literal notranslate"><span class="pre">../bin/mujoco_plugin/</span></code> relative to it.</p></li>
+<li><p><strong>MUJOCO_PLUGIN_PATH</strong>: colon ဖြင့် ခွဲထားသော <code class="docutils literal notranslate"><span class="pre">MUJOCO_PLUGIN_PATH</span></code> environment variable ရှိ directory မည်သည့်မဆို။</p></li>
+<li><p><strong>Ament resource index</strong>: ကိုယ်ကို <code class="docutils literal notranslate"><span class="pre">mujoco_plugins</span></code> resource provider အဖြစ် မှတ်ပုံတင်ထားသော ROS 2 package မည်သည့်မဆို။</p></li>
+<li><p><strong>Stock MuJoCo plugins</strong>: <code class="docutils literal notranslate"><span class="pre">libmujoco.so</span></code> အနားရှိ <code class="docutils literal notranslate"><span class="pre">mujoco_plugin/</span></code> သို့မဟုတ် ၎င်းနှင့် ဆက်စပ်၍ <code class="docutils literal notranslate"><span class="pre">../bin/mujoco_plugin/</span></code> ထဲရှိ <code class="docutils literal notranslate"><span class="pre">.so</span></code> ဖိုင်မည်သည့်မဆို။</p></li>
 </ol>
-<p>A library is only loaded once, so a plugin with the same filename found by an earlier mechanism takes precedence.
-If a later library is skipped because a same-named library was loaded from a different directory, a warning naming both paths is logged.
-Users should check the launch logs when starting if there are any issues finding plugins.</p>
-<p>To add a new MuJoCo plugin to the system, create a standard ament package that builds a shared library and register it with the ament resource index.
-The <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> node will find and load it automatically at startup.</p>
+<p>library တစ်ခုကို တစ်ကြိမ်သာ load လုပ်သည်။ ထို့ကြောင့် ယခင်နည်းလမ်းဖြင့် တွေ့သော ဖိုင်နာမည်တူ plugin က ဦးစားပေးရရှိသည်။
+အမည်တူ library ကို အခြား directory မှ load လုပ်ထားသဖြင့် နောက်ပိုင်း library ကို ကျော်သွားပါက လမ်းကြောင်းနှစ်ခုလုံးကို ဖော်ပြသော သတိပေးချက်ကို log ထဲတွင် မှတ်တမ်းတင်မည်။
+plugin ရှာဖွေရေးပြဿနာရှိပါက စတင်သည့်အခါ launch log ကို စစ်ဆေးသင့်သည်။</p>
+<p>စနစ်ထဲသို့ MuJoCo plugin အသစ်ထည့်ရန် shared library တည်ဆောက်သော စံ ament package ဖန်တီးပြီး ament resource index တွင် မှတ်ပုံတင်ပါ။
+စတင်စဉ် <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_control</span></code> node က ၎င်းကို အလိုအလျောက် ရှာဖွေပြီး load လုပ်မည်။</p>
 <section id="cmakelists-txt">
 <h3>CMakeLists.txt<a class="headerlink" href="#cmakelists-txt" title="Link to this heading"></a></h3>
-<p>A minimal <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> for a MuJoCo plugin package:</p>
+<p>MuJoCo plugin package အတွက် အနည်းဆုံး <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.22</span><span class="p">)</span>
 <span class="nb">project</span><span class="p">(</span><span class="s">my_mujoco_plugin</span><span class="p">)</span>
 
@@ -171,12 +172,12 @@ The <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_con
 <span class="nb">add_library</span><span class="p">(</span><span class="s">my_plugin</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">src/my_plugin.cpp</span><span class="w"> </span><span class="s">src/register.cpp</span><span class="p">)</span>
 <span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_plugin</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">mujoco::mujoco</span><span class="p">)</span>
 
-<span class="c"># Install the plugin .so into a known location</span>
+<span class="c"># plugin .so ကို သိသာသော တည်နေရာတွင် ထည့်သွင်းရန်</span>
 <span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">my_plugin</span>
 <span class="w">  </span><span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span><span class="s">/mujoco_plugin</span>
 <span class="p">)</span>
 
-<span class="c"># Register with the ament resource index so mujoco_ros2_control discovers it</span>
+<span class="c"># mujoco_ros2_control က ရှာဖွေနိုင်ရန် ament resource index တွင် မှတ်ပုံတင်ခြင်း</span>
 <span class="nb">ament_index_register_resource</span><span class="p">(</span><span class="s">mujoco_plugins</span>
 <span class="w">  </span><span class="s">CONTENT</span><span class="w"> </span><span class="s2">"lib/${PROJECT_NAME}/mujoco_plugin"</span><span class="p">)</span>
 
@@ -185,10 +186,10 @@ The <code class="docutils literal notranslate"><span class="pre">mujoco_ros2_con
 </pre></div>
 </div>
 </section>
-<section id="using-with-simulate">
-<h3>Using with <code class="docutils literal notranslate"><span class="pre">simulate</span></code><a class="headerlink" href="#using-with-simulate" title="Link to this heading"></a></h3>
-<p>The standalone <code class="docutils literal notranslate"><span class="pre">simulate</span></code> application only loads plugins from the <code class="docutils literal notranslate"><span class="pre">mujoco_plugin/</span></code> directory next to its own binary.
-Users can attempt to install the plugin to that directory by adding a best-effort copy to <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>:</p>
+<section id="simulate">
+<h3><code class="docutils literal notranslate"><span class="pre">simulate</span></code> နှင့် အသုံးပြုခြင်း<a class="headerlink" href="#simulate" title="Link to this heading"></a></h3>
+<p>standalone <code class="docutils literal notranslate"><span class="pre">simulate</span></code> application က မိမိ binary အနီးရှိ <code class="docutils literal notranslate"><span class="pre">mujoco_plugin/</span></code> directory မှ plugin များကိုသာ load လုပ်သည်။
+အသုံးပြုသူများက အကောင်းဆုံးကြိုးပမ်း copy လုပ်ကိုင်ခြင်းကို <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> ထဲတွင် ထည့်ပြီး plugin ကို ထို directory သို့ ထည့်သွင်းနိုင်သည်:</p>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">find_program</span><span class="p">(</span><span class="s">mujoco_SIMULATE</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="s">simulate</span><span class="w"> </span><span class="s">mujoco-simulate</span><span class="p">)</span>
 <span class="nb">if</span><span class="p">(</span><span class="s">mujoco_SIMULATE</span><span class="p">)</span>
 <span class="w">  </span><span class="nb">cmake_path</span><span class="p">(</span><span class="s">SET</span><span class="w"> </span><span class="s">mujoco_BIN_PATH</span><span class="w"> </span><span class="s">NORMALIZE</span><span class="w"> </span><span class="o">${</span><span class="nv">mujoco_SIMULATE</span><span class="o">}</span><span class="s">/..</span><span class="p">)</span>
@@ -204,42 +205,42 @@ Users can attempt to install the plugin to that directory by adding a best-effor
 <span class="nb">endif</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>If the copy fails due to permissions, the warning message will include the exact <code class="docutils literal notranslate"><span class="pre">cp</span></code> command to run manually (e.g., with <code class="docutils literal notranslate"><span class="pre">sudo</span></code>).</p>
+<p>permission အကြောင့် copy မအောင်မြင်ပါက သတိပေးစာတွင် manual အဖြစ် လုပ်ဆောင်ရမည့် တိကျသော <code class="docutils literal notranslate"><span class="pre">cp</span></code> command ကို ထည့်ပေးမည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">sudo</span></code> ဖြင့်)။</p>
 </section>
 </section>
-<section id="supported-extensions">
-<h2>Supported Extensions<a class="headerlink" href="#supported-extensions" title="Link to this heading"></a></h2>
+<section id="id2">
+<h2>အထောက်အပံ့ပြု Extension များ<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <section id="d-lidar-mujoco-plugin-lidar">
 <h3>3D Lidar (<code class="docutils literal notranslate"><span class="pre">mujoco.plugin.lidar</span></code>)<a class="headerlink" href="#d-lidar-mujoco-plugin-lidar" title="Link to this heading"></a></h3>
-<p>This sensor uses ray casting to simulate lidar.</p>
-<p>A <code class="docutils literal notranslate"><span class="pre">lidar</span></code> sensor is associated with a site and finds the nearest collision points from the site along a set of vectors.
-The vectors are determined by the size and field of view parameters.</p>
+<p>ဤ sensor က lidar simulation အတွက် ray casting အသုံးပြုသည်။</p>
+<p><code class="docutils literal notranslate"><span class="pre">lidar</span></code> sensor တစ်ခုသည် site တစ်ခုနှင့် ဆက်စပ်ပြီး vector အစုတစ်လျှောက် site မှ အနီးဆုံး collision အမှတ်များကို ရှာဖွေသည်။
+vector များကို အရွယ်အစားနှင့် field of view parameter များက ဆုံးဖြတ်သည်။</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">resolution</span></code>: Horizontal and vertical ray count (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;360</span> <span class="pre">1&quot;</span></code> for a 2D scanner, <code class="docutils literal notranslate"><span class="pre">&quot;24</span> <span class="pre">10&quot;</span></code> for 3D).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">azimuth_range</span></code>: Min and max horizontal angles in radians (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;-3.14159</span> <span class="pre">3.14159&quot;</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">elevation_range</span></code>: Min and max vertical angles in radians. For 2D sensors, a single value is sufficient (e.g., <code class="docutils literal notranslate"><span class="pre">&quot;0.0&quot;</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">max_range</span></code>: Maximum detection distance in meters.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">min_range</span></code>: Minimum detection distance in meters (optional, defaults to 0).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">update_rate</span></code>: Sensor update frequency in Hz (optional, defaults to 1 Hz; <code class="docutils literal notranslate"><span class="pre">0</span></code> updates every timestep).</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">resolution</span></code>: အလျားလိုက်နှင့် ဒေါင်လိုက် ray အရေအတွက် (ဥပမာ 2D scanner အတွက် <code class="docutils literal notranslate"><span class="pre">&quot;360</span> <span class="pre">1&quot;</span></code>, 3D အတွက် <code class="docutils literal notranslate"><span class="pre">&quot;24</span> <span class="pre">10&quot;</span></code>)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">azimuth_range</span></code>: အလျားလိုက် ထောင့်နိမ့်/မြင့်ကို radians ဖြင့် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">&quot;-3.14159</span> <span class="pre">3.14159&quot;</span></code>)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">elevation_range</span></code>: ဒေါင်လိုက် ထောင့်နိမ့်/မြင့်ကို radians ဖြင့်။ 2D sensor များအတွက် တန်ဖိုးတစ်ခုဖြင့် လုံလောက်သည် (ဥပမာ <code class="docutils literal notranslate"><span class="pre">&quot;0.0&quot;</span></code>)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_range</span></code>: မက်တာဖြင့် အမြင့်ဆုံး စူးစမ်းတွေ့ရှိအကွာဝေး။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_range</span></code>: မက်တာဖြင့် အနည်းဆုံး စူးစမ်းတွေ့ရှိအကွာဝေး (လိုချင်ပါက၊ မူလ 0)။</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_rate</span></code>: sensor update ကြိမ်နှုန်းကို Hz ဖြင့် (လိုချင်ပါက၊ မူလ 1 Hz၊ timestep တစ်ခုစီတွင် <code class="docutils literal notranslate"><span class="pre">0</span></code> update)။</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>Setting an <code class="docutils literal notranslate"><span class="pre">update_rate</span></code> can drastically save time when calling <code class="docutils literal notranslate"><span class="pre">mj_step</span></code>.</p></li>
-<li><p>This may be removed in future versions after the <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/modeling.html#sensors">interval attribute</a> is available for sensors.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_rate</span></code> သတ်မှတ်ခြင်းက <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> ခေါ်ရာတွင် အချိန်အများကြီး ချွေတာနိုင်သည်။</p></li>
+<li><p>sensor များအတွက် <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/modeling.html#sensors">interval attribute</a> ရရှိသောအခါ အနာဂတ်ဗားရှင်းတွင် ၎င်းကို ဖယ်ရှားနိုင်သည်။</p></li>
 </ul>
 </div></blockquote>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code>: Whether or not to do raycasting synchronously or in a background thread.</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code>: raycasting ကို synchronous သို့မဟုတ် background thread ဖြင့် လုပ်ဆောင်မည်လား။</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>For high density sensors, background processing will help avoid blocking <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> for long periods.</p></li>
-<li><p>Async processing requires a copy of the entirety of <code class="docutils literal notranslate"><span class="pre">mjData</span></code>, so consumers should decide if the tradeoff is worth it.</p></li>
-<li><p>We recommend using the profiler in the simulate application to evaluate the timing differences.</p></li>
+<li><p>density မြင့်သော sensor များအတွက် background processing က <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> ကို ကြာရှည်ကန့်သတ်ခြင်းမှ ကာကွယ်နိုင်သည်။</p></li>
+<li><p>async processing က <code class="docutils literal notranslate"><span class="pre">mjData</span></code> တစ်ခုလုံး၏ မိတ္တူလိုအပ်သဖြင့် အသုံးပြုသူများက tradeoff ကို ဆင်ခြင်သင့်သည်။</p></li>
+<li><p>timing ကွာခြားမှုများကို စိစစ်ရန် simulate application ရှိ profiler ကို အသုံးပြုရန် အကြံပြုပါသည်။</p></li>
 </ul>
 </div></blockquote>
 </li>
 </ul>
-<p>Note that rays that hit nothing or fall outside the min/max range return <code class="docutils literal notranslate"><span class="pre">-1</span></code>.</p>
-<p>Example MJCF for a 2D lidar sensor:</p>
+<p>ray မထိခြင်း သို့မဟုတ် min/max အကွာအဝေးပြင်ပတွင် ရှိခြင်းတွင် <code class="docutils literal notranslate"><span class="pre">-1</span></code> ပြန်ပေးသည်။</p>
+<p>2D lidar sensor အတွက် နမူနာ MJCF:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;extension&gt;</span>
 <span class="w">  </span><span class="nt">&lt;plugin</span><span class="w"> </span><span class="na">plugin=</span><span class="s">"mujoco.plugin.lidar"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;instance</span><span class="w"> </span><span class="na">name=</span><span class="s">"2d_lidar"</span><span class="nt">&gt;</span>
@@ -259,7 +260,7 @@ The vectors are determined by the size and field of view parameters.</p>
 <span class="nt">&lt;/sensor&gt;</span>
 </pre></div>
 </div>
-<p>For a 3D lidar, increase the vertical resolution and specify an elevation range.</p>
+<p>3D lidar အတွက် vertical resolution ကို တိုးပြီး elevation range ကို သတ်မှတ်ပါ။</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;extension&gt;</span>
 <span class="w">  </span><span class="nt">&lt;plugin</span><span class="w"> </span><span class="na">plugin=</span><span class="s">"mujoco.plugin.lidar"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;instance</span><span class="w"> </span><span class="na">name=</span><span class="s">"3d_lidar"</span><span class="nt">&gt;</span>
@@ -288,14 +289,14 @@ The vectors are determined by the size and field of view parameters.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../../mujoco_ros2_control_plugins/doc/plugins.html" class="btn btn-neutral float-left" title="MuJoCo ROS 2 Control Plugins" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../../doc/development.html" class="btn btn-neutral float-right" title="Developers Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../../mujoco_ros2_control_plugins/doc/plugins.html" class="btn btn-neutral float-left" title="MuJoCo ROS 2 Control Plugin များ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../doc/development.html" class="btn btn-neutral float-right" title="တီထွင်သူများ လမ်းညွှန်" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -1,12 +1,12 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../">
+<html class="writer-html5" lang="my" data-content_root="../../../">
 <head>
   <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Developers Guide &mdash; control.ros.org Dec 2026 documentation</title>
+  <title>တီထွင်သူများ လမ်းညွှန် &mdash; control.ros.org Jan 2027 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -16,10 +16,10 @@
 
   
     <link rel="shortcut icon" href="../../../_static/favicon_ros-controls.ico"/>
-    <link rel="canonical" href="https://control.ros.org/lyrical/doc/mujoco_ros2_control/doc/development.html" />
+    <link rel="canonical" href="https://control.ros.org/rolling/doc/mujoco_ros2_control/doc/development.html" />
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=4cd023e6"></script>
+      <script src="../../../_static/documentation_options.js?v=1084b73d"></script>
       <script src="../../../_static/doctools.js?v=9a2dae69"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -29,7 +29,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="topic_based_hardware_interfaces" href="../../topic_based_hardware_interfaces/doc/index.html" />
-    <link rel="prev" title="Custom MuJoCo Extensions" href="../mujoco_extensions/doc/mujoco_extensions.html" /> 
+    <link rel="prev" title="စိတ်ကြိုက် MuJoCo Extension များ" href="../mujoco_extensions/doc/mujoco_extensions.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -53,35 +53,35 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 Workshop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../resources/roscon2026_workshop.html">ROSCon 2026 လက်တွေ့သင်တန်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">စတင်အသုံးပြုခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_control/doc/index.html">ros2_control</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../ros2_controllers/doc/controllers_index.html">ros2_controllers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../embedded_integration.html">Embedded ပေါင်းစပ်မှု (Embedded Integration)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">Demos</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ (Utilities)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="../../simulators/simulators.html#ros-controls">ros-controls မှ လက်ခံဆောင်ရွက်ပေးသော</a><ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../embedded_integration.html">ထည့်သွင်းစနစ်များနှင့် ပေါင်းစပ်အသုံးပြုခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ros2_control_demos/doc/index.html">သရုပ်ပြများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../utilities.html">အသုံးဝင်သော ကိရိယာများ</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../simulators/simulators.html#ros-controls">ros-controls က ပံ့ပိုးထားသော</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="../../gz_ros2_control/doc/index.html">Gazebo</a></li>
 <li class="toctree-l3 current"><a class="reference internal" href="index.html">MuJoCo</a><ul class="current">
-<li class="toctree-l4"><a class="reference internal" href="index.html#installation">Installation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="index.html#quick-start">Quick Start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="index.html#add-ros2-control-tag-to-a-urdf">Add ros2_control tag to a URDF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="index.html#urdf-to-mjcf-conversion-tool">URDF to MJCF Conversion Tool</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#id1">ထည့်သွင်းခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#id2">မြန်ဆန်စတင်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#urdf-ros2-control-tag">URDF ထဲသို့ ros2_control tag ထည့်ခြင်း</a></li>
+<li class="toctree-l4"><a class="reference internal" href="index.html#urdf-mjcf-tool">URDF မှ MJCF ပြောင်းလဲမှု Tool</a></li>
 <li class="toctree-l4"><a class="reference internal" href="index.html#mujoco-ros2-control-demos">mujoco_ros2_control_demos</a></li>
-<li class="toctree-l4"><a class="reference internal" href="index.html#support-matrix">Support Matrix</a></li>
-<li class="toctree-l4 current"><a class="reference internal" href="index.html#further-documentation">Further Documentation</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="index.html#id3">အထောက်အပံ့ဇယား</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="index.html#documentation">နောက်ထပ် Documentation</a><ul class="current">
 <li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/hardware_interface.html">Hardware Interface Configuration</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/hardware_interface.html#simulation-topics-and-services">Simulation Topics and Services</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/hardware_interface.html#simulation-topic-service">Simulation Topic နှင့် Service များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/hardware_interface.html#debugging">Debugging</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/tools.html">URDF to MJCF Conversion</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/modeling_tips.html">Modeling Tips</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/tools.html">URDF မှ MJCF ပြောင်းလဲခြင်း</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control/docs/modeling_tips.html">မော်ဒယ်ပြုလုပ်ရန် အကြံပြုချက်များ</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control_demos/doc/tutorials.html">Tutorials</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../mujoco_ros2_control_plugins/doc/plugins.html">Plugins</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extensions</a></li>
-<li class="toctree-l5 current"><a class="current reference internal" href="#">Developers Guide</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="#pixi-development-workflow">Pixi Development Workflow</a></li>
-<li class="toctree-l6"><a class="reference internal" href="#docker-development-workflow">Docker Development Workflow</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../mujoco_extensions/doc/mujoco_extensions.html">MuJoCo Extension များ</a></li>
+<li class="toctree-l5 current"><a class="current reference internal" href="#">တီထွင်သူများ လမ်းညွှန်</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="#pixi">Pixi တီထွင်ရေးလုပ်ငန်းစဉ်</a></li>
+<li class="toctree-l6"><a class="reference internal" href="#docker">Docker တီထွင်ရေးလုပ်ငန်းစဉ်</a></li>
 </ul>
 </li>
 </ul>
@@ -91,19 +91,20 @@
 <li class="toctree-l3"><a class="reference internal" href="../../topic_based_hardware_interfaces/doc/index.html">topic-based</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../simulators/simulators.html#community">အသိုင်းအဝိုင်း (Community)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../simulators/simulators.html#id2">အသိုင်းအဝိုင်းမှ ပံ့ပိုးမှုများ</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှု မှတ်စုများ (Release Notes)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">လမ်းပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ (Migration Guides)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">API Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">ထုတ်ဝေမှုမှတ်စုများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../migration/migration.html">ပြောင်းရွှေ့ခြင်း လမ်းညွှန်များ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html">ros2_control stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../api_list/api_list.html#api-documentation">ပက်ကေ့ချ်တစ်ခုချင်းအလိုက် API Documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../supported_robots/supported_robots.html">ပံ့ပိုးထားသော ရိုဘော့များ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../resources/resources.html">အရင်းအမြစ်များ (Resources)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း (Contributing)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing/contributing.html">ပံ့ပိုးကူညီခြင်း</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../governance/governance.html">ပရောဂျက် အုပ်ချုပ်မှု (Project Governance)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ (Acknowledgements)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">Documentation အသုံးပြုမှု</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">Documentation ကို download လုပ်ခြင်း</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements/acknowledgements.html">ကျေးဇူးတင်လွှာ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../statistics.html">စာတမ်းအသုံးပြုမှု စာရင်းအင်းများ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../documentation_downloads.html">စာတမ်းများကို ဒေါင်းလုဒ်ရယူခြင်း</a></li>
 </ul>
 
         </div>
@@ -120,9 +121,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../simulators/simulators.html">Simulator ပေါင်းစပ်မှုများ</a></li>
+          <li class="breadcrumb-item"><a href="../../simulators/simulators.html">သရုပ်တူကိရိယာ ပေါင်းစပ်မှုများ</a></li>
           <li class="breadcrumb-item"><a href="index.html">mujoco_ros2_control</a></li>
-      <li class="breadcrumb-item active">Developers Guide</li>
+      <li class="breadcrumb-item active">တီထွင်သူများ လမ်းညွှန်</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/ros-controls/control.ros.org/blob/master//doc/mujoco_ros2_control/doc/development.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -134,81 +135,75 @@
              
 
 
-  <section id="developers-guide">
-<h1>Developers Guide<a class="headerlink" href="#developers-guide" title="Link to this heading"></a></h1>
-<p>This package can be built “normally” in a colcon workspace on any compatible system.
-However, this package includes two self-contained workflows that enable developers to work in a completely isolated system environment.
-This ensures consistency with the supported workflows, and obviates the need to install any specific ROS, apt, or pip dependencies locally.</p>
-<section id="pixi-development-workflow">
-<h2>Pixi Development Workflow<a class="headerlink" href="#pixi-development-workflow" title="Link to this heading"></a></h2>
-<p>A <a class="reference external" href="https://pixi.sh/latest/installation/">pixi</a> and <a class="reference external" href="https://robostack.github.io">robostack</a> workflow is also provided.
-The workflow uses the <a class="reference external" href="https://prefix-dev.github.io/pixi-build-backends/backends/pixi-build-ros/">pixi-build-ros</a> backend, and installs
-all dependencies (including ROS) in an isolated virtual environment.
-The workflow is currently only compatible with Jazzy.</p>
-<p>To run, ensure pixi is installed.
-Then from the repo root:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install the environment</span>
+  <section id="id1">
+<h1>တီထွင်သူများ လမ်းညွှန်<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>ဤပက်ကေ့ဂျ်ကို လိုက်လျောညီထွေသော မည်သည့်စနစ်တွင်မဆို colcon workspace အဖြစ် &quot;ပုံမှန်&quot; တည်ဆောက်နိုင်သည်။
+သို့သော် ဤပက်ကေ့ဂျ်တွင် တီထွင်သူများကို လုံးဝခွဲထားသော စနစ်ပတ်ဝန်းကျင်တွင် အလုပ်လုပ်နိုင်စေသော ကိုယ့်အကြောင်းကိုယ်ပြည့်စုံ workflow နှစ်ခု ပါရှိသည်။
+၎င်းသည် အထောက်အပံ့ပြု workflow များနှင့် တသမတ်တည်းဖြစ်စေရန် အာမခံပြီး၊ သီးခြား ROS၊ apt သို့မဟုတ် pip dependency များကို စက်တွင်းတွင် ထည့်သွင်းရန် မလိုအပ်တော့ပေ။</p>
+<section id="pixi">
+<h2>Pixi တီထွင်ရေးလုပ်ငန်းစဉ်<a class="headerlink" href="#pixi" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://pixi.sh/latest/installation/">pixi</a> နှင့် <a class="reference external" href="https://robostack.github.io">robostack</a> လုပ်ငန်းစဉ်ကိုလည်း ပံ့ပိုးထားသည်။
+လုပ်ငန်းစဉ်သည် <a class="reference external" href="https://prefix-dev.github.io/pixi-build-backends/backends/pixi-build-ros/">pixi-build-ros</a> backend ကို အသုံးပြုပြီး
+dependency အားလုံး (ROS အပါအဝင်) ကို ခွဲထားသော virtual environment တွင် ထည့်သွင်းသည်။
+လုပ်ငန်းစဉ်သည် လက်ရှိတွင် Jazzy နှင့်သာ တွဲဖက်လုပ်ဆောင်နိုင်သည်။</p>
+<p>လုပ်ဆောင်ရန် pixi ကို ထည့်သွင်းထားကြောင်း အတည်ပြုပါ။
+ထို့နောက် repository root မှ:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ပတ်ဝန်းကျင်ကို ထည့်သွင်းခြင်း</span>
 pixi<span class="w"> </span>install<span class="w"> </span>--frozen
 
-<span class="c1"># Setup the build environment</span>
+<span class="c1"># build ပတ်ဝန်းကျင်ကို ပြင်ဆင်ခြင်း</span>
 pixi<span class="w"> </span>run<span class="w"> </span>setup-colcon
 
-<span class="c1"># Build the package</span>
+<span class="c1"># ပက်ကေ့ဂျ်ကို တည်ဆောက်ခြင်း</span>
 pixi<span class="w"> </span>run<span class="w"> </span>build
 
-<span class="c1"># Run tests</span>
+<span class="c1"># စမ်းသပ်မှုများကို လုပ်ဆောင်ခြင်း</span>
 pixi<span class="w"> </span>run<span class="w"> </span><span class="nb">test</span>
 </pre></div>
 </div>
-<p>pixi also provides an interactive shell that sources the installed package environment.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Launch an interactive shell environment and run things as usual</span>
+<p>pixi သည် ထည့်သွင်းထားသော ပက်ကေ့ဂျ်ပတ်ဝန်းကျင်ကို source လုပ်သော interactive shell ကိုလည်း ပံ့ပိုးသည်။</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Interactive shell ပတ်ဝန်းကျင်ကို စတင်ပြီး ပုံမှန်အတိုင်း လုပ်ဆောင်ခြင်း</span>
 pixi<span class="w"> </span>shell
 
-<span class="c1"># Build things as normal</span>
+<span class="c1"># ပုံမှန်အတိုင်း တည်ဆောက်ခြင်း</span>
 colcon<span class="w"> </span>build
 
-<span class="c1"># And source and launch the test application</span>
+<span class="c1"># ထို့နောက် environment ကို source လုပ်ပြီး စမ်းသပ် application ကို စတင်ခြင်း</span>
 <span class="nb">source</span><span class="w"> </span>install/setup.bash
 ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>demo.launch.py
 </pre></div>
 </div>
-<p>For more information on pixi and ROS refer to the documentation or this excellent
+<p>pixi နှင့် ROS အကြောင်း အသေးစိတ်သိလိုပါက documentation သို့မဟုတ် အောက်ပါ
 <a class="reference external" href="https://jafarabdi.github.io/2025/08/23/ros2-pixi-dev/">blog post</a>.</p>
 </section>
-<section id="docker-development-workflow">
-<h2>Docker Development Workflow<a class="headerlink" href="#docker-development-workflow" title="Link to this heading"></a></h2>
-<p>This project includes a <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> for development and testing in an isolated environment.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>You may need to give docker access to xhost with <code class="docutils literal notranslate"><span class="pre">xhost</span> <span class="pre">+local:docker</span></code> to ensure the container has access to the host UI.</p>
-</div>
+<section id="docker">
+<h2>Docker တီထွင်ရေးလုပ်ငန်းစဉ်<a class="headerlink" href="#docker" title="Link to this heading"></a></h2>
+<p>ဤပရောဂျက်တွင် ခွဲထားသော ပတ်ဝန်းကျင်အတွင်း တီထွင်ရေးနှင့် စမ်းသပ်ရေးအတွက် <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> နှင့် <code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code> ပါဝင်သည်။</p>
+<p>container သည် host UI ကို အသုံးပြုနိုင်စေရန် docker ကို <code class="docutils literal notranslate"><span class="pre">xhost</span> <span class="pre">+local:docker</span></code> ဖြင့် xhost အသုံးပြုခွင့်ပေးရန် လိုအပ်နိုင်သည်။</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>build
 </pre></div>
 </div>
-<p>The service can be started with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start the service in one shell (or start detached)</span>
+<p>service ကို အောက်ပါကွပ်မျက်နှာများဖြင့် စတင်နိုင်သည်:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># shell တစ်ခုတွင် service ကို စတင်ခြင်း (သို့မဟုတ် detached အနေဖြင့် စတင်ခြင်း)</span>
 docker<span class="w"> </span>compose<span class="w"> </span>up
 
-<span class="c1"># Connect to it in another</span>
+<span class="c1"># အခြား shell မှ ဆက်သွယ်ခြင်း</span>
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>dev<span class="w"> </span>bash
 </pre></div>
 </div>
-<p>This will launch a container with the source code mounted in a colcon workspace.
-From there the source can be modified, built, tested, or otherwise used as normal.
-For example, launch the included test scene with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Evaluate using the included mujoco simulate application</span>
+<p>၎င်းသည် source code ကို colcon workspace တွင် mount လုပ်ထားသော container ကို စတင်ပေးမည်။
+၎င်းနေရာမှ source ကို ပြင်ဆင်၊ တည်ဆောက်၊ စမ်းသပ် သို့မဟုတ် ပုံမှန်အတိုင်း အသုံးပြုနိုင်သည်။
+ဥပမာ ပါဝင်သော စမ်းသပ် scene ကို အောက်ပါကဲ့သို့ စတင်နိုင်သည်:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ပါဝင်သော mujoco simulate application ဖြင့် စမ်းသပ်ခြင်း</span>
 /opt/ros/<span class="si">${</span><span class="nv">ROS_DISTRO</span><span class="si">}</span>/opt/mujoco_vendor/bin/simulate<span class="w"> </span><span class="si">${</span><span class="nv">ROS_WS</span><span class="si">}</span>/src/mujoco_ros2_control/mujoco_ros2_control_demos/demo_resources/scene.xml
 
-<span class="c1"># Or launch the test ROS control interface</span>
+<span class="c1"># သို့မဟုတ် စမ်းသပ် ROS control interface ကို စတင်ခြင်း</span>
 ros2<span class="w"> </span>launch<span class="w"> </span>mujoco_ros2_control_demos<span class="w"> </span>demo.launch.py
 </pre></div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Rendering contexts in containers can be tricky.</p>
-</div>
-<p>Users may need to tweak the compose file to support their specific host OS or GPUs.
-For more information refer to the comments in the compose file.</p>
+<p>container များအတွင်း rendering context များသည် ရှုပ်ထွေးနိုင်သည်။</p>
+<p>အသုံးပြုသူ၏ host OS သို့မဟုတ် GPU ကို ပံ့ပိုးရန် compose file ကို ပြင်ဆင်ရန် လိုအပ်နိုင်သည်။
+အသေးစိတ်အတွက် compose file ရှိ မှတ်ချက်များကို ကြည့်ပါ။</p>
 </section>
 </section>
 
@@ -217,14 +212,14 @@ For more information refer to the comments in the compose file.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../mujoco_extensions/doc/mujoco_extensions.html" class="btn btn-neutral float-left" title="Custom MuJoCo Extensions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../mujoco_extensions/doc/mujoco_extensions.html" class="btn btn-neutral float-left" title="စိတ်ကြိုက် MuJoCo Extension များ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../../topic_based_hardware_interfaces/doc/index.html" class="btn btn-neutral float-right" title="topic_based_hardware_interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, ros2_control Development Team.</p>
+    <p>&#169; Copyright 2027, ros2_control Development Team.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
